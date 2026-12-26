@@ -4191,4 +4191,69 @@
   <data name="App_Guest_Reload" xml:space="preserve"><value>Try again</value></data>
   <data name="App_Guest_Member" xml:space="preserve"><value>Open in HappyMix</value></data>
   <data name="App_Guest_Foot" xml:space="preserve"><value>Only what this person chose to share is shown here.</value></data>
+  <data name="App_Anime_Title" xml:space="preserve"><value>Anime</value></data>
+  <data name="App_Help_Anime" xml:space="preserve"><value>The anime airing now, a timetable of new episodes in your own time, what starts next season, and everything announced. Add any of it to a watchlist.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>New episodes and premieres, from AniList.</value></data>
+  <data name="App_Anime_Now" xml:space="preserve"><value>This season</value></data>
+  <data name="App_Anime_Week" xml:space="preserve"><value>Timetable</value></data>
+  <data name="App_Anime_Next" xml:space="preserve"><value>Next season</value></data>
+  <data name="App_Anime_winter" xml:space="preserve"><value>Winter {0}</value></data>
+  <data name="App_Anime_spring" xml:space="preserve"><value>Spring {0}</value></data>
+  <data name="App_Anime_summer" xml:space="preserve"><value>Summer {0}</value></data>
+  <data name="App_Anime_autumn" xml:space="preserve"><value>Autumn {0}</value></data>
+  <data name="App_Anime_View" xml:space="preserve"><value>Show</value></data>
+  <data name="App_Anime_View_airing" xml:space="preserve"><value>Airing now</value></data>
+  <data name="App_Anime_View_finished" xml:space="preserve"><value>Ended</value></data>
+  <data name="App_Anime_View_mine" xml:space="preserve"><value>On my lists</value></data>
+  <data name="App_Anime_View_all" xml:space="preserve"><value>All</value></data>
+  <data name="App_Anime_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="App_Anime_Kind_all" xml:space="preserve"><value>All kinds</value></data>
+  <data name="App_Anime_Kind_series" xml:space="preserve"><value>Series</value></data>
+  <data name="App_Anime_Kind_shortSeries" xml:space="preserve"><value>Short episodes</value></data>
+  <data name="App_Anime_Kind_film" xml:space="preserve"><value>Films</value></data>
+  <data name="App_Anime_Kind_special" xml:space="preserve"><value>Specials</value></data>
+  <data name="App_Anime_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Anime_Order_popular" xml:space="preserve"><value>Popular first</value></data>
+  <data name="App_Anime_Order_soon" xml:space="preserve"><value>Next episode first</value></data>
+  <data name="App_Anime_Order_rating" xml:space="preserve"><value>Best rated first</value></data>
+  <data name="App_Anime_Order_name" xml:space="preserve"><value>By name</value></data>
+  <data name="App_Anime_Find" xml:space="preserve"><value>Find a title</value></data>
+  <data name="App_Anime_Eps_outOfTotal" xml:space="preserve"><value>Episodes out: {0} of {1}</value></data>
+  <data name="App_Anime_Eps_out" xml:space="preserve"><value>Episodes out: {0}, total not announced</value></data>
+  <data name="App_Anime_Eps_outUnknown" xml:space="preserve"><value>Episodes in all: {1}, how many are out isn’t known</value></data>
+  <data name="App_Anime_Eps_unknown" xml:space="preserve"><value>Number of episodes not known</value></data>
+  <data name="App_Anime_Eps_total" xml:space="preserve"><value>Episodes: {1}</value></data>
+  <data name="App_Anime_Eps_noTotal" xml:space="preserve"><value>Number of episodes not announced</value></data>
+  <data name="App_Anime_Episode" xml:space="preserve"><value>Episode {0}</value></data>
+  <data name="App_Anime_EpisodeOf" xml:space="preserve"><value>Episode {0} of {1}</value></data>
+  <data name="App_Anime_NextAt" xml:space="preserve"><value>Episode {0}: {1}, {2}</value></data>
+  <data name="App_Anime_NoNext" xml:space="preserve"><value>Next episode: no date yet</value></data>
+  <data name="App_Anime_Paused" xml:space="preserve"><value>On a break</value></data>
+  <data name="App_Anime_First" xml:space="preserve"><value>Premiere</value></data>
+  <data name="App_Anime_Last" xml:space="preserve"><value>Last episode</value></data>
+  <data name="App_Anime_IsOut" xml:space="preserve"><value>Out</value></data>
+  <data name="App_Anime_Started" xml:space="preserve"><value>Already started</value></data>
+  <data name="App_Anime_NoDay" xml:space="preserve"><value>{0}, day not announced</value></data>
+  <data name="App_Anime_NoDate" xml:space="preserve"><value>No date yet</value></data>
+  <data name="App_Anime_Zone" xml:space="preserve"><value>When an episode first airs, in your time zone ({0}). Subtitles can come later.</value></data>
+  <data name="App_Anime_NoEpisodes" xml:space="preserve"><value>No new episodes</value></data>
+  <data name="App_Anime_Failed" xml:space="preserve"><value>AniList doesn’t answer</value></data>
+  <data name="App_Anime_FailedBody" xml:space="preserve"><value>The anime comes from there. Try again in a few minutes.</value></data>
+  <data name="App_Anime_Old" xml:space="preserve"><value>AniList doesn’t answer now, so this is from {0}.</value></data>
+  <data name="App_Anime_None" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="App_Anime_NoneBody" xml:space="preserve"><value>Try other filters.</value></data>
+  <data name="App_Anime_More" xml:space="preserve"><value>Show more ({0})</value></data>
+  <data name="App_Anime_Add" xml:space="preserve"><value>Add to a watchlist: {0}</value></data>
+  <data name="App_Anime_AddTo" xml:space="preserve"><value>Add to a watchlist</value></data>
+  <data name="App_Anime_AddHint" xml:space="preserve"><value>The list tells you about new episodes. A group’s list is filled by its organizer and moderators.</value></data>
+  <data name="App_Anime_MyList" xml:space="preserve"><value>My own list</value></data>
+  <data name="App_Anime_OnList" xml:space="preserve"><value>Already on it</value></data>
+  <data name="App_Anime_Added" xml:space="preserve"><value>Added to {0}.</value></data>
+  <data name="App_Anime_Page" xml:space="preserve"><value>Open on AniList</value></data>
+  <data name="App_Anime_Announced" xml:space="preserve"><value>Announced</value></data>
+  <data name="App_Anime_AnnouncedHint" xml:space="preserve"><value>Everything announced on AniList, checked every day. This is from {0}.</value></data>
+  <data name="App_Anime_NoMonth" xml:space="preserve"><value>{0}, month not announced</value></data>
+  <data name="App_Anime_When" xml:space="preserve"><value>When</value></data>
+  <data name="App_Anime_When_all" xml:space="preserve"><value>Any time</value></data>
+  <data name="App_Anime_Order_date" xml:space="preserve"><value>By date</value></data>
 </root>

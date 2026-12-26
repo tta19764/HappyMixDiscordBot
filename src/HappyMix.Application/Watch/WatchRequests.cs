@@ -91,7 +91,7 @@ public static class WatchKinds
         : string.Create(CultureInfo.InvariantCulture, $"{seconds / 60}:{seconds % 60:00}");
 }
 
-internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IClock clock, ISender sender, IAccountLinkStore accountLinks)
+internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IClock clock, ISender sender, IAccountLinkStore accountLinks, IAnimeSeasons seasons)
     : IQueryHandler<GetWatchlistQuery, WatchBoard>, ICommandHandler<AddWatchItemCommand, WatchItem>,
       ICommandHandler<UpdateWatchItemCommand, WatchItem>, ICommandHandler<RemoveWatchItemCommand, bool>, ICommandHandler<SetWatchNotifyCommand, WatchNotify>
 {
@@ -139,9 +139,10 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
         if (!WatchKinds.All.Contains(command.Kind))
             return Result.Failure<WatchItem>(new ErrorDescriptor("Watch.Kind", "Choose a series, film or anime."));
 
-        var media = command.Reference is { } reference ? await catalog.GetAsync(reference, cancellationToken)
+        var media = command.Reference is { } reference ? FromSeason(reference) ?? await catalog.GetAsync(reference, cancellationToken)
             : command.Url is { Length: > 0 } url ? await catalog.LookupAsync(url, cancellationToken) : null;
-        string title = (media?.Title ?? command.Title ?? "").Trim();
+        // A catalog's title can be a whole sentence.
+        string title = (media is { Title: { Length: > 120 } full } ? full[..119].TrimEnd() + "…" : media?.Title ?? command.Title ?? "").Trim();
         if (title.Length is 0 or > 120)
             return Result.Failure<WatchItem>(new ErrorDescriptor("Watch.Title",
                 command.Url is { Length: > 0 } ? "That link wasn't recognised. Add the title too." : "Search for a title, paste a link, or type a title."));
@@ -151,6 +152,10 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
         return await store.AddAsync(new WatchItem(Guid.NewGuid(), access.StoreGuild, command.GroupId, media?.Kind is "series" or "film" or "anime" ? media.Kind : command.Kind,
             title, link, media?.ImageUrl, media?.Source, media?.ExternalId, WatchStatus.Planned, 1, 1, null, addedBy, now, now, null));
     }
+
+    /// <summary>An anime from the season pages needs no question: what they show is known.</summary>
+    private MediaInfo? FromSeason(MediaRef reference) => reference.Source == "anilist" && seasons.Find(reference.ExternalId) is { } anime
+        ? new MediaInfo("anime", reference.Source, anime.Id, anime.Title, anime.Url, anime.ImageUrl, anime.Starts?.Year, null, anime.Genres, anime.Rating, null, anime.Minutes, []) : null;
 
     public async Task<Result<WatchItem>> Handle(UpdateWatchItemCommand command, CancellationToken cancellationToken)
     {

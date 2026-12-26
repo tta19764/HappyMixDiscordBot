@@ -54,6 +54,9 @@ public static class PreviewMode
         // The cover of League of Legends, for groups that play it.
         if (services.LastOrDefault(service => service.ServiceType == typeof(IMediaCatalog)) is { ImplementationType: { } catalog })
             services.AddSingleton<IMediaCatalog>(provider => new PreviewMedia((IMediaCatalog)ActivatorUtilities.CreateInstance(provider, catalog)));
+        // AniList: this season's and the next season's anime.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewAniList())));
         // Steam news of the games on the Game news page.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamNews())));
