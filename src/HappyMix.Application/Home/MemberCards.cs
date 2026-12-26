@@ -129,6 +129,10 @@ public static partial class MemberCards
 }
 
 /// <summary>Null when they aren't a person in the server.</summary>
+/// <param name="GuildId">The server.</param>
+/// <param name="UserId">Whose card.</param>
+/// <param name="ViewerId">Who looks at it; 0 for a guest of a shared profile, who sees no voice rooms and groups.</param>
+/// <param name="DefaultTimeZone">For members without one.</param>
 public sealed record GetMemberCardQuery(ulong GuildId, ulong UserId, ulong ViewerId, string DefaultTimeZone) : IQuery<MemberCard?>;
 
 public sealed record SaveMemberCardCommand(ulong GuildId, ulong UserId, MemberCardChoices Choices) : ICommand<MemberCardChoices>;
@@ -195,8 +199,8 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
             Shows("titles") ? await TitlesAsync(guildId, userId, defaultZone, cancellationToken) : [],
             Shows("free") ? await FreeAsync(guildId, userId, defaultZone, cancellationToken) : null,
             game is null ? null : new MemberCardGame(game.Game, game.Started),
-            Shows("voice") ? await VoiceAsync(guildId, userId, viewerId, cancellationToken) : null,
-            Shows("groups") ? await GroupsAsync(guildId, userId, viewerId, cancellationToken) : [],
+            viewerId != 0 && Shows("voice") ? await VoiceAsync(guildId, userId, viewerId, cancellationToken) : null,
+            viewerId != 0 && Shows("groups") ? await GroupsAsync(guildId, userId, viewerId, cancellationToken) : [],
             dota, cs2, lol, mine ? choices with { Scene = scene } : null,
             settings is null ? null : new MemberCardRules(settings.MovingPictures, settings.PictureMegabytes, banner));
         return Result.Success<MemberCard?>(card);

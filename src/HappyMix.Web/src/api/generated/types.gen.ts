@@ -2277,6 +2277,11 @@ export type MyProfile = {
     games: number;
 };
 
+export type MyProfileShare = {
+    path: null | string;
+    parts: Array<string>;
+};
+
 export type MyRental = {
     id: number;
     started: string;
@@ -2957,10 +2962,19 @@ export type ProfilePlace = {
     matches: number;
 };
 
+export type ProfilePostInput = {
+    channelId: string;
+    parts: Array<string>;
+};
+
 export type ProfileRanking = {
     kind: LeaderboardKind;
     week: null | ProfilePlace;
     allTime: null | ProfilePlace;
+};
+
+export type ProfileShareInput = {
+    parts: Array<string>;
 };
 
 export type ProfileSteam = {
@@ -3333,6 +3347,16 @@ export type SettingsPage = {
 export type ShapePoint = {
     x: number;
     y: number;
+};
+
+export type SharedProfilePage = {
+    server: string;
+    serverIconUrl: null | string;
+    person: Person;
+    card: MemberCard;
+    picture: null | string;
+    rankings: Array<ProfileRanking>;
+    memberPage: null | string;
 };
 
 export type ShopPrice = {
@@ -13228,6 +13252,185 @@ export type BanFromSoundpadResponses = {
      */
     204: unknown;
 };
+
+export type RemoveMyProfileShareData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share';
+};
+
+export type RemoveMyProfileShareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveMyProfileShareError = RemoveMyProfileShareErrors[keyof RemoveMyProfileShareErrors];
+
+export type RemoveMyProfileShareResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetMyProfileShareData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share';
+};
+
+export type GetMyProfileShareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMyProfileShareError = GetMyProfileShareErrors[keyof GetMyProfileShareErrors];
+
+export type GetMyProfileShareResponses = {
+    /**
+     * OK
+     */
+    200: MyProfileShare;
+};
+
+export type GetMyProfileShareResponse = GetMyProfileShareResponses[keyof GetMyProfileShareResponses];
+
+export type SaveMyProfileShareData = {
+    body: ProfileShareInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share';
+};
+
+export type SaveMyProfileShareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMyProfileShareError = SaveMyProfileShareErrors[keyof SaveMyProfileShareErrors];
+
+export type SaveMyProfileShareResponses = {
+    /**
+     * OK
+     */
+    200: MyProfileShare;
+};
+
+export type SaveMyProfileShareResponse = SaveMyProfileShareResponses[keyof SaveMyProfileShareResponses];
+
+export type PostMyProfileData = {
+    body: ProfilePostInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share/posts';
+};
+
+export type PostMyProfileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostMyProfileError = PostMyProfileErrors[keyof PostMyProfileErrors];
+
+export type PostMyProfileResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetSharedProfileData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/api/v1/shared/{token}';
+};
+
+export type GetSharedProfileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetSharedProfileError = GetSharedProfileErrors[keyof GetSharedProfileErrors];
+
+export type GetSharedProfileResponses = {
+    /**
+     * OK
+     */
+    200: SharedProfilePage;
+};
+
+export type GetSharedProfileResponse = GetSharedProfileResponses[keyof GetSharedProfileResponses];
 
 export type GetSoundpadData = {
     body?: never;

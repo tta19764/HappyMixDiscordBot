@@ -9,6 +9,7 @@ export type Shape = string | [path: string, move: Move, turn?: number];
 const define = <K extends string>(shapes: Record<K, Shape[]>) => shapes;
 
 export const shapes = define({
+  share: ['M7 11H4v9h16v-9h-3', ['M12 15V4', 'lift'], ['M8 8l4-4 4 4', 'lift']],
   cut: ['M4 5h4v4H4z', 'M4 15h4v4H4z', ['M8 8l12 9', 'tilt'], ['M8 16l12-9', 'tilt']],
   // Areas
   home: [

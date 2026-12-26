@@ -4084,4 +4084,28 @@
   <data name="App_Card_Height" xml:space="preserve"><value>Висота яскравого верху</value></data>
   <data name="App_Card_Dark" xml:space="preserve"><value>Затемнення за словами</value></data>
   <data name="App_Card_Tool" xml:space="preserve"><value>Як вона заповнює картку</value></data>
+  <data name="App_Share_Button" xml:space="preserve"><value>Поділитися</value></data>
+  <data name="App_Share_Title" xml:space="preserve"><value>Поділитися профілем</value></data>
+  <data name="App_Share_Lead" xml:space="preserve"><value>Опублікуйте його в каналі або надішліть посилання. Сторінка відкриється будь-кому, навіть без облікового запису.</value></data>
+  <data name="App_Share_Shows" xml:space="preserve"><value>Що видно</value></data>
+  <data name="App_Share_Places" xml:space="preserve"><value>Місця в рейтингу</value></data>
+  <data name="App_Share_Never" xml:space="preserve"><value>Ніколи не видно: що ви робите зараз, ваших груп, дня народження, облікових записів і того, що ви сховали в міні-профілі.</value></data>
+  <data name="App_Share_Link" xml:space="preserve"><value>Посилання</value></data>
+  <data name="App_Share_NoLink" xml:space="preserve"><value>Посилання ще немає. Публікація профілю теж його створить.</value></data>
+  <data name="App_Share_Make" xml:space="preserve"><value>Створити посилання</value></data>
+  <data name="App_Share_Look" xml:space="preserve"><value>Переглянути сторінку</value></data>
+  <data name="App_Share_Off" xml:space="preserve"><value>Вимкнути</value></data>
+  <data name="App_Share_OffAsk" xml:space="preserve"><value>Вимкнути посилання?</value></data>
+  <data name="App_Share_OffHint" xml:space="preserve"><value>Воно перестане працювати всюди, де ви його надіслали чи опублікували. Нове посилання буде іншим.</value></data>
+  <data name="App_Share_OffDone" xml:space="preserve"><value>Посилання вимкнено.</value></data>
+  <data name="App_Share_Send" xml:space="preserve"><value>Надіслати посилання</value></data>
+  <data name="App_Share_Open" xml:space="preserve"><value>Відкрити профіль</value></data>
+  <data name="App_Share_Done" xml:space="preserve"><value>Ваш профіль опубліковано.</value></data>
+  <data name="App_Guest_On" xml:space="preserve"><value>Профіль на сервері {0}</value></data>
+  <data name="App_Guest_Gone" xml:space="preserve"><value>Це посилання більше не працює</value></data>
+  <data name="App_Guest_GoneHint" xml:space="preserve"><value>Власник вимкнув його або покинув сервер.</value></data>
+  <data name="App_Guest_Failed" xml:space="preserve"><value>Не вдалося завантажити профіль</value></data>
+  <data name="App_Guest_Reload" xml:space="preserve"><value>Спробувати ще раз</value></data>
+  <data name="App_Guest_Member" xml:space="preserve"><value>Відкрити в HappyMix</value></data>
+  <data name="App_Guest_Foot" xml:space="preserve"><value>Тут видно лише те, чим ця людина вирішила поділитися.</value></data>
 </root>

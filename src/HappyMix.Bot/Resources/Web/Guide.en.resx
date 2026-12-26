@@ -211,4 +211,6 @@
 <data name="HelpV034_161" xml:space="preserve"><value>Mark the current episode watched and move to the next one.</value></data>
 <data name="HelpV034_162" xml:space="preserve"><value>Show a group's watchlist and where you stopped.</value></data>
 <data name="HelpV034_163" xml:space="preserve"><value>Shows the first 20 titles with the season and episode the group is on.</value></data>
+<data name="HelpV0312_1" xml:space="preserve"><value>Post your profile in this channel, with a link anyone can open.</value></data>
+<data name="HelpV0312_2" xml:space="preserve"><value>Choose what it shows, copy the link or turn it off with Share on your profile page on the dashboard.</value></data>
 </root>

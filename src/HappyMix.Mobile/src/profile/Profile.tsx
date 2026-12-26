@@ -15,6 +15,7 @@ import { Birthday } from './Birthday';
 import { CardHead } from './CardHead';
 import { MyGames } from './MyGames';
 import { MyWatchlist } from './MyWatchlist';
+import { ShareSheet } from './ShareSheet';
 
 const tabs = { about: 'Prof_About', watchlist: 'Prof_Watchlist' } as const;
 type Tab = keyof typeof tabs;
@@ -61,6 +62,7 @@ export function Profile({ id, tab: asked }: { id: string; tab?: string }) {
 function Head({ card }: { card: MemberCard }) {
   const t = useText();
   const { server } = useServer();
+  const [sharing, setSharing] = useState(false);
   const hidden = parts.filter((part) => card.mine?.hidden.includes(part));
   return (
     <CardHead card={card} shape="wide">
@@ -75,6 +77,12 @@ function Head({ card }: { card: MemberCard }) {
           {t('Prof_Edit')}
         </Button>
       )}
+      {card.mine && (
+        <Button icon="share" onPress={() => setSharing(true)}>
+          {t('Share_Button')}
+        </Button>
+      )}
+      {sharing && <ShareSheet card={card} close={() => setSharing(false)} />}
       {!card.mine && server.administrator && (card.pictureAt || card.banner) && <RemovePicture card={card} />}
     </CardHead>
   );

@@ -13,12 +13,15 @@ export function ChannelSheet({
   lead,
   send,
   close,
+  refresh = [],
   children,
 }: {
   title: string;
   lead: string;
   send: (channelId: string) => Promise<unknown>;
   close: () => void;
+  /** What a post changes in HappyMix itself. */
+  refresh?: string[][];
   /** What else can be chosen, above the channels. */
   children?: ReactNode;
 }) {
@@ -29,7 +32,7 @@ export function ChannelSheet({
   const [text, setText] = useState('');
   const chosen = channels.data?.find(({ id }) => id === channel);
   const post = useChange<void>({
-    refresh: [],
+    refresh,
     send: () => send(channel ?? ''),
     done: () => t('Clp_Posted', `#${chosen?.name}`),
     after: close,

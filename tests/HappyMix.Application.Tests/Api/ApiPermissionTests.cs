@@ -21,7 +21,7 @@ public sealed class ApiPermissionTests
         "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
         "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/phasmophobia/maps", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
-        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
+        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/share", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
@@ -63,6 +63,9 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "me/birthday-alerts", new { days = new[] { 1 } }, false),
         (HttpMethod.Put, "me/episode-notices", new { mode = "off" }, false),
         (HttpMethod.Put, "me/stats", new { shares = false }, false),
+        (HttpMethod.Put, "me/share", new { parts = new[] { "x" } }, false),
+        (HttpMethod.Delete, "me/share", null, false),
+        (HttpMethod.Post, "me/share/posts", new { channelId = "1", parts = Array.Empty<string>() }, false),
         (HttpMethod.Put, "inventory/alerts", new { game = "cs2", marketName = "x", target = "1" }, false),
         (HttpMethod.Delete, "inventory/alerts/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Post, "inventory/alerts/00000000-0000-0000-0000-000000000001/restore", null, false),
@@ -273,8 +276,10 @@ public sealed class ApiPermissionTests
     [Fact]
     public void EveryEndpointIsInTheseTests()
     {
-        var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
-            .Where(type => type.Name != "SessionController")
+        var controllers = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract).ToArray();
+        // Nothing else answers people who aren't signed in; ProfileShareTests looks at what it says.
+        Assert.Equal(["SharedProfileController"], controllers.Where(type => type.GetCustomAttribute<Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute>() is not null).Select(type => type.Name));
+        var actions = controllers.Where(type => type.Name is not ("SessionController" or "SharedProfileController"))
             .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
         Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length + OwnerReads.Length + OwnerWrites.Length + List(LinkPreview, UnlinkPreview).Length);
         Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));

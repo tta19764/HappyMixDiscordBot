@@ -4084,4 +4084,28 @@
   <data name="App_Card_Height" xml:space="preserve"><value>Height of the bright top</value></data>
   <data name="App_Card_Dark" xml:space="preserve"><value>Cover behind the words</value></data>
   <data name="App_Card_Tool" xml:space="preserve"><value>How it fills the card</value></data>
+  <data name="App_Share_Button" xml:space="preserve"><value>Share</value></data>
+  <data name="App_Share_Title" xml:space="preserve"><value>Share my profile</value></data>
+  <data name="App_Share_Lead" xml:space="preserve"><value>Post it in a channel or send the link. The page opens for anyone, even without an account.</value></data>
+  <data name="App_Share_Shows" xml:space="preserve"><value>What it shows</value></data>
+  <data name="App_Share_Places" xml:space="preserve"><value>Places on the leaderboard</value></data>
+  <data name="App_Share_Never" xml:space="preserve"><value>Never shown: what you do right now, your groups, birthday, accounts and anything you hid in your mini profile.</value></data>
+  <data name="App_Share_Link" xml:space="preserve"><value>Link</value></data>
+  <data name="App_Share_NoLink" xml:space="preserve"><value>There is no link yet. Posting your profile makes one too.</value></data>
+  <data name="App_Share_Make" xml:space="preserve"><value>Make a link</value></data>
+  <data name="App_Share_Look" xml:space="preserve"><value>See the page</value></data>
+  <data name="App_Share_Off" xml:space="preserve"><value>Turn off</value></data>
+  <data name="App_Share_OffAsk" xml:space="preserve"><value>Turn off the link?</value></data>
+  <data name="App_Share_OffHint" xml:space="preserve"><value>It stops working everywhere you sent or posted it. A new link will be different.</value></data>
+  <data name="App_Share_OffDone" xml:space="preserve"><value>The link is off.</value></data>
+  <data name="App_Share_Send" xml:space="preserve"><value>Send the link</value></data>
+  <data name="App_Share_Open" xml:space="preserve"><value>Open the profile</value></data>
+  <data name="App_Share_Done" xml:space="preserve"><value>Your profile is posted.</value></data>
+  <data name="App_Guest_On" xml:space="preserve"><value>Profile on {0}</value></data>
+  <data name="App_Guest_Gone" xml:space="preserve"><value>This link doesn’t work any more</value></data>
+  <data name="App_Guest_GoneHint" xml:space="preserve"><value>Its owner turned it off or left the server.</value></data>
+  <data name="App_Guest_Failed" xml:space="preserve"><value>The profile couldn’t be loaded</value></data>
+  <data name="App_Guest_Reload" xml:space="preserve"><value>Try again</value></data>
+  <data name="App_Guest_Member" xml:space="preserve"><value>Open in HappyMix</value></data>
+  <data name="App_Guest_Foot" xml:space="preserve"><value>Only what this person chose to share is shown here.</value></data>
 </root>

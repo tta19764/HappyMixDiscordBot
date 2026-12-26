@@ -100,6 +100,19 @@ public static partial class SitePages
             return Results.Content(Personalize(await File.ReadAllTextAsync(index, http.RequestAborted), CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
                 http.Request.Cookies[ThemeCookie], http.Request.Cookies[SchemeCookie]), "text/html; charset=utf-8");
         }).RequireAuthorization().ExcludeFromDescription();
+        // Someone's shared profile: a small page of its own that needs no sign-in.
+        string guest = System.IO.Path.Combine(contentRoot, Folder, "guest.html");
+        endpoints.MapGet(SharedPages.Path + "/{token}", async (HttpContext http, string token, SharedPages pages) =>
+        {
+            if (!File.Exists(guest))
+                return Results.NotFound();
+            http.Response.Headers.CacheControl = "no-store";
+            var profile = await pages.FindAsync(token, http.RequestAborted);
+            string html = Personalize(await File.ReadAllTextAsync(guest, http.RequestAborted), CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+                http.Request.Cookies[ThemeCookie], http.Request.Cookies[SchemeCookie]);
+            return Results.Content(profile is null ? html : pages.Describe(html, profile, $"{http.Request.Scheme}://{http.Request.Host}"), "text/html; charset=utf-8",
+                statusCode: profile is null ? StatusCodes.Status404NotFound : StatusCodes.Status200OK);
+        }).AllowAnonymous().ExcludeFromDescription();
     }
 
     /// <summary>
