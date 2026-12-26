@@ -593,6 +593,11 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'looks', 'mine'],
       queryFn: async () => (await api.getLooks({ path, throwOnError: true })).data,
     }),
+    myShare: queryOptions({
+      queryKey: [...key, 'share'],
+      queryFn: async () => (await api.getMyProfileShare({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     profile: (memberId: string) =>
       queryOptions({
         queryKey: [...key, 'profiles', memberId],

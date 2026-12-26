@@ -30,10 +30,13 @@ export function YoursStrip({
   data,
   hidden = nothing,
   label = 'Block_yours',
+  still,
 }: {
   data: HomeYours;
   hidden?: ReadonlySet<string>;
   label?: TextKey;
+  /** Without links, for guests. */
+  still?: boolean;
 }) {
   const t = useText();
   const { server, format } = useServer();
@@ -47,11 +50,12 @@ export function YoursStrip({
           const pictures = rankPictures(item, data);
           // An odd last tile fills its row on a phone.
           const wide = tiles.length % 2 === 1 && index === tiles.length - 1;
+          const Tile = still ? 'div' : 'a';
           return (
             <li key={item} className={cn('flex', wide && 'max-md:col-span-2')}>
-              <Card className="flex w-full transition-colors duration-120 hover:border-border-hover">
-                <a
-                  href={`/app/servers/${server.id}/${tile.page}`}
+              <Card className={cn('flex w-full', !still && 'transition-colors duration-120 hover:border-border-hover')}>
+                <Tile
+                  {...(!still && { href: `/app/servers/${server.id}/${tile.page}` })}
                   className="icon-host min-w-0 flex-1 rounded-card px-4 py-3.5"
                 >
                   {pictures.length > 0 && (
@@ -79,7 +83,7 @@ export function YoursStrip({
                   >
                     {tile.note}
                   </span>
-                </a>
+                </Tile>
               </Card>
             </li>
           );

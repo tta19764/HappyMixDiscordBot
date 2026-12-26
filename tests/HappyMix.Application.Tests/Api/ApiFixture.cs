@@ -49,6 +49,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeMeta Meta { get; } = new();
     public FakeCombos Combos { get; } = new();
     public FakeFaceit FaceitPosts { get; } = new();
+    public FakeProfiles Profiles { get; } = new();
     public ISender Sender => app.Services.GetRequiredService<ISender>();
     public IServiceProvider Services => app.Services;
     public string ContentRoot => folder;
@@ -60,6 +61,8 @@ internal sealed class ApiFixture : IAsyncDisposable
         var fixture = new ApiFixture();
         Directory.CreateDirectory(Path.Combine(fixture.folder, "spa"));
         await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "index.html"), "<!doctype html><html lang=\"en\"><body>the site</body></html>");
+        await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "guest.html"),
+            "<!doctype html><html lang=\"en\"><head><meta name=\"theme-color\" content=\"#121417\" /><title>HappyMix</title></head><body>a guest</body></html>");
         Directory.CreateDirectory(Path.Combine(fixture.folder, "spa", "assets"));
         foreach (string ending in new[] { "", ".br", ".gz" })
             await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "assets", "page.js" + ending), "file" + ending);
@@ -78,7 +81,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
-            .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<IHeroComboPublisher>(fixture.Combos).AddSingleton<IFaceitPublisher>(fixture.FaceitPosts).AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat)
+            .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<IHeroComboPublisher>(fixture.Combos).AddSingleton<IFaceitPublisher>(fixture.FaceitPosts).AddSingleton<IProfilePublisher>(fixture.Profiles).AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat)
             .AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings>(fixture.Listings);
         builder.Services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker>(fixture.Tracker)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
@@ -471,6 +474,18 @@ internal sealed class ApiFixture : IAsyncDisposable
         public ComboPosted Answer { get; set; }
 
         public Task<ComboPosted> PublishAsync(HeroComboPost post, CancellationToken cancellationToken)
+        {
+            Posts.Add(post);
+            return Task.FromResult(Answer);
+        }
+    }
+
+    internal sealed class FakeProfiles : IProfilePublisher
+    {
+        public List<ProfilePost> Posts { get; } = [];
+        public ProfilePosted Answer { get; set; }
+
+        public Task<ProfilePosted> PublishAsync(ProfilePost post, CancellationToken cancellationToken)
         {
             Posts.Add(post);
             return Task.FromResult(Answer);

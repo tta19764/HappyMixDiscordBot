@@ -27,6 +27,7 @@ public static class ApiSetup
         mvc.Services.AddProblemDetails();
         mvc.Services.AddAntiforgery();
         mvc.Services.AddMemoryCache();
+        mvc.Services.AddScoped<SharedPages>();
         mvc.Services.AddOpenApi(DocumentName, options =>
         {
             options.ShouldInclude = description => description.RelativePath?.StartsWith("api/", StringComparison.Ordinal) == true;

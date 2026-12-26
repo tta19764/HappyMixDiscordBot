@@ -297,13 +297,19 @@ async function still(map: Locator, center = true) {
   // A movement begins a moment after the press.
   await map.page().waitForTimeout(100);
   let box = await map.boundingBox();
+  // A slow computer can skip a few pictures of a movement, so it has to stand for a while.
+  let same = 0;
   await expect
-    .poll(async () => {
-      const before = box;
-      box = await map.boundingBox();
-      return JSON.stringify(before) === JSON.stringify(box);
-    })
-    .toBe(true);
+    .poll(
+      async () => {
+        const before = box;
+        box = await map.boundingBox();
+        same = JSON.stringify(before) === JSON.stringify(box) ? same + 1 : 0;
+        return same;
+      },
+      { intervals: [100] },
+    )
+    .toBeGreaterThanOrEqual(4);
   if (!box) throw new Error('The map has no size');
   return box;
 }
@@ -322,6 +328,7 @@ test('a map can be looked at and zoomed', async ({ page, isMobile }) => {
   await expect(main.getByRole('status').getByText('Palace', { exact: true })).toBeVisible();
   await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.5);
   await main.getByRole('button', { name: 'Whole map' }).click();
+  await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeCloseTo(all.width, 0);
   const again = await still(map);
   expect(again.width).toBeCloseTo(all.width, 0);
   const at = { x: again.x + again.width * 0.3, y: again.y + again.height * 0.3 };

@@ -75,7 +75,7 @@ public sealed class DiscordCommandContractTests
     {
         using var services = CreateServices();
         var paths = CommandHelp.Read(await LoadAsync(services)).Select(command => command.Path).ToArray();
-        Assert.Equal(57, paths.Length);
+        Assert.Equal(58, paths.Length);
         Assert.DoesNotContain(paths, path => path == "ping" || path.StartsWith("links ", StringComparison.Ordinal));
     }
 
