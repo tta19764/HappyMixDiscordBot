@@ -81,6 +81,9 @@ export const featureGames: FeatureGame[] = [
     lead: 'Baro_Lead',
     appId: '602960',
     picture: null,
-    tabs: [{ label: 'Baro_Crew', icon: 'groups' }],
+    tabs: [
+      { label: 'Baro_Crew', icon: 'groups' },
+      { key: 'mods', label: 'Baro_Mods', icon: 'crate' },
+    ],
   },
 ];

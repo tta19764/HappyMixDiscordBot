@@ -68,6 +68,8 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceStore, SqlitePlaceStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakStore, SqliteStreakStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Barotrauma.ICrewStore, SqliteCrewStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Barotrauma.IModStore, SqliteModStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Barotrauma.IWorkshop, HappyMix.Infrastructure.Steam.SteamWorkshop>();
         services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceFinder, HappyMix.Infrastructure.Places.PlaceFinder>();
         services.AddHttpClient(HappyMix.Infrastructure.Places.PlaceFinder.HttpClientName, client =>
         {

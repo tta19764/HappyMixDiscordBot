@@ -376,6 +376,12 @@ export type CoinsPage = {
     bets: Array<MyBet>;
 };
 
+export type CollectionRow = {
+    id: string;
+    missing: Array<string>;
+    extra: Array<string>;
+};
+
 export type ComboHeroChoice = {
     id: number;
     name: string;
@@ -2214,6 +2220,81 @@ export type MetaSchedule = 'off' | 'daily' | 'everyTwoDays' | 'weekly';
 
 export type MetaSort = 'score' | 'winRate' | 'pickRate';
 
+export type ModCollectionInput = {
+    link: null | string;
+};
+
+export type ModFile = {
+    name: string;
+    content: string;
+};
+
+export type ModListChoice = {
+    groupId: null | string;
+    name: null | string;
+    count: number;
+};
+
+export type ModNoteInput = {
+    text: string;
+};
+
+export type ModNoteRow = {
+    id: string;
+    userId: string;
+    text: string;
+    at: string;
+    canRemove: boolean;
+};
+
+export type ModOrder = {
+    modIds: Array<string>;
+};
+
+export type ModRow = {
+    id: string;
+    title: null | string;
+    about: null | string;
+    picture: null | string;
+    author: null | string;
+    authorId: null | string;
+    size: number;
+    updatedAt: null | string;
+    tags: Array<string>;
+    needs: Array<NeededMod>;
+    gone: boolean;
+    addedBy: string;
+    for: Array<string>;
+    against: Array<string>;
+    owners: Array<string>;
+    notes: Array<ModNoteRow>;
+    canRemove: boolean;
+};
+
+export type ModsAdded = {
+    added: number;
+    already: number;
+    wrong: number;
+    left: number;
+};
+
+export type ModsInput = {
+    text: string;
+};
+
+export type ModsPage = {
+    lists: Array<ModListChoice>;
+    mods: Array<ModRow>;
+    people: Array<string>;
+    collection: null | CollectionRow;
+    me: string;
+    mostMods: number;
+};
+
+export type ModVoteInput = {
+    for: null | boolean;
+};
+
 export type MoneyIn = {
     chosen: InventoryCurrency;
     shown: InventoryCurrency;
@@ -2326,6 +2407,11 @@ export type MyLook = {
     givenBy: null | string;
 };
 
+export type MyModsInput = {
+    have: Array<string>;
+    haveNot: Array<string>;
+};
+
 export type MyPlay = {
     sharing: PlaySharing;
     steamVerified: boolean;
@@ -2407,6 +2493,11 @@ export type NavigationCounts = {
     groups: number;
     admin: number;
     coins: null | number;
+};
+
+export type NeededMod = {
+    id: string;
+    title: null | string;
 };
 
 export type NewAccountRequest = {
@@ -4883,6 +4974,404 @@ export type SaveCrewRolesErrors = {
 export type SaveCrewRolesError = SaveCrewRolesErrors[keyof SaveCrewRolesErrors];
 
 export type SaveCrewRolesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetModsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods';
+};
+
+export type GetModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetModsError = GetModsErrors[keyof GetModsErrors];
+
+export type GetModsResponses = {
+    /**
+     * OK
+     */
+    200: ModsPage;
+};
+
+export type GetModsResponse = GetModsResponses[keyof GetModsResponses];
+
+export type AddModsData = {
+    body: ModsInput;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods';
+};
+
+export type AddModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddModsError = AddModsErrors[keyof AddModsErrors];
+
+export type AddModsResponses = {
+    /**
+     * OK
+     */
+    200: ModsAdded;
+};
+
+export type AddModsResponse = AddModsResponses[keyof AddModsResponses];
+
+export type GetModFileData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/file';
+};
+
+export type GetModFileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetModFileError = GetModFileErrors[keyof GetModFileErrors];
+
+export type GetModFileResponses = {
+    /**
+     * OK
+     */
+    200: ModFile;
+};
+
+export type GetModFileResponse = GetModFileResponses[keyof GetModFileResponses];
+
+export type RemoveModData = {
+    body?: never;
+    path: {
+        guildId: string;
+        modId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/{modId}';
+};
+
+export type RemoveModErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveModError = RemoveModErrors[keyof RemoveModErrors];
+
+export type RemoveModResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type OrderModsData = {
+    body: ModOrder;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/order';
+};
+
+export type OrderModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type OrderModsError = OrderModsErrors[keyof OrderModsErrors];
+
+export type OrderModsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type VoteModData = {
+    body: ModVoteInput;
+    path: {
+        guildId: string;
+        modId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/{modId}/vote';
+};
+
+export type VoteModErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type VoteModError = VoteModErrors[keyof VoteModErrors];
+
+export type VoteModResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetMyModsData = {
+    body: MyModsInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/mine';
+};
+
+export type SetMyModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetMyModsError = SetMyModsErrors[keyof SetMyModsErrors];
+
+export type SetMyModsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AddModNoteData = {
+    body: ModNoteInput;
+    path: {
+        guildId: string;
+        modId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/{modId}/notes';
+};
+
+export type AddModNoteErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddModNoteError = AddModNoteErrors[keyof AddModNoteErrors];
+
+export type AddModNoteResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveModNoteData = {
+    body?: never;
+    path: {
+        guildId: string;
+        noteId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/notes/{noteId}';
+};
+
+export type RemoveModNoteErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveModNoteError = RemoveModNoteErrors[keyof RemoveModNoteErrors];
+
+export type RemoveModNoteResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetModCollectionData = {
+    body: ModCollectionInput;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/collection';
+};
+
+export type SetModCollectionErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetModCollectionError = SetModCollectionErrors[keyof SetModCollectionErrors];
+
+export type SetModCollectionResponses = {
     /**
      * No Content
      */

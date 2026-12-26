@@ -18,7 +18,7 @@
   <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Стріляє з гармат і боронить екіпаж від чудовиськ.</value></data>
   <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Лікує рани, отруєння та зараження.</value></data>
   <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Допомагає всім і вміє всього потроху.</value></data>
-  <data name="App_Baro_Lead" xml:space="preserve"><value>Ваш екіпаж, спільні моди й довідник по Європі.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Ваш екіпаж і спільні моди.</value></data>
   <data name="App_Baro_Crew" xml:space="preserve"><value>Екіпаж</value></data>
   <data name="App_Baro_PickLead" xml:space="preserve"><value>Торкніться посад, на яких граєте, починаючи з улюбленої, до {0}. Решта – ті, кого можете підмінити.</value></data>
   <data name="App_Baro_Pick" xml:space="preserve"><value>Обрати: {0}</value></data>
@@ -68,4 +68,97 @@
   <data name="HelpBaro_1" xml:space="preserve"><value>Показати екіпаж Barotrauma й обрати свою посаду.</value></data>
   <data name="HelpBaro_2" xml:space="preserve"><value>Команда /barotrauma crew показує, хто на якій посаді грає, і дає обрати свою в меню, а /barotrauma mods – список модів сервера з посиланнями. Більше – на панелі в розділі «Ігри».</value></data>
   <data name="App_Baro_Empty" xml:space="preserve"><value>Нікого</value></data>
+  <data name="App_Baro_Mods" xml:space="preserve"><value>Моди</value></data>
+  <data name="App_Baro_ModsLead" xml:space="preserve"><value>Список, з яким грають усі, у порядку завантаження: якщо два моди змінюють те саме, діє верхній.</value></data>
+  <data name="App_Baro_ModsEmpty" xml:space="preserve"><value>У цьому списку ще немає модів.</value></data>
+  <data name="App_Baro_ModsEmptyLead" xml:space="preserve"><value>Вставте посилання з Майстерні Steam, цілу колекцію або список, збережений грою.</value></data>
+  <data name="App_Baro_ModList" xml:space="preserve"><value>Чий список</value></data>
+  <data name="App_Baro_ModServer" xml:space="preserve"><value>Увесь сервер</value></data>
+  <data name="App_Baro_ModAdd" xml:space="preserve"><value>Додати моди</value></data>
+  <data name="App_Baro_ModAddOne" xml:space="preserve"><value>Додати {0}</value></data>
+  <data name="App_Baro_ModAddText" xml:space="preserve"><value>Посилання, номери або збережений список</value></data>
+  <data name="App_Baro_ModAddHint" xml:space="preserve"><value>Одне або багато: посилання на моди, посилання на колекцію чи текст файлу з теки ModLists гри.</value></data>
+  <data name="App_Baro_ModAddFile" xml:space="preserve"><value>Узяти з файлу</value></data>
+  <data name="App_Baro_ModAdded" xml:space="preserve"><value>Додано: {0}</value></data>
+  <data name="App_Baro_ModAlready" xml:space="preserve"><value>уже тут: {0}</value></data>
+  <data name="App_Baro_ModWrong" xml:space="preserve"><value>не моди Barotrauma: {0}</value></data>
+  <data name="App_Baro_ModLeft" xml:space="preserve"><value>не вмістилося: {0}</value></data>
+  <data name="App_Baro_ModOpen" xml:space="preserve"><value>{0} у Майстерні</value></data>
+  <data name="App_Baro_ModBy" xml:space="preserve"><value>автор {0}</value></data>
+  <data name="App_Baro_ModUpdated" xml:space="preserve"><value>оновлено {0}</value></data>
+  <data name="App_Baro_ModNoInfo" xml:space="preserve"><value>Steam ще не відповів про цей мод.</value></data>
+  <data name="App_Baro_ModGone" xml:space="preserve"><value>Уже немає в Майстерні</value></data>
+  <data name="App_Baro_ModNeeds" xml:space="preserve"><value>Потребує {0}, а його немає у списку</value></data>
+  <data name="App_Baro_ModHave" xml:space="preserve"><value>У мене є</value></data>
+  <data name="App_Baro_ModHaveNamed" xml:space="preserve"><value>У мене є {0}</value></data>
+  <data name="App_Baro_ModHaveAll" xml:space="preserve"><value>У мене є всі</value></data>
+  <data name="App_Baro_ModMine" xml:space="preserve"><value>У вас {0} з {1}</value></data>
+  <data name="App_Baro_ModCompare" xml:space="preserve"><value>Перевірити мій список</value></data>
+  <data name="App_Baro_ModCompareLead" xml:space="preserve"><value>Виберіть config_player.xml з теки гри або список, збережений у грі. HappyMix позначить, що у вас є. Із пристрою надсилаються лише номери модів.</value></data>
+  <data name="App_Baro_ModCompared" xml:space="preserve"><value>У вас {0} з {1}. Позначено.</value></data>
+  <data name="App_Baro_ModNoIds" xml:space="preserve"><value>У цьому файлі немає модів із Майстерні.</value></data>
+  <data name="App_Baro_ModFor" xml:space="preserve"><value>За</value></data>
+  <data name="App_Baro_ModAgainst" xml:space="preserve"><value>Проти</value></data>
+  <data name="App_Baro_ModForNamed" xml:space="preserve"><value>Проголосувати за {0}</value></data>
+  <data name="App_Baro_ModAgainstNamed" xml:space="preserve"><value>Проголосувати проти {0}</value></data>
+  <data name="App_Baro_ModNotes" xml:space="preserve"><value>Коментарі</value></data>
+  <data name="App_Baro_ModNotesNamed" xml:space="preserve"><value>Коментарі про {0}: {1}</value></data>
+  <data name="App_Baro_ModNoteText" xml:space="preserve"><value>Ваш коментар</value></data>
+  <data name="App_Baro_ModNoteSend" xml:space="preserve"><value>Надіслати</value></data>
+  <data name="App_Baro_ModNoteRemove" xml:space="preserve"><value>Прибрати коментар</value></data>
+  <data name="App_Baro_ModRemove" xml:space="preserve"><value>Прибрати {0} зі списку</value></data>
+  <data name="App_Baro_ModRemoveLead" xml:space="preserve"><value>Голоси й коментарі теж зникнуть.</value></data>
+  <data name="App_Baro_ModRemoveYes" xml:space="preserve"><value>Прибрати</value></data>
+  <data name="App_Baro_ModMove" xml:space="preserve"><value>Перемістити {0}</value></data>
+  <data name="App_Baro_ModUp" xml:space="preserve"><value>{0}: вище</value></data>
+  <data name="App_Baro_ModDown" xml:space="preserve"><value>{0}: нижче</value></data>
+  <data name="App_Baro_ModFind" xml:space="preserve"><value>Знайти мод</value></data>
+  <data name="App_Baro_ModShow" xml:space="preserve"><value>Показати</value></data>
+  <data name="App_Baro_ModShow_all" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Baro_ModShow_mine" xml:space="preserve"><value>Бракує мені</value></data>
+  <data name="App_Baro_ModShow_others" xml:space="preserve"><value>Комусь бракує</value></data>
+  <data name="App_Baro_ModShow_against" xml:space="preserve"><value>Спірні</value></data>
+  <data name="App_Baro_ModNoneFound" xml:space="preserve"><value>За цими фільтрами нічого немає.</value></data>
+  <data name="App_Baro_ModOrderNote" xml:space="preserve"><value>Щоб змінити порядок, приберіть фільтри.</value></data>
+  <data name="App_Baro_ModTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="App_Baro_ModWho" xml:space="preserve"><value>Хто готовий</value></data>
+  <data name="App_Baro_ModWhoLead" xml:space="preserve"><value>Виберіть когось, щоб побачити лише те, чого йому бракує.</value></data>
+  <data name="App_Baro_ModReady" xml:space="preserve"><value>має все</value></data>
+  <data name="App_Baro_ModLacks" xml:space="preserve"><value>бракує {0}</value></data>
+  <data name="App_Baro_ModGet" xml:space="preserve"><value>Отримати ті самі моди</value></data>
+  <data name="App_Baro_ModStep1" xml:space="preserve"><value>Підпишіться на моди в Steam: на всі разом через колекцію або по одному зі списку. Steam їх завантажить.</value></data>
+  <data name="App_Baro_ModStep2" xml:space="preserve"><value>Завантажте список і покладіть файл у теку ModLists у теці гри.</value></data>
+  <data name="App_Baro_ModStep3" xml:space="preserve"><value>У грі відкрийте «Моди», завантажте список і застосуйте. Він увімкне ті самі моди в тому самому порядку.</value></data>
+  <data name="App_Baro_ModJoin" xml:space="preserve"><value>Просто заходите до друга? Гра сама запропонує завантажити моди сервера. Лише моди з власним кодом треба спершу взяти з Майстерні.</value></data>
+  <data name="App_Baro_ModFile" xml:space="preserve"><value>Завантажити список</value></data>
+  <data name="App_Baro_ModFileDone" xml:space="preserve"><value>Збережено: {0}</value></data>
+  <data name="App_Baro_ModCollection" xml:space="preserve"><value>Колекція Steam</value></data>
+  <data name="App_Baro_ModCollectionNone" xml:space="preserve"><value>Із колекцією всі підписуються на всі моди однією кнопкою. Створіть її в Майстерні, додайте ці моди й вставте посилання сюди.</value></data>
+  <data name="App_Baro_ModCollectionLink" xml:space="preserve"><value>Посилання на колекцію</value></data>
+  <data name="App_Baro_ModCollectionOpen" xml:space="preserve"><value>Відкрити колекцію</value></data>
+  <data name="App_Baro_ModCollectionMake" xml:space="preserve"><value>Створити колекцію</value></data>
+  <data name="App_Baro_ModCollectionSame" xml:space="preserve"><value>У колекції є всі моди зі списку.</value></data>
+  <data name="App_Baro_ModCollectionMissing" xml:space="preserve"><value>У колекції немає: {0}</value></data>
+  <data name="App_Baro_ModCollectionExtra" xml:space="preserve"><value>Також там є моди, яких немає у списку: {0}</value></data>
+  <data name="App_Baro_ModCollectionTake" xml:space="preserve"><value>Додати їх до списку</value></data>
+  <data name="App_Baro_ModCollectionForget" xml:space="preserve"><value>Забути колекцію</value></data>
+  <data name="Baro_ModsTitle" xml:space="preserve"><value>⚓ Моди Barotrauma</value></data>
+  <data name="Baro_ModsLead" xml:space="preserve"><value>Діє верхній мод. Доданий файл — для теки ModLists у грі.</value></data>
+  <data name="Baro_ModsMore" xml:space="preserve"><value>…і ще {0}</value></data>
+  <data name="Baro_OpenMods" xml:space="preserve"><value>Відкрити список</value></data>
+  <data name="Baro_OpenCollection" xml:space="preserve"><value>Колекція Steam</value></data>
+  <data name="Baro_ModsGroup" xml:space="preserve"><value>Цей список належить групі, у якій вас немає.</value></data>
+  <data name="Baro_ModsNothing" xml:space="preserve"><value>У цьому тексті немає посилань на Майстерню.</value></data>
+  <data name="Baro_ModsTooLong" xml:space="preserve"><value>Цей текст задовгий.</value></data>
+  <data name="Baro_ModsSteam" xml:space="preserve"><value>Steam не відповідає. Спробуйте за кілька хвилин.</value></data>
+  <data name="Baro_ModsNotYours" xml:space="preserve"><value>Прибрати може лише той, хто додав, організатор групи або модератор.</value></data>
+  <data name="Baro_ModsUnknown" xml:space="preserve"><value>Цього моду вже немає у списку.</value></data>
+  <data name="Baro_ModsNote" xml:space="preserve"><value>Напишіть до 500 символів.</value></data>
+  <data name="Baro_ModsCollection" xml:space="preserve"><value>Це не публічна колекція Steam.</value></data>
+  <data name="Baro_ModsChanged" xml:space="preserve"><value>Хтось змінив список. Перегляньте його ще раз.</value></data>
+  <data name="App_Baro_SizeKb" xml:space="preserve"><value>{0} КБ</value></data>
+  <data name="App_Baro_SizeMb" xml:space="preserve"><value>{0} МБ</value></data>
+  <data name="App_Baro_SizeGb" xml:space="preserve"><value>{0} ГБ</value></data>
+  <data name="App_Baro_ModSort" xml:space="preserve"><value>Порядок: діє верхній</value></data>
+  <data name="HelpBaro_3" xml:space="preserve"><value>Показати моди Barotrauma сервера й дати список, який завантажить гра.</value></data>
 </root>

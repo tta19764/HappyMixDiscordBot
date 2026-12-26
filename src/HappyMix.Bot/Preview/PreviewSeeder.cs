@@ -387,6 +387,23 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 await crew.SetJobsAsync(Guild, P(who), jobs, stoppingToken);
         }
 
+        // The mods everyone should have: the server's and one group's.
+        var mods = services.GetRequiredService<IModStore>();
+        if ((await mods.CountsAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var list = new ModListKey(Guild, null);
+            string[] modIds = PreviewWorkshop.Mods.Take(6).Select(mod => mod.Id).ToArray();
+            await mods.AddAsync(list, modIds.Select((id, index) => new ListedMod(id, P(index % 3), now.AddDays(-9 + index))).ToArray(), stoppingToken);
+            await mods.SetCollectionAsync(list, new WorkshopPack(PreviewWorkshop.Collection, modIds[..5], now), stoppingToken);
+            foreach (int who in new[] { 0, 1, 3, 4, 6 })
+                await mods.SetOwnedAsync(Guild, P(who), modIds.Where((_, index) => index < 6 - who).ToArray(), [], stoppingToken);
+            foreach (var (mod, who, yes) in new[] { (0, 0, true), (0, 1, true), (0, 3, true), (2, 1, true), (4, 0, true), (4, 3, false), (5, 6, false) })
+                await mods.VoteAsync(list, modIds[mod], P(who), yes, stoppingToken);
+            await mods.AddNoteAsync(list, new ModNote(Guid.NewGuid(), modIds[4], P(3), "Too hard for new people. Next campaign?", now.AddDays(-2)), stoppingToken);
+            await mods.AddNoteAsync(list, new ModNote(Guid.NewGuid(), modIds[4], P(0), "Let's try it on Friday and see.", now.AddDays(-1)), stoppingToken);
+        }
+
         // Streaks of the first two people: one goes on, one has its reminders off.
         var streaks = services.GetRequiredService<HappyMix.Application.Abstractions.Streaks.IStreakStore>();
         for (int who = 0; who < 2; who++)

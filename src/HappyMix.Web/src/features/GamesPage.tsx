@@ -6,6 +6,7 @@ import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { CrewTab } from './barotrauma/CrewTab';
+import { ModsTab } from './barotrauma/ModsTab';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
 import { type FeatureGame, featureGames } from './games';
@@ -123,7 +124,11 @@ function Game({
       {game.key === 'phasmophobia' ? (
         <Phasmophobia tab={open} map={map} part={part} />
       ) : game.key === 'barotrauma' ? (
-        <CrewTab />
+        open === 'mods' ? (
+          <ModsTab />
+        ) : (
+          <CrewTab />
+        )
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

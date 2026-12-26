@@ -4,14 +4,15 @@ using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Barotrauma;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Barotrauma;
+using HappyMix.Application.Guilds;
 using HappyMix.Bot.Services;
 using MediatR;
 using Microsoft.Extensions.Options;
 
 namespace HappyMix.Bot.Interactions;
 
-/// <summary>Who plays what in Barotrauma. Anyone can pick a job from the menu under the message.</summary>
-[Group("barotrauma", "Your Barotrauma crew.")]
+/// <summary>Who plays what in Barotrauma, and the server's mods. Anyone can pick a job from the menu under the message.</summary>
+[Group("barotrauma", "Your Barotrauma crew and its mods.")]
 [Discord.Interactions.RequireContext(ContextType.Guild)]
 public sealed class BarotraumaModule(ISender sender, IConfiguration configuration, IOptions<CommunityDefaults> community) : InteractionModuleBase<SocketInteractionContext>
 {
@@ -24,6 +25,53 @@ public sealed class BarotraumaModule(ISender sender, IConfiguration configuratio
         await DeferAsync();
         var crew = await sender.Send(new GetCrewQuery(Context.Guild.Id, Context.User.Id));
         await FollowupAsync(embed: Embed(crew.Value, Language), components: Components(), allowedMentions: AllowedMentions.None);
+    }
+
+    [SlashCommand("mods", "Show the server's Barotrauma mods, with a list the game can load.")]
+    public async Task ModsAsync()
+    {
+        await DeferAsync();
+        var actor = new GroupActor(Context.Guild.Id, Context.User.Id, false);
+        var page = (await sender.Send(new GetModsQuery(actor, null))).Value;
+        var embed = ModsEmbed(page, Language);
+        var buttons = new ComponentBuilder();
+        if (page.Collection is { } collection)
+            buttons.WithButton(NotificationText.Get(Language, "Baro_OpenCollection"), style: ButtonStyle.Link, url: Workshop(collection.Id));
+        if (Page(configuration, Context.Guild.Id, "/mods") is { } address)
+            buttons.WithButton(NotificationText.Get(Language, "Baro_OpenMods"), style: ButtonStyle.Link, url: address);
+        if (page.Mods.Count == 0)
+        {
+            await FollowupAsync(embed: embed, components: buttons.Build());
+            return;
+        }
+        var file = (await sender.Send(new GetModFileQuery(actor, null))).Value;
+        using var content = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(file.Content));
+        await FollowupWithFileAsync(content, file.Name, embed: embed, components: buttons.Build(), allowedMentions: AllowedMentions.None);
+    }
+
+    internal static string Workshop(string id) => "https://steamcommunity.com/sharedfiles/filedetails/?id=" + id;
+
+    /// <summary>As many of the first ones as fit into a message.</summary>
+    internal static Embed ModsEmbed(ModsPage page, string language)
+    {
+        var embed = new EmbedBuilder().WithColor(new Color(0x2F, 0x7F, 0x8C)).WithTitle(NotificationText.Get(language, "Baro_ModsTitle"));
+        if (page.Mods.Count == 0)
+            return embed.WithDescription(NotificationText.Get(language, "App_Baro_ModsEmpty")).Build();
+        var lines = new System.Text.StringBuilder(NotificationText.Get(language, "Baro_ModsLead")).Append("\n\n");
+        int shown = 0;
+        foreach (var mod in page.Mods.Take(25))
+        {
+            string title = Format.Sanitize((mod.Title ?? mod.Id).Replace('[', '(').Replace(']', ')'));
+            string line = $"{shown + 1}. [{title}]({Workshop(mod.Id)})" + (mod.Owners.Count > 0 ? $" · {mod.Owners.Count}/{page.People.Count}" : "") + "\n";
+            if (lines.Length + line.Length > 3900)
+                break;
+            lines.Append(line);
+            shown++;
+        }
+        if (page.Mods.Count > shown)
+            lines.Append(NotificationText.Get(language, "Baro_ModsMore", page.Mods.Count - shown));
+        string picture = page.Mods.FirstOrDefault(mod => mod.Picture is not null)?.Picture ?? "";
+        return embed.WithDescription(lines.ToString()).WithThumbnailUrl(picture.Length > 0 ? picture : null).Build();
     }
 
     [ComponentInteraction(Menu, ignoreGroupNames: true)]

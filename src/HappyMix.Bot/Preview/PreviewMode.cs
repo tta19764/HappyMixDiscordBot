@@ -57,6 +57,9 @@ public static class PreviewMode
         // Steam news of the games on the Game news page.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamNews())));
+        // The Steam Workshop: a few made-up Barotrauma mods and a collection of them.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewWorkshop())));
         // FACEIT: a CS2 account for a few of the seeded Steam accounts, for the CS2 Members tab.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewFaceit())));

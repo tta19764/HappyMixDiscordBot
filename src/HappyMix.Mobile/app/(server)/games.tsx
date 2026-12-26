@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { type FeatureGame, featureGames } from '@/features/games';
 import { Crew } from '../../src/features/barotrauma/Crew';
+import { Mods } from '../../src/features/barotrauma/Mods';
 import { DotaMeta } from '../../src/features/DotaMeta';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
@@ -118,7 +119,11 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
           onMap={(id) => router.push({ pathname: '/games', params: { game: game.key, tab: 'maps', map: id } })}
         />
       ) : game.key === 'barotrauma' ? (
-        <Crew />
+        open === 'mods' ? (
+          <Mods />
+        ) : (
+          <Crew />
+        )
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

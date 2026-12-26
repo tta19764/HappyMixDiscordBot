@@ -233,6 +233,12 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getCrew({ path, throwOnError: true })).data,
       staleTime: 30 * seconds,
     }),
+    mods: (groupId?: string) =>
+      queryOptions({
+        queryKey: [...key, 'barotrauma', 'mods', groupId ?? null],
+        queryFn: async () => (await api.getMods({ path, query: { groupId }, throwOnError: true })).data,
+        staleTime: 30 * seconds,
+      }),
     crewRoles: queryOptions({
       queryKey: [...key, 'barotrauma', 'roles'],
       queryFn: async () => (await api.getCrewRoles({ path, throwOnError: true })).data,
