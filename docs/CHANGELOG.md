@@ -4,6 +4,15 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.6 A guide of the Dota 2 event and times of lineups in a video
+
+- Dota 2 has the tab "Event guide" for Dark Carnival: Cosmic Chaos, on the site and in the app: how to win, levels and rewards, 15 stages with their arenas and enemies, and item builds of 31 heroes with order, reasons, prices, swaps and partners. The run is kept in the browser or on the phone. It needs no server; `docs/DOTA_EVENT.md` says how to renew it and where the data comes from.
+- Valve named no last day of the event, so the page says "Maybe over" 45 days after the last check, and the tab goes after 120 days (`when.ts`).
+- A lineup knows the second of its video it starts at (`startsAt`). Watching one on the site starts TikTok's player there, and pressing another in the list of the video goes to it. "Set times" marks them while the video plays; the time can be written in the lineup's panel too, on the site and in the app. `/utility find` shows it.
+- Instagram's player can't go to a moment, and the app opens videos outside of it: there the times are only shown.
+- `PUT …/lineups/{id}` without `startsAt` keeps the time, so the Android app of v0.4.5 doesn't take it away; null does.
+- Migration `20270121000100_AddLineupStarts`. No new settings. The app was not tried on a real phone.
+
 ## v0.4.5 Pictures of items in the Barotrauma wiki and names of map positions
 
 - All 576 items of the Barotrauma wiki show the game's own pictures, with the developers' permission, on the site and in the app. They are one sheet (`items.webp`, 742 KB) that loads only with the wiki; `tools/baro-items.mjs` cuts it from an installed game, after `tools/baro-wiki.mjs`. Talents, illnesses, creatures and submarines keep the icons from game-icons.net. `CREDITS.md` says whose the pictures are.
