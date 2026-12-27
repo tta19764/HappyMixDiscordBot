@@ -4,6 +4,14 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.5 Pictures of items in the Barotrauma wiki and names of map positions
+
+- All 576 items of the Barotrauma wiki show the game's own pictures, with the developers' permission, on the site and in the app. They are one sheet (`items.webp`, 742 KB) that loads only with the wiki; `tools/baro-items.mjs` cuts it from an installed game, after `tools/baro-wiki.mjs`. Talents, illnesses, creatures and submarines keep the icons from game-icons.net. `CREDITS.md` says whose the pictures are.
+- "Rename" by the chosen place of a CS2 map changes its English, Ukrainian and Russian names without switching editing on, on the site and in the app. Every member can do it, as before under Edit positions; lineups follow the new name.
+- A ready position that got another English name keeps its part of the map (its color) and isn't listed under hidden positions.
+- The app shows its version as 0.4.5; the pictures and the renaming in it were not tried on a real phone.
+- No migrations, no new settings.
+
 ## v0.4.4 Several lineups in one CS2 video
 
 - A lineup video (`UtilityClips`) holds any number of lineups (`UtilityLineups`), each with its own map, side, grenade, landing and throwing spot. `GET …/games/cs2/lineups` still gives one row per lineup, now with `videoId`, so the Android app of v0.4.3 keeps working. `POST` takes `with`, a lineup whose video gets another one; the same link does it too, also in `/utility add`. The same lineup isn't saved twice.
