@@ -1,14 +1,21 @@
 import type { SeasonBefore, SeasonChoice } from '@/api/generated';
-import type { Format } from '@/lib/format';
-import type { TextKey } from '@/lib/textKey';
-import type { T } from '@/lib/useText';
+import type { Text, TextKey } from '@/lib/textKey';
 import { signed } from './faceit';
 
 /** A FACEIT season by its number, or all time. */
 export type Season = number | 'all';
 
-type Numbers = Pick<Format, 'number' | 'percent'>;
-type Dates = Pick<Format, 'range' | 'dateOf' | 'date'>;
+// What is needed of the texts and formats, without the files of the site they are in: the app has its own.
+type T = Text & { count: (key: TextKey, count: number) => string };
+interface Numbers {
+  number: (value: number, digits?: number) => string;
+  percent: (value: number) => string;
+}
+interface Dates {
+  date: (at: string) => string;
+  dateOf: (at: string) => string;
+  range: (from: string, to: string) => string;
+}
 
 /** The season of an address; without one the server chooses. */
 export const readSeason = (value: unknown): Season | undefined => {
