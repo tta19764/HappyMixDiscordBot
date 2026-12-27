@@ -4251,6 +4251,7 @@
   <data name="App_Fc_WhoHint" xml:space="preserve"><value>До {0} участников.</value></data>
   <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Выберите, кто играет</value></data>
   <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Тогда увидите, какие карты брать, а какие банить.</value></data>
+  <data name="App_Fc_NoRank" xml:space="preserve"><value>Ранга ещё нет</value></data>
   <data name="App_Fc_TeamElo" xml:space="preserve"><value>Среднее Elo: {0}</value></data>
   <data name="App_Fc_Pick" xml:space="preserve"><value>Брать</value></data>
   <data name="App_Fc_Ban" xml:space="preserve"><value>Банить</value></data>

@@ -1,12 +1,24 @@
 import { expect, test } from 'vitest';
 import type { FaceitPlayer, TeamMap } from '@/api/generated';
-import { duels, inOrder, markOf, roomStatus, signed, sparkline, withPlayer } from './faceit';
+import { duels, inOrder, markOf, roomStatus, signed, sparkline, standing, withPlayer } from './faceit';
 
 test('a team has at most its size', () => {
   expect(withPlayer(['1'], '2', 5)).toEqual(['1', '2']);
   expect(withPlayer(['1', '2'], '1', 5)).toEqual(['2']);
   expect(withPlayer(['1', '2'], '3', 2)).toEqual(['1', '2']);
   expect(withPlayer(['1', '2'], '2', 2)).toEqual(['1']);
+});
+
+test('without Elo someone has no rank yet, or played in a season that is over', () => {
+  const t = Object.assign((key: string, ...values: unknown[]) => [key, ...values].join(' '), {
+    count: (key: string, count: number) => `${key} ${count}`,
+  });
+  const say = (elo: number | null, over: boolean) => standing(t, { elo, matches: 6 }, String, over);
+  expect([say(1500, false), say(null, false), say(null, true)]).toEqual([
+    'Yours_Elo 1500',
+    'Fc_NoRank',
+    'Stat_Games 6',
+  ]);
 });
 
 test('changes have a sign and people without a week come last', () => {

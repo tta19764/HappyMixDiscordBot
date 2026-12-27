@@ -4251,6 +4251,7 @@
   <data name="App_Fc_WhoHint" xml:space="preserve"><value>Up to {0} members.</value></data>
   <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Choose who plays</value></data>
   <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Then you’ll see which maps to pick and which to ban.</value></data>
+  <data name="App_Fc_NoRank" xml:space="preserve"><value>No rank yet</value></data>
   <data name="App_Fc_TeamElo" xml:space="preserve"><value>Average Elo: {0}</value></data>
   <data name="App_Fc_Pick" xml:space="preserve"><value>Pick</value></data>
   <data name="App_Fc_Ban" xml:space="preserve"><value>Ban</value></data>

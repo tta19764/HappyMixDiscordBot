@@ -199,6 +199,11 @@ public sealed class GameStatsTests
 
         var noStats = GameStatsDirectory.ParseCs2(player.RootElement, null);
         Assert.Equal((8, 0, (double?)null), (noStats.Level, noStats.Matches, noStats.WinRate));
+
+        // FACEIT says 0 while someone has no rank yet.
+        using var unranked = JsonDocument.Parse("""{"player_id":"abc-123","nickname":"kai","games":{"cs2":{"skill_level":0,"faceit_elo":0,"region":"EU"}}}""");
+        var none = GameStatsDirectory.ParseCs2(unranked.RootElement, stats.RootElement);
+        Assert.Equal(((int?)null, (int?)null, 412), (none.Level, none.Elo, none.Matches));
     }
 
     [Theory]

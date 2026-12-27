@@ -33,6 +33,7 @@ import {
   roomStatus,
   signed,
   sparkline,
+  standing,
   withPlayer,
 } from './faceit';
 import { SeasonChanges, SeasonNotes, SeasonPicker } from './SeasonPicker';
@@ -132,11 +133,7 @@ function Team({ page, team, onChange }: { page: FaceitPage; team: string[]; onCh
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{name}</span>
                     <span className="block text-caption text-text-subtle">
-                      {player.elo !== null
-                        ? t('Yours_Elo', format.number(player.elo))
-                        : season === 'all'
-                          ? t('Yours_FaceitNone')
-                          : t.count('Stat_Games', player.matches)}
+                      {standing(t, player, format.number, season !== 'all' && season !== page.season?.current)}
                     </span>
                   </span>
                   <Level level={player.level} />
@@ -303,7 +300,7 @@ function EloRow({
   const { name, avatarUrl } = person(player.userId);
   const [open, setOpen] = useState(false);
   const { elo, level, levelTo, week, month, history } = player;
-  const beside = season && history.length < 2;
+  const beside = history.length < 2;
   const next =
     elo !== null && levelTo !== null && level !== null && t('Fc_ToNext', format.number(levelTo - elo), level + 1);
   const change = (value: number | null, text: 'Fc_InWeek' | 'Fc_InMonth') =>
@@ -336,7 +333,11 @@ function EloRow({
         </div>
         <div className="flex items-center justify-end gap-2.5 md:order-last">
           <span className="text-right">
-            <b className="block text-heading font-semibold tabular-nums">{elo === null ? '—' : format.number(elo)}</b>
+            {elo === null && !over ? (
+              <span className="block text-small text-text-muted">{t('Fc_NoRank')}</span>
+            ) : (
+              <b className="block text-heading font-semibold tabular-nums">{elo === null ? '—' : format.number(elo)}</b>
+            )}
             {next && <span className="block text-caption text-text-subtle max-md:hidden">{next}</span>}
           </span>
           <Level level={level} className="size-9" />
@@ -353,7 +354,7 @@ function EloRow({
           onClick={() => setOpen(!open)}
           className={cn(
             'flex h-10 items-center gap-2 rounded-control px-2 text-text-subtle transition-colors duration-120 hover:bg-hover hover:text-text',
-            // Without a line to draw, the arrow stands next to the season's numbers.
+            // Without a line to draw, the arrow stands next to the numbers.
             beside
               ? 'max-md:order-last max-md:col-start-4 max-md:justify-self-end'
               : 'max-md:col-span-2 max-md:col-start-3',
@@ -378,17 +379,15 @@ function EloRow({
           )}
           <Icon name={open ? 'up' : 'chevron'} className="ml-auto" />
         </button>
-        {season && (
-          <div
-            className={cn(
-              'col-start-3 space-y-1 text-small md:order-last md:col-end-7',
-              beside ? 'col-end-4' : 'col-end-5',
-            )}
-          >
-            <SeasonLine player={player} />
-            {player.before && <SeasonChanges now={player} before={player.before} />}
-          </div>
-        )}
+        <div
+          className={cn(
+            'col-start-3 space-y-1 text-small md:order-last md:col-end-7',
+            beside ? 'col-end-4' : 'col-end-5',
+          )}
+        >
+          <Numbers player={player} season={season} />
+          {player.before && <SeasonChanges now={player} before={player.before} />}
+        </div>
       </div>
       {open && (
         <div className="page-in px-4 pb-4 md:pl-13">
@@ -407,13 +406,13 @@ function EloRow({
   );
 }
 
-/** Matches, wins, K/D and damage of the season in one line. */
-function SeasonLine({ player }: { player: FaceitPlayer }) {
+/** Matches, wins, K/D and damage of a season or of all time in one line. */
+function Numbers({ player, season }: { player: FaceitPlayer; season: boolean }) {
   const t = useText();
   const { format } = useServer();
   return (
     <p className={cn(player.matches === 0 && 'text-text-subtle')}>
-      {player.matches === 0 ? t('Season_None') : seasonFacts(t, format, player).join(' · ')}
+      {player.matches === 0 && season ? t('Season_None') : seasonFacts(t, format, player).join(' · ')}
     </p>
   );
 }
@@ -575,7 +574,7 @@ function Side({ title, team }: { title: string; team: FaceitRoomTeam }) {
             </div>
             <div className="text-right text-small">
               <span className="block tabular-nums">
-                {player.elo === null ? '—' : t('Yours_Elo', format.number(player.elo))}
+                {player.elo !== null ? t('Yours_Elo', format.number(player.elo)) : player.known ? t('Fc_NoRank') : '—'}
               </span>
               <span className="block text-caption text-text-subtle tabular-nums">
                 {player.known

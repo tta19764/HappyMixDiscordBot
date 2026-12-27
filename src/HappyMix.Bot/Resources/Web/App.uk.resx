@@ -4251,6 +4251,7 @@
   <data name="App_Fc_WhoHint" xml:space="preserve"><value>До {0} учасників.</value></data>
   <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Виберіть, хто грає</value></data>
   <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Тоді побачите, які карти брати, а які банити.</value></data>
+  <data name="App_Fc_NoRank" xml:space="preserve"><value>Рангу ще немає</value></data>
   <data name="App_Fc_TeamElo" xml:space="preserve"><value>Середнє Elo: {0}</value></data>
   <data name="App_Fc_Pick" xml:space="preserve"><value>Брати</value></data>
   <data name="App_Fc_Ban" xml:space="preserve"><value>Банити</value></data>
