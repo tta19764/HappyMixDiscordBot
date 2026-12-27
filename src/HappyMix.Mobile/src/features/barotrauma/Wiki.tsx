@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Image } from 'expo-image';
 import { memo, type ReactNode, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -20,7 +21,16 @@ import {
   search,
   type Wiki as WikiPages,
 } from '@/features/barotrauma/wiki';
-import { iconCredits, partIcons, pathOf, pictureOf, type WikiIcon } from '@/features/barotrauma/wikiIcons';
+import {
+  iconCredits,
+  itemSheet,
+  partIcons,
+  pathOf,
+  pictureOf,
+  type WikiCell,
+  type WikiIcon,
+  type WikiPicture,
+} from '@/features/barotrauma/wikiIcons';
 import type { TextKey } from '@/lib/textKey';
 import { Blend, Effect, Moves } from '../../looks';
 import { Select } from '../../pickers';
@@ -48,7 +58,7 @@ const useWords = () => {
   };
 };
 
-type Picture = ReturnType<typeof pictureOf>;
+const items = require('../../../../HappyMix.Web/src/features/barotrauma/items.webp');
 
 /** Only decoration: the name is always next to it. */
 const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; color: string; size: number }) {
@@ -59,8 +69,28 @@ const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; c
   );
 });
 
+/** An item as it is in the game: a window onto the sheet with all of them. */
+const Item = memo(function Item({ cell: { column, row }, size }: { cell: WikiCell; size: number }) {
+  return (
+    <View style={{ width: size, height: size, overflow: 'hidden' }}>
+      <Image
+        source={items}
+        // Every size shares the same picture in memory.
+        allowDownscaling={false}
+        style={{
+          position: 'absolute',
+          left: -column * size,
+          top: -row * size,
+          width: itemSheet.columns * size,
+          height: itemSheet.rows * size,
+        }}
+      />
+    </View>
+  );
+});
+
 /** A picture on a pale field of its own color. */
-function Framed({ of: { icon, tone }, size, large }: { of: Picture; size: number; large?: boolean }) {
+function Framed({ of: { icon, tone, cell }, size, large }: { of: WikiPicture; size: number; large?: boolean }) {
   const colors = useColors();
   const color = named(colors, tone) ?? colors.text;
   return (
@@ -77,7 +107,15 @@ function Framed({ of: { icon, tone }, size, large }: { of: Picture; size: number
       }}
     >
       <View
-        style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: color, opacity: 0.1 }}
+        style={{
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left: 0,
+          backgroundColor: color,
+          opacity: cell ? 0.25 : 0.1,
+        }}
       />
       {large && (
         <View
@@ -86,7 +124,7 @@ function Framed({ of: { icon, tone }, size, large }: { of: Picture; size: number
           <Drawing icon={icon} color={color} size={size * 2.6} />
         </View>
       )}
-      <Drawing icon={icon} color={color} size={size} />
+      {cell ? <Item cell={cell} size={size * 1.25} /> : <Drawing icon={icon} color={color} size={size} />}
     </View>
   );
 }
@@ -170,7 +208,7 @@ function Tile({
   children,
 }: {
   onPress: () => void;
-  picture: Picture;
+  picture: WikiPicture;
   title: string;
   dlc?: boolean;
   children?: ReactNode;
@@ -423,12 +461,18 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
     <View style={{ flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {shown.map((id) => {
         const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
-        const { icon, tone } = pictureOf(wiki, kind, id);
+        const { icon, tone, cell } = pictureOf(wiki, kind, id);
         return (
           name && (
             <Button
               key={id}
-              icon={<Drawing icon={icon} color={named(colors, tone) ?? colors.text} size={20} />}
+              icon={
+                cell ? (
+                  <Item cell={cell} size={26} />
+                ) : (
+                  <Drawing icon={icon} color={named(colors, tone) ?? colors.text} size={20} />
+                )
+              }
               onPress={() => show(keyOf(kind, id))}
             >
               {say(name)}

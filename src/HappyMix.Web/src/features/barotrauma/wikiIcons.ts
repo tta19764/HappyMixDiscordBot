@@ -1,3 +1,4 @@
+import sheet from './items.json';
 import type { EntryKind, Part, Wiki } from './wiki';
 import drawn from './wikiIcons.json';
 
@@ -13,14 +14,9 @@ export const pathOf = (icon: WikiIcon) => paths[icon];
 const names: Record<keyof Drawn, string> = {
   andymeneely: 'Andy Meneely',
   'caro-asercion': 'Caro Asercion',
-  darkzaitzev: 'DarkZaitzev',
   delapouite: 'Delapouite',
   faithtoken: 'Faithtoken',
-  guard13007: 'Guard13007',
   lorc: 'Lorc',
-  lucasms: 'Lucas',
-  quoting: 'Quoting',
-  rihlsul: 'Rihlsul',
   sbed: 'Sbed',
   skoll: 'Skoll',
   zeromancer: 'Zeromancer',
@@ -135,212 +131,6 @@ const talents: Entries = {
   'poison-bottle': 'macrodosing',
 };
 
-const items: Entries = {
-  // Worn or carried
-  'id-card': 'idcard',
-  'captain-hat-profile':
-    'captainscap1 captainscap2 captainscap3 captainsseparatistcap1 captainsseparatistcap2 descendantcaptainscap',
-  'pirate-coat':
-    'captainsuniform1 captainsuniform2 captainsuniform3 captainseparatistsuniform1 captainseparatistsuniform2 captainseparatistsuniform3 captainsuniform1descendant administratorclothes',
-  'lab-coat':
-    'doctorsuniform1 doctorsuniform2 medicseparatistsuniform1 medicalofficerclothes researcherclothes doctorsuniform1descendant',
-  clothes:
-    'orangejumpsuit2 engineerseparatistsuniform1 bluejumpsuit1 bluejumpsuit2 mechanicseparatistsuniform1 crewchiefclothes minerclothes engineerjumpsuit1descendant mechanicjumpsuit1descendant',
-  't-shirt':
-    'assistantclothes watchmanclothes commonerclothes1 quartermasterclothes separatistcommoner1 assistantclothesdescendant commonerclothes1descendant',
-  'gas-mask': 'orangejumpsuit1',
-  'billed-cap': 'baseballcap descendantassistantscap descendantmediccap descendantcommonershat',
-  'mining-helmet': 'descendantengineerhardhat descendantmechanicshelmet',
-  'pirate-hat': 'piratecaptainhat piratebandana',
-  'kevlar-vest':
-    'securityuniform1 securityuniform2 securityuniform3 securityseparatistsuniform1 securitypatrolclothes securityuniform1descendant bodyarmor piratebodyarmor bodyarmordescendant separatistcommoner3 makeshiftarmor',
-  helmet:
-    'ballistichelmet1 ballistichelmet2 ballistichelmet3 piratehelmet chitinhelmet descendantsecurityhelmet descendantsecurityhelmet2 ironhelmet',
-  'riot-shield': 'riotshield',
-  clown: 'clownmask clowndivingmask clowncrate clowncostume',
-  robe: 'cultistrobes zealotrobes',
-  headphones: 'headset autoinjectorheadset',
-  'protection-glasses': 'electriciansgoggles plantergoggles thermalgoggles',
-  'cyber-eye': 'flashlighteyes thermaleyes',
-  'robot-leg':
-    'woodenleg prostheticbasicleg prostheticbasicleg_descendant prostheticbasicleg_descendant_fast underwaterscooterlegs',
-  'mechanical-arm':
-    'hook prostheticbasicarm prostheticbasicarm_descendant prostheticbikehornarm utilityarmprosthetic utilityarmprosthetic_damaged prosthetic_propulsionarm',
-  belt: 'toolbelt bandolier safetyharness',
-  backpack: 'backpack',
-  handcuffs: 'handcuffs',
-  'price-tag': 'petnametag',
-  // Tools
-  toolbox: 'toolbox repairpack',
-  'soldering-iron': 'weldingtool plasmacutter',
-  'fire-extinguisher': 'extinguisher',
-  spray: 'sprayer',
-  screwdriver: 'screwdriver screwdriverdementonite screwdriverhardened',
-  wrench: 'wrench wrenchdementonite wrenchhardened heavywrench',
-  crowbar: 'crowbar crowbardementonite crowbarhardened',
-  flashlight: 'flashlight rituallantern flare glowstick',
-  crosshair: 'scope',
-  'radar-sweep': 'handhelditemfinder handheldsonar',
-  'heart-beats': 'healthscanner',
-  reactor: 'reactorpda',
-  laptop: 'handheldstatusmonitor handheldelectricalmonitor terminal textdisplay numberdisplay computersystems',
-  // In the water
-  'diving-helmet': 'divingsuit abyssdivingsuit combatdivingsuit pucs divingmask',
-  swimfins: 'slipsuit',
-  'robot-golem': 'exosuit clownexosuit',
-  'scuba-tanks': 'oxygentank oxygenitetank',
-  'boat-propeller': 'underwaterscooter cargoscooter',
-  'aerial-signal': 'sonarbeacon depthdecoyshell nucleardepthdecoy nucleardepthdecoycheap wificomponent',
-  // Weapons and what they shoot
-  revolver: 'revolver handcannon',
-  'machine-gun': 'smg machinepistol hmg prosthetichmgarm',
-  'winchester-rifle': 'rifle assaultrifle kineticcarbine',
-  'sawed-off-shotgun': 'shotgun autoshotgun',
-  'missile-launcher': 'scrapcannon grenadelauncher chaosbazooka',
-  'ray-gun': 'stungun nucleargun',
-  'tesla-coil':
-    'arcemitter thalescannonammobox thalescannonammoboxchaining thalescannonammoboxpowerful thalescannonammoboxionization chaosbazookacell stungundart stungundartfulgurium',
-  'water-gun': 'glooplobber gloopshotgun',
-  flamethrower: 'flamer flamerarmprosthetic flamerarmprosthetic_crude',
-  'harpoon-chain': 'harpoongun harpooncoilrifle prostheticharpoongun prostheticharpoongun_crude',
-  'harpoon-trident': 'spear alienspear explosivespear railgunharpoon coilgunharpoonbox huskstinger spinelingspikeloot',
-  bullets: 'revolverround revolverrounddepletedfuel handcannonround riflebullet kineticcarbineammocontainer',
-  'machine-gun-magazine': 'smgmagazine smgmagazinedepletedfuel assaultriflemagazine hmgmagazine defensebotammobox',
-  'shotgun-rounds': 'shotgunshell shotgunshellblunt shotgunslugexplosive',
-  'ammo-box':
-    'coilgunammobox physicoriumammobox coilgunammoboxexplosive coilgunammoboxpiercing coilgunammoboxdepletedfuel chaingunammobox chaingunammoboxphysicorium chaingunammoboxshredder pulselaserammobox pulselaserammoboxtrilaser pulselaserammobox_emp pulselaserammobox_overcharge cuttinglaserammo_basic cuttinglaserammo_antiarmor cuttinglaserammo_antibio',
-  'artillery-shell':
-    'flakcannonammobox flakcannondirectionalammobox flakcannonammoboxphysicorium flakcannonammoboxexplosive flakcannonammoboxgravity railgunshell alienshell railguncanistershell gravityshell',
-  'unlit-bomb': 'depthchargeshell',
-  'nuclear-bomb':
-    'nucleardepthcharge nucleardepthchargecheap nuclearshell nuclearshellcheap 40mmnuke dirtybomb torpedo_nuclear torpedo_supernuke',
-  torpedo:
-    'torpedo_explosive torpedo_singularity torpedo_hullbuster swarmtorpedoammobox_explosive swarmtorpedoammobox_antiarmor swarmtorpedoammobox_incendiary swarmtorpedoammobox_advanced',
-  'airtight-hatch': 'boardingpod torpedo_boarding',
-  dynamite: 'uex c4block ic4block compoundn volatilecompoundn nitroglycerin timeddetonator',
-  detonator: 'detonator',
-  grenade: 'fraggrenade 40mmgrenade fixfoamgrenade suspensiongrenade',
-  'stun-grenade': 'stungrenade 40mmstungrenade empgrenade',
-  'fire-bottle': 'incendiumgrenade molotovcoctail',
-  'goo-explosion': 'chemgrenade 40mmchemgrenade gloopcontainer',
-  'telescopic-baton': 'stunbaton',
-  'diving-dagger':
-    'divingknife divingknifedementonite divingknifehardened ceremonialsword armbladeprosthetic armbladeprosthetic_crude',
-  'fire-axe': 'boardingaxe',
-  'gear-hammer': 'kinetichammerprosthetic',
-  'toy-mallet': 'toyhammer',
-  // Medicine
-  'bandage-roll': 'antibleeding1',
-  'medical-pack': 'antibleeding2 antibleeding3',
-  'medical-drip': 'antibloodloss1 antibloodloss2',
-  blood: 'alienblood',
-  syringe:
-    'antidama1 antidama2 antinarc antipsychosis antiparalysis adrenaline hyperzine combatstimulantsyringe endocrinebooster syringegun advancedsyringegun',
-  'medicine-pills': 'antibiotics antirad steroids',
-  pill: 'opium meth stabilozine deusizine pressurestabilizer',
-  'corked-tube':
-    'calyxanide morbusineantidote cyanideantidote sufforinantidote deliriumineantidote nuggetvirusantidote huskeggs pomegrenadeextract',
-  'poison-bottle':
-    'morbusine cyanide radiotoxin sufforin deliriumine paralyzant raptorbaneextract chloralhydrate nuggetvirussyringe',
-  'acid-tube': 'sulphuricacid sulphuricacidsyringe',
-  erlenmeyer: 'ethanol liquidoxygenite tonicliquid',
-  'brain-leak': 'mindsense mindwipe',
-  'hand-saw': 'bonesaw',
-  dna1: 'genesplicer advancedgenesplicer',
-  dna2: 'geneticmaterial_unresearched geneticmaterialcrawler',
-  // Materials
-  'metal-bar': 'iron tin lead copper zinc aluminium titanium steel titaniumaluminiumalloy physicorium',
-  powder: 'phosphorus sodium silicon calcium potassium magnesium lithium chlorine flashpowder fertilizer synthetiflour',
-  ore: 'carbon titanite brockite hydroxyapatite ilmenite triphylite',
-  radioactive: 'uranium thorium depletedfuel',
-  atom: 'fuelrod fulguriumfuelrod thoriumfuelrod fulguriumfuelrodvolatile alienpowercell',
-  'crystal-cluster': 'quartz oxygeniteshard sulphuriteshard fulgurium dementonite incendium',
-  cubes: 'plastic',
-  'car-wheel': 'rubber',
-  'rolled-cloth': 'ballisticfiber organicfiber elastin',
-  cogsplosion: 'scrap',
-  'fuel-tank': 'weldingfueltank incendiumfueltank',
-  kidneys: 'swimbladder adrenalinegland',
-  'fish-eggs': 'huskeggsbasic mantisroe mantisroe_cooked peanutegg',
-  'brick-wall': 'constructionmaterials',
-  // Plants
-  'lotus-flower': 'fiberplant aquaticpoppy raptorbane',
-  algae: 'elastinplant greengrasp greengrasp_cooked',
-  mushroom: 'yeastshroom molochbolete molochbolete_cooked',
-  'carnivorous-plant': 'paralyxis',
-  parmecia: 'slimebacteria',
-  orange: 'creepingorange creepingorange_cooked',
-  cigar: 'tobaccobud pipetobacco captainspipe cigar',
-  wheat: 'halophytegrain halophytegrain_cooked',
-  'plant-seed':
-    'creepingorangevineseed tobaccovineseed saltvineseed raptorbaneseed snakeplantseed bladderkelp halophytegrainseed greengraspseed seedbag',
-  'flower-pot': 'smallplanter largeplanter hydroponicplanter',
-  'watering-can': 'wateringcan',
-  // Electricity
-  'button-finger': 'button descendantbutton',
-  lever: 'switch descendantswitch lever descendantlever',
-  'battery-pack': 'batterycell fulguriumbatterycell',
-  processor: 'circuitbox fpgacircuit',
-  'wire-coil': 'wire redwire bluewire orangewire greenwire blackwire brownwire',
-  'logic-gate-and': 'andcomponent',
-  'logic-gate-or': 'orcomponent',
-  'logic-gate-xor': 'xorcomponent',
-  'logic-gate-not': 'notcomponent',
-  calculator:
-    'equalscomponent greatercomponent addercomponent subtractcomponent multiplycomponent dividecomponent powcomponent sincomponent coscomponent tancomponent asincomponent acoscomponent atancomponent roundcomponent ceilcomponent floorcomponent factorialcomponent abscomponent squarerootcomponent modulocomponent',
-  'paint-bucket': 'colorcomponent redpaint greenpaint bluepaint blackpaint whitepaint',
-  divert: 'concatcomponent relaycomponent multiplexercomponent demultiplexercomponent',
-  hourglass: 'delaycomponent',
-  cpu: 'memorycomponent',
-  'light-bulb': 'lightcomponent growlight',
-  'movement-sensor': 'waterdetector smokedetector motiondetector oxygendetector',
-  'magnifying-glass': 'signalcheckcomponent regexcomponent',
-  circuitry: 'oscillator aliencircuitry',
-  'ringing-alarm': 'emergencysiren alarmbuzzer',
-  'manual-water-pump': 'portablepump',
-  plug: 'linktool',
-  'glowing-artifact': 'alientrinket1 alientrinket2 alientrinket3',
-  // Learned
-  'tied-scroll':
-    'machinepistolblueprint rifleblueprint separatistexplosivesblueprint hmgblueprint scrapcannonblueprint advancedsyringegunblueprint advancedgenesplicerblueprint clowncrateblueprint cymbalsblueprint pulselaserammobox_emp_blueprint pulselaserammobox_overcharge_blueprint blueprint_mediumsteelcabinet blueprint_ethanolpowergenerator blueprint_oxygendispenser blueprint_junctionbox blueprint_battery blueprint_supercapacitor blueprint_lamp',
-  'usb-key':
-    'alienphysicoriumammoblueprint aliengravityammoblueprint alienincendiumblueprint flashlighteyes_blueprint advancedcuttinglaserturretammo_blueprint advancedswarmtorpedoturretammo_blueprint advancedthalescannonturretammo_blueprint advancedlargetorpedoammo_blueprint',
-  'open-book': 'skillbooksailorsguide skillbooksubmarinewarfare skillbookhandyseaman skillbookeuropanmedicine',
-  'ribbon-medal': 'coalitioncommendation',
-  medal: 'coalitionmedal',
-  // Food and drink
-  meat: 'monstermeat crawlertorso crawlertorso_cooked mudraptorexhausttubes mudraptorexhausttubes_cooked compactedmeatchunk',
-  steak:
-    'tigerthresherbreastfillet tigerthresherbreastfillet_cooked ferrulusflesh ferrulusflesh_cooked illusoroidmantle illusoroidmantle_cooked ashacleviscera ashacleviscera_cooked',
-  'fried-fish':
-    'tatterfishfillet tatterfishfillet_cooked hammerheadspawnmeat hammerheadspawnmeat_cooked friedtigerthresher',
-  'giant-squid': 'charybtentacle charybtentacle_cooked',
-  'milk-carton': 'molochmilk molochmilk_cooked',
-  'leeching-worm': 'endwormparasites endwormparasites_cooked',
-  'camp-cooking-pot': 'crawlersurprise potroast',
-  'bowl-of-rice': 'grainbowlmeat grainbowlfish grainbowlvegetarian',
-  banana: 'banana bananapudding bananapeel',
-  'dog-bowl': 'food',
-  'soda-can': 'energydrink',
-  'chocolate-bar': 'proteinbar',
-  'beer-bottle': 'beerbottle1 europabrew rum',
-  // From creatures
-  ribcage: 'molochbone diversremains hammerheadribs',
-  'spiked-shell': 'mudraptorshell chitin shellshield endwormshell watchershell',
-  'alien-bug': 'crawlermask',
-  'dinosaur-egg': 'smallmudraptoregg',
-  // For fun and for home
-  'drum-kit': 'cymbals',
-  trumpet: 'bikehorn',
-  guitar: 'guitar',
-  'musical-notes': 'harmonica accordion',
-  'plastic-duck': 'deepdiverduck',
-  'shambling-zombie': 'huskfigurine',
-  bookshelf: 'makeshiftshelf',
-  'cargo-crate': 'metalcrate artifacttransportcase',
-  'wooden-fence': 'creaturecage ranchingfence electrifiedranchingfence',
-};
-
 const afflictions: Entries = {
   ribcage: 'internaldamage',
   'broken-bone': 'blunttrauma',
@@ -410,7 +200,6 @@ const byId = (lists: Entries) =>
 /** Exported for the test only. */
 export const chosen = {
   talent: byId(talents),
-  item: byId(items),
   affliction: byId(afflictions),
   creature: byId(creatures),
 };
@@ -454,18 +243,26 @@ const subIcons: Record<string, WikiIcon> = {
   shuttle: 'mini-submarine',
 };
 
+/** Items have the game's own pictures, all on one sheet (items.webp, by tools/baro-items.mjs). */
+const cells = new Map(sheet.ids.map((id, index) => [id, index]));
+const rows = Math.ceil(sheet.ids.length / sheet.columns);
+export type WikiCell = { column: number; row: number };
+export const itemSheet = { columns: sheet.columns, rows };
+const cellOf = (id: string): WikiCell | undefined => {
+  const at = cells.get(id);
+  return at === undefined ? undefined : { column: at % sheet.columns, row: Math.floor(at / sheet.columns) };
+};
+
+export type WikiPicture = { icon: WikiIcon; tone: WikiTone; cell?: WikiCell };
+
 /** The picture of one entry and its color; everything has one, also what a later update of the game brings. */
-export function pictureOf(
-  wiki: Pick<Wiki, 'item' | 'submarine'>,
-  kind: EntryKind,
-  id: string,
-): { icon: WikiIcon; tone: WikiTone } {
+export function pictureOf(wiki: Pick<Wiki, 'item' | 'submarine'>, kind: EntryKind, id: string): WikiPicture {
   if (kind === 'submarine') return { icon: subIcons[wiki.submarine(id)?.kind ?? ''] ?? 'submarine', tone: 'sky' };
-  const icon = chosen[kind].get(id);
   if (kind === 'item') {
     const of = wiki.item(id)?.kind ?? '';
-    return { icon: icon ?? kindIcons[of] ?? 'cargo-crate', tone: kindTones[of] ?? 'slate' };
+    return { icon: kindIcons[of] ?? 'cargo-crate', tone: kindTones[of] ?? 'slate', cell: cellOf(id) };
   }
+  const icon = chosen[kind].get(id);
   if (kind === 'talent') return { icon: icon ?? partIcons.jobs, tone: 'amber' };
   if (kind === 'affliction') return { icon: icon ?? partIcons.afflictions, tone: 'coral' };
   return { icon: icon ?? partIcons.creatures, tone: 'violet' };
