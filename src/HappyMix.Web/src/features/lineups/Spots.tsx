@@ -77,7 +77,19 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       close();
     },
   });
+  const show = useChange<LineupPosition>({
+    refresh,
+    // Only its name: the ready names and shape come back with it.
+    send: ({ name }) =>
+      saveLineupPosition({
+        path,
+        body: { original: null, name, nameUk: null, nameRu: null, shape: [] },
+        throwOnError: true,
+      }),
+    done: 'Ln_SpotSaved',
+  });
   const found = map.positions.filter((position) => called(position, text));
+  const hidden = server.administrator ? map.hidden.filter((position) => called(position, text)) : [];
   const used = (name: string) =>
     lineups.filter(
       (lineup) => lineup.map === map.id && lineup.landing?.toLocaleLowerCase() === name.toLocaleLowerCase(),
@@ -222,6 +234,30 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
               onChange={(event) => setText(event.target.value)}
               className={inputClass}
             />
+            {hidden.length > 0 && (
+              <section className="space-y-1.5">
+                <h3 className="pt-1 text-small font-semibold">
+                  {t('Ln_Hidden')} <span className="font-normal text-text-subtle">{hidden.length}</span>
+                </h3>
+                <ul className="space-y-1.5">
+                  {hidden.map((position) => (
+                    <li
+                      key={position.name}
+                      className="flex min-h-11 items-center gap-2 rounded-control border border-dashed border-border-strong py-1 pr-1 pl-3"
+                    >
+                      <span className="min-w-0 flex-1 truncate font-medium">{position.label}</span>
+                      <Button
+                        aria-label={`${t('Ln_ShowAgain')}: ${position.label}`}
+                        busy={show.isPending && show.variables.name === position.name}
+                        onClick={() => show.mutate(position)}
+                      >
+                        {t('Ln_ShowAgain')}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {byZone(found).map(({ zone, positions }) => (
               <section key={zone ?? 'none'} className="space-y-1.5">
                 <h3 className="flex items-center gap-2 pt-1 text-small font-semibold">
@@ -251,7 +287,7 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
                 </ul>
               </section>
             ))}
-            {found.length === 0 && <p className="text-text-muted">{t('Ln_NoSpot')}</p>}
+            {found.length + hidden.length === 0 && <p className="text-text-muted">{t('Ln_NoSpot')}</p>}
           </div>
         )}
       </div>

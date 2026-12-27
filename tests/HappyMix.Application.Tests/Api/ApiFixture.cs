@@ -465,7 +465,10 @@ internal sealed class ApiFixture : IAsyncDisposable
         }
 
         public Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct) =>
-            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, ct);
+            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, userId, ct);
+
+        public async Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct) =>
+            await store.AddAsync(clip.Another(UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, userId), ct) ? AddOutcome.Added : AddOutcome.Duplicate;
 
         public async Task<IReadOnlyDictionary<ulong, string>> ChannelsAsync(ulong guildId, CancellationToken ct) =>
             (await store.ChannelsAsync(guildId, ct)).ToDictionary(channel => channel.ChannelId, channel => channel.Map);

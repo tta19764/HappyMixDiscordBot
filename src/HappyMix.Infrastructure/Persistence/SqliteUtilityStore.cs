@@ -5,48 +5,86 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HappyMix.Infrastructure.Persistence;
 
-/// <summary>CS2 utility videos (UtilityClips) and the position names servers added (UtilityPositions).</summary>
+/// <summary>CS2 utility videos (UtilityClips), their lineups (UtilityLineups) and the position names servers added (UtilityPositions).</summary>
 internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> factory) : IUtilityStore
 {
     public async Task<IReadOnlyList<UtilityClip>> ListAsync(ulong guildId, CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId);
-        var rows = await db.Database.SqlQuery<ClipRow>($"SELECT * FROM UtilityClips WHERE GuildId = {guild} ORDER BY AddedUtc DESC")
-            .ToListAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<ClipRow>($"""
+            SELECT COALESCE(l.Id, c.Id) AS Id, c.Id AS VideoId, c.Provider, c.VideoKey, c.Url, COALESCE(l.Map, c.Map) AS Map, l.Side, l.Kind, l.Landing, l.ThrowFrom,
+                c.ChannelId, c.MessageId, c.AddedBy, l.AddedBy AS SortedBy, c.AddedUtc
+            FROM UtilityClips c LEFT JOIN UtilityLineups l ON l.ClipId = c.Id
+            WHERE c.GuildId = {guild} ORDER BY c.AddedUtc DESC, c.rowid, l.rowid
+            """).ToListAsync(cancellationToken);
         return rows.Select(row => new UtilityClip(Guid.Parse(row.Id), guildId, Enum.Parse<ClipProvider>(row.Provider), row.VideoKey, row.Url, row.Map,
             row.Side is null ? null : Enum.Parse<UtilitySide>(row.Side), row.Kind is null ? null : Enum.Parse<UtilityKind>(row.Kind), row.Landing,
             row.ThrowFrom, Parse(row.ChannelId), Parse(row.MessageId), ulong.Parse(row.AddedBy, CultureInfo.InvariantCulture),
-            DateTimeOffset.FromUnixTimeSeconds(row.AddedUtc))).ToArray();
+            DateTimeOffset.FromUnixTimeSeconds(row.AddedUtc)) { VideoId = Guid.Parse(row.VideoId), SortedBy = Parse(row.SortedBy) }).ToArray();
     }
 
     public async Task<bool> AddAsync(UtilityClip clip, CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        int added = await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT OR IGNORE INTO UtilityClips (Id, GuildId, Provider, VideoKey, Url, Map, Side, Kind, Landing, ThrowFrom, ChannelId, MessageId, AddedBy, AddedUtc)
-            VALUES ({clip.Id.ToString()}, {Id(clip.GuildId)}, {clip.Provider.ToString()}, {clip.VideoKey}, {clip.Url}, {clip.Map},
-                {clip.Side?.ToString()}, {clip.Kind?.ToString()}, {clip.Landing}, {clip.ThrowFrom}, {Id(clip.ChannelId)}, {Id(clip.MessageId)},
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        string guild = Id(clip.GuildId), provider = clip.Provider.ToString();
+        bool added = await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT OR IGNORE INTO UtilityClips (Id, GuildId, Provider, VideoKey, Url, Map, ChannelId, MessageId, AddedBy, AddedUtc)
+            VALUES ({clip.Id.ToString()}, {guild}, {provider}, {clip.VideoKey}, {clip.Url}, {clip.Map}, {Id(clip.ChannelId)}, {Id(clip.MessageId)},
                 {Id(clip.AddedBy)}, {clip.AddedAt.ToUnixTimeSeconds()})
-            """, cancellationToken);
-        return added > 0;
+            """, cancellationToken) > 0;
+        if (clip is { Side: { } side, Kind: { } kind, Landing: { } landing })
+        {
+            string video = await db.Database.SqlQuery<string>(
+                $"SELECT Id AS Value FROM UtilityClips WHERE GuildId = {guild} AND Provider = {provider} AND VideoKey = {clip.VideoKey}").SingleAsync(cancellationToken);
+            added = await AddLineupAsync(db, guild, video, clip.Map, side, kind, landing, clip.ThrowFrom, clip.SortedBy ?? clip.AddedBy, cancellationToken);
+        }
+        await transaction.CommitAsync(cancellationToken);
+        return added;
     }
 
-    public async Task<bool> UpdateAsync(ulong guildId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom,
+    /// <summary>The first lineup has the video's id, so sorting a video keeps its id. False when the video has the same lineup.</summary>
+    private static async Task<bool> AddLineupAsync(HappyMixDbContext db, string guild, string video, string map, UtilitySide side, UtilityKind kind, string landing,
+        string? throwFrom, ulong userId, CancellationToken cancellationToken) =>
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO UtilityLineups (Id, GuildId, ClipId, Map, Side, Kind, Landing, ThrowFrom, AddedBy)
+            SELECT CASE WHEN EXISTS (SELECT 1 FROM UtilityLineups WHERE ClipId = {video}) THEN {Guid.NewGuid().ToString()} ELSE {video} END,
+                {guild}, {video}, {map}, {side.ToString()}, {kind.ToString()}, {landing}, {throwFrom}, {Id(userId)}
+            WHERE NOT EXISTS (SELECT 1 FROM UtilityLineups WHERE ClipId = {video} AND Map = {map} AND Side = {side.ToString()} AND Kind = {kind.ToString()}
+                AND Landing = {landing} COLLATE NOCASE AND COALESCE(ThrowFrom, '') = COALESCE({throwFrom}, '') COLLATE NOCASE)
+            """, cancellationToken) > 0;
+
+    public async Task<bool> UpdateAsync(ulong guildId, Guid id, string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, ulong userId,
         CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        return await db.Database.ExecuteSqlInterpolatedAsync($"""
-            UPDATE UtilityClips SET Map = {map}, Side = {side?.ToString()}, Kind = {kind?.ToString()}, Landing = {landing}, ThrowFrom = {throwFrom}
-            WHERE GuildId = {Id(guildId)} AND Id = {id.ToString()}
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        string guild = Id(guildId), own = id.ToString();
+        bool saved = await db.Database.ExecuteSqlInterpolatedAsync($"""
+            UPDATE UtilityLineups SET Map = {map}, Side = {side.ToString()}, Kind = {kind.ToString()}, Landing = {landing}, ThrowFrom = {throwFrom}
+            WHERE GuildId = {guild} AND Id = {own}
             """, cancellationToken) > 0;
+        if (!saved && await db.Database.SqlQuery<int>($"""
+                SELECT COUNT(*) AS Value FROM UtilityClips WHERE GuildId = {guild} AND Id = {own} AND NOT EXISTS (SELECT 1 FROM UtilityLineups WHERE ClipId = {own})
+                """).SingleAsync(cancellationToken) > 0)
+            saved = await AddLineupAsync(db, guild, own, map, side, kind, landing, throwFrom, userId, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return saved;
     }
 
     public async Task<bool> RemoveAsync(ulong guildId, Guid id, CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        return await db.Database.ExecuteSqlInterpolatedAsync(
-            $"DELETE FROM UtilityClips WHERE GuildId = {Id(guildId)} AND Id = {id.ToString()}", cancellationToken) > 0;
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        string guild = Id(guildId), own = id.ToString();
+        string video = await db.Database.SqlQuery<string>($"SELECT ClipId AS Value FROM UtilityLineups WHERE GuildId = {guild} AND Id = {own}")
+            .FirstOrDefaultAsync(cancellationToken) ?? own;
+        int removed = await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM UtilityLineups WHERE GuildId = {guild} AND Id = {own}", cancellationToken);
+        removed += await db.Database.ExecuteSqlInterpolatedAsync(
+            $"DELETE FROM UtilityClips WHERE GuildId = {guild} AND Id = {video} AND NOT EXISTS (SELECT 1 FROM UtilityLineups WHERE ClipId = {video})", cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return removed > 0;
     }
 
     public async Task<IReadOnlyList<UtilityPosition>> PositionsAsync(ulong guildId, CancellationToken cancellationToken)
@@ -95,10 +133,10 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
             foreach (string before in UtilityMaps.OldNames(map, renamedFrom).Prepend(renamedFrom))
             {
                 await db.Database.ExecuteSqlInterpolatedAsync(
-                    $"UPDATE UtilityClips SET Landing = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Landing = {before} COLLATE NOCASE",
+                    $"UPDATE UtilityLineups SET Landing = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Landing = {before} COLLATE NOCASE",
                     cancellationToken);
                 await db.Database.ExecuteSqlInterpolatedAsync(
-                    $"UPDATE UtilityClips SET ThrowFrom = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND ThrowFrom = {before} COLLATE NOCASE",
+                    $"UPDATE UtilityLineups SET ThrowFrom = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND ThrowFrom = {before} COLLATE NOCASE",
                     cancellationToken);
             }
         }
@@ -151,8 +189,8 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
     private static string? Id(ulong? value) => value?.ToString(CultureInfo.InvariantCulture);
     private static ulong? Parse(string? value) => value is null ? null : ulong.Parse(value, CultureInfo.InvariantCulture);
 
-    private sealed record ClipRow(string Id, string GuildId, string Provider, string VideoKey, string Url, string Map, string? Side, string? Kind,
-        string? Landing, string? ThrowFrom, string? ChannelId, string? MessageId, string AddedBy, long AddedUtc);
+    private sealed record ClipRow(string Id, string VideoId, string Provider, string VideoKey, string Url, string Map, string? Side, string? Kind,
+        string? Landing, string? ThrowFrom, string? ChannelId, string? MessageId, string AddedBy, string? SortedBy, long AddedUtc);
     private sealed record PositionRow(string Map, string Name, string? NameUk, string? NameRu, double? X, double? Y, double? W, double? H, string? Shape,
         long Hidden);
     private sealed record ChannelRow(string ChannelId, string Map);

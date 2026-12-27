@@ -10,11 +10,17 @@ public sealed record UtilityScanReport(int Channels, int Messages, int Links, in
 /// <summary>Adds lineup videos, after checking their links, and finds them in a server's map channels.</summary>
 public interface IUtilityLibrary
 {
-    /// <summary>Adds one video with its details; new position names are remembered for the map.</summary>
+    /// <summary>
+    /// Adds one video with its lineup, or the lineup to the video when it is here already; new position names are
+    /// remembered for the map.
+    /// </summary>
     Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side, UtilityKind? kind,
         string? landing, string? throwFrom, CancellationToken ct);
 
-    /// <summary>Sets a video's details and remembers new position names; false when the server doesn't have it.</summary>
+    /// <summary>Adds another lineup to the video of <paramref name="clip"/>.</summary>
+    Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct);
+
+    /// <summary>Sets a lineup's details (or an unsorted video's first ones) and remembers new position names; false when the server doesn't have it.</summary>
     Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct);
 
     /// <summary>The server's map channels: which map each channel is for.</summary>

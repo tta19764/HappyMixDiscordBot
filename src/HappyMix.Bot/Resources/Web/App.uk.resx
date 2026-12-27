@@ -3064,13 +3064,20 @@
   <data name="App_Ln_Message" xml:space="preserve"><value>Повідомлення в Discord</value></data>
   <data name="App_Ln_RemoveTitle" xml:space="preserve"><value>Видалити цю розкидку?</value></data>
   <data name="App_Ln_RemoveBody" xml:space="preserve"><value>Вона зникне для всіх. Відео залишиться на своєму сайті.</value></data>
+  <data name="App_Ln_Another" xml:space="preserve"><value>Додати ще одну з цього відео</value></data>
+  <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Ще одна розкидка з цього відео</value></data>
+  <data name="App_Ln_SaveMore" xml:space="preserve"><value>Зберегти й додати ще</value></data>
+  <data name="App_Ln_InVideo" xml:space="preserve"><value>У цьому відео: {0}</value></data>
+  <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>Інші розкидки з цього відео залишаться.</value></data>
+  <data name="App_Ln_Hidden" xml:space="preserve"><value>Приховані позиції</value></data>
+  <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Показати знову</value></data>
   <data name="App_Ln_Removed" xml:space="preserve"><value>Розкидку видалено</value></data>
   <data name="App_Ln_Saved" xml:space="preserve"><value>Розкидку збережено</value></data>
   <data name="App_Ln_Added" xml:space="preserve"><value>Розкидку додано</value></data>
   <data name="App_Ln_AddTitle" xml:space="preserve"><value>Додати розкидку</value></data>
   <data name="App_Ln_EditTitle" xml:space="preserve"><value>Змінити розкидку</value></data>
   <data name="App_Ln_SortTitle" xml:space="preserve"><value>Що тут кидають?</value></data>
-  <data name="App_Ln_AddBody" xml:space="preserve"><value>Коротке відео, яке показує, як кинути гранату.</value></data>
+  <data name="App_Ln_AddBody" xml:space="preserve"><value>Коротке відео, яке показує, як кидати гранати. Якщо в ньому кілька розкидок, додайте їх одну за одною.</value></data>
   <data name="App_Ln_Link" xml:space="preserve"><value>Посилання на відео</value></data>
   <data name="App_Ln_LinkHint" xml:space="preserve"><value>З TikTok або Instagram</value></data>
   <data name="App_Ln_Landing" xml:space="preserve"><value>Куди летить</value></data>
@@ -3133,7 +3140,7 @@
   <data name="App_Ln_PositionGone" xml:space="preserve"><value>Цієї позиції вже немає.</value></data>
   <data name="App_Ln_PositionExists" xml:space="preserve"><value>На цій карті вже є позиція з такою назвою.</value></data>
   <data name="App_Ln_TooFewPoints" xml:space="preserve"><value>Фігура замала або має замало точок.</value></data>
-  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>Це відео вже є.</value></data>
+  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>У цього відео вже є така розкидка.</value></data>
   <data name="App_Ln_Add_Dead" xml:space="preserve"><value>Це відео більше не доступне.</value></data>
   <data name="App_Ln_Add_NotAVideo" xml:space="preserve"><value>Це не посилання на відео TikTok або Instagram.</value></data>
   <data name="App_Ln_Add_MissingDetails" xml:space="preserve"><value>Виберіть карту, сторону, гранату й куди вона летить.</value></data>

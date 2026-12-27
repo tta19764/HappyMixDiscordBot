@@ -9,29 +9,35 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
-import { spotAt, spotNamed } from '@/features/lineups/shapes';
+import { inVideo, spotAt, spotNamed } from '@/features/lineups/shapes';
 import { kindLooks, utilityKinds } from '@/features/names';
 import { useChange } from '../../changes';
 import { Select } from '../../pickers';
 import { visit } from '../../pictures';
 import { useServer, useText } from '../../server';
 import { Button, Input, Segments, Sheet, Txt } from '../../ui';
+import { type InVideo, InVideoList } from './InVideoList';
 import { parts } from './Lineups';
 import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
 
 type End = 'landing' | 'throwFrom';
 
-/** Adding a video, or saying where one belongs. */
+/** Adding a video, saying where one belongs, or adding more lineups of the same video. */
 export function LineupSheet({
   maps,
+  lineups,
   map: open,
   lineup,
+  from,
   landing,
   close,
 }: {
   maps: LineupMap[];
+  lineups: Lineup[];
   map: string;
   lineup: Lineup | undefined;
+  /** A lineup whose video gets another one. */
+  from: Lineup | undefined;
   /** Where a new one lands. */
   landing?: string | undefined;
   close: () => void;
@@ -39,8 +45,8 @@ export function LineupSheet({
   const t = useText();
   const { server } = useServer();
   const [url, setUrl] = useState('');
-  const [mapId, setMapId] = useState(lineup?.map ?? open);
-  const [side, setSide] = useState<UtilitySide | undefined>(lineup?.side ?? undefined);
+  const [mapId, setMapId] = useState((lineup ?? from)?.map ?? open);
+  const [side, setSide] = useState<UtilitySide | undefined>((lineup ?? from)?.side ?? undefined);
   const [kind, setKind] = useState<UtilityKind | undefined>(lineup?.kind ?? undefined);
   const map = maps.find(({ id }) => id === mapId);
   const positions = map?.positions ?? [];
@@ -52,27 +58,41 @@ export function LineupSheet({
   });
   const [end, setEnd] = useState<End>('landing');
   const [missed, setMissed] = useState(false);
+  /** What was saved here before going on with the next one of the video. */
+  const [made, setMade] = useState<InVideo[]>([]);
+  const source = lineup ?? from;
+  const changing = made.length === 0 ? lineup : undefined;
+  const others = source ? inVideo(lineups, source).filter(({ id }) => id !== changing?.id) : made;
   const known = (text: string) => spotNamed(positions, text);
   const shape = (text: string) => known(text)?.shape ?? [];
   const nameOf = (text: string) => known(text)?.name ?? text.trim();
   const path = { guildId: server.id };
-  const save = useChange({
+  const save = useChange<'close' | 'next'>({
     parts,
     send: () => {
       const body = {
         url: url.trim() || null,
+        with: source?.id ?? null,
         map: mapId,
         side: side ?? null,
         kind: kind ?? null,
         landing: nameOf(spots.landing),
         throwFrom: nameOf(spots.throwFrom) || null,
       };
-      return lineup
-        ? saveLineup({ path: { ...path, id: lineup.id }, body, throwOnError: true })
+      return changing
+        ? saveLineup({ path: { ...path, id: changing.id }, body, throwOnError: true })
         : addLineup({ path, body, throwOnError: true });
     },
-    done: () => t(lineup ? 'Ln_Saved' : 'Ln_Added'),
-    after: close,
+    done: () => t(changing ? 'Ln_Saved' : 'Ln_Added'),
+    after: (then) => {
+      if (then === 'close') return close();
+      const { landing, throwFrom } = spots;
+      const added = { map: mapId, side: side ?? null, kind: kind ?? null };
+      setMade([...made, { ...added, landing: nameOf(landing), throwFrom: nameOf(throwFrom) || null }]);
+      setKind(undefined);
+      setSpots({ landing: '', throwFrom: '' });
+      setEnd('landing');
+    },
   });
   const choose = (name: string) => {
     setSpots({ ...spots, [end]: name });
@@ -84,7 +104,7 @@ export function LineupSheet({
     setMissed(!found);
     if (found) choose(found.label);
   };
-  const ready = (lineup || url.trim()) && side && kind && spots.landing.trim();
+  const ready = (source || url.trim()) && side && kind && spots.landing.trim();
   const field = (name: End) => {
     const text = spots[name].trim().toLocaleLowerCase();
     const similar =
@@ -118,19 +138,34 @@ export function LineupSheet({
     );
   };
   return (
-    <Sheet open close={close} title={t(lineup ? (lineup.side ? 'Ln_EditTitle' : 'Ln_SortTitle') : 'Ln_AddTitle')}>
-      {lineup ? (
-        <Button icon="external" onPress={() => visit(lineup.url)}>
+    <Sheet
+      open
+      close={close}
+      step={made.length}
+      title={t(
+        changing
+          ? changing.side
+            ? 'Ln_EditTitle'
+            : 'Ln_SortTitle'
+          : source || made.length > 0
+            ? 'Ln_AnotherTitle'
+            : 'Ln_AddTitle',
+      )}
+    >
+      {others.length > 0 && <InVideoList maps={maps} lineups={others} />}
+      {source ? (
+        <Button icon="external" onPress={() => visit(source.url)}>
           {t('Ln_OpenSite')}
         </Button>
       ) : (
         <>
-          <Txt tone="muted">{t('Ln_AddBody')}</Txt>
+          {made.length === 0 && <Txt tone="muted">{t('Ln_AddBody')}</Txt>}
           <Input
             label={t('Ln_Link')}
             hint={t('Ln_LinkHint')}
             value={url}
             onChangeText={setUrl}
+            editable={made.length === 0}
             maxLength={500}
             inputMode="url"
             autoCapitalize="none"
@@ -191,10 +226,22 @@ export function LineupSheet({
           </Txt>
         </>
       )}
-      <Button kind="primary" busy={save.isPending} disabled={!ready} onPress={() => save.mutate()}>
-        {t(lineup ? 'Plan_Save' : 'Ln_Add')}
+      <Button
+        kind="primary"
+        busy={save.isPending && save.variables === 'close'}
+        disabled={!ready || save.isPending}
+        onPress={() => save.mutate('close')}
+      >
+        {t(changing ? 'Plan_Save' : 'Ln_Add')}
       </Button>
-      <Button onPress={close}>{t('Cancel')}</Button>
+      <Button
+        busy={save.isPending && save.variables === 'next'}
+        disabled={!ready || save.isPending}
+        onPress={() => save.mutate('next')}
+      >
+        {t('Ln_SaveMore')}
+      </Button>
+      <Button onPress={close}>{t(made.length > 0 ? 'Close' : 'Cancel')}</Button>
     </Sheet>
   );
 }

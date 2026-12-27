@@ -3064,13 +3064,20 @@
   <data name="App_Ln_Message" xml:space="preserve"><value>Message in Discord</value></data>
   <data name="App_Ln_RemoveTitle" xml:space="preserve"><value>Remove this lineup?</value></data>
   <data name="App_Ln_RemoveBody" xml:space="preserve"><value>It disappears for everyone. The video stays on its site.</value></data>
+  <data name="App_Ln_Another" xml:space="preserve"><value>Add another from this video</value></data>
+  <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Another lineup from this video</value></data>
+  <data name="App_Ln_SaveMore" xml:space="preserve"><value>Save and add another</value></data>
+  <data name="App_Ln_InVideo" xml:space="preserve"><value>In this video: {0}</value></data>
+  <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>The video's other lineups stay.</value></data>
+  <data name="App_Ln_Hidden" xml:space="preserve"><value>Hidden positions</value></data>
+  <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Show again</value></data>
   <data name="App_Ln_Removed" xml:space="preserve"><value>Lineup removed</value></data>
   <data name="App_Ln_Saved" xml:space="preserve"><value>Lineup saved</value></data>
   <data name="App_Ln_Added" xml:space="preserve"><value>Lineup added</value></data>
   <data name="App_Ln_AddTitle" xml:space="preserve"><value>Add a lineup</value></data>
   <data name="App_Ln_EditTitle" xml:space="preserve"><value>Edit the lineup</value></data>
   <data name="App_Ln_SortTitle" xml:space="preserve"><value>What does it throw?</value></data>
-  <data name="App_Ln_AddBody" xml:space="preserve"><value>A short video that shows how to throw a grenade.</value></data>
+  <data name="App_Ln_AddBody" xml:space="preserve"><value>A short video that shows how to throw grenades. If it shows several lineups, add them one after another.</value></data>
   <data name="App_Ln_Link" xml:space="preserve"><value>Video link</value></data>
   <data name="App_Ln_LinkHint" xml:space="preserve"><value>From TikTok or Instagram</value></data>
   <data name="App_Ln_Landing" xml:space="preserve"><value>Lands at</value></data>
@@ -3133,7 +3140,7 @@
   <data name="App_Ln_PositionGone" xml:space="preserve"><value>This position isn't here any more.</value></data>
   <data name="App_Ln_PositionExists" xml:space="preserve"><value>This map already has a position with that name.</value></data>
   <data name="App_Ln_TooFewPoints" xml:space="preserve"><value>The shape is too small or has too few dots.</value></data>
-  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>This video is here already.</value></data>
+  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>This video already has this lineup.</value></data>
   <data name="App_Ln_Add_Dead" xml:space="preserve"><value>This video isn't available any more.</value></data>
   <data name="App_Ln_Add_NotAVideo" xml:space="preserve"><value>This isn't a link to a TikTok or Instagram video.</value></data>
   <data name="App_Ln_Add_MissingDetails" xml:space="preserve"><value>Choose the map, side, grenade and where it lands.</value></data>

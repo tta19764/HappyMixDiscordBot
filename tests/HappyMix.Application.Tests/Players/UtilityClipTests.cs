@@ -1,5 +1,9 @@
 using HappyMix.Application.Abstractions.Utility;
 using HappyMix.Application.Tests.Persistence;
+using HappyMix.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HappyMix.Application.Tests.Players;
@@ -71,15 +75,69 @@ public sealed class UtilityClipTests
             DateTimeOffset.FromUnixTimeSeconds(1_800_000_000));
         Assert.True(await store.AddAsync(clip, CancellationToken.None));
         Assert.False(await store.AddAsync(clip with { Id = Guid.NewGuid(), Url = "other" }, CancellationToken.None));
-        Assert.True(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", "T Spawn", CancellationToken.None));
+        Assert.True(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", "T Spawn", 4, CancellationToken.None));
         var saved = Assert.Single(await store.ListAsync(7, CancellationToken.None));
         Assert.True(saved.Sorted);
+        Assert.Equal((clip.Id, clip.Id, 3UL, 4UL), (saved.Id, saved.VideoId, saved.AddedBy, saved.SortedBy!.Value));
         Assert.Equal(("Window", "T Spawn", 9UL), (saved.Landing, saved.ThrowFrom, saved.ChannelId!.Value));
         await store.AddPositionAsync(7, "mirage", "Window Ledge", 3, CancellationToken.None);
         await store.AddPositionAsync(7, "mirage", "window ledge", 3, CancellationToken.None);
         Assert.Single(await store.PositionsAsync(7, CancellationToken.None));
         Assert.True(await store.RemoveAsync(7, clip.Id, CancellationToken.None));
         Assert.Empty(await store.ListAsync(7, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task OneVideoHoldsSeveralLineups()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IUtilityStore>();
+        var clip = new UtilityClip(Guid.NewGuid(), 7, ClipProvider.TikTok, "123456", "u", "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", null, null, null, 3,
+            DateTimeOffset.FromUnixTimeSeconds(1_800_000_000));
+        Task<IReadOnlyList<UtilityClip>> ListAsync() => store.ListAsync(7, CancellationToken.None);
+        Assert.True(await store.AddAsync(clip, CancellationToken.None));
+        // The same lineup isn't added twice, another one is; also when somebody posts the link again.
+        Assert.False(await store.AddAsync(clip with { Id = Guid.NewGuid(), Landing = "window" }, CancellationToken.None));
+        Assert.True(await store.AddAsync(clip.Another("mirage", UtilitySide.T, UtilityKind.Flash, "Window", "Top Mid", 4), CancellationToken.None));
+        Assert.True(await store.AddAsync(clip with { Id = Guid.NewGuid(), Map = "nuke", Landing = "Heaven", AddedBy = 5 }, CancellationToken.None));
+        Assert.False(await store.AddAsync(clip with { Id = Guid.NewGuid(), Side = null, Kind = null, Landing = null }, CancellationToken.None));
+        var lineups = await ListAsync();
+        Assert.Equal([("mirage", UtilityKind.Smoke, 3UL), ("mirage", UtilityKind.Flash, 4UL), ("nuke", UtilityKind.Smoke, 5UL)],
+            lineups.Select(lineup => (lineup.Map, lineup.Kind!.Value, lineup.SortedBy!.Value)));
+        Assert.All(lineups, lineup => Assert.Equal((clip.Id, 3UL), (lineup.VideoId, lineup.AddedBy)));
+        Assert.Equal(3, lineups.DistinctBy(lineup => lineup.Id).Count());
+
+        // The video goes with its last lineup, also when its first one went before.
+        Assert.True(await store.RemoveAsync(7, clip.Id, CancellationToken.None));
+        Assert.False(await store.RemoveAsync(7, clip.Id, CancellationToken.None));
+        Assert.False(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Decoy, "Window", null, 3, CancellationToken.None));
+        Assert.True(await store.RemoveAsync(7, lineups[1].Id, CancellationToken.None));
+        Assert.Equal("nuke", Assert.Single(await ListAsync()).Map);
+        Assert.True(await store.RemoveAsync(7, lineups[2].Id, CancellationToken.None));
+        Assert.Empty(await ListAsync());
+        Assert.True(await store.AddAsync(clip, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task SavedVideosKeepTheirLineup()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        Guid sorted = Guid.NewGuid(), waiting = Guid.NewGuid();
+        var factory = database.Services.GetRequiredService<IDbContextFactory<HappyMixDbContext>>();
+        await using (var context = await factory.CreateDbContextAsync())
+        {
+            var migrator = context.GetService<IMigrator>();
+            await migrator.MigrateAsync("20270119000100_AddMods");
+            await context.Database.ExecuteSqlAsync($"""
+                INSERT INTO UtilityClips (Id, GuildId, Provider, VideoKey, Url, Map, Side, Kind, Landing, ThrowFrom, AddedBy, AddedUtc) VALUES
+                    ({sorted.ToString()}, '7', 'TikTok', '1', 'one', 'mirage', 'T', 'Smoke', 'Window', 'Top Mid', '3', 20),
+                    ({waiting.ToString()}, '7', 'TikTok', '2', 'two', 'nuke', NULL, NULL, NULL, NULL, '4', 10)
+                """);
+            await migrator.MigrateAsync();
+        }
+        var clips = await database.Services.GetRequiredService<IUtilityStore>().ListAsync(7, CancellationToken.None);
+        Assert.Equal([(sorted, "mirage", "Window", "Top Mid", true), (waiting, "nuke", null, null, false)],
+            clips.Select(clip => (clip.Id, clip.Map, clip.Landing, clip.ThrowFrom, clip.Sorted)));
     }
 
     [Fact]
@@ -170,6 +228,7 @@ public sealed class UtilityClipTests
 
         await store.RemovePositionAsync(7, "mirage", "Jungle", builtIn: true, 3, CancellationToken.None);
         Assert.DoesNotContain(UtilityMaps.Positions("mirage", await store.PositionsAsync(7, CancellationToken.None)), position => position.Name == "Jungle");
+        Assert.Equal(["Jungle", "Window"], UtilityMaps.HiddenPositions("mirage", await store.PositionsAsync(7, CancellationToken.None)).Select(position => position.Name).Order());
         await store.AddPositionAsync(7, "mirage", "Jungle", 3, CancellationToken.None);
         Assert.Contains(UtilityMaps.Positions("mirage", await store.PositionsAsync(7, CancellationToken.None)), position => position.Name == "Jungle");
     }
