@@ -226,17 +226,14 @@ const paths = nodes
     name: named3(title),
     steps: steps.map(({ BlessingType, nCost, flValue }) => ({ type: BlessingType, cost: nCost, value: flValue })),
   }));
-const upgradeNames = Object.fromEntries(
-  [...new Set(paths.flatMap(({ steps }) => steps.map(({ type }) => type)))].map((type) => [
-    type,
-    named3(`DOTA_LabyrinthBlessing_${type}_Name`),
-  ]),
-);
-/** How many of a hero's players have each step, in percent. The feed misses a few steps, so those take the next one. */
+/**
+ * How many of a hero's players have each step, in percent. The feed misses a few steps: those take the next one, and
+ * the last ones stay unknown.
+ */
 const takenOf = (rows) =>
   paths.map(({ key }) => {
     const shares = rows[key].map((one) => (one ? Math.round(one.rate * 100) : null));
-    return shares.map((share, step) => share ?? shares.slice(step).find((next) => next !== null) ?? 0);
+    return shares.map((share, step) => share ?? shares.slice(step).find((next) => next !== null) ?? null);
   });
 
 const numberOf = (value) => Number(String(typeof value === 'object' ? value.value : value).split(' ')[0]);
@@ -553,7 +550,6 @@ const facts = {
   difficulties,
   stages,
   paths,
-  upgradeNames,
   heroes,
   pairs: { low: pairsOf(levels.low), high: pairsOf(levels.high) },
   abilities,

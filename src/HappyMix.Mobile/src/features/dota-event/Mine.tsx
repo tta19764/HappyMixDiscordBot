@@ -23,7 +23,7 @@ import { useColors } from '../../theme';
 import { Badge, Button, Card, Icon, Segments, Txt } from '../../ui';
 import { Fold } from '../parts';
 import { Items } from './Items';
-import { Upgrades } from './Points';
+import { Bonuses } from './Points';
 import {
   Chooser,
   Have,
@@ -78,7 +78,7 @@ export function Mine({ run, onChange }: Props) {
       <Taken {...props} />
       <Skills {...props} />
       <Augments {...props} />
-      <Upgrades {...props} />
+      <Bonuses {...props} />
       <Fold title={t('De_Partners')}>
         {partnersOf(hero.key, run.level).map(({ hero: key, winRate }) => (
           <View key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40 }}>

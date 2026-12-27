@@ -4572,12 +4572,21 @@
   <data name="App_De_BuildDone" xml:space="preserve"><value>Сборка готова.</value></data>
   <data name="App_De_FindItem" xml:space="preserve"><value>Найти предмет</value></data>
   <data name="App_De_FindName" xml:space="preserve"><value>Найти героя</value></data>
-  <data name="App_De_UpgradesNext" xml:space="preserve"><value>Какие улучшения брать дальше</value></data>
-  <data name="App_De_UpgradesLead" xml:space="preserve"><value>Их покупают перед забегом. Отметьте те, что уже есть.</value></data>
-  <data name="App_De_Taken" xml:space="preserve"><value>Есть у {0}% игроков этого героя</value></data>
-  <data name="App_De_Marked" xml:space="preserve"><value>Отмечено</value></data>
-  <data name="App_De_AllUpgrades" xml:space="preserve"><value>Все улучшения</value></data>
-  <data name="App_De_AllUpgradesLead" xml:space="preserve"><value>Нажмите на шаг, чтобы отметить его со всеми предыдущими.</value></data>
+  <data name="App_De_Bonuses" xml:space="preserve"><value>Лучшие бонусы за ваши очки</value></data>
+  <data name="App_De_BonusesLead" xml:space="preserve"><value>Ближе всего к тому, что есть у большинства игроков {0} на уровне «{1}». Чаще ли с этим побеждают, неизвестно.</value></data>
+  <data name="App_De_BonusPoints" xml:space="preserve"><value>Ваши бонусные очки</value></data>
+  <data name="App_De_BonusPointsHint" xml:space="preserve"><value>Считайте и потраченные: в игре их можно сбросить в любой момент.</value></data>
+  <data name="App_De_BonusOf" xml:space="preserve"><value>из {0}</value></data>
+  <data name="App_De_BonusLess" xml:space="preserve"><value>На очко меньше</value></data>
+  <data name="App_De_BonusMore" xml:space="preserve"><value>На очко больше</value></data>
+  <data name="App_De_BonusSteps" xml:space="preserve"><value>Каждая клетка — шаг и его цена. Берите закрашенные.</value></data>
+  <data name="App_De_BonusLeft" xml:space="preserve"><value>Останутся</value></data>
+  <data name="App_De_BonusUnknown" xml:space="preserve"><value>Последние шаги большинства путей здесь идут в конце: сколько игроков их имеет, никто не считал.</value></data>
+  <data name="App_De_BonusAll" xml:space="preserve"><value>Очков хватает на всё.</value></data>
+  <data name="App_De_WithMore_one" xml:space="preserve"><value>Ещё {0} очко даст</value></data>
+  <data name="App_De_WithMore_few" xml:space="preserve"><value>Ещё {0} очка дадут</value></data>
+  <data name="App_De_WithMore_many" xml:space="preserve"><value>Ещё {0} очков дадут</value></data>
+  <data name="App_De_WithMore_other" xml:space="preserve"><value>Ещё {0} очка дадут</value></data>
   <data name="App_De_HaveAll" xml:space="preserve"><value>У вас есть всё из этого списка.</value></data>
   <data name="App_De_SkillNext" xml:space="preserve"><value>Дальше: {0}</value></data>
   <data name="App_De_Holder" xml:space="preserve"><value>чаще всего в «{0}»</value></data>
@@ -4643,8 +4652,6 @@
   <data name="App_De_ShowMore" xml:space="preserve"><value>Показать ещё</value></data>
   <data name="App_De_OpenBuild" xml:space="preserve"><value>Сборка</value></data>
   <data name="App_De_CogsTips" xml:space="preserve"><value>На что тратить шестерёнки</value></data>
-  <data name="App_De_Clear" xml:space="preserve"><value>Забрать всё</value></data>
-  <data name="App_De_Step" xml:space="preserve"><value>Шаг {0}</value></data>
   <data name="App_De_Steps" xml:space="preserve"><value>{0} из {1}</value></data>
   <data name="App_De_ToOpenLead" xml:space="preserve"><value>Сначала те, кто чаще побеждает на уровне «{0}». Отметьте тех, кто у вас есть.</value></data>
   <data name="App_De_Have" xml:space="preserve"><value>Есть у меня</value></data>

@@ -1,6 +1,15 @@
 import { expect, test } from 'vitest';
 import { augmentKey } from '@/features/dota-event/advice';
-import { firstRun, heroes, readRun, runKept, souvenirs, withBought, withDone } from '@/features/dota-event/event';
+import {
+  allPoints,
+  firstRun,
+  heroes,
+  readRun,
+  runKept,
+  souvenirs,
+  withBought,
+  withDone,
+} from '@/features/dota-event/event';
 import { featureGames, tabsFor } from '@/features/games';
 
 test('the phone can keep a run of the event', () => {
@@ -13,7 +22,7 @@ test('the phone can keep a run of the event', () => {
   }
   busy = {
     ...busy,
-    points: busy.points.map(() => 8),
+    points: allPoints,
     opened: heroes.filter(({ cogs }) => cogs > 0).map(({ key }) => key),
     team: heroes.slice(0, 3).map(({ key }) => key),
     souvenirs: souvenirs.slice(0, 8).map(({ key }) => key),

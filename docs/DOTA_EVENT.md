@@ -11,7 +11,7 @@ The tab "Event guide" of Dota 2, on the site and in the app. It needs no server:
 | `souvenirWords.json` | our sentences about souvenirs; the tool puts numbers and skill names in and writes them to `facts.json` |
 | `event.ts` | the parts of the page, search, the remembered run |
 | `advice.ts` | "My hero": what to look for next, without what is bought or already covered |
-| `upgrades.ts` | the ways to spend points, and the steps most players of a hero take next |
+| `upgrades.ts` | the best bonuses for a number of points |
 | `picks.ts` | whom to take to the chosen teammates: the average of how often each pair won, few runs count for less |
 | `*.tsx` | the page of the site; the app's is in `src/HappyMix.Mobile/src/features/dota-event/` |
 
@@ -29,6 +29,14 @@ The data does not tell how items win together, so nothing on the page may claim 
 an item that a bought one goes into comes first and costs only the rest. A second dear pair of boots, a part of something
 bought, a seventh item, and help with a trouble that a bought item already covers are left out. The page knows only what
 people mark, and never works out their Cogs.
+
+**Bonuses.** People type how many points they have, spent ones too: the game's own text says "Reset points at any time to
+re-spec". The layout is the one that shares the most points with the layouts of the hero's players on that difficulty: a
+step is worth its price times the share of players who have it, and an exact search takes the best first steps of every
+way for that number. No step that could still be bought is left out. The feed does not count the last step of most ways
+(two of Attack): these are `null` in `facts.json`, come last, and the page says so. A dearer step can push out a cheap
+one when a point is added; "N more points add" names the nearest number that only adds. The feed does not tell how many
+points its players had, so the page claims no more than "what most of them have".
 
 ## The next event
 

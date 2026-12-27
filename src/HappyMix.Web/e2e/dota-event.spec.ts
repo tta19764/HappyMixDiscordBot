@@ -79,7 +79,7 @@ test('souvenirs, skills, augments and upgrades of a hero', async ({ page: tab })
   // A run that was kept when these were parts of their own.
   await tab.addInitScript(([key, kept]) => localStorage.getItem(key) ?? localStorage.setItem(key, kept), [
     'happymix.cosmic-chaos',
-    JSON.stringify({ part: 'cogs', hero: 'axe', level: 'high' }),
+    JSON.stringify({ part: 'cogs', hero: 'axe', level: 'high', points: [4, 0, 0, 0, 0, 0, 0, 1] }),
   ] as const);
   await tab.goto(page);
   await expect(tab.getByRole('heading', { name: 'Axe' })).toBeVisible();
@@ -102,18 +102,27 @@ test('souvenirs, skills, augments and upgrades of a hero', async ({ page: tab })
   await augment.getByRole('button').click();
   await expect(augment).not.toContainText(name);
 
-  const upgrade = list('Upgrades to take next').first();
-  const step = (await upgrade.locator('p').first().textContent()) ?? '';
-  await upgrade.getByRole('button').click();
-  await expect(tab.getByText('Marked:')).toBeVisible();
-  await expect(tab.getByRole('button', { name: `I have it: ${step}`, exact: true })).toHaveCount(0);
-  await tab.getByText('All upgrades').click();
-  await tab.getByRole('button', { name: 'Resources, Step 8: +1 life at the start and room for one more' }).click();
-  await expect(tab.getByRole('button', { name: /^Resources, Step 1:/ })).toHaveAttribute('aria-pressed', 'true');
+  // The steps that were marked one by one are now the number of points.
+  const points = tab.getByRole('textbox', { name: 'Your bonus points' });
+  await expect(points).toHaveValue('7');
+  const ways = list('Best bonuses for your points');
+  await expect(ways).toHaveCount(8);
+  await tab.getByRole('button', { name: 'One point more' }).click();
+  await expect(points).toHaveValue('8');
+  await points.fill('45');
+  await expect(tab.getByText(/more points? adds?:/)).toBeVisible();
+  await expect(ways.filter({ hasText: 'Power' })).toContainText('main attribute');
   expect(await fits(tab)).toBe(true);
-  await shot(tab, 'event-upgrades');
-  await tab.getByRole('button', { name: 'Take all back' }).click();
-  await expect(tab.getByText('Marked:')).toHaveCount(0);
+  await points.scrollIntoViewIfNeeded();
+  await shot(tab, 'event-bonuses');
+  await tab.reload();
+  await expect(points).toHaveValue('45');
+  await points.fill('999');
+  await expect(points).toHaveValue('146');
+  await expect(tab.getByText('You have enough points for everything.')).toBeVisible();
+  await expect(ways.first().getByRole('img', { name: '8 of 8' })).toBeVisible();
+  await points.fill('');
+  await expect(ways.first().getByRole('img', { name: '0 of 8' })).toBeVisible();
 });
 
 test('the best pick for the teammates, then the hero’s souvenirs', async ({ page: tab }) => {

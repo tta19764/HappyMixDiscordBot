@@ -49,8 +49,21 @@ export interface Build {
   first: { item: string; share: number }[];
   /** Everything that helps in a trouble, the best known first. */
   swaps: { trouble: Trouble; items: string[] }[];
-  /** For every way to spend points: how many players took each of its steps, in percent. */
-  points: number[][];
+  /** For every way to spend points: how many players took each of its steps, in percent. Null: nobody counted. */
+  points: (number | null)[][];
+}
+
+/** One of the upgrades that points open. */
+export interface Step {
+  type: string;
+  cost: number;
+  value: number;
+}
+/** A way to spend points: each step needs the one before. */
+export interface Way {
+  key: string;
+  name: Name;
+  steps: Step[];
 }
 
 export type Grows = 'damage' | 'heal' | 'cooldown' | 'area' | 'time' | 'speed' | 'power';
@@ -108,6 +121,7 @@ export const people = facts.people as {
   name: Name;
   choices: { name: Name; share: number; winRate: number }[];
 }[];
+export const waysOf = facts.paths as Way[];
 export const { rules, runs, read } = facts;
 export const levels = facts.levels as Record<Level, Name>;
 export const difficulties = facts.difficulties as { name: Name; runs: number; winRate: number }[];
@@ -267,16 +281,18 @@ export interface Run {
   /** By hero: how many skills of the order are learned, and the augments that are there. */
   learned: Record<string, number>;
   augments: Record<string, string[]>;
-  /** How many steps of each way are open, in the order of the game. */
-  points: number[];
+  /** All the points for upgrades, spent or not: the game gives them back at any time. */
+  points: number;
   /** The heroes opened with Cogs. The free ones are always there. */
   opened: string[];
 }
 
 export const mostTeammates = 3;
-/** The ways to spend points and how many steps each has. */
-export const ways = facts.paths.length;
-export const wayLength = 8;
+/** What so many steps of each way cost together, in points. */
+export const spentOn = (steps: readonly number[]) =>
+  waysOf.flatMap((way, index) => way.steps.slice(0, steps[index] ?? 0)).reduce((sum, { cost }) => sum + cost, 0);
+/** What everything costs. */
+export const allPoints = spentOn(waysOf.map(({ steps }) => steps.length));
 
 export const firstRun: Run = {
   part: 'about',
@@ -290,7 +306,7 @@ export const firstRun: Run = {
   souvenirs: [],
   learned: {},
   augments: {},
-  points: Array(ways).fill(0),
+  points: 0,
   opened: [],
 };
 
@@ -319,10 +335,9 @@ export const withLearned = (run: Run, count: number): Run => ({
   ...run,
   learned: { ...run.learned, [run.hero]: count === run.learned[run.hero] ? count - 1 : count },
 });
-/** Opens a step with all before it; the last open one closes. */
-export const withPoints = (run: Run, way: number, step: number): Run => ({
+export const withPoints = (run: Run, points: number): Run => ({
   ...run,
-  points: run.points.map((open, place) => (place !== way ? open : step === open ? step - 1 : step)),
+  points: Math.min(allPoints, Math.max(0, points)),
 });
 
 export const withSouvenir = (run: Run, key: string): Run => ({ ...run, souvenirs: toggled(run.souvenirs, key) });
@@ -330,7 +345,7 @@ export const withOpened = (run: Run, key: string): Run => ({ ...run, opened: tog
 export const withTeammate = (run: Run, key: string): Run =>
   run.team.length < mostTeammates || run.team.includes(key) ? { ...run, team: toggled(run.team, key) } : run;
 
-/** A new run keeps the hero, the level, the upgrades and the opened heroes: those last. */
+/** A new run keeps the hero, the level, the points and the opened heroes: those last. */
 export const newRun = (run: Run): Run => ({
   ...run,
   stage: 0,
@@ -362,6 +377,11 @@ export function readRun(kept: string | null): Run {
   const isHero = (one: string) => heroes.some(({ key }) => key === one);
   const whole = (value: unknown, least: number, most: number) =>
     Number.isInteger(value) ? Math.min(most, Math.max(least, value as number)) : least;
+  /** The steps were marked one by one before; what they cost is how many points there are. */
+  const pointsOf = (value: unknown) =>
+    Array.isArray(value)
+      ? spentOn(waysOf.map(({ steps }, index) => whole(value[index], 0, steps.length)))
+      : whole(value, 0, allPoints);
   /** Lists by hero, each only with what is known. */
   const listsOf = (lists: Record<string, string[]> | undefined, known: (hero: Hero, one: string) => boolean) =>
     Object.fromEntries(
@@ -394,7 +414,7 @@ export function readRun(kept: string | null): Run {
     augments: listsOf(found.augments, (hero, one) =>
       hero.augments.some(({ skill, what }) => one === `${skill}.${what}`),
     ),
-    points: firstRun.points.map((_, index) => whole(found.points?.[index], 0, wayLength)),
+    points: pointsOf(found.points),
     opened: strings(found.opened).filter(isHero),
   };
 }

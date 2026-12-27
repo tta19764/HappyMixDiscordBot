@@ -25,7 +25,7 @@ import {
   withSouvenir,
 } from './event';
 import { Items } from './Items';
-import { Upgrades } from './Points';
+import { Bonuses } from './Points';
 import { AbilityPicture, Chooser, Drop, Have, HeroChooser, type HeroProps, Options, SouvenirPicture } from './parts';
 import { partnersOf } from './picks';
 
@@ -76,7 +76,7 @@ export function Mine({ run, onChange }: Omit<HeroProps, 'hero'>) {
           <Augments {...props} />
         </div>
       </div>
-      <Upgrades {...props} />
+      <Bonuses {...props} />
       <Partners {...props} />
     </div>
   );
