@@ -1,5 +1,6 @@
 using HappyMix.Application.Barotrauma;
 using HappyMix.Bot.Interactions;
+using HappyMix.Bot.Services;
 
 namespace HappyMix.Application.Tests.Barotrauma;
 
@@ -17,7 +18,7 @@ public sealed class WikiTests
         Assert.Equal(6, Wiki.Jobs.Count);
         Assert.DoesNotContain(Wiki.Items.SelectMany(one => one.Made.SelectMany(recipe => recipe.From).Concat(one.Into)).SelectMany(part => part.Of), id => !items.Contains(id));
         Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Loot).Concat(Wiki.Afflictions.SelectMany(one => one.Cures)).Concat(Wiki.Talents.SelectMany(one => one.Recipes))
-            .Concat(Wiki.Jobs.SelectMany(one => one.Gear)), id => !items.Contains(id));
+            .Concat(Wiki.Jobs.SelectMany(one => one.Gear)).Concat(Wiki.Ruins.SelectMany(one => one.Items)).Concat(Wiki.Items.SelectMany(one => one.Where?.Seeds ?? [])), id => !items.Contains(id));
         Assert.DoesNotContain(Wiki.Afflictions.SelectMany(one => one.From), id => !creatures.Contains(id));
         Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Gives), id => !afflictions.Contains(id));
         Assert.Equal(talents.Order(), Wiki.Jobs.SelectMany(job => job.Trees).SelectMany(tree => tree.Steps).SelectMany(step => step.Of).Distinct().Order());
@@ -29,11 +30,30 @@ public sealed class WikiTests
     {
         var names = Wiki.Items.Select(one => one.Name).Concat(Wiki.Talents.Select(one => one.Name)).Concat(Wiki.Afflictions.Select(one => one.Name)).Concat(Wiki.Creatures.Select(one => one.Name))
             .Concat(Wiki.Jobs.SelectMany(job => job.Trees).Select(tree => tree.Name)).Concat(Wiki.Talents.Select(one => one.Text).OfType<WikiText>())
-            .Concat(Wiki.Afflictions.Select(one => one.Text)).Concat(Wiki.Creatures.Select(one => one.Text)).ToArray();
+            .Concat(Wiki.Afflictions.Select(one => one.Text)).Concat(Wiki.Creatures.Select(one => one.Text))
+            .Concat(Wiki.Ruins.SelectMany(one => one.Steps.Prepend(one.Name))).ToArray();
         Assert.All(names, name => Assert.All(new[] { name.En, name.Uk, name.Ru }, text => Assert.False(string.IsNullOrWhiteSpace(text))));
         // Not a Russian letter in Ukrainian and the other way round.
         Assert.DoesNotContain(names, name => name.Uk.IndexOfAny(['ы', 'э', 'ъ', 'ё']) >= 0 || name.Ru.IndexOfAny(['і', 'ї', 'є', 'ґ']) >= 0);
         Assert.True(Wiki.Items.Count(one => one.Dlc) > 50);
+    }
+
+    private static readonly string[] Languages = ["en", "uk", "ru"];
+
+    [Fact]
+    public void ItemsSayWhereTheyComeFrom()
+    {
+        Assert.All(Wiki.Items, one => Assert.Equal(one.Sold, one.Where?.Stores.Count > 0));
+        var bar = Wiki.Items.Single(one => one.Id == "physicorium").Where!;
+        Assert.Equal(["research", "mine"], bar.Stores);
+        Assert.Equal(35, bar.Level);
+        Assert.Equal(["theaphoticplateau", "thegreatsea", "hydrothermalwastes"], bar.Ores.Select(one => one.Biome));
+        Assert.All(bar.Ores, one => Assert.Equal(["cave", "abyss"], one.Places));
+        Assert.Equal(["wreck", "ruins"], bar.Loot);
+        // Every word of the game has a text of ours.
+        var words = Wiki.Items.Select(one => one.Where).OfType<WikiWhere>().SelectMany(one => one.Stores.Select(store => "Store_" + store)
+            .Concat(one.Loot.Select(place => "Loot_" + place)).Concat(one.Ores.SelectMany(ore => ore.Places.Select(place => "Place_" + place).Prepend("Biome_" + ore.Biome)))).Distinct();
+        Assert.All(words, word => Assert.All(Languages, language => Assert.NotEqual("App_Baro_W" + word, NotificationText.Get(language, "App_Baro_W" + word))));
     }
 
     [Theory]

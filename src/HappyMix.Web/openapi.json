@@ -41746,6 +41746,35 @@
           }
         }
       },
+      "WikiChapter": {
+        "required": [
+          "id",
+          "name",
+          "items",
+          "steps"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiText"
+            }
+          }
+        }
+      },
       "WikiCreature": {
         "required": [
           "id",
@@ -41806,7 +41835,8 @@
           "items",
           "afflictions",
           "creatures",
-          "submarines"
+          "submarines",
+          "ruins"
         ],
         "type": "object",
         "properties": {
@@ -41851,6 +41881,12 @@
             "items": {
               "$ref": "#/components/schemas/WikiSubmarine"
             }
+          },
+          "ruins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiChapter"
+            }
           }
         }
       },
@@ -41864,7 +41900,8 @@
           "sold",
           "made",
           "into",
-          "lottery"
+          "lottery",
+          "where"
         ],
         "type": "object",
         "properties": {
@@ -41904,6 +41941,16 @@
           },
           "lottery": {
             "type": "boolean"
+          },
+          "where": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WikiWhere"
+              }
+            ]
           }
         }
       },
@@ -41952,6 +41999,24 @@
           "level": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "WikiOre": {
+        "required": [
+          "biome",
+          "places"
+        ],
+        "type": "object",
+        "properties": {
+          "biome": {
+            "type": "string"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -42190,6 +42255,57 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WikiStep"
+            }
+          }
+        }
+      },
+      "WikiWhere": {
+        "required": [
+          "stores",
+          "level",
+          "trust",
+          "plant",
+          "ores",
+          "loot",
+          "seeds"
+        ],
+        "type": "object",
+        "properties": {
+          "stores": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "level": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "trust": {
+            "type": "boolean"
+          },
+          "plant": {
+            "type": "boolean"
+          },
+          "ores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiOre"
+            }
+          },
+          "loot": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }

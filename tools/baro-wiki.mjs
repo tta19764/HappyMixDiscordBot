@@ -78,16 +78,68 @@ function shops(node) {
   const price = kid(node, 'price');
   if (!price) return {};
   const everywhere = (price.at.soldeverywhere ?? price.at.sold ?? 'true') !== 'false';
-  const stores = kids(price, 'price').filter(({ at }) => (at.sold ?? String(everywhere)) !== 'false' && at.storeidentifier).map(({ at }) => at.storeidentifier.toLowerCase());
-  return { price: number(price.at.baseprice), stores: [...new Set(stores)] };
+  const sold = kids(price, 'price').filter(({ at }) => (at.sold ?? String(everywhere)) !== 'false' && at.storeidentifier);
+  const stores = new Set(sold.flatMap(({ at }) => list(at.storeidentifier.replaceAll(';', ','))).map(shopOf).filter((shop) => shop !== 'tutorial'));
+  return {
+    price: number(price.at.baseprice),
+    stores: shopOrder.filter((shop) => stores.has(shop)),
+    level: Math.min(...sold.map(({ at }) => number(at.minleveldifficulty ?? price.at.minleveldifficulty))),
+    trust: sold.length > 0 && sold.every((shop) => kid(shop, 'reputation')),
+  };
 }
+const shopOrder = ['outpost', 'city', 'research', 'military', 'mine', 'medical', 'engineering', 'armory', 'nightclub', 'clown', 'husk', 'newiapetus', 'uusiturcu', 'descendants', 'playeroutpost'];
+/** All the shops of the Descendants stand in the same outposts; only their arms dealer has the "advanced" goods. */
+function shopOf(id) {
+  const shop = id.replace('merchant', '');
+  const found = /descendants$|^armoryadvanced$/.test(shop) ? 'descendants' : shop;
+  if (found !== 'tutorial' && !shopOrder.includes(found)) throw new Error(`A new shop: ${id}`);
+  return found;
+}
+
+// ---- where things lie
+const biomes = ['coldcaverns', 'europanridge', 'theaphoticplateau', 'thegreatsea', 'hydrothermalwastes'];
+/** Kinds of levels that are not named after their biome. */
+const special = { plateaugarden: 'theaphoticplateau' };
+/** Where on the way it grows on the walls. What a level leaves out comes from its biome, then from the common line. */
+function ores(node) {
+  const lines = new Map(kids(kid(node, 'levelresource'), 'commonness').filter(({ at }) => at.fixedquantity !== 'true').map(({ at }) => [(at.leveltype ?? '').toLowerCase(), at]));
+  for (const type of lines.keys()) if (type && !biomes.includes(type) && !special[type]) throw new Error(`A new kind of level: ${type}`);
+  return biomes.flatMap((biome) => {
+    const levels = [biome, ...Object.keys(special).filter((type) => special[type] === biome && lines.has(type))];
+    const places = new Set(levels.flatMap((level) => {
+      const line = { ...lines.get(''), commonness: undefined, ...lines.get(biome), ...lines.get(level) };
+      const wall = number(line.commonness ?? lines.get('')?.commonness);
+      return [wall > 0 && 'wall', number(line.cavecommonness, wall) > 0 && 'cave', number(line.abysscommonness) > 0 && 'abyss'].filter(Boolean);
+    }));
+    return places.size ? [{ biome, places: ['wall', 'cave', 'abyss'].filter((place) => places.has(place)) }] : [];
+  });
+}
+const cabinets = new Map(sources.flatMap(([folder]) => files(folder, 'containertag')).flatMap((file) => read(file).in).map(({ at }) => [at.identifier.toLowerCase(), at.category.toLowerCase()]));
+const placeOf = (tag) =>
+  ({ wreck: 'wreck', ruins: 'ruins', beaconstation: 'beacon', abandonedoutpost: 'abandoned', enemysubmarine: 'pirate' })[cabinets.get(tag)] ??
+  ['wreck', 'ruin', 'beacon', 'abandoned', 'pirate'].map((one) => tag.startsWith(one) && one.replace('ruin', 'ruins')).find(Boolean) ??
+  (/^outpost/.test(tag) ? 'outpost' : undefined);
+/** In whose cabinets the game itself puts it; most lines only say where the crew should keep it. */
+function loot(node) {
+  const places = new Set(kids(node, 'preferredcontainer').filter(({ at }) => at.notcampaign !== 'true').flatMap(({ at }) => {
+    const amount = Math.max(number(at.amount), number(at.maxamount), number(at.minamount));
+    const chance = at.spawnprobability === undefined ? amount : number(at.spawnprobability);
+    return chance > 0 ? [...list(at.primary), ...list(at.secondary)].map(placeOf) : [];
+  }));
+  return ['wreck', 'ruins', 'beacon', 'abandoned', 'pirate', 'outpost'].filter((place) => places.has(place));
+}
+/** What it is grown from. */
+const seeds = new Map();
+for (const node of items.values())
+  for (const { at } of ['growable', 'growableresourcegeneratorcomponent'].flatMap((tag) => all(node, tag)).flatMap((plant) => kids(plant, 'produceditem')))
+    for (const product of named(at.identifier ?? '')) for (const seed of named(node.id)) seeds.set(product, [...new Set([...(seeds.get(product) ?? []), seed])]);
 const kinds = [
   [/medical/i, 'medical'], [/weapon/i, 'weapon'], [/diving/i, 'diving'], [/fuel/i, 'material'], [/material/i, 'material'],
   [/electrical/i, 'electrical'], [/machine/i, 'electrical'], [/alien/i, 'alien'], [/equipment/i, 'equipment'], [/./, 'misc'],
 ];
 const wikiItems = [...new Set(chosen.values())].map((id) => {
   const node = items.get(id);
-  const { price, stores } = shops(node);
+  const { price, stores, level, trust } = shops(node);
   const taken = kid(node, 'deconstruct');
   return {
     id,
@@ -96,6 +148,12 @@ const wikiItems = [...new Set(chosen.values())].map((id) => {
     dlc: node.extra,
     price,
     stores,
+    level,
+    trust,
+    plant: list(node.at.tags).includes('plant'),
+    ores: ores(node),
+    loot: loot(node),
+    seeds: seeds.get(id) ?? [],
     made: kids(node, 'fabricate').map((way) => ({
       at: list(way.at.suitablefabricators),
       time: number(way.at.requiredtime),
@@ -235,7 +293,7 @@ const wiki = {
     };
   }),
   talents: talents.map(({ id, name: official, recipes }) => ({ id, name: full(official, words.talents[id], id), text: words.talents[id]?.text, recipes })),
-  items: wikiItems.filter(({ id }) => used.has(id)).map(({ id, name: official, kind, dlc: extra, price, stores, made, into, lottery }) => ({
+  items: wikiItems.filter(({ id }) => used.has(id)).map(({ id, name: official, kind, dlc: extra, price, stores, level, trust, plant, ores: found, loot: places, seeds: from, made, into, lottery }) => ({
     id,
     name: full(id === 'geneticmaterialcrawler' ? { en: 'Genetic Material', ru: 'Генетический материал' } : official, { uk: words.items[id] }, id),
     kind,
@@ -245,6 +303,10 @@ const wiki = {
     made: made.map(({ at, time, count, learned, skills: needs, from }) => ({ at: at[0] ?? 'fabricator', time, count, learned, skills: needs, from })),
     into,
     lottery,
+    where:
+      stores?.length || found.length || places.length || from.length
+        ? { stores: stores ?? [], level: stores?.length && level > 0 ? level : null, trust: !!trust, plant, ores: found, loot: places, seeds: from.filter((seed) => used.has(seed)) }
+        : null,
   })),
   afflictions: Object.keys(words.afflictions).map((id) => {
     const one = afflictions.find((affliction) => affliction.id === id);
@@ -279,7 +341,9 @@ const wiki = {
     height: Math.round(number(head.dimensions.split(',')[1]) / 80),
     guns: Object.values(counts).reduce((sum, count) => sum + count, 0),
   })),
+  ruins: words.ruins,
 };
+for (const { id, items: tools } of wiki.ruins) for (const tool of tools) if (!used.has(tool)) throw new Error(`The chapter ${id} names an unknown item: ${tool}`);
 const lines = (value) => (Array.isArray(value) ? `[\n${value.map((one) => `    ${JSON.stringify(one)}`).join(',\n')}\n  ]` : JSON.stringify(value));
 writeFileSync(out, `{\n${Object.entries(wiki).map(([key, value]) => `  ${JSON.stringify(key)}: ${lines(value)}`).join(',\n')}\n}\n`);
 console.log(Object.entries(wiki).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.length : value}`).join(', '));

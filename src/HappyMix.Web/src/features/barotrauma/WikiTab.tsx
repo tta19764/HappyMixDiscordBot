@@ -12,6 +12,7 @@ import { Check, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { sceneOf } from './crew';
 import items from './items.webp?url';
+import { planParts, planSize, type VaultPlan, vaults } from './vaults';
 import {
   countOf,
   type EntryKind,
@@ -26,6 +27,7 @@ import {
   parts,
   partWith,
   search,
+  sourcesOf,
   type Wiki,
   type WikiFilter,
 } from './wiki';
@@ -194,6 +196,8 @@ function Pages({ data }: { data: WikiData }) {
         ) : (
           <Jobs wiki={wiki} show={show} />
         )
+      ) : part === 'ruins' ? (
+        <Ruins found={found} wiki={wiki} show={show} />
       ) : (
         <List key={part + filter.kind + filter.dlc + filter.find} part={part} found={found} wiki={wiki} show={show} />
       )}
@@ -266,7 +270,7 @@ function List({
   wiki,
   show,
 }: {
-  part: Exclude<Part, 'jobs'>;
+  part: Exclude<Part, 'jobs' | 'ruins'>;
   found: Found;
   wiki: Wiki;
   show: (key: Key) => void;
@@ -366,6 +370,85 @@ function List({
 
 const priceOf = ({ price, sold }: WikiItem, t: ReturnType<typeof useText>, number: (value: number) => string) =>
   sold && price !== null ? t('Baro_WPrice', number(price)) : t('Baro_WNotSold');
+
+/** How to bring back an artifact, step by step. */
+function Ruins({ found, wiki, show }: { found: Found; wiki: Wiki; show: (key: Key) => void }) {
+  const { t, say, word } = useWords();
+  return (
+    <div className="gap-4 lg:columns-2">
+      {found.ruins.map(({ id, name, items, steps }) => {
+        const plan = vaults[id];
+        return (
+          <Card key={id} className="mb-4 break-inside-avoid space-y-4 p-4">
+            <h2 className="text-heading font-semibold">{say(name)}</h2>
+            {plan && (
+              <figure className="space-y-2">
+                <Plan of={plan} />
+                <figcaption className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-caption text-text-muted">
+                  {planParts.map((part) => (
+                    <span key={part} className="flex items-center gap-1.5">
+                      <span aria-hidden="true" className={signs[part]} />
+                      {word(`Plan_${part}`)}
+                    </span>
+                  ))}
+                </figcaption>
+              </figure>
+            )}
+            <ol className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-text-subtle">
+              {steps.map((step) => (
+                <li key={step.en} className="pl-1">
+                  {say(step)}
+                </li>
+              ))}
+            </ol>
+            {items.length > 0 && (
+              <Fact label={t('Baro_WTake')}>
+                <Links kind="item" ids={items} wiki={wiki} show={show} />
+              </Fact>
+            )}
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
+
+const signs: Record<(typeof planParts)[number], string> = {
+  button: 'size-3 rounded-full bg-text',
+  terminal: 'size-3 rounded-xs bg-text',
+  door: 'h-1 w-4 bg-c-amber',
+  entrance: 'h-1 w-4 bg-c-mint',
+  artifact: 'size-3 rounded-xs border-2 border-c-violet bg-c-violet/25',
+};
+
+/** The steps next to it say the same in words. */
+function Plan({ of: { walls, doors, entrances, artifact, marks } }: { of: VaultPlan }) {
+  return (
+    <svg
+      viewBox={`0 0 ${planSize.width} ${planSize.height}`}
+      aria-hidden="true"
+      className="mx-auto w-full max-w-md rounded-control bg-c-sky/10 fill-none"
+    >
+      <path d={walls} strokeWidth={44} className="stroke-text-subtle" />
+      <path d={doors} strokeWidth={26} className="stroke-c-amber" />
+      <path d={entrances} strokeWidth={26} className="stroke-c-mint" />
+      <rect {...artifact} rx={20} strokeWidth={12} className="fill-c-violet/25 stroke-c-violet" />
+      {marks.map(({ x, y, label, terminal }) => {
+        const size = label ? 50 : 26;
+        return (
+          <g key={`${x} ${y}`} className={label ? 'fill-text' : 'fill-text-subtle'}>
+            <rect x={x - size} y={y - size} width={size * 2} height={size * 2} rx={terminal ? 10 : size} />
+            {label && (
+              <text x={x} y={y + 23} textAnchor="middle" fontSize={66} fontWeight={700} className="fill-surface">
+                {label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 function Jobs({ wiki, show }: { wiki: Wiki; show: (key: Key) => void }) {
   const { word } = useWords();
@@ -567,9 +650,25 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
   if (kind === 'item') {
     const item = wiki.item(id);
     if (!item) return null;
+    const sources = sourcesOf(item, t);
     return (
       <>
         <p className="text-text-muted">{[word(`Kind_${item.kind}`), priceOf(item, t, format.number)].join(' · ')}</p>
+        {sources.length > 0 && (
+          <Fact label={t('Baro_WWhere')}>
+            <Numbers
+              rows={sources.map(([name, lines]) => [
+                name,
+                lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                )),
+              ])}
+            />
+          </Fact>
+        )}
+        {links(t('Baro_WGrown'), 'item', item.where?.seeds.filter((seed) => seed !== id) ?? [])}
         {item.made
           .filter(({ from }) => from.length > 0)
           .map((recipe, index) => (
@@ -588,6 +687,9 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
               </p>
             </Fact>
           ))}
+        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
+        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
+        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
         {item.into.length > 0 && (
           <Fact label={t('Baro_WInto')}>
             <Ingredients parts={item.into} wiki={wiki} show={show} />
@@ -595,10 +697,7 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
           </Fact>
         )}
         {links(t('Baro_WCures'), 'affliction', wiki.cures(id))}
-        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
         {links(t('Baro_WUsedIn'), 'item', wiki.usedIn(id))}
-        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
-        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
       </>
     );
   }

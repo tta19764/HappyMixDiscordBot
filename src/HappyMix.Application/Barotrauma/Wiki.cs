@@ -32,9 +32,21 @@ public sealed record WikiNeed(string Skill, int Level);
 /// <param name="Learned">Someone has to know the recipe first.</param>
 public sealed record WikiRecipe(string At, double Time, int Count, bool Learned, IReadOnlyList<WikiNeed> Skills, IReadOnlyList<WikiPart> From);
 
+/// <param name="Places">"wall", "cave" or "abyss".</param>
+public sealed record WikiOre(string Biome, IReadOnlyList<string> Places);
+
+/// <summary>Where it comes from, apart from making it, taking things apart and creatures.</summary>
+/// <param name="Level">The difficulty in percent from which shops have it.</param>
+/// <param name="Trust">Every shop asks for the reputation of its faction.</param>
+/// <param name="Plant">What grows outside is a plant, not an ore.</param>
+/// <param name="Loot">Whose cabinets and chests it lies in.</param>
+/// <param name="Seeds">Items it is grown from; plants grow from themselves.</param>
+public sealed record WikiWhere(IReadOnlyList<string> Stores, int? Level, bool Trust, bool Plant, IReadOnlyList<WikiOre> Ores, IReadOnlyList<string> Loot, IReadOnlyList<string> Seeds);
+
 /// <param name="Into">What a deconstructor makes of it.</param>
 /// <param name="Lottery">Only some of <paramref name="Into"/>, by chance.</param>
-public sealed record WikiItem(string Id, WikiText Name, string Kind, bool Dlc, int? Price, bool Sold, IReadOnlyList<WikiRecipe> Made, IReadOnlyList<WikiPart> Into, bool Lottery);
+/// <param name="Where">Null when none of it is known.</param>
+public sealed record WikiItem(string Id, WikiText Name, string Kind, bool Dlc, int? Price, bool Sold, IReadOnlyList<WikiRecipe> Made, IReadOnlyList<WikiPart> Into, bool Lottery, WikiWhere? Where);
 
 /// <param name="Cures">Items that help, the best first.</param>
 /// <param name="From">Creatures that cause it.</param>
@@ -46,10 +58,14 @@ public sealed record WikiCreature(string Id, WikiText Name, WikiText Text, bool 
 
 public sealed record WikiSubmarine(string Id, string Name, bool Dlc, string Kind, int Tier, int Price, int CrewFrom, int CrewTo, int Cargo, int Length, int Height, int Guns);
 
+/// <summary>A part of the guide to alien ruins.</summary>
+/// <param name="Items">What it takes.</param>
+public sealed record WikiChapter(string Id, WikiText Name, IReadOnlyList<string> Items, IReadOnlyList<WikiText> Steps);
+
 /// <param name="Game">The game's version the facts are from.</param>
 /// <param name="Dlc">The version of the Home &amp; Harbor expansion.</param>
 public sealed record WikiData(string Game, string Dlc, IReadOnlyList<WikiJob> Jobs, IReadOnlyList<WikiTalent> Talents, IReadOnlyList<WikiItem> Items, IReadOnlyList<WikiAffliction> Afflictions,
-    IReadOnlyList<WikiCreature> Creatures, IReadOnlyList<WikiSubmarine> Submarines);
+    IReadOnlyList<WikiCreature> Creatures, IReadOnlyList<WikiSubmarine> Submarines, IReadOnlyList<WikiChapter> Ruins);
 
 /// <summary>One thing of the wiki by its key, like "item:steel".</summary>
 public sealed record WikiEntry(string Key, WikiText Name);

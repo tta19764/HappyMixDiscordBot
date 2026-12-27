@@ -209,6 +209,7 @@ export const partIcons: Record<Part, WikiIcon> = {
   items: 'toolbox',
   afflictions: 'virus',
   creatures: 'fish-monster',
+  ruins: 'glowing-artifact',
   submarines: 'submarine',
 };
 

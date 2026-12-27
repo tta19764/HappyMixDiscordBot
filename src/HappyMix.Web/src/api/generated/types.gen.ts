@@ -4217,6 +4217,13 @@ export type WikiAffliction = {
     from: Array<string>;
 };
 
+export type WikiChapter = {
+    id: string;
+    name: WikiText;
+    items: Array<string>;
+    steps: Array<WikiText>;
+};
+
 export type WikiCreature = {
     id: string;
     name: WikiText;
@@ -4238,6 +4245,7 @@ export type WikiData = {
     afflictions: Array<WikiAffliction>;
     creatures: Array<WikiCreature>;
     submarines: Array<WikiSubmarine>;
+    ruins: Array<WikiChapter>;
 };
 
 export type WikiItem = {
@@ -4250,6 +4258,7 @@ export type WikiItem = {
     made: Array<WikiRecipe>;
     into: Array<WikiPart>;
     lottery: boolean;
+    where: null | WikiWhere;
 };
 
 export type WikiJob = {
@@ -4262,6 +4271,11 @@ export type WikiJob = {
 export type WikiNeed = {
     skill: string;
     level: number;
+};
+
+export type WikiOre = {
+    biome: string;
+    places: Array<string>;
 };
 
 export type WikiPart = {
@@ -4322,6 +4336,16 @@ export type WikiTree = {
     id: string;
     name: WikiText;
     steps: Array<WikiStep>;
+};
+
+export type WikiWhere = {
+    stores: Array<string>;
+    level: null | number;
+    trust: boolean;
+    plant: boolean;
+    ores: Array<WikiOre>;
+    loot: Array<string>;
+    seeds: Array<string>;
 };
 
 export type WindowConflict = {

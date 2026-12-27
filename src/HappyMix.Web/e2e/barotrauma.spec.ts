@@ -168,7 +168,25 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
 
+  await find.fill('physicorium');
+  await main
+    .getByRole('button', { name: /^Physicorium Bar|^Physicorium/ })
+    .first()
+    .click();
+  await expect(sheet.getByText('Where to get it')).toBeVisible();
+  await expect(sheet.getByText('Ore outside')).toBeVisible();
+  await shot(page, 'wiki-where');
+  await page.keyboard.press('Escape');
+
   await find.fill('');
+  await main.getByRole('button', { name: /^Alien ruins/ }).click();
+  await expect(main.getByRole('heading', { name: 'The vault with six buttons' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'wiki-ruins', true);
+  await main.getByRole('button', { name: 'Artifact Transport Case' }).first().click();
+  await expect(sheet.getByRole('heading', { name: 'Artifact Transport Case' })).toBeVisible();
+  await page.keyboard.press('Escape');
+
   await main.getByRole('checkbox', { name: 'Only from Home & Harbor' }).check();
   await main.getByRole('button', { name: /^Submarines/ }).click();
   await expect(main.getByRole('button', { name: /^DAV Knuckleduster/ })).toBeVisible();
