@@ -30,7 +30,7 @@ const levels = { low: '3', high: '5' };
 /** The stage after which the first purchases are looked at. */
 const early = '4';
 
-/** What helps in which trouble, the best known first; a hero is only told what the shop offers that hero. */
+/** What helps in which trouble, the best known first; a hero only gets what the shop offers that hero. */
 const swaps = {
   armor: ['watchers_gaze', 'assault', 'desolator'],
   hits: ['shivas_guard', 'assault', 'dc_vermillion_robe', 'satanic', 'dc_giants_ring'],
@@ -191,15 +191,12 @@ function buildOf(runsOf, offered) {
     .filter(({ item }) => item !== 'boots' && !item.startsWith('#') && !chosen.has(item) && costOf(item) > 0)
     .slice(0, 4);
   for (const { item } of first) used.add(item);
-  const told = new Set();
   const other = Object.entries(swaps).flatMap(([trouble, list]) => {
-    const item = list.find((one) => offered.has(one) && !chosen.has(one) && !told.has(one));
-    if (!item) return [];
     // Armor only troubles those who attack.
     if (trouble === 'armor' && !chosen.has('greater_crit')) return [];
-    told.add(item);
-    used.add(item);
-    return [{ trouble, item }];
+    const found = list.filter((one) => offered.has(one) || chosen.has(one));
+    for (const item of found) used.add(item);
+    return found.length > 0 ? [{ trouble, items: found }] : [];
   });
   return {
     games: runsOf.games,
@@ -242,69 +239,16 @@ const takenOf = (rows) =>
     return shares.map((share, step) => share ?? shares.slice(step).find((next) => next !== null) ?? 0);
   });
 
-/** What the calculator adds up: the game's name of a value, and ours. */
-const gives = [
-  [/^(bonus_)?(strength|str)$/, 'str'],
-  [/^(bonus_)?(agility|agi)$/, 'agi'],
-  [/^(bonus_)?(intellect|int)$/, 'int'],
-  [/^bonus_all_stats$/, 'all'],
-  [/^bonus_(selected_)?stat$/, 'chosen'],
-  [/^bonus_health$/, 'health'],
-  [/^bonus_mana$/, 'mana'],
-  [/^bonus_(attack_)?damage$/, 'damage'],
-  [/^(bonus_)?armor$/, 'armor'],
-  [/^bonus_attack_speed$/, 'haste'],
-  [/^bonus_attack_speed_pct$/, 'hastePct'],
-  [/^(bonus_)?move(ment)?(_speed)?(_melee)?$/, 'speed'],
-  [/^(movement_speed_percent_bonus|bonus_movement_speed_pct)$/, 'speedPct'],
-  [/^(bonus_magical_armor|(bonus_)?magic_resist(ance)?)$/, 'magic'],
-  [/^spell_amp$/, 'spell'],
-  [/^bonus_cooldown$/, 'cooldown'],
-  [/^lifesteal_percent$/, 'lifesteal'],
-  [/^spell_lifesteal$/, 'spellLifesteal'],
-  [/^(cast_range_bonus|bonus_cast_range)$/, 'castRange'],
-  [/^attack_range_bonus$/, 'range'],
-  [/^(bonus_)?evasion$/, 'evasion'],
-];
-/** This one only hits with every shot; it is no damage of the hero. */
-const notGiven = { dc_ballista: ['bonus_damage'] };
 const numberOf = (value) => Number(String(typeof value === 'object' ? value.value : value).split(' ')[0]);
 const valuesOf = (item) =>
   Object.fromEntries(Object.entries(item?.AbilityValues ?? {}).map(([key, value]) => [key, numberOf(value)]));
-function givenBy(key) {
-  const found = {};
-  for (const file of files)
-    for (const [name, value] of Object.entries(valuesOf(file[`item_${key}`]))) {
-      const kind = gives.find(([pattern]) => pattern.test(name))?.[1];
-      if (kind && value && !notGiven[key]?.includes(name)) found[kind] = value;
-    }
-  return found;
-}
-
-const attributes = { STRENGTH: 'str', AGILITY: 'agi', INTELLECT: 'int', ALL: 'all' };
-/** What a hero has at level 1, and what each level adds. */
-async function statsOf(key) {
-  const file = Object.values(await read(`${scripts}/npc/heroes/npc_dota_hero_${key}.txt`).then(pairs))[0];
-  const own = { ...baseHero, ...file[`npc_dota_hero_${key}`] };
-  return {
-    main: attributes[own.AttributePrimary.replace('DOTA_ATTRIBUTE_', '')],
-    str: [+own.AttributeBaseStrength, +own.AttributeStrengthGain],
-    agi: [+own.AttributeBaseAgility, +own.AttributeAgilityGain],
-    int: [+own.AttributeBaseIntelligence, +own.AttributeIntelligenceGain],
-    health: +own.StatusHealth,
-    mana: +own.StatusMana,
-    armor: +own.ArmorPhysical,
-    magic: +own.MagicalResistance,
-    damage: (+own.AttackDamageMin + +own.AttackDamageMax) / 2,
-    haste: +own.BaseAttackSpeed,
-    rate: +own.AttackRate,
-    range: +own.AttackRange,
-    melee: own.AttackCapabilities.includes('MELEE'),
-    speed: +own.MovementSpeed,
-  };
-}
-const baseHero = Object.values(await read(`${scripts}/npc/heroes/npc_dota_hero_base.txt`).then(pairs))[0]
-  .npc_dota_hero_base;
+/** Only boots make a hero this much faster, and only one pair of them counts. */
+const isBoots = (key) =>
+  files.some((file) =>
+    Object.entries(valuesOf(file[`item_${key}`])).some(
+      ([name, value]) => /^(bonus_)?move(ment)?(_speed)?(_melee)?$/.test(name) && value >= 45,
+    ),
+  );
 
 const relicValues = Object.fromEntries(
   Object.entries(Object.values(relics)[0]).map(([key, item]) => [
@@ -312,34 +256,6 @@ const relicValues = Object.fromEntries(
     valuesOf(item),
   ]),
 );
-/** What a souvenir always adds, and what it adds each time: after a fight, or for a captain. */
-const adds = {
-  jaw_of_the_vile: { lifesteal: 'lifesteal_pct' },
-  spectral_prowlers: { speedPct: 'bonus_movement_speed_pct' },
-};
-const grows = {
-  old_pebble: {
-    armor: 'bonus_armor',
-    damage: 'bonus_damage',
-    speed: 'move_speed',
-    hastePct: '-attack_speed_reduction',
-  },
-  jaw_of_the_vile: { health: 'health_per_captain_kill' },
-  training_scope: { agi: 'captain_agility_gain' },
-  squirrel_scope: { spell: 'spell_amp_per_captain' },
-  curiosity: { damage: 'curiosity_attack_damage' },
-  kraken_shell: { range: 'fish_attack_range' },
-};
-const filled = (key, from) =>
-  from &&
-  Object.fromEntries(
-    Object.entries(from).map(([stat, name]) => {
-      const value = relicValues[key][name.replace('-', '')];
-      if (!value) throw new Error(`${key} has no ${name}`);
-      return [stat, name.startsWith('-') ? -value : value];
-    }),
-  );
-
 // Only a skill has a description; the other keys under its name are its numbers.
 const abilityNames = [...words].filter(
   ([key]) => /^dota_tooltip_ability_(?!item_)\w+$/.test(key) && words.has(`${key}_description`),
@@ -395,11 +311,11 @@ const augmentKinds = [
   [/duration/i, 'time'],
   [/speed|slow/i, 'speed'],
 ];
-/** The augments most of a hero's winners look for: the skill, and what of it grows. */
+/** The augments most of a hero's winners look for: the skill, what of it grows, and the items that usually hold it. */
 function augmentsOf(key, runsOf) {
   const found = [];
-  for (const { augment, rate, n } of runsOf.augments) {
-    if (found.length === 5 || n < 200) break;
+  for (const { augment, rate, n, hosts } of runsOf.augments) {
+    if (found.length === 8 || n < 200) break;
     const skill = abilityNames
       .map(([one]) => one.replace('dota_tooltip_ability_', ''))
       .filter((one) => one.startsWith(`${key}_`) && augment.toLowerCase().startsWith(`${one}_`))
@@ -408,7 +324,9 @@ function augmentsOf(key, runsOf) {
     if (!skill) continue;
     const what = augmentKinds.find(([pattern]) => pattern.test(augment.slice(skill.length)))?.[1] ?? 'power';
     if (found.some((one) => one.skill === skill && one.what === what)) continue;
-    found.push({ skill: abilityOf(skill), what, share: Math.round(rate * 100) });
+    const into = hosts.map(strip);
+    for (const item of into) used.add(item);
+    found.push({ skill: abilityOf(skill), what, share: Math.round(rate * 100), into });
   }
   return found;
 }
@@ -419,14 +337,6 @@ const firstSouvenirs = (runsOf) =>
     .sort((a, b) => b.wr - a.wr)
     .map(({ option, pick_rate, wr }) => ({ key: option, share: Math.round(pick_rate * 100), winRate: share(wr) }));
 
-const stats = Object.fromEntries(
-  await Promise.all(
-    Object.values(pool)
-      .filter((one) => one?.m_sHeroName)
-      .map(({ m_sHeroName }) => m_sHeroName.replace('npc_dota_hero_', ''))
-      .map(async (key) => [key, await statsOf(key)]),
-  ),
-);
 const heroes = [];
 const offeredTo = {};
 for (const one of Object.values(pool).filter((one) => one?.m_sHeroName)) {
@@ -452,7 +362,6 @@ for (const one of Object.values(pool).filter((one) => one?.m_sHeroName)) {
     story: Boolean(locked.get(key)?.bRequiresAct2Chapter2),
     games: all.games,
     winRate: share(all.wr),
-    stats: stats[key],
     skills: found[levels.high].skill_builds[0].order.map(abilityOf),
     augments: augmentsOf(key, found[levels.high]),
     souvenirs: firstSouvenirs(found[levels.high]),
@@ -509,8 +418,6 @@ const souvenirs = Object.entries(offeredTo)
             .sort((a, b) => b.more - a.more)
             .slice(0, 4)
             .filter((one) => one.more > 0),
-      ...(adds[key] && { adds: filled(key, adds[key]) }),
-      ...(grows[key] && { grows: filled(key, grows[key]) }),
     };
   })
   .sort((a, b) =>
@@ -567,7 +474,7 @@ const items = Object.fromEntries(
         cost: costOf(key),
         picture: await pictureOf(key),
         ...(raw(`item_${key}`).IsAntique === '1' && { event: true }),
-        gives: givenBy(key),
+        ...(isBoots(key) && { boots: true }),
         parts: partsOf(key).map((part) => ({
           key: part,
           name: named3(`DOTA_Tooltip_ability_item_${part}`),
@@ -632,7 +539,6 @@ const difficulties = [0, 1, 2, 3, 4, 'infinite_nolevel'].map((level, index) => (
 const facts = {
   read: meta.generated.slice(0, 10),
   runs: meta.matches,
-  winRate: share(meta.difficulties.all.wr),
   levels: { low: difficulties[levels.low - 1].name, high: difficulties[levels.high - 1].name },
   rules: {
     respawns: own.m_nPlayerStartingRespawns,
@@ -643,7 +549,6 @@ const facts = {
       own.m_nCarnivalTicketsForAscensionUnlock,
     ],
     cogsMore: [own.m_flCarnivalTicketsBonusPctPerAscensionLevel, unlocks.m_nPartyBonusPctPerMember],
-    point: [unlocks.m_nBlessingLevelBaseCost, unlocks.m_nBlessingLevelCostPerLevel],
   },
   difficulties,
   stages,

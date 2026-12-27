@@ -105,6 +105,7 @@ export const shapes = define({
   star: [['M12 3.5l2.6 5.6 6 .7-4.4 4.2 1.1 6L12 17l-5.3 3 1.1-6-4.4-4.2 6-.7z', 'pop']],
   headphones: ['M4 15v-3a8 8 0 0 1 16 0v3', ['M4 14h4v6H4z', 'pop', 0], ['M16 14h4v6h-4z', 'pop', 1]],
   clips: ['M3 5h18v12H3z', 'M8 21h8', ['M10 8v6l5-3z', 'pop']],
+  points: ['M12 2.5l8 4.7v9.6l-8 4.7-8-4.7V7.2z', ['M12 16.5V8M8.5 11.5L12 8l3.5 3.5', 'lift']],
   backpack: [
     ['M6 8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v12H6zM9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M6 12h12M10 12v2h4v-2', 'tilt'],
   ],

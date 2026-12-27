@@ -4,7 +4,6 @@ import {
   anySouvenir,
   heroes,
   heroOf,
-  heroPicture,
   type Souvenir,
   say,
   souvenirsFor,
@@ -12,7 +11,7 @@ import {
 } from '@/features/dota-event/event';
 import { useServer, useText } from '../../server';
 import { Badge, Button, Card, Empty, Input, Toggle, Txt } from '../../ui';
-import { Chooser, Picture, type Props, SouvenirPicture } from './parts';
+import { Chooser, HeroPicture, type Props, SouvenirPicture } from './parts';
 
 const atOnce = 16;
 
@@ -32,7 +31,7 @@ export function Souvenirs({ run, onChange }: Props) {
     ...heroes.map(({ key, name }) => ({
       key,
       name,
-      picture: <Picture url={heroPicture(key)} name={name} width={56} height={32} />,
+      picture: <HeroPicture hero={key} />,
     })),
   ];
   return (
@@ -45,8 +44,9 @@ export function Souvenirs({ run, onChange }: Props) {
         <Chooser
           label={t('De_Whose')}
           shown={whose.find(({ key }) => key === filter.whose)?.name}
-          value={filter.whose}
-          options={whose}
+          chosen={[filter.whose]}
+          find={t('De_FindName')}
+          options={(search) => whose.filter(({ name }) => name.toLowerCase().includes(search.trim().toLowerCase()))}
           onChoose={(key) => change({ whose: key })}
         />
         <Toggle label={t('De_OnlyGood')} value={filter.good} onChange={(good) => change({ good })} />

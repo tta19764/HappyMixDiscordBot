@@ -5,8 +5,6 @@ import type { IconName } from '@/components/icons';
 import { Badge, Bar, Button, Card } from '@/components/ui';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
-import { Builds } from './Builds';
-import { Cogs } from './Cogs';
 import {
   basics,
   difficulties,
@@ -37,16 +35,15 @@ import { Mine } from './Mine';
 import { Souvenirs } from './Souvenirs';
 import { Stages } from './Stages';
 import { Team } from './Team';
+import { cogTips } from './upgrades';
 import { daysLeft, eventDates, eventState } from './when';
 
 const pages: Record<Part, ComponentType<{ run: Run; onChange: (run: Run) => void }>> = {
   about: About,
   team: Team,
-  cogs: Cogs,
-  builds: Builds,
+  mine: Mine,
   souvenirs: Souvenirs,
   stages: Stages,
-  mine: Mine,
 };
 const tones = { soon: 'info', running: 'good', unsure: 'warn', over: 'plain', gone: 'plain' } as const;
 
@@ -77,10 +74,9 @@ export default function EventTab() {
   const Page = pages[run.part];
   return (
     <div className="page-in space-y-5">
-      <Head run={run} onChange={setRun} />
       <fieldset
         aria-label={t('De_Parts')}
-        className="grid min-w-0 grid-cols-4 gap-1 rounded-card border border-border bg-surface-2 p-1 md:grid-cols-7"
+        className="flex min-w-0 gap-1 rounded-card border border-border bg-surface-2 p-1"
       >
         {parts.map(({ key, label, icon }) => (
           <button
@@ -88,13 +84,15 @@ export default function EventTab() {
             type="button"
             aria-pressed={run.part === key}
             onClick={() => setRun({ ...run, part: key })}
-            className="icon-host flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-control px-0.5 text-caption font-medium text-text-muted transition-colors duration-120 hover:text-text aria-pressed:bg-sunken aria-pressed:text-text aria-pressed:ring-1 aria-pressed:ring-border-strong md:min-h-12 md:text-small"
+            className="icon-host flex min-h-14 min-w-0 flex-auto flex-col items-center justify-center gap-0.5 rounded-control px-0.5 text-caption font-medium text-text-muted transition-colors duration-120 hover:text-text aria-pressed:bg-sunken aria-pressed:text-text aria-pressed:ring-1 aria-pressed:ring-border-strong md:min-h-12 md:basis-0 md:text-small"
           >
             <Icon name={icon} className="size-5" />
             <span className="max-w-full truncate">{t(label)}</span>
           </button>
         ))}
       </fieldset>
+      {run.part === 'about' && <Head />}
+      <Now run={run} onChange={setRun} />
       <div key={run.part} className="page-in">
         <Page run={run} onChange={setRun} />
       </div>
@@ -103,12 +101,13 @@ export default function EventTab() {
   );
 }
 
-function Head({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
+/** What the event is and how long it lasts. */
+function Head() {
   const t = useText();
   const { format } = useServer();
   const state = eventState();
   const left = daysLeft();
-  const { starts, ends, checked } = eventDates;
+  const { starts, ends } = eventDates;
   return (
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 p-4 sm:p-5">
@@ -129,13 +128,22 @@ function Head({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
           <p className="max-w-prose text-text-muted">{lead[t.language]}</p>
         </div>
       </div>
+    </Card>
+  );
+}
+
+/** What matters in every part: whether the facts still hold, and the run one plays. */
+function Now({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
+  const t = useText();
+  const { format } = useServer();
+  const state = eventState();
+  return (
+    <>
       {(state === 'unsure' || state === 'over') && (
-        <div className="px-4 pb-4 sm:px-5">
-          <Note tone="warn">{state === 'over' ? t('De_OverNote') : t('De_Unsure', format.date(checked))}</Note>
-        </div>
+        <Note tone="warn">{state === 'over' ? t('De_OverNote') : t('De_Unsure', format.date(eventDates.checked))}</Note>
       )}
       {isStarted(run) && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-4 py-3 sm:px-5">
+        <Card className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
           <div className="min-w-0 flex-1 basis-40 space-y-1.5">
             <p className="flex justify-between gap-3 text-small">
               <span className="font-medium">{t('De_Run')}</span>
@@ -147,9 +155,9 @@ function Head({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
             <Icon name="refresh" />
             {t('De_NewRun')}
           </Button>
-        </div>
+        </Card>
       )}
-    </Card>
+    </>
   );
 }
 
@@ -212,6 +220,7 @@ function About() {
           </ol>
         </Card>
       </section>
+      <CogsTips />
       <section>
         <h3 className="text-heading font-semibold">{t('De_People')}</h3>
         <p className="mt-1 mb-3 max-w-prose text-small text-text-muted">
@@ -252,6 +261,49 @@ function About() {
         </ul>
       </Card>
     </div>
+  );
+}
+
+/** Where Cogs come from and what to spend them on. */
+function CogsTips() {
+  const t = useText();
+  const [form, , first] = rules.cogs;
+  const earned = [
+    ['De_CogsForm', `+${form}`],
+    ['De_CogsStar', '+1'],
+    ['De_CogsFirst', `+${first}`],
+    ['De_CogsLevel', `+${rules.cogsMore[0]}%`],
+    ['De_CogsParty', `+${rules.cogsMore[1]}%`],
+  ] as const;
+  return (
+    <section>
+      <h3 className="mb-3 text-heading font-semibold">{t('De_CogsTips')}</h3>
+      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <Card className="p-4 sm:p-5">
+          <ol className="space-y-2.5">
+            {cogTips.map((tip, index) => (
+              <li key={tip.en} className="flex gap-3">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-mint-tint text-caption font-semibold text-mint">
+                  {index + 1}
+                </span>
+                {tip[t.language]}
+              </li>
+            ))}
+          </ol>
+        </Card>
+        <Card className="p-4 sm:p-5">
+          <h4 className="mb-3 font-semibold">{t('De_Cogs')}</h4>
+          <dl className="space-y-2">
+            {earned.map(([key, value]) => (
+              <div key={key} className="flex justify-between gap-4">
+                <dt className="text-text-muted">{t(key)}</dt>
+                <dd className="font-medium tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      </div>
+    </section>
   );
 }
 

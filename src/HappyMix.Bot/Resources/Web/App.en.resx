@@ -4493,7 +4493,6 @@
   <data name="App_De_Parts" xml:space="preserve"><value>Parts of the guide</value></data>
   <data name="App_De_About" xml:space="preserve"><value>How to play</value></data>
   <data name="App_De_Stages" xml:space="preserve"><value>Stages</value></data>
-  <data name="App_De_Builds" xml:space="preserve"><value>Builds</value></data>
   <data name="App_De_State_soon" xml:space="preserve"><value>Starts soon</value></data>
   <data name="App_De_State_running" xml:space="preserve"><value>On now</value></data>
   <data name="App_De_State_unsure" xml:space="preserve"><value>Maybe over</value></data>
@@ -4559,14 +4558,31 @@
   <data name="App_De_Story" xml:space="preserve"><value>After chapter 2 of Act II</value></data>
   <data name="App_De_Level" xml:space="preserve"><value>Difficulty</value></data>
   <data name="App_De_From" xml:space="preserve"><value>Runs: {0}</value></data>
-  <data name="App_De_Order" xml:space="preserve"><value>What to buy, in order</value></data>
-  <data name="App_De_Total" xml:space="preserve"><value>Whole build</value></data>
-  <data name="App_De_Left" xml:space="preserve"><value>Left to buy</value></data>
   <data name="App_De_TooMuch" xml:space="preserve"><value>A run gives a player about {0} gold, so few finish all six. Buy from the top.</value></data>
   <data name="App_De_Share" xml:space="preserve"><value>In {0}% of winning builds, usually by {1}</value></data>
-  <data name="App_De_Saved" xml:space="preserve"><value>{0} goes into it</value></data>
+  <data name="App_De_Saved" xml:space="preserve"><value>You have {0}, so you pay only the rest</value></data>
+  <data name="App_De_OtherHero" xml:space="preserve"><value>Another hero</value></data>
+  <data name="App_De_ItemsNext" xml:space="preserve"><value>What to look for next</value></data>
+  <data name="App_De_NowThis" xml:space="preserve"><value>First</value></data>
+  <data name="App_De_Instead" xml:space="preserve"><value>Buy it in place of {0}: only one pair of boots counts</value></data>
+  <data name="App_De_YouHave" xml:space="preserve"><value>What you have</value></data>
+  <data name="App_De_NothingYet" xml:space="preserve"><value>Nothing yet. Mark what you buy, and the advice will change.</value></data>
+  <data name="App_De_NoPlace" xml:space="preserve"><value>All six places are taken. Take something away to see more.</value></data>
+  <data name="App_De_BuildDone" xml:space="preserve"><value>The build is ready.</value></data>
+  <data name="App_De_FindItem" xml:space="preserve"><value>Find an item</value></data>
+  <data name="App_De_FindName" xml:space="preserve"><value>Find a hero</value></data>
+  <data name="App_De_UpgradesNext" xml:space="preserve"><value>Upgrades to take next</value></data>
+  <data name="App_De_UpgradesLead" xml:space="preserve"><value>They are bought before a run. Mark those you have.</value></data>
+  <data name="App_De_Taken" xml:space="preserve"><value>{0}% of the hero’s players have it</value></data>
+  <data name="App_De_Marked" xml:space="preserve"><value>Marked</value></data>
+  <data name="App_De_AllUpgrades" xml:space="preserve"><value>All upgrades</value></data>
+  <data name="App_De_AllUpgradesLead" xml:space="preserve"><value>Press a step to mark it with all before it.</value></data>
+  <data name="App_De_HaveAll" xml:space="preserve"><value>You have everything from this list.</value></data>
+  <data name="App_De_SkillNext" xml:space="preserve"><value>Next: {0}</value></data>
+  <data name="App_De_Holder" xml:space="preserve"><value>most often in {0}</value></data>
+  <data name="App_De_ToTeam" xml:space="preserve"><value>Pick by teammates</value></data>
+  <data name="App_De_MyHeroes" xml:space="preserve"><value>Heroes I have</value></data>
   <data name="App_De_Only" xml:space="preserve"><value>Only here</value></data>
-  <data name="App_De_Bought" xml:space="preserve"><value>Bought</value></data>
   <data name="App_De_Start" xml:space="preserve"><value>For the first shops</value></data>
   <data name="App_De_StartLead" xml:space="preserve"><value>The shop shows only a few items, so take what comes.</value></data>
   <data name="App_De_Into" xml:space="preserve"><value>Later becomes {0}</value></data>
@@ -4577,12 +4593,11 @@
   <data name="App_De_NeedCooldown" xml:space="preserve"><value>Your spells are never ready</value></data>
   <data name="App_De_NeedTeam" xml:space="preserve"><value>Your team needs help</value></data>
   <data name="App_De_NeedEscape" xml:space="preserve"><value>You can't get away</value></data>
-  <data name="App_De_Souvenirs" xml:space="preserve"><value>First souvenir to take</value></data>
+  <data name="App_De_Souvenirs" xml:space="preserve"><value>Souvenirs to look for</value></data>
   <data name="App_De_Partners" xml:space="preserve"><value>Wins best with</value></data>
   <data name="App_De_From_Title" xml:space="preserve"><value>Where this comes from</value></data>
   <data name="App_De_Sources" xml:space="preserve"><value>Names, numbers and stages come from the game. Builds, pairs and win rates come from {0} runs that players shared, read on {1}. The souvenirs’ pictures are Valve’s, from a fan project. The advice is ours.</value></data>
   <data name="App_De_Team" xml:space="preserve"><value>Team</value></data>
-  <data name="App_De_CogsPart" xml:space="preserve"><value>Cogs</value></data>
   <data name="App_De_SouvenirsPart" xml:space="preserve"><value>Souvenirs</value></data>
   <data name="App_De_Mine" xml:space="preserve"><value>My hero</value></data>
   <data name="App_De_Price_one" xml:space="preserve"><value>{0} Cog</value></data>
@@ -4597,9 +4612,9 @@
   <data name="App_De_PeopleLead" xml:space="preserve"><value>What players chose at {0}, and how often they won. Compare only the choices of one person: those who get far win more anyway.</value></data>
   <data name="App_De_Chosen" xml:space="preserve"><value>{0}% take it</value></data>
   <data name="App_De_Skills" xml:space="preserve"><value>Which skill to learn</value></data>
-  <data name="App_De_SkillsLead" xml:space="preserve"><value>The order most winners use, level by level.</value></data>
+  <data name="App_De_SkillsLead" xml:space="preserve"><value>The order most winners use. Press a skill when you learn it.</value></data>
   <data name="App_De_Augments" xml:space="preserve"><value>Augments to look for</value></data>
-  <data name="App_De_AugmentsLead" xml:space="preserve"><value>How many of the hero’s players have it.</value></data>
+  <data name="App_De_AugmentsLead" xml:space="preserve"><value>How many of the hero’s players have it, and which item holds it.</value></data>
   <data name="App_De_GrowsDamage" xml:space="preserve"><value>damage</value></data>
   <data name="App_De_GrowsHeal" xml:space="preserve"><value>healing</value></data>
   <data name="App_De_GrowsCooldown" xml:space="preserve"><value>cooldown</value></data>
@@ -4608,7 +4623,6 @@
   <data name="App_De_GrowsSpeed" xml:space="preserve"><value>speed</value></data>
   <data name="App_De_GrowsPower" xml:space="preserve"><value>strength of the effect</value></data>
   <data name="App_De_SouvenirsLead" xml:space="preserve"><value>How often runs that began with it were won.</value></data>
-  <data name="App_De_AllSouvenirs" xml:space="preserve"><value>All souvenirs of the hero</value></data>
   <data name="App_De_TeamTitle" xml:space="preserve"><value>Who plays with you?</value></data>
   <data name="App_De_TeamLead" xml:space="preserve"><value>Choose up to three teammates and see who fits them best.</value></data>
   <data name="App_De_TeamEmpty" xml:space="preserve"><value>Free place</value></data>
@@ -4628,21 +4642,9 @@
   <data name="App_De_ShowMore" xml:space="preserve"><value>Show more</value></data>
   <data name="App_De_OpenBuild" xml:space="preserve"><value>Build</value></data>
   <data name="App_De_CogsTips" xml:space="preserve"><value>What to spend Cogs on</value></data>
-  <data name="App_De_Planner" xml:space="preserve"><value>Upgrade planner</value></data>
-  <data name="App_De_PlannerLead" xml:space="preserve"><value>Press a step to open it with all before it. The planner is kept for “My hero” too.</value></data>
-  <data name="App_De_MyCogs" xml:space="preserve"><value>Cogs I have spent or can spend on points</value></data>
-  <data name="App_De_MyCogsHint" xml:space="preserve"><value>Enough for {0}</value></data>
-  <data name="App_De_Fill" xml:space="preserve"><value>Spend like players of {0}</value></data>
   <data name="App_De_Clear" xml:space="preserve"><value>Take all back</value></data>
-  <data name="App_De_Spent" xml:space="preserve"><value>Spent</value></data>
-  <data name="App_De_NextPoint" xml:space="preserve"><value>Next point</value></data>
-  <data name="App_De_Free_Points" xml:space="preserve"><value>Not spent</value></data>
-  <data name="App_De_OverSpent" xml:space="preserve"><value>This plan needs {0} more.</value></data>
-  <data name="App_De_NextStep" xml:space="preserve"><value>Next best step</value></data>
-  <data name="App_De_NextStepText" xml:space="preserve"><value>{0}, step {1}: {2}. Taken by {3}% of those who play {4}.</value></data>
   <data name="App_De_Step" xml:space="preserve"><value>Step {0}</value></data>
   <data name="App_De_Steps" xml:space="preserve"><value>{0} of {1}</value></data>
-  <data name="App_De_ToOpen" xml:space="preserve"><value>Heroes to open</value></data>
   <data name="App_De_ToOpenLead" xml:space="preserve"><value>The ones that win most at {0} come first. Mark those you have.</value></data>
   <data name="App_De_Have" xml:space="preserve"><value>I have it</value></data>
   <data name="App_De_HaveHero" xml:space="preserve"><value>Opened</value></data>
@@ -4658,48 +4660,7 @@
   <data name="App_De_OnlyFor" xml:space="preserve"><value>Only for {0}</value></data>
   <data name="App_De_SouvenirFacts" xml:space="preserve"><value>You get the first souvenir at the start and choose more on the way. Some are only for one hero, others are shared, so look at your hero first. The percent compares runs of the same hero, so there is luck in it too.</value></data>
   <data name="App_De_NoSouvenir" xml:space="preserve"><value>No souvenirs fit</value></data>
-  <data name="App_De_Hero" xml:space="preserve"><value>Hero</value></data>
-  <data name="App_De_HeroLevel" xml:space="preserve"><value>Hero’s level: {0}</value></data>
   <data name="App_De_MyItems" xml:space="preserve"><value>Items</value></data>
-  <data name="App_De_MyItemsLead" xml:space="preserve"><value>The hero’s build comes first. The same marks are in “Builds”.</value></data>
   <data name="App_De_OtherItem" xml:space="preserve"><value>Another item</value></data>
-  <data name="App_De_MySouvenirs" xml:space="preserve"><value>Souvenirs</value></data>
   <data name="App_De_AddSouvenir" xml:space="preserve"><value>Add a souvenir</value></data>
-  <data name="App_De_Times" xml:space="preserve"><value>Times it has grown</value></data>
-  <data name="App_De_Fewer" xml:space="preserve"><value>Fewer</value></data>
-  <data name="App_De_MoreOf" xml:space="preserve"><value>More</value></data>
-  <data name="App_De_MyUpgrades" xml:space="preserve"><value>Upgrades</value></data>
-  <data name="App_De_Change" xml:space="preserve"><value>Change</value></data>
-  <data name="App_De_Result" xml:space="preserve"><value>What your hero has</value></data>
-  <data name="App_De_ResultLead" xml:space="preserve"><value>Green shows what upgrades, souvenirs and items add. Effects that work only sometimes are not counted: crits, skills, auras, potions.</value></data>
-  <data name="App_De_NotCounted" xml:space="preserve"><value>Works, but is not in the numbers</value></data>
-  <data name="App_De_SumLive" xml:space="preserve"><value>Staying alive</value></data>
-  <data name="App_De_SumHit" xml:space="preserve"><value>Attacks</value></data>
-  <data name="App_De_SumCast" xml:space="preserve"><value>Spells</value></data>
-  <data name="App_De_SumRest" xml:space="preserve"><value>The rest</value></data>
-  <data name="App_De_SumHealth" xml:space="preserve"><value>Health</value></data>
-  <data name="App_De_SumArmor" xml:space="preserve"><value>Armor</value></data>
-  <data name="App_De_SumStopped" xml:space="preserve"><value>Attack damage stopped</value></data>
-  <data name="App_De_SumMagic" xml:space="preserve"><value>Magic resistance</value></data>
-  <data name="App_De_SumEvasion" xml:space="preserve"><value>Evasion</value></data>
-  <data name="App_De_SumAgainstHits" xml:space="preserve"><value>Attack damage to kill you</value></data>
-  <data name="App_De_SumAgainstSpells" xml:space="preserve"><value>Spell damage to kill you</value></data>
-  <data name="App_De_SumDamage" xml:space="preserve"><value>Damage of a hit</value></data>
-  <data name="App_De_SumHaste" xml:space="preserve"><value>Attack speed</value></data>
-  <data name="App_De_SumHits" xml:space="preserve"><value>Hits a second</value></data>
-  <data name="App_De_SumPerSecond" xml:space="preserve"><value>Damage a second</value></data>
-  <data name="App_De_SumOnBoss" xml:space="preserve"><value>The same on Cogliacci</value></data>
-  <data name="App_De_SumRange" xml:space="preserve"><value>Attack range</value></data>
-  <data name="App_De_SumLifesteal" xml:space="preserve"><value>Lifesteal</value></data>
-  <data name="App_De_SumMana" xml:space="preserve"><value>Mana</value></data>
-  <data name="App_De_SumSpell" xml:space="preserve"><value>Spell damage</value></data>
-  <data name="App_De_SumCooldown" xml:space="preserve"><value>Shorter cooldowns</value></data>
-  <data name="App_De_SumCastRange" xml:space="preserve"><value>Cast range</value></data>
-  <data name="App_De_SumSpellLifesteal" xml:space="preserve"><value>Spell lifesteal</value></data>
-  <data name="App_De_SumStr" xml:space="preserve"><value>Strength</value></data>
-  <data name="App_De_SumAgi" xml:space="preserve"><value>Agility</value></data>
-  <data name="App_De_SumInt" xml:space="preserve"><value>Intelligence</value></data>
-  <data name="App_De_SumSpeed" xml:space="preserve"><value>Movement speed</value></data>
-  <data name="App_De_SumLives" xml:space="preserve"><value>Lives at the start</value></data>
-  <data name="App_De_SumGold" xml:space="preserve"><value>More gold at the start</value></data>
 </root>

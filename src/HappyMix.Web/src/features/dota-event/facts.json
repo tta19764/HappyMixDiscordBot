@@ -1,7 +1,6 @@
 {
   "read": "2026-12-26",
   "runs": 317544,
-  "winRate": 38.5,
   "levels": {
     "low": {
       "en": "Jester",
@@ -18,8 +17,7 @@
     "respawns": 2,
     "life": [500, 100, 800],
     "cogs": [16, 16, 100],
-    "cogsMore": [10, 5],
-    "point": [20, 2]
+    "cogsMore": [10, 5]
   },
   "difficulties": [
     {
@@ -1848,22 +1846,6 @@
       "story": true,
       "games": 14630,
       "winRate": 41.8,
-      "stats": {
-        "main": "all",
-        "str": [20, 2.2],
-        "agi": [22, 2.7],
-        "int": [24, 2.6],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 26,
-        "haste": 110,
-        "rate": 1.7,
-        "range": 625,
-        "melee": false,
-        "speed": 300
-      },
       "skills": [
         "arc_warden_spark_wraith_dc",
         "arc_warden_magnetic_field_dc",
@@ -1880,27 +1862,50 @@
         {
           "skill": "arc_warden_tempest_double_dc",
           "what": "cooldown",
-          "share": 65
+          "share": 65,
+          "into": ["power_treads", "hydras_breath", "dc_trident"]
         },
         {
           "skill": "arc_warden_spark_wraith_dc",
           "what": "damage",
-          "share": 42
+          "share": 42,
+          "into": ["power_treads", "hydras_breath", "dc_trident"]
         },
         {
           "skill": "arc_warden_magnetic_field_dc",
           "what": "speed",
-          "share": 42
+          "share": 42,
+          "into": ["hydras_breath", "power_treads", "dc_trident"]
         },
         {
           "skill": "arc_warden_summon_runes_dc",
           "what": "time",
-          "share": 39
+          "share": 39,
+          "into": ["power_treads", "hydras_breath", "dc_trident"]
         },
         {
           "skill": "arc_warden_magnetic_field_dc",
           "what": "area",
-          "share": 38
+          "share": 38,
+          "into": ["hydras_breath", "power_treads", "dc_trident"]
+        },
+        {
+          "skill": "arc_warden_magnetic_field_dc",
+          "what": "cooldown",
+          "share": 37,
+          "into": ["hydras_breath", "power_treads", "dc_trident"]
+        },
+        {
+          "skill": "arc_warden_spark_wraith_dc",
+          "what": "cooldown",
+          "share": 35,
+          "into": ["power_treads", "hydras_breath", "dc_trident"]
+        },
+        {
+          "skill": "arc_warden_flux_dc",
+          "what": "damage",
+          "share": 35,
+          "into": ["power_treads", "hydras_breath", "dc_trident"]
         }
       ],
       "souvenirs": [
@@ -2021,19 +2026,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -2103,19 +2112,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -2138,22 +2151,6 @@
       "story": false,
       "games": 61121,
       "winRate": 36.1,
-      "stats": {
-        "main": "str",
-        "str": [25, 2.7],
-        "agi": [18, 1.5],
-        "int": [18, 1.6],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 33,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 315
-      },
       "skills": [
         "axe_counter_helix_dc",
         "axe_battle_hunger_dc",
@@ -2170,27 +2167,50 @@
         {
           "skill": "axe_counter_helix_dc",
           "what": "damage",
-          "share": 69
+          "share": 69,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "axe_counter_helix_dc",
           "what": "area",
-          "share": 63
+          "share": 63,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "axe_one_man_army",
           "what": "power",
-          "share": 51
+          "share": 51,
+          "into": ["ristuls_devotion", "berserkers_sabatons", "ultimate_scepter"]
         },
         {
           "skill": "axe_battle_hunger_dc",
           "what": "heal",
-          "share": 39
+          "share": 39,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "axe_culling_blade_dc",
           "what": "damage",
-          "share": 36
+          "share": 36,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "axe_battle_hunger_dc",
+          "what": "time",
+          "share": 36,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "axe_berserkers_call",
+          "what": "area",
+          "share": 36,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "axe_culling_blade_dc",
+          "what": "area",
+          "share": 35,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         }
       ],
       "souvenirs": [
@@ -2401,23 +2421,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -2487,19 +2507,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
+          },
+          {
+            "trouble": "team",
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -2522,22 +2546,6 @@
       "story": false,
       "games": 35745,
       "winRate": 36.8,
-      "stats": {
-        "main": "int",
-        "str": [20, 2.4],
-        "agi": [18, 2.2],
-        "int": [26, 3.6],
-        "health": 200,
-        "mana": 75,
-        "armor": -1,
-        "magic": 25,
-        "damage": 23,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 600,
-        "melee": false,
-        "speed": 295
-      },
       "skills": [
         "bex_cosmic_horrors",
         "bex_shriek",
@@ -2554,27 +2562,50 @@
         {
           "skill": "bex_cosmic_horrors",
           "what": "power",
-          "share": 48
+          "share": 48,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "ultimate_scepter"]
         },
         {
           "skill": "bex_shriek",
           "what": "damage",
-          "share": 44
+          "share": 44,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "octarine_core"]
         },
         {
           "skill": "bex_cosmic_horrors",
           "what": "cooldown",
-          "share": 44
+          "share": 44,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "octarine_core"]
         },
         {
           "skill": "bex_madness",
           "what": "damage",
-          "share": 43
+          "share": 43,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "ultimate_scepter"]
         },
         {
           "skill": "bex_cosmic_horrors",
           "what": "damage",
-          "share": 43
+          "share": 43,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "ultimate_scepter"]
+        },
+        {
+          "skill": "bex_shriek",
+          "what": "cooldown",
+          "share": 42,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "ultimate_scepter"]
+        },
+        {
+          "skill": "bex_howling_mass",
+          "what": "cooldown",
+          "share": 41,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "octarine_core"]
+        },
+        {
+          "skill": "bex_shriek",
+          "what": "area",
+          "share": 41,
+          "into": ["dc_boots_of_bearing", "ristuls_devotion", "ultimate_scepter"]
         }
       ],
       "souvenirs": [
@@ -2750,23 +2781,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "assault"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -2836,19 +2873,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -2871,22 +2918,6 @@
       "story": false,
       "games": 38468,
       "winRate": 37.2,
-      "stats": {
-        "main": "int",
-        "str": [17, 2.2],
-        "agi": [16, 1.8],
-        "int": [20, 3.3],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 31,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 600,
-        "melee": false,
-        "speed": 280
-      },
       "skills": [
         "crystal_maiden_crystal_nova",
         "crystal_maiden_brilliance_aura_dc",
@@ -2903,27 +2934,50 @@
         {
           "skill": "crystal_maiden_freezing_field",
           "what": "damage",
-          "share": 57
+          "share": 57,
+          "into": ["ultimate_scepter", "dc_boots_of_bearing", "octarine_core"]
         },
         {
           "skill": "crystal_maiden_freezing_field",
           "what": "cooldown",
-          "share": 55
+          "share": 55,
+          "into": ["ultimate_scepter", "dc_boots_of_bearing", "octarine_core"]
         },
         {
           "skill": "crystal_maiden_freezing_field",
           "what": "area",
-          "share": 49
+          "share": 49,
+          "into": ["ultimate_scepter", "dc_boots_of_bearing", "octarine_core"]
         },
         {
           "skill": "crystal_maiden_brilliance_aura",
           "what": "heal",
-          "share": 45
+          "share": 45,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
         },
         {
           "skill": "crystal_maiden_brilliance_aura",
           "what": "cooldown",
-          "share": 45
+          "share": 45,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
+        },
+        {
+          "skill": "crystal_maiden_glacial_guard",
+          "what": "time",
+          "share": 44,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
+        },
+        {
+          "skill": "crystal_maiden_crystal_nova",
+          "what": "damage",
+          "share": 42,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
+        },
+        {
+          "skill": "crystal_maiden_crystal_nova",
+          "what": "cooldown",
+          "share": 40,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
         }
       ],
       "souvenirs": [
@@ -3113,20 +3167,24 @@
         ],
         "swaps": [
           {
+            "trouble": "hits",
+            "items": ["shivas_guard"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -3196,19 +3254,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -3231,22 +3293,6 @@
       "story": false,
       "games": 35544,
       "winRate": 40.2,
-      "stats": {
-        "main": "int",
-        "str": [20, 2.6],
-        "agi": [19, 1.5],
-        "int": [23, 2.7],
-        "health": 200,
-        "mana": 75,
-        "armor": 2,
-        "magic": 25,
-        "damage": 34,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 295
-      },
       "skills": [
         "dark_seer_ion_shell",
         "dark_seer_vacuum_dc",
@@ -3263,27 +3309,50 @@
         {
           "skill": "dark_seer_ion_shell",
           "what": "damage",
-          "share": 53
+          "share": 53,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
         },
         {
           "skill": "dark_seer_ion_shell",
           "what": "cooldown",
-          "share": 47
+          "share": 47,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
         },
         {
           "skill": "dark_seer_ion_shell",
           "what": "area",
-          "share": 46
+          "share": 46,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
         },
         {
           "skill": "dark_seer_aggrandize",
           "what": "damage",
-          "share": 44
+          "share": 44,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
         },
         {
           "skill": "dark_seer_wall_of_replica_dc",
           "what": "time",
-          "share": 42
+          "share": 42,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "dark_seer_wall_of_replica_dc",
+          "what": "cooldown",
+          "share": 41,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "dark_seer_surge",
+          "what": "time",
+          "share": 38,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "dark_seer_vacuum_dc",
+          "what": "cooldown",
+          "share": 38,
+          "into": ["ristuls_devotion", "ultimate_scepter", "dc_boots_of_bearing"]
         }
       ],
       "souvenirs": [
@@ -3479,23 +3548,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "assault"
+            "items": ["shivas_guard", "assault", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -3565,19 +3640,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -3600,22 +3685,6 @@
       "story": true,
       "games": 24469,
       "winRate": 38.4,
-      "stats": {
-        "main": "str",
-        "str": [25, 3.4],
-        "agi": [14, 1.7],
-        "int": [20, 2],
-        "health": 200,
-        "mana": 75,
-        "armor": 2,
-        "magic": 25,
-        "damage": 32,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 300
-      },
       "skills": [
         "dawnbreaker_fire_wreath",
         "dawnbreaker_luminosity_dc",
@@ -3632,27 +3701,50 @@
         {
           "skill": "dawnbreaker_luminosity",
           "what": "damage",
-          "share": 61
+          "share": 61,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
         },
         {
           "skill": "dawnbreaker_luminosity",
           "what": "heal",
-          "share": 55
+          "share": 55,
+          "into": ["ristuls_devotion", "berserkers_sabatons", "treads_of_ermacor"]
         },
         {
           "skill": "dawnbreaker_break_of_dawn",
           "what": "damage",
-          "share": 44
+          "share": 44,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
         },
         {
           "skill": "dawnbreaker_solar_guardian",
           "what": "cooldown",
-          "share": 40
+          "share": 40,
+          "into": ["ristuls_devotion", "berserkers_sabatons", "treads_of_ermacor"]
         },
         {
           "skill": "dawnbreaker_fire_wreath",
           "what": "cooldown",
-          "share": 40
+          "share": 40,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
+        },
+        {
+          "skill": "dawnbreaker_fire_wreath",
+          "what": "damage",
+          "share": 40,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
+        },
+        {
+          "skill": "dawnbreaker_solar_guardian",
+          "what": "power",
+          "share": 39,
+          "into": ["ristuls_devotion", "berserkers_sabatons", "treads_of_ermacor"]
+        },
+        {
+          "skill": "dawnbreaker_celestial_hammer",
+          "what": "damage",
+          "share": 38,
+          "into": ["ristuls_devotion", "berserkers_sabatons", "treads_of_ermacor"]
         }
       ],
       "souvenirs": [
@@ -3788,23 +3880,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze", "assault"]
           },
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["ristuls_devotion", "guardian_greaves", "dc_arcanists_armor"]
           }
         ],
         "points": [
@@ -3874,23 +3966,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze", "assault"]
           },
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["ristuls_devotion", "guardian_greaves", "dc_arcanists_armor"]
           }
         ],
         "points": [
@@ -3913,22 +4005,6 @@
       "story": true,
       "games": 17337,
       "winRate": 39.3,
-      "stats": {
-        "main": "all",
-        "str": [19, 2.3],
-        "agi": [20, 1.7],
-        "int": [23, 3.5],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 22,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 575,
-        "melee": false,
-        "speed": 305
-      },
       "skills": [
         "dazzle_shadow_wave_dc",
         "dazzle_poison_touch",
@@ -3945,27 +4021,50 @@
         {
           "skill": "dazzle_shallow_grave",
           "what": "cooldown",
-          "share": 56
+          "share": 56,
+          "into": ["octarine_core", "ultimate_scepter", "guardian_greaves"]
         },
         {
           "skill": "dazzle_shallow_grave",
           "what": "time",
-          "share": 53
+          "share": 53,
+          "into": ["octarine_core", "ultimate_scepter", "guardian_greaves"]
         },
         {
           "skill": "dazzle_shadow_wave",
           "what": "cooldown",
-          "share": 50
+          "share": 50,
+          "into": ["ultimate_scepter", "octarine_core", "guardian_greaves"]
         },
         {
           "skill": "dazzle_shadow_wave",
           "what": "power",
-          "share": 47
+          "share": 47,
+          "into": ["ultimate_scepter", "guardian_greaves", "octarine_core"]
         },
         {
           "skill": "dazzle_shadow_wave",
           "what": "damage",
-          "share": 44
+          "share": 44,
+          "into": ["ultimate_scepter", "guardian_greaves", "octarine_core"]
+        },
+        {
+          "skill": "dazzle_innate_weave",
+          "what": "power",
+          "share": 44,
+          "into": ["ultimate_scepter", "octarine_core", "guardian_greaves"]
+        },
+        {
+          "skill": "dazzle_shallow_grave",
+          "what": "heal",
+          "share": 40,
+          "into": ["octarine_core", "ultimate_scepter", "guardian_greaves"]
+        },
+        {
+          "skill": "dazzle_poison_touch",
+          "what": "power",
+          "share": 37,
+          "into": ["ultimate_scepter", "octarine_core", "guardian_greaves"]
         }
       ],
       "souvenirs": [
@@ -4121,15 +4220,19 @@
         "swaps": [
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -4199,15 +4302,19 @@
         "swaps": [
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -4230,22 +4337,6 @@
       "story": false,
       "games": 77774,
       "winRate": 37.8,
-      "stats": {
-        "main": "agi",
-        "str": [22, 2.5],
-        "agi": [25, 3.4],
-        "int": [21, 2.4],
-        "health": 200,
-        "mana": 75,
-        "armor": 1,
-        "magic": 25,
-        "damage": 21,
-        "haste": 115,
-        "rate": 1.7,
-        "range": 365,
-        "melee": false,
-        "speed": 315
-      },
       "skills": [
         "gyrocopter_flak_cannon",
         "gyrocopter_rocket_barrage_dc",
@@ -4262,27 +4353,50 @@
         {
           "skill": "gyrocopter_flak_cannon",
           "what": "power",
-          "share": 45
+          "share": 45,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "gyrocopter_call_down",
           "what": "power",
-          "share": 43
+          "share": 43,
+          "into": ["treads_of_ermacor", "hydras_breath", "power_treads"]
         },
         {
           "skill": "gyrocopter_call_down",
           "what": "cooldown",
-          "share": 42
+          "share": 42,
+          "into": ["treads_of_ermacor", "hydras_breath", "power_treads"]
         },
         {
           "skill": "gyrocopter_flak_cannon",
           "what": "cooldown",
-          "share": 42
+          "share": 42,
+          "into": ["hydras_breath", "treads_of_ermacor", "power_treads"]
         },
         {
           "skill": "gyrocopter_rocket_barrage",
           "what": "power",
-          "share": 40
+          "share": 40,
+          "into": ["treads_of_ermacor", "hydras_breath", "power_treads"]
+        },
+        {
+          "skill": "gyrocopter_afterburner",
+          "what": "speed",
+          "share": 37,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "gyrocopter_call_down",
+          "what": "area",
+          "share": 35,
+          "into": ["hydras_breath", "treads_of_ermacor", "power_treads"]
+        },
+        {
+          "skill": "gyrocopter_rocket_barrage",
+          "what": "cooldown",
+          "share": 35,
+          "into": ["hydras_breath", "treads_of_ermacor", "power_treads"]
         }
       ],
       "souvenirs": [
@@ -4488,23 +4602,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
           },
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -4574,23 +4688,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
           },
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -4613,22 +4727,6 @@
       "story": false,
       "games": 56171,
       "winRate": 39.3,
-      "stats": {
-        "main": "agi",
-        "str": [16, 2],
-        "agi": [22, 3.6],
-        "int": [21, 2.9],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 28.5,
-        "haste": 100,
-        "rate": 2,
-        "range": 575,
-        "melee": false,
-        "speed": 315
-      },
       "skills": [
         "hoodwink_acorn_shot",
         "hoodwink_scurry",
@@ -4645,27 +4743,50 @@
         {
           "skill": "hoodwink_acorn_shot",
           "what": "damage",
-          "share": 57
+          "share": 57,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "hoodwink_acorn_shot",
           "what": "power",
-          "share": 56
+          "share": 56,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "hoodwink_scurry",
           "what": "time",
-          "share": 52
+          "share": 52,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "hoodwink_scurry",
           "what": "speed",
-          "share": 49
+          "share": 49,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "hoodwink_acorn_shot",
           "what": "cooldown",
-          "share": 45
+          "share": 45,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "hoodwink_sharpshooter",
+          "what": "damage",
+          "share": 40,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "hoodwink_sharpshooter",
+          "what": "cooldown",
+          "share": 39,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "hoodwink_mistwoods_wayfarer",
+          "what": "power",
+          "share": 39,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -4870,20 +4991,24 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -4952,20 +5077,24 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -4988,22 +5117,6 @@
       "story": true,
       "games": 29655,
       "winRate": 35.3,
-      "stats": {
-        "main": "int",
-        "str": [19, 2.5],
-        "agi": [14, 2],
-        "int": [22, 4],
-        "health": 200,
-        "mana": 75,
-        "armor": -1,
-        "magic": 25,
-        "damage": 22,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 600,
-        "melee": false,
-        "speed": 280
-      },
       "skills": [
         "invoker_exort",
         "invoker_wex",
@@ -5020,27 +5133,50 @@
         {
           "skill": "invoker_chaos_meteor",
           "what": "damage",
-          "share": 33
+          "share": 33,
+          "into": ["octarine_core", "ultimate_scepter", "dc_trident"]
         },
         {
           "skill": "invoker_chaos_meteor",
           "what": "cooldown",
-          "share": 31
+          "share": 31,
+          "into": ["octarine_core", "ultimate_scepter", "dc_trident"]
         },
         {
           "skill": "invoker_alacrity",
           "what": "time",
-          "share": 29
+          "share": 29,
+          "into": ["octarine_core", "dc_trident", "ultimate_scepter"]
         },
         {
           "skill": "invoker_alacrity",
           "what": "cooldown",
-          "share": 26
+          "share": 26,
+          "into": ["octarine_core", "dc_trident", "ultimate_scepter"]
         },
         {
           "skill": "invoker_sun_strike_dc",
           "what": "damage",
-          "share": 26
+          "share": 26,
+          "into": ["ultimate_scepter", "octarine_core", "dc_trident"]
+        },
+        {
+          "skill": "invoker_sun_strike_dc",
+          "what": "cooldown",
+          "share": 25,
+          "into": ["octarine_core", "ultimate_scepter", "dc_trident"]
+        },
+        {
+          "skill": "invoker_ghost_walk",
+          "what": "cooldown",
+          "share": 25,
+          "into": ["octarine_core", "ultimate_scepter", "dc_trident"]
+        },
+        {
+          "skill": "invoker_ice_wall",
+          "what": "damage",
+          "share": 25,
+          "into": ["octarine_core", "ultimate_scepter", "dc_trident"]
         }
       ],
       "souvenirs": [
@@ -5210,16 +5346,24 @@
         ],
         "swaps": [
           {
+            "trouble": "hits",
+            "items": ["shivas_guard"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -5289,19 +5433,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -5324,22 +5472,6 @@
       "story": true,
       "games": 14080,
       "winRate": 41.7,
-      "stats": {
-        "main": "int",
-        "str": [18, 2.3],
-        "agi": [15, 1.6],
-        "int": [24, 3.3],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 23.5,
-        "haste": 90,
-        "rate": 1.7,
-        "range": 600,
-        "melee": false,
-        "speed": 310
-      },
       "skills": [
         "keeper_of_the_light_illuminate",
         "keeper_of_the_light_chakra_magic",
@@ -5356,27 +5488,50 @@
         {
           "skill": "keeper_of_the_light_chakra_magic",
           "what": "cooldown",
-          "share": 53
+          "share": 53,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
         },
         {
           "skill": "keeper_of_the_light_illuminate",
           "what": "damage",
-          "share": 52
+          "share": 52,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ultimate_scepter"]
         },
         {
           "skill": "keeper_of_the_light_spirit_form",
           "what": "cooldown",
-          "share": 48
+          "share": 48,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
         },
         {
           "skill": "keeper_of_the_light_spirit_form",
           "what": "time",
-          "share": 47
+          "share": 47,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
         },
         {
           "skill": "keeper_of_the_light_illuminate",
           "what": "cooldown",
-          "share": 45
+          "share": 45,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
+        },
+        {
+          "skill": "keeper_of_the_light_spirit_form",
+          "what": "heal",
+          "share": 45,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
+        },
+        {
+          "skill": "keeper_of_the_light_illuminate",
+          "what": "area",
+          "share": 42,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
+        },
+        {
+          "skill": "keeper_of_the_light_bright_speed",
+          "what": "speed",
+          "share": 41,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ristuls_devotion"]
         }
       ],
       "souvenirs": [
@@ -5522,19 +5677,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -5604,19 +5769,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -5639,22 +5814,6 @@
       "story": false,
       "games": 17244,
       "winRate": 42.3,
-      "stats": {
-        "main": "agi",
-        "str": [20, 2.8],
-        "agi": [27, 3.5],
-        "int": [18, 1.9],
-        "health": 200,
-        "mana": 75,
-        "armor": 1,
-        "magic": 25,
-        "damage": 25,
-        "haste": 100,
-        "rate": 1.9,
-        "range": 225,
-        "melee": true,
-        "speed": 310
-      },
       "skills": [
         "kez_echo_slash",
         "kez_kazurai_katana",
@@ -5671,27 +5830,50 @@
         {
           "skill": "kez_ravens_veil",
           "what": "time",
-          "share": 43
+          "share": 43,
+          "into": ["treads_of_ermacor", "greater_crit", "dc_trident"]
         },
         {
           "skill": "kez_falcon_rush",
           "what": "damage",
-          "share": 40
+          "share": 40,
+          "into": ["treads_of_ermacor", "dc_trident", "greater_crit"]
         },
         {
           "skill": "kez_echo_slash",
           "what": "cooldown",
-          "share": 40
+          "share": 40,
+          "into": ["treads_of_ermacor", "greater_crit", "power_treads"]
         },
         {
           "skill": "kez_kazurai_katana",
           "what": "damage",
-          "share": 39
+          "share": 39,
+          "into": ["treads_of_ermacor", "dc_trident", "greater_crit"]
         },
         {
           "skill": "kez_falcon_rush",
           "what": "time",
-          "share": 39
+          "share": 39,
+          "into": ["treads_of_ermacor", "dc_trident", "greater_crit"]
+        },
+        {
+          "skill": "kez_echo_slash",
+          "what": "damage",
+          "share": 37,
+          "into": ["treads_of_ermacor", "greater_crit", "dc_trident"]
+        },
+        {
+          "skill": "kez_shodo_sai",
+          "what": "damage",
+          "share": 36,
+          "into": ["treads_of_ermacor", "greater_crit", "dc_trident"]
+        },
+        {
+          "skill": "kez_shodo_sai",
+          "what": "power",
+          "share": 34,
+          "into": ["treads_of_ermacor", "dc_trident", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -5876,20 +6058,28 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "ristuls_devotion"
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -5958,20 +6148,28 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "ristuls_devotion"
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -5994,22 +6192,6 @@
       "story": false,
       "games": 68274,
       "winRate": 37.5,
-      "stats": {
-        "main": "str",
-        "str": [24, 3.6],
-        "agi": [14, 1.6],
-        "int": [18, 1.8],
-        "health": 200,
-        "mana": 75,
-        "armor": 2,
-        "magic": 25,
-        "damage": 33,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 315
-      },
       "skills": [
         "kunkka_tidebringer",
         "kunkka_torrent",
@@ -6026,27 +6208,50 @@
         {
           "skill": "kunkka_ghostship",
           "what": "cooldown",
-          "share": 50
+          "share": 50,
+          "into": ["ultimate_scepter", "ristuls_devotion", "octarine_core"]
         },
         {
           "skill": "kunkka_torrent",
           "what": "damage",
-          "share": 45
+          "share": 45,
+          "into": ["ultimate_scepter", "ristuls_devotion", "octarine_core"]
         },
         {
           "skill": "kunkka_ghostship",
           "what": "damage",
-          "share": 45
+          "share": 45,
+          "into": ["ultimate_scepter", "ristuls_devotion", "octarine_core"]
         },
         {
           "skill": "kunkka_admirals_rum",
           "what": "cooldown",
-          "share": 43
+          "share": 43,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "kunkka_tidebringer",
           "what": "damage",
-          "share": 42
+          "share": 42,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "ultimate_scepter"]
+        },
+        {
+          "skill": "kunkka_tidebringer",
+          "what": "cooldown",
+          "share": 40,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "ultimate_scepter"]
+        },
+        {
+          "skill": "kunkka_ghostship",
+          "what": "area",
+          "share": 40,
+          "into": ["ultimate_scepter", "ristuls_devotion", "octarine_core"]
+        },
+        {
+          "skill": "kunkka_tidebringer",
+          "what": "area",
+          "share": 38,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "ultimate_scepter"]
         }
       ],
       "souvenirs": [
@@ -6242,23 +6447,27 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze", "assault"]
           },
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
+          },
+          {
+            "trouble": "team",
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -6328,19 +6537,27 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze", "assault"]
           },
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
+          },
+          {
+            "trouble": "team",
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -6363,22 +6580,6 @@
       "story": false,
       "games": 18811,
       "winRate": 41.7,
-      "stats": {
-        "main": "str",
-        "str": [24, 3.6],
-        "agi": [14, 1.3],
-        "int": [21, 2.6],
-        "health": 200,
-        "mana": 75,
-        "armor": 2,
-        "magic": 25,
-        "damage": 40,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 290
-      },
       "skills": [
         "largo_frogstomp",
         "largo_croak_of_genius",
@@ -6395,27 +6596,50 @@
         {
           "skill": "largo_croak_of_genius",
           "what": "damage",
-          "share": 47
+          "share": 47,
+          "into": ["ristuls_devotion", "ultimate_scepter", "guardian_greaves"]
         },
         {
           "skill": "largo_croak_of_genius",
           "what": "power",
-          "share": 46
+          "share": 46,
+          "into": ["ristuls_devotion", "ultimate_scepter", "guardian_greaves"]
         },
         {
           "skill": "largo_encore",
           "what": "power",
-          "share": 41
+          "share": 41,
+          "into": ["ristuls_devotion", "ultimate_scepter", "guardian_greaves"]
         },
         {
           "skill": "largo_frogstomp",
           "what": "power",
-          "share": 40
+          "share": 40,
+          "into": ["ristuls_devotion", "guardian_greaves", "ultimate_scepter"]
         },
         {
           "skill": "largo_frogstomp",
           "what": "area",
-          "share": 37
+          "share": 37,
+          "into": ["ristuls_devotion", "ultimate_scepter", "guardian_greaves"]
+        },
+        {
+          "skill": "largo_frogstomp",
+          "what": "cooldown",
+          "share": 36,
+          "into": ["ristuls_devotion", "ultimate_scepter", "guardian_greaves"]
+        },
+        {
+          "skill": "largo_catchy_lick",
+          "what": "damage",
+          "share": 30,
+          "into": ["ristuls_devotion", "guardian_greaves", "ultimate_scepter"]
+        },
+        {
+          "skill": "largo_catchy_lick",
+          "what": "cooldown",
+          "share": 29,
+          "into": ["ristuls_devotion", "ultimate_scepter", "guardian_greaves"]
         }
       ],
       "souvenirs": [
@@ -6561,23 +6785,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "assault"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -6647,23 +6877,29 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": [
+              "ristuls_devotion",
+              "guardian_greaves",
+              "dc_boots_of_bearing",
+              "dc_arcanists_armor",
+              "dc_trickster_cloak"
+            ]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -6686,22 +6922,6 @@
       "story": false,
       "games": 97239,
       "winRate": 45.4,
-      "stats": {
-        "main": "str",
-        "str": [25, 2.8],
-        "agi": [18, 1.7],
-        "int": [20, 2.2],
-        "health": 200,
-        "mana": 75,
-        "armor": -1,
-        "magic": 25,
-        "damage": 35,
-        "haste": 105,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 325
-      },
       "skills": [
         "legion_commander_overwhelming_odds_dc",
         "legion_commander_moment_of_courage_dc",
@@ -6718,27 +6938,50 @@
         {
           "skill": "legion_commander_gladiators_unite",
           "what": "cooldown",
-          "share": 59
+          "share": 59,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
         },
         {
           "skill": "legion_commander_moment_of_courage",
           "what": "damage",
-          "share": 56
+          "share": 56,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "greater_crit"]
         },
         {
           "skill": "legion_commander_moment_of_courage",
           "what": "power",
-          "share": 56
+          "share": 56,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "greater_crit"]
         },
         {
           "skill": "legion_commander_gladiators_unite",
           "what": "area",
-          "share": 55
+          "share": 55,
+          "into": ["ristuls_devotion", "berserkers_sabatons", "treads_of_ermacor"]
         },
         {
           "skill": "legion_commander_press_the_attack",
           "what": "heal",
-          "share": 39
+          "share": 39,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
+        },
+        {
+          "skill": "legion_commander_outfight_them",
+          "what": "power",
+          "share": 38,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "greater_crit"]
+        },
+        {
+          "skill": "legion_commander_press_the_attack",
+          "what": "speed",
+          "share": 37,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "treads_of_ermacor"]
+        },
+        {
+          "skill": "legion_commander_overwhelming_odds_dc",
+          "what": "speed",
+          "share": 37,
+          "into": ["berserkers_sabatons", "ristuls_devotion", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -6949,23 +7192,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze", "assault"]
           },
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           }
         ],
         "points": [
@@ -7035,23 +7278,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze", "assault"]
           },
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           }
         ],
         "points": [
@@ -7074,22 +7317,6 @@
       "story": false,
       "games": 88469,
       "winRate": 36.9,
-      "stats": {
-        "main": "int",
-        "str": [21, 2.4],
-        "agi": [21, 2.6],
-        "int": [28, 4],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 25,
-        "haste": 100,
-        "rate": 1.6,
-        "range": 670,
-        "melee": false,
-        "speed": 290
-      },
       "skills": [
         "lina_dragon_slave_dc",
         "lina_light_strike_array",
@@ -7106,27 +7333,50 @@
         {
           "skill": "lina_laguna_blade",
           "what": "cooldown",
-          "share": 54
+          "share": 54,
+          "into": ["ultimate_scepter", "octarine_core", "hydras_breath"]
         },
         {
           "skill": "lina_laguna_blade",
           "what": "damage",
-          "share": 53
+          "share": 53,
+          "into": ["octarine_core", "ultimate_scepter", "hydras_breath"]
         },
         {
           "skill": "lina_fiery_soul",
           "what": "power",
-          "share": 51
+          "share": 51,
+          "into": ["hydras_breath", "treads_of_ermacor", "power_treads"]
         },
         {
           "skill": "lina_fiery_soul",
           "what": "speed",
-          "share": 49
+          "share": 49,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "lina_slow_burn",
           "what": "damage",
-          "share": 45
+          "share": 45,
+          "into": ["hydras_breath", "treads_of_ermacor", "power_treads"]
+        },
+        {
+          "skill": "lina_dragon_slave",
+          "what": "cooldown",
+          "share": 40,
+          "into": ["hydras_breath", "octarine_core", "treads_of_ermacor"]
+        },
+        {
+          "skill": "lina_dragon_slave",
+          "what": "damage",
+          "share": 38,
+          "into": ["hydras_breath", "treads_of_ermacor", "power_treads"]
+        },
+        {
+          "skill": "lina_light_strike_array",
+          "what": "damage",
+          "share": 35,
+          "into": ["hydras_breath", "treads_of_ermacor", "octarine_core"]
         }
       ],
       "souvenirs": [
@@ -7336,20 +7586,24 @@
         ],
         "swaps": [
           {
+            "trouble": "hits",
+            "items": ["satanic"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -7419,23 +7673,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "satanic"
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -7458,22 +7712,6 @@
       "story": false,
       "games": 17174,
       "winRate": 45.2,
-      "stats": {
-        "main": "all",
-        "str": [23, 3.2],
-        "agi": [22, 2.2],
-        "int": [19, 1.9],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 31,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 315
-      },
       "skills": [
         "marci_bodyguard_dc",
         "marci_companion_run",
@@ -7490,27 +7728,50 @@
         {
           "skill": "marci_unleash",
           "what": "time",
-          "share": 66
+          "share": 66,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "greater_crit"]
         },
         {
           "skill": "marci_unleash",
           "what": "cooldown",
-          "share": 60
+          "share": 60,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "greater_crit"]
         },
         {
           "skill": "marci_unleash",
           "what": "damage",
-          "share": 50
+          "share": 50,
+          "into": ["ultimate_scepter", "berserkers_sabatons", "greater_crit"]
         },
         {
           "skill": "marci_bodyguard",
           "what": "damage",
-          "share": 48
+          "share": 48,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "ristuls_devotion"]
         },
         {
           "skill": "marci_special_delivery_dc",
           "what": "damage",
-          "share": 47
+          "share": 47,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "treads_of_ermacor"]
+        },
+        {
+          "skill": "marci_bodyguard",
+          "what": "heal",
+          "share": 46,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "greater_crit"]
+        },
+        {
+          "skill": "marci_bodyguard",
+          "what": "time",
+          "share": 42,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "greater_crit"]
+        },
+        {
+          "skill": "marci_companion_run",
+          "what": "cooldown",
+          "share": 32,
+          "into": ["berserkers_sabatons", "ultimate_scepter", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -7636,23 +7897,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -7722,23 +7983,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -7761,22 +8022,6 @@
       "story": true,
       "games": 49302,
       "winRate": 36.4,
-      "stats": {
-        "main": "str",
-        "str": [23, 3.7],
-        "agi": [18, 1.7],
-        "int": [21, 2.4],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 30,
-        "haste": 100,
-        "rate": 1.8,
-        "range": 250,
-        "melee": true,
-        "speed": 310
-      },
       "skills": [
         "mars_gods_rebuke_dc",
         "mars_spear_dc",
@@ -7793,27 +8038,50 @@
         {
           "skill": "mars_arena_of_blood_dc",
           "what": "cooldown",
-          "share": 61
+          "share": 61,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "mars_arena_of_blood_dc",
           "what": "heal",
-          "share": 53
+          "share": 53,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "mars_dauntless_dc",
           "what": "heal",
-          "share": 48
+          "share": 48,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "mars_arena_of_blood_dc",
           "what": "damage",
-          "share": 44
+          "share": 44,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "mars_bulwark_dc",
           "what": "damage",
-          "share": 42
+          "share": 42,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "mars_bulwark_dc",
+          "what": "speed",
+          "share": 41,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "mars_gods_rebuke_dc",
+          "what": "damage",
+          "share": 39,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "mars_gods_rebuke_dc",
+          "what": "cooldown",
+          "share": 37,
+          "into": ["ristuls_devotion", "ultimate_scepter", "berserkers_sabatons"]
         }
       ],
       "souvenirs": [
@@ -8014,19 +8282,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -8096,11 +8368,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["dc_spell_prism"]
+          },
+          {
+            "trouble": "team",
+            "items": ["ristuls_devotion", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "escape",
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -8123,22 +8407,6 @@
       "story": false,
       "games": 17146,
       "winRate": 42.7,
-      "stats": {
-        "main": "agi",
-        "str": [20, 2.2],
-        "agi": [26, 3.1],
-        "int": [22, 1.9],
-        "health": 200,
-        "mana": 75,
-        "armor": -2,
-        "magic": 25,
-        "damage": 25,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 630,
-        "melee": false,
-        "speed": 285
-      },
       "skills": [
         "mirana_starfall_dc",
         "mirana_leap",
@@ -8155,27 +8423,50 @@
         {
           "skill": "mirana_leap",
           "what": "speed",
-          "share": 63
+          "share": 63,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "mirana_solar_flare",
           "what": "damage",
-          "share": 51
+          "share": 51,
+          "into": ["treads_of_ermacor", "hydras_breath", "greater_crit"]
         },
         {
           "skill": "mirana_solar_flare",
           "what": "time",
-          "share": 50
+          "share": 50,
+          "into": ["treads_of_ermacor", "hydras_breath", "greater_crit"]
         },
         {
           "skill": "mirana_solar_flare",
           "what": "cooldown",
-          "share": 49
+          "share": 49,
+          "into": ["treads_of_ermacor", "hydras_breath", "greater_crit"]
         },
         {
           "skill": "mirana_celestial_quiver",
           "what": "damage",
-          "share": 48
+          "share": 48,
+          "into": ["treads_of_ermacor", "hydras_breath", "greater_crit"]
+        },
+        {
+          "skill": "mirana_arrow",
+          "what": "cooldown",
+          "share": 44,
+          "into": ["treads_of_ermacor", "hydras_breath", "dc_trident"]
+        },
+        {
+          "skill": "mirana_starfall",
+          "what": "damage",
+          "share": 43,
+          "into": ["treads_of_ermacor", "dc_trident", "hydras_breath"]
+        },
+        {
+          "skill": "mirana_arrow",
+          "what": "damage",
+          "share": 42,
+          "into": ["hydras_breath", "treads_of_ermacor", "dc_trident"]
         }
       ],
       "souvenirs": [
@@ -8331,23 +8622,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "satanic"
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -8416,20 +8707,24 @@
         ],
         "swaps": [
           {
+            "trouble": "hits",
+            "items": ["satanic"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -8452,22 +8747,6 @@
       "story": false,
       "games": 47821,
       "winRate": 37,
-      "stats": {
-        "main": "int",
-        "str": [19, 2],
-        "agi": [21, 2.7],
-        "int": [23, 3.6],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 29.5,
-        "haste": 110,
-        "rate": 1.7,
-        "range": 575,
-        "melee": false,
-        "speed": 295
-      },
       "skills": [
         "muerta_gunslinger",
         "muerta_dead_shot",
@@ -8484,27 +8763,50 @@
         {
           "skill": "muerta_gunslinger",
           "what": "power",
-          "share": 61
+          "share": 61,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "muerta_gunslinger",
           "what": "damage",
-          "share": 55
+          "share": 55,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
         },
         {
           "skill": "muerta_pierce_the_veil",
           "what": "damage",
-          "share": 46
+          "share": 46,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
         },
         {
           "skill": "muerta_pierce_the_veil",
           "what": "cooldown",
-          "share": 45
+          "share": 45,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "muerta_supernatural",
           "what": "power",
-          "share": 43
+          "share": 43,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "muerta_pierce_the_veil",
+          "what": "time",
+          "share": 43,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
+        },
+        {
+          "skill": "muerta_dead_shot",
+          "what": "damage",
+          "share": 31,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
+        },
+        {
+          "skill": "muerta_dead_shot",
+          "what": "cooldown",
+          "share": 30,
+          "into": ["hydras_breath", "greater_crit", "mjollnir"]
         }
       ],
       "souvenirs": [
@@ -8705,15 +9007,15 @@
         "swaps": [
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -8783,15 +9085,15 @@
         "swaps": [
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -8814,22 +9116,6 @@
       "story": true,
       "games": 10268,
       "winRate": 46.9,
-      "stats": {
-        "main": "int",
-        "str": [20, 2.2],
-        "agi": [15, 1.7],
-        "int": [26, 3.6],
-        "health": 200,
-        "mana": 75,
-        "armor": 1,
-        "magic": 25,
-        "damage": 16,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 625,
-        "melee": false,
-        "speed": 295
-      },
       "skills": [
         "oracle_fortunes_end_dc",
         "oracle_purifying_flames_dc",
@@ -8846,27 +9132,50 @@
         {
           "skill": "oracle_diviners_deck_dc",
           "what": "power",
-          "share": 46
+          "share": 46,
+          "into": ["guardian_greaves", "octarine_core", "ultimate_scepter"]
         },
         {
           "skill": "oracle_false_promise_dc",
           "what": "cooldown",
-          "share": 45
+          "share": 45,
+          "into": ["guardian_greaves", "octarine_core", "dc_trickster_cloak"]
         },
         {
           "skill": "oracle_false_promise_dc",
           "what": "time",
-          "share": 44
+          "share": 44,
+          "into": ["guardian_greaves", "octarine_core", "dc_trickster_cloak"]
         },
         {
           "skill": "oracle_purifying_flames_dc",
           "what": "heal",
-          "share": 41
+          "share": 41,
+          "into": ["guardian_greaves", "octarine_core", "dc_trickster_cloak"]
         },
         {
           "skill": "oracle_purifying_flames_dc",
           "what": "cooldown",
-          "share": 38
+          "share": 38,
+          "into": ["guardian_greaves", "octarine_core", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "oracle_false_promise_dc",
+          "what": "heal",
+          "share": 37,
+          "into": ["guardian_greaves", "octarine_core", "ultimate_scepter"]
+        },
+        {
+          "skill": "oracle_fortunes_end_dc",
+          "what": "cooldown",
+          "share": 35,
+          "into": ["guardian_greaves", "octarine_core", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "oracle_rain_of_destiny_dc",
+          "what": "damage",
+          "share": 34,
+          "into": ["octarine_core", "dc_trickster_cloak", "guardian_greaves"]
         }
       ],
       "souvenirs": [
@@ -8977,19 +9286,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -9059,19 +9372,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -9094,22 +9411,6 @@
       "story": false,
       "games": 36108,
       "winRate": 39.3,
-      "stats": {
-        "main": "all",
-        "str": [21, 3.5],
-        "agi": [16, 1.9],
-        "int": [21, 2.2],
-        "health": 200,
-        "mana": 75,
-        "armor": 1,
-        "magic": 25,
-        "damage": 30,
-        "haste": 100,
-        "rate": 1.8,
-        "range": 400,
-        "melee": false,
-        "speed": 300
-      },
       "skills": [
         "snapfire_lil_shredder",
         "snapfire_scatterblast",
@@ -9126,27 +9427,50 @@
         {
           "skill": "snapfire_lil_shredder",
           "what": "power",
-          "share": 69
+          "share": 69,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "snapfire_lil_shredder",
           "what": "cooldown",
-          "share": 65
+          "share": 65,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "snapfire_lil_shredder",
           "what": "damage",
-          "share": 64
+          "share": 64,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
         },
         {
           "skill": "snapfire_boomstick",
           "what": "damage",
-          "share": 42
+          "share": 42,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
         },
         {
           "skill": "snapfire_scatterblast",
           "what": "damage",
-          "share": 32
+          "share": 32,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
+        },
+        {
+          "skill": "snapfire_scatterblast",
+          "what": "cooldown",
+          "share": 30,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "snapfire_scatterblast",
+          "what": "area",
+          "share": 30,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
+        },
+        {
+          "skill": "snapfire_firesnap_cookie",
+          "what": "heal",
+          "share": 26,
+          "into": ["hydras_breath", "greater_crit", "treads_of_ermacor"]
         }
       ],
       "souvenirs": [
@@ -9346,24 +9670,28 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
             "trouble": "hits",
-            "item": "dc_giants_ring"
+            "items": ["satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_trickster_cloak"
+            "items": ["dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -9432,24 +9760,28 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
             "trouble": "hits",
-            "item": "dc_giants_ring"
+            "items": ["satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_trickster_cloak"
+            "items": ["dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -9472,22 +9804,6 @@
       "story": false,
       "games": 107655,
       "winRate": 36.3,
-      "stats": {
-        "main": "agi",
-        "str": [19, 2],
-        "agi": [27, 3.2],
-        "int": [15, 2.6],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 16,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 550,
-        "melee": false,
-        "speed": 285
-      },
       "skills": [
         "sniper_shrapnel",
         "sniper_headshot_dc",
@@ -9504,27 +9820,50 @@
         {
           "skill": "sniper_headshot",
           "what": "damage",
-          "share": 50
+          "share": 50,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "sniper_take_aim",
           "what": "area",
-          "share": 50
+          "share": 50,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "sniper_headshot",
           "what": "power",
-          "share": 49
+          "share": 49,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "sniper_assassinate",
           "what": "cooldown",
-          "share": 47
+          "share": 47,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "sniper_assassinate",
           "what": "damage",
-          "share": 47
+          "share": 47,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "sniper_keen_scope",
+          "what": "damage",
+          "share": 47,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "sniper_take_aim",
+          "what": "time",
+          "share": 46,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "sniper_shrapnel",
+          "what": "damage",
+          "share": 33,
+          "into": ["hydras_breath", "treads_of_ermacor", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -9715,19 +10054,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -9797,19 +10140,23 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -9832,22 +10179,6 @@
       "story": true,
       "games": 28949,
       "winRate": 29.7,
-      "stats": {
-        "main": "str",
-        "str": [28, 3.3],
-        "agi": [17, 1.7],
-        "int": [14, 1.8],
-        "health": 200,
-        "mana": 75,
-        "armor": 1,
-        "magic": 25,
-        "damage": 39,
-        "haste": 100,
-        "rate": 1.9,
-        "range": 170,
-        "melee": true,
-        "speed": 295
-      },
       "skills": [
         "spirit_breaker_greater_bash_dc",
         "spirit_breaker_charge_of_darkness_dc",
@@ -9864,27 +10195,50 @@
         {
           "skill": "spirit_breaker_charge_of_darkness",
           "what": "cooldown",
-          "share": 66
+          "share": 66,
+          "into": ["dc_trident", "berserkers_sabatons", "ultimate_scepter"]
         },
         {
           "skill": "spirit_breaker_charge_of_darkness",
           "what": "speed",
-          "share": 61
+          "share": 61,
+          "into": ["dc_trident", "berserkers_sabatons", "ultimate_scepter"]
         },
         {
           "skill": "spirit_breaker_bull_rush",
           "what": "speed",
-          "share": 48
+          "share": 48,
+          "into": ["berserkers_sabatons", "dc_trident", "ultimate_scepter"]
         },
         {
           "skill": "spirit_breaker_greater_bash",
           "what": "damage",
-          "share": 46
+          "share": 46,
+          "into": ["dc_trident", "ultimate_scepter", "berserkers_sabatons"]
         },
         {
           "skill": "spirit_breaker_greater_bash",
           "what": "power",
-          "share": 38
+          "share": 38,
+          "into": ["dc_trident", "berserkers_sabatons", "ultimate_scepter"]
+        },
+        {
+          "skill": "spirit_breaker_bulldoze",
+          "what": "time",
+          "share": 38,
+          "into": ["dc_trident", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "spirit_breaker_bulldoze",
+          "what": "speed",
+          "share": 37,
+          "into": ["dc_trident", "ultimate_scepter", "berserkers_sabatons"]
+        },
+        {
+          "skill": "spirit_breaker_bulldoze",
+          "what": "cooldown",
+          "share": 37,
+          "into": ["dc_trident", "ultimate_scepter", "berserkers_sabatons"]
         }
       ],
       "souvenirs": [
@@ -10050,19 +10404,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor", "dc_trickster_cloak"]
+          },
+          {
+            "trouble": "escape",
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -10132,19 +10490,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["ristuls_devotion", "dc_arcanists_armor", "dc_trickster_cloak"]
+          },
+          {
+            "trouble": "escape",
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -10167,22 +10529,6 @@
       "story": false,
       "games": 13144,
       "winRate": 40.4,
-      "stats": {
-        "main": "all",
-        "str": [19, 2.6],
-        "agi": [16, 1.8],
-        "int": [25, 2.7],
-        "health": 200,
-        "mana": 75,
-        "armor": 2,
-        "magic": 25,
-        "damage": 21,
-        "haste": 90,
-        "rate": 1.7,
-        "range": 600,
-        "melee": false,
-        "speed": 310
-      },
       "skills": [
         "techies_sticky_bomb",
         "techies_suicide",
@@ -10199,27 +10545,50 @@
         {
           "skill": "techies_land_mines",
           "what": "damage",
-          "share": 63
+          "share": 63,
+          "into": ["octarine_core", "dc_trident", "guardian_greaves"]
         },
         {
           "skill": "techies_land_mines",
           "what": "area",
-          "share": 52
+          "share": 52,
+          "into": ["octarine_core", "dc_trident", "guardian_greaves"]
         },
         {
           "skill": "techies_sticky_bomb",
           "what": "damage",
-          "share": 46
+          "share": 46,
+          "into": ["dc_trident", "octarine_core", "guardian_greaves"]
         },
         {
           "skill": "techies_sticky_bomb",
           "what": "cooldown",
-          "share": 43
+          "share": 43,
+          "into": ["octarine_core", "dc_trident", "guardian_greaves"]
         },
         {
           "skill": "techies_sticky_bomb",
           "what": "area",
-          "share": 38
+          "share": 38,
+          "into": ["dc_trident", "octarine_core", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "techies_mutually_assured_destruction",
+          "what": "heal",
+          "share": 38,
+          "into": ["octarine_core", "dc_trident", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "techies_suicide",
+          "what": "damage",
+          "share": 37,
+          "into": ["octarine_core", "dc_trident", "dc_boots_of_bearing"]
+        },
+        {
+          "skill": "techies_reactive_tazer",
+          "what": "damage",
+          "share": 36,
+          "into": ["dc_trident", "octarine_core", "guardian_greaves"]
         }
       ],
       "souvenirs": [
@@ -10350,19 +10719,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -10432,19 +10805,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_boots_of_bearing"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -10467,22 +10844,6 @@
       "story": false,
       "games": 52297,
       "winRate": 40.2,
-      "stats": {
-        "main": "str",
-        "str": [23, 3.6],
-        "agi": [13, 1.8],
-        "int": [24, 2.7],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 27,
-        "haste": 90,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 280
-      },
       "skills": [
         "shredder_whirling_death_dc",
         "shredder_reactive_armor_dc",
@@ -10499,27 +10860,50 @@
         {
           "skill": "shredder_chakram",
           "what": "damage",
-          "share": 67
+          "share": 67,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
         },
         {
           "skill": "shredder_chakram",
           "what": "area",
-          "share": 55
+          "share": 55,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
         },
         {
           "skill": "shredder_reactive_armor",
           "what": "power",
-          "share": 41
+          "share": 41,
+          "into": ["guardian_greaves", "bloodstone", "kaya_and_sange"]
         },
         {
           "skill": "shredder_whirling_death",
           "what": "cooldown",
-          "share": 41
+          "share": 41,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
         },
         {
           "skill": "shredder_whirling_death",
           "what": "damage",
-          "share": 39
+          "share": 39,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
+        },
+        {
+          "skill": "shredder_whirling_death",
+          "what": "area",
+          "share": 38,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
+        },
+        {
+          "skill": "shredder_reactive_armor",
+          "what": "heal",
+          "share": 38,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
+        },
+        {
+          "skill": "shredder_exposure_therapy",
+          "what": "power",
+          "share": 37,
+          "into": ["guardian_greaves", "kaya_and_sange", "bloodstone"]
         }
       ],
       "souvenirs": [
@@ -10730,23 +11114,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "assault"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["guardian_greaves", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -10816,23 +11200,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "assault", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar", "dc_arcanists_armor"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_arcanists_armor"
+            "items": ["guardian_greaves", "dc_arcanists_armor", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -10855,22 +11239,6 @@
       "story": false,
       "games": 75910,
       "winRate": 36.1,
-      "stats": {
-        "main": "agi",
-        "str": [21, 2.5],
-        "agi": [24, 3.3],
-        "int": [13, 1],
-        "health": 200,
-        "mana": 75,
-        "armor": -1,
-        "magic": 25,
-        "damage": 31,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 500,
-        "melee": false,
-        "speed": 290
-      },
       "skills": [
         "troll_warlord_whirling_axes_ranged",
         "troll_warlord_fervor",
@@ -10887,27 +11255,50 @@
         {
           "skill": "troll_warlord_fervor",
           "what": "speed",
-          "share": 58
+          "share": 58,
+          "into": ["treads_of_ermacor", "ultimate_scepter", "greater_crit"]
         },
         {
           "skill": "troll_warlord_battle_trance",
           "what": "cooldown",
-          "share": 37
+          "share": 37,
+          "into": ["ultimate_scepter", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "troll_warlord_switch_stance",
           "what": "power",
-          "share": 37
+          "share": 37,
+          "into": ["ultimate_scepter", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "troll_warlord_battle_trance",
           "what": "heal",
-          "share": 33
+          "share": 33,
+          "into": ["ultimate_scepter", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "troll_warlord_battle_trance",
           "what": "speed",
-          "share": 32
+          "share": 32,
+          "into": ["ultimate_scepter", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "troll_warlord_berserkers_rage",
+          "what": "power",
+          "share": 29,
+          "into": ["ultimate_scepter", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "troll_warlord_berserkers_rage",
+          "what": "speed",
+          "share": 28,
+          "into": ["ultimate_scepter", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "troll_warlord_fervor",
+          "what": "power",
+          "share": 7,
+          "into": ["treads_of_ermacor", "ultimate_scepter", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -11133,23 +11524,27 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
           },
           {
             "trouble": "hits",
-            "item": "dc_giants_ring"
+            "items": ["satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
+          },
+          {
+            "trouble": "team",
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -11219,19 +11614,27 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
           },
           {
             "trouble": "hits",
-            "item": "dc_giants_ring"
+            "items": ["satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["dc_spell_prism"]
+          },
+          {
+            "trouble": "team",
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -11254,22 +11657,6 @@
       "story": true,
       "games": 22548,
       "winRate": 36.2,
-      "stats": {
-        "main": "agi",
-        "str": [25, 2.4],
-        "agi": [18, 2.8],
-        "int": [16, 1.5],
-        "health": 200,
-        "mana": 75,
-        "armor": 1,
-        "magic": 25,
-        "damage": 26,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 150,
-        "melee": true,
-        "speed": 310
-      },
       "skills": [
         "ursa_fury_swipes_dc",
         "ursa_earthshock",
@@ -11286,27 +11673,50 @@
         {
           "skill": "ursa_fury_swipes_dc",
           "what": "power",
-          "share": 59
+          "share": 59,
+          "into": ["treads_of_ermacor", "bfury", "berserkers_sabatons"]
         },
         {
           "skill": "ursa_fury_swipes_dc",
           "what": "damage",
-          "share": 55
+          "share": 55,
+          "into": ["treads_of_ermacor", "bfury", "greater_crit"]
         },
         {
           "skill": "ursa_overpower",
           "what": "cooldown",
-          "share": 46
+          "share": 46,
+          "into": ["bfury", "treads_of_ermacor", "greater_crit"]
         },
         {
           "skill": "ursa_enrage",
           "what": "cooldown",
-          "share": 45
+          "share": 45,
+          "into": ["treads_of_ermacor", "ultimate_scepter", "bfury"]
         },
         {
           "skill": "ursa_overpower",
           "what": "speed",
-          "share": 44
+          "share": 44,
+          "into": ["treads_of_ermacor", "bfury", "greater_crit"]
+        },
+        {
+          "skill": "ursa_maul",
+          "what": "heal",
+          "share": 43,
+          "into": ["bfury", "treads_of_ermacor", "greater_crit"]
+        },
+        {
+          "skill": "ursa_enrage",
+          "what": "time",
+          "share": 42,
+          "into": ["treads_of_ermacor", "ultimate_scepter", "bfury"]
+        },
+        {
+          "skill": "ursa_enrage",
+          "what": "damage",
+          "share": 37,
+          "into": ["treads_of_ermacor", "bfury", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -11467,27 +11877,27 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
           },
           {
             "trouble": "hits",
-            "item": "dc_giants_ring"
+            "items": ["satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "ristuls_devotion"
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -11556,24 +11966,28 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
             "trouble": "hits",
-            "item": "dc_giants_ring"
+            "items": ["satanic", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "ristuls_devotion"
+            "items": ["ristuls_devotion"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -11596,22 +12010,6 @@
       "story": false,
       "games": 30497,
       "winRate": 39.2,
-      "stats": {
-        "main": "all",
-        "str": [19, 2.1],
-        "agi": [25, 2.8],
-        "int": [19, 1.9],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 19.5,
-        "haste": 115,
-        "rate": 1.7,
-        "range": 450,
-        "melee": false,
-        "speed": 280
-      },
       "skills": [
         "venomancer_venomous_gale",
         "venomancer_snakekiss",
@@ -11628,27 +12026,50 @@
         {
           "skill": "venomancer_noxious_plague",
           "what": "damage",
-          "share": 61
+          "share": 61,
+          "into": ["ultimate_scepter", "dc_boots_of_bearing", "octarine_core"]
         },
         {
           "skill": "venomancer_noxious_plague",
           "what": "cooldown",
-          "share": 60
+          "share": 60,
+          "into": ["ultimate_scepter", "dc_boots_of_bearing", "octarine_core"]
         },
         {
           "skill": "venomancer_plague_ward",
           "what": "cooldown",
-          "share": 52
+          "share": 52,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ultimate_scepter"]
         },
         {
           "skill": "venomancer_plague_ward",
           "what": "damage",
-          "share": 52
+          "share": 52,
+          "into": ["dc_boots_of_bearing", "octarine_core", "ultimate_scepter"]
         },
         {
           "skill": "venomancer_poison_sting",
           "what": "damage",
-          "share": 47
+          "share": 47,
+          "into": ["dc_boots_of_bearing", "dc_trident", "ultimate_scepter"]
+        },
+        {
+          "skill": "venomancer_snakekiss",
+          "what": "time",
+          "share": 44,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
+        },
+        {
+          "skill": "venomancer_snakekiss",
+          "what": "speed",
+          "share": 43,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "octarine_core"]
+        },
+        {
+          "skill": "venomancer_snakekiss",
+          "what": "heal",
+          "share": 42,
+          "into": ["dc_boots_of_bearing", "ultimate_scepter", "guardian_greaves"]
         }
       ],
       "souvenirs": [
@@ -11819,23 +12240,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "dc_vermillion_robe"
+            "items": ["shivas_guard", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "dc_spell_prism"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -11905,19 +12326,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "shivas_guard"
+            "items": ["shivas_guard", "dc_vermillion_robe", "dc_giants_ring"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves", "dc_boots_of_bearing", "dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "dc_force_boots"
+            "items": ["wind_waker", "dc_force_boots"]
           }
         ],
         "points": [
@@ -11940,22 +12365,6 @@
       "story": false,
       "games": 25569,
       "winRate": 38.3,
-      "stats": {
-        "main": "all",
-        "str": [22, 2.6],
-        "agi": [22, 2.2],
-        "int": [24, 3.1],
-        "health": 200,
-        "mana": 75,
-        "armor": -1,
-        "magic": 25,
-        "damage": 20,
-        "haste": 100,
-        "rate": 1.7,
-        "range": 200,
-        "melee": true,
-        "speed": 290
-      },
       "skills": [
         "void_spirit_resonant_pulse_dc",
         "void_spirit_aether_remnant_dc",
@@ -11972,27 +12381,50 @@
         {
           "skill": "void_spirit_intrinsic_edge_dc",
           "what": "power",
-          "share": 56
+          "share": 56,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
         },
         {
           "skill": "void_spirit_astral_step",
           "what": "power",
-          "share": 53
+          "share": 53,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
         },
         {
           "skill": "void_spirit_astral_step",
           "what": "damage",
-          "share": 48
+          "share": 48,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
         },
         {
           "skill": "void_spirit_astral_step",
           "what": "area",
-          "share": 48
+          "share": 48,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
         },
         {
           "skill": "void_spirit_dissimilate",
           "what": "cooldown",
-          "share": 46
+          "share": 46,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
+        },
+        {
+          "skill": "void_spirit_resonant_pulse_dc",
+          "what": "cooldown",
+          "share": 43,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
+        },
+        {
+          "skill": "void_spirit_dissimilate",
+          "what": "damage",
+          "share": 43,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
+        },
+        {
+          "skill": "void_spirit_resonant_pulse_dc",
+          "what": "power",
+          "share": 41,
+          "into": ["dc_trident", "treads_of_ermacor", "ultimate_scepter"]
         }
       ],
       "souvenirs": [
@@ -12163,19 +12595,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "satanic"
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -12245,19 +12681,23 @@
         "swaps": [
           {
             "trouble": "hits",
-            "item": "satanic"
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
+          },
+          {
+            "trouble": "cooldown",
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "guardian_greaves"
+            "items": ["guardian_greaves"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -12280,22 +12720,6 @@
       "story": true,
       "games": 40757,
       "winRate": 41.4,
-      "stats": {
-        "main": "all",
-        "str": [18, 2.6],
-        "agi": [20, 2.1],
-        "int": [18, 3.2],
-        "health": 200,
-        "mana": 75,
-        "armor": 0,
-        "magic": 25,
-        "damage": 30,
-        "haste": 90,
-        "rate": 1.5,
-        "range": 600,
-        "melee": false,
-        "speed": 285
-      },
       "skills": [
         "windrunner_powershot_dc",
         "windrunner_windrun_dc",
@@ -12312,27 +12736,50 @@
         {
           "skill": "windrunner_focusfire_dc",
           "what": "time",
-          "share": 55
+          "share": 55,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
         },
         {
           "skill": "windrunner_focusfire_dc",
           "what": "cooldown",
-          "share": 54
+          "share": 54,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
         },
         {
           "skill": "windrunner_focusfire_dc",
           "what": "damage",
-          "share": 51
+          "share": 51,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
         },
         {
           "skill": "windrunner_windrun_dc",
           "what": "cooldown",
-          "share": 42
+          "share": 42,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
         },
         {
           "skill": "windrunner_windrun_dc",
           "what": "time",
-          "share": 40
+          "share": 40,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
+        },
+        {
+          "skill": "windrunner_windrun_dc",
+          "what": "speed",
+          "share": 34,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
+        },
+        {
+          "skill": "windrunner_powershot_dc",
+          "what": "time",
+          "share": 34,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
+        },
+        {
+          "skill": "windrunner_powershot_dc",
+          "what": "cooldown",
+          "share": 34,
+          "into": ["hydras_breath", "power_treads", "greater_crit"]
         }
       ],
       "souvenirs": [
@@ -12512,20 +12959,28 @@
         ],
         "swaps": [
           {
+            "trouble": "armor",
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
+          },
+          {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_trickster_cloak"
+            "items": ["dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -12595,23 +13050,27 @@
         "swaps": [
           {
             "trouble": "armor",
-            "item": "watchers_gaze"
+            "items": ["watchers_gaze"]
+          },
+          {
+            "trouble": "hits",
+            "items": ["satanic"]
           },
           {
             "trouble": "magic",
-            "item": "black_king_bar"
+            "items": ["black_king_bar"]
           },
           {
             "trouble": "cooldown",
-            "item": "octarine_core"
+            "items": ["octarine_core", "dc_spell_prism"]
           },
           {
             "trouble": "team",
-            "item": "dc_trickster_cloak"
+            "items": ["dc_trickster_cloak"]
           },
           {
             "trouble": "escape",
-            "item": "wind_waker"
+            "items": ["wind_waker"]
           }
         ],
         "points": [
@@ -13644,6 +14103,14 @@
       },
       "picture": "axe_one_man_army"
     },
+    "axe_berserkers_call": {
+      "name": {
+        "en": "Berserker's Call",
+        "uk": "Клич берсерка",
+        "ru": "Berserker's Call"
+      },
+      "picture": "axe_berserkers_call"
+    },
     "bex_cosmic_horrors": {
       "name": {
         "en": "Cosmic Horrors",
@@ -13732,6 +14199,14 @@
       },
       "picture": "crystal_maiden_brilliance_aura"
     },
+    "crystal_maiden_glacial_guard": {
+      "name": {
+        "en": "Glacial Guard",
+        "uk": "Льодовикова варта",
+        "ru": "Glacial Guard"
+      },
+      "picture": "crystal_maiden_glacial_guard"
+    },
     "dark_seer_ion_shell": {
       "name": {
         "en": "Ion Shell",
@@ -13771,6 +14246,14 @@
         "ru": "Quick Wit"
       },
       "picture": "dark_seer_aggrandize"
+    },
+    "dark_seer_surge": {
+      "name": {
+        "en": "Surge",
+        "uk": "Ривок",
+        "ru": "Surge"
+      },
+      "picture": "dark_seer_surge"
     },
     "dawnbreaker_fire_wreath": {
       "name": {
@@ -13860,6 +14343,14 @@
       },
       "picture": "dazzle_shadow_wave"
     },
+    "dazzle_innate_weave": {
+      "name": {
+        "en": "Weave",
+        "uk": "Сплітання",
+        "ru": "Weave"
+      },
+      "picture": "dazzle_innate_weave"
+    },
     "gyrocopter_flak_cannon": {
       "name": {
         "en": "Flak Cannon",
@@ -13892,6 +14383,14 @@
       },
       "picture": "gyrocopter_rocket_barrage"
     },
+    "gyrocopter_afterburner": {
+      "name": {
+        "en": "Afterburner",
+        "uk": "Форсаж",
+        "ru": "Afterburner"
+      },
+      "picture": "gyrocopter_afterburner"
+    },
     "hoodwink_acorn_shot": {
       "name": {
         "en": "Acorn Shot",
@@ -13923,6 +14422,14 @@
         "ru": "Bushwhack"
       },
       "picture": "hoodwink_bushwhack"
+    },
+    "hoodwink_mistwoods_wayfarer": {
+      "name": {
+        "en": "Mistwoods Wayfarer",
+        "uk": "Мандрівниця з Імлолісся",
+        "ru": "Mistwoods Wayfarer"
+      },
+      "picture": "hoodwink_mistwoods_wayfarer"
     },
     "invoker_exort": {
       "name": {
@@ -13972,6 +14479,22 @@
       },
       "picture": "invoker_sun_strike"
     },
+    "invoker_ghost_walk": {
+      "name": {
+        "en": "Ghost Walk",
+        "uk": "Примарна хода",
+        "ru": "Ghost Walk"
+      },
+      "picture": "invoker_ghost_walk"
+    },
+    "invoker_ice_wall": {
+      "name": {
+        "en": "Ice Wall",
+        "uk": "Крижана стіна",
+        "ru": "Ice Wall"
+      },
+      "picture": "invoker_ice_wall"
+    },
     "keeper_of_the_light_illuminate": {
       "name": {
         "en": "Illuminate",
@@ -14003,6 +14526,14 @@
         "ru": "Blinding Light"
       },
       "picture": "keeper_of_the_light_blinding_light"
+    },
+    "keeper_of_the_light_bright_speed": {
+      "name": {
+        "en": "Bright Speed",
+        "uk": "Швидка ясність",
+        "ru": "Bright Speed"
+      },
+      "picture": "keeper_of_the_light_bright_speed"
     },
     "kez_echo_slash": {
       "name": {
@@ -14051,6 +14582,14 @@
         "ru": "Falcon Rush"
       },
       "picture": "kez_falcon_rush"
+    },
+    "kez_shodo_sai": {
+      "name": {
+        "en": "Shodo Sai",
+        "uk": "Саї Шодо",
+        "ru": "Shodo Sai"
+      },
+      "picture": "kez_shodo_sai"
     },
     "kunkka_tidebringer": {
       "name": {
@@ -14132,6 +14671,14 @@
       },
       "picture": "largo_encore"
     },
+    "largo_catchy_lick": {
+      "name": {
+        "en": "Catchy Lick",
+        "uk": "Липке облизування",
+        "ru": "Catchy Lick"
+      },
+      "picture": "largo_catchy_lick"
+    },
     "legion_commander_overwhelming_odds_dc": {
       "name": {
         "en": "Overwhelming Odds",
@@ -14172,6 +14719,14 @@
       },
       "picture": "legion_commander_moment_of_courage"
     },
+    "legion_commander_outfight_them": {
+      "name": {
+        "en": "Outfight Them!",
+        "uk": "До перемоги",
+        "ru": "Outfight Them!"
+      },
+      "picture": "legion_commander_outfight_them"
+    },
     "lina_dragon_slave_dc": {
       "name": {
         "en": "Dragon Slave",
@@ -14211,6 +14766,14 @@
         "ru": "Slow Burn"
       },
       "picture": "lina_slow_burn"
+    },
+    "lina_dragon_slave": {
+      "name": {
+        "en": "Dragon Slave",
+        "uk": "Поневолений дракон",
+        "ru": "Dragon Slave"
+      },
+      "picture": "lina_dragon_slave"
     },
     "marci_bodyguard_dc": {
       "name": {
@@ -14340,6 +14903,14 @@
       },
       "picture": "mirana_celestial_quiver"
     },
+    "mirana_starfall": {
+      "name": {
+        "en": "Starstorm",
+        "uk": "Зорепад",
+        "ru": "Starstorm"
+      },
+      "picture": "mirana_starfall"
+    },
     "muerta_gunslinger": {
       "name": {
         "en": "Gunslinger",
@@ -14420,6 +14991,14 @@
       },
       "picture": "oracle_diviners_deck"
     },
+    "oracle_rain_of_destiny_dc": {
+      "name": {
+        "en": "Rain of Destiny",
+        "uk": "Дощ долі",
+        "ru": "Rain of Destiny"
+      },
+      "picture": "oracle_rain_of_destiny"
+    },
     "shredder_whirling_death_dc": {
       "name": {
         "en": "Whirling Death",
@@ -14467,6 +15046,14 @@
         "ru": "Whirling Death"
       },
       "picture": "shredder_whirling_death"
+    },
+    "shredder_exposure_therapy": {
+      "name": {
+        "en": "Exposure Therapy",
+        "uk": "Лісова терапія",
+        "ru": "Exposure Therapy"
+      },
+      "picture": "shredder_exposure_therapy"
     },
     "snapfire_lil_shredder": {
       "name": {
@@ -14560,6 +15147,14 @@
       },
       "picture": "sniper_assassinate"
     },
+    "sniper_keen_scope": {
+      "name": {
+        "en": "Keen Scope",
+        "uk": "Мастацьке наближення",
+        "ru": "Keen Scope"
+      },
+      "picture": "sniper_keen_scope"
+    },
     "spirit_breaker_greater_bash_dc": {
       "name": {
         "en": "Greater Bash",
@@ -14648,6 +15243,22 @@
       },
       "picture": "techies_reactive_tazer"
     },
+    "techies_mutually_assured_destruction": {
+      "name": {
+        "en": "M.A.D.",
+        "uk": "Взаємно гарантоване знищення",
+        "ru": "M.A.D."
+      },
+      "picture": "techies_mutually_assured_destruction"
+    },
+    "techies_reactive_tazer": {
+      "name": {
+        "en": "Reactive Tazer",
+        "uk": "Реактивний шокер",
+        "ru": "Reactive Tazer"
+      },
+      "picture": "techies_reactive_tazer"
+    },
     "troll_warlord_whirling_axes_ranged": {
       "name": {
         "en": "Whirling Axes (Ranged)",
@@ -14719,6 +15330,14 @@
         "ru": "Enrage"
       },
       "picture": "ursa_enrage"
+    },
+    "ursa_maul": {
+      "name": {
+        "en": "Maul",
+        "uk": "Міць",
+        "ru": "Maul"
+      },
+      "picture": "ursa_maul"
     },
     "venomancer_venomous_gale": {
       "name": {
@@ -16073,10 +16692,7 @@
           "hero": "void_spirit",
           "more": 4.2
         }
-      ],
-      "grows": {
-        "range": 5
-      }
+      ]
     },
     {
       "key": "flak_bombs",
@@ -16457,10 +17073,7 @@
           "hero": "muerta",
           "more": 4.1
         }
-      ],
-      "grows": {
-        "damage": 1
-      }
+      ]
     },
     {
       "key": "gravediggers_cloak",
@@ -16622,13 +17235,7 @@
           "hero": "gyrocopter",
           "more": 3.7
         }
-      ],
-      "adds": {
-        "lifesteal": 18
-      },
-      "grows": {
-        "health": 10
-      }
+      ]
     },
     {
       "key": "deploy_turrets",
@@ -17098,13 +17705,7 @@
           "hero": "troll_warlord",
           "more": 3.9
         }
-      ],
-      "grows": {
-        "armor": 1,
-        "damage": 20,
-        "speed": 4,
-        "hastePct": -5
-      }
+      ]
     },
     {
       "key": "lightning_hands",
@@ -18203,10 +18804,7 @@
           "hero": "spirit_breaker",
           "more": 5.8
         }
-      ],
-      "adds": {
-        "speedPct": 20
-      }
+      ]
     },
     {
       "key": "spiteblood_gland",
@@ -18296,10 +18894,7 @@
       "hero": "hoodwink",
       "games": 2713,
       "more": -11.2,
-      "by": [],
-      "grows": {
-        "spell": 2
-      }
+      "by": []
     },
     {
       "key": "arcane_bolt",
@@ -18622,10 +19217,7 @@
       "hero": "sniper",
       "games": 9527,
       "more": 5.1,
-      "by": [],
-      "grows": {
-        "agi": 3
-      }
+      "by": []
     },
     {
       "key": "trample_hooves",
@@ -19297,10 +19889,6 @@
       "name": "Aether Lens",
       "cost": 2100,
       "picture": "aether_lens",
-      "gives": {
-        "mana": 300,
-        "castRange": 200
-      },
       "parts": [
         {
           "key": "energy_booster",
@@ -19318,10 +19906,7 @@
       "name": "Arcane Boots",
       "cost": 1500,
       "picture": "arcane_boots",
-      "gives": {
-        "speed": 50,
-        "mana": 150
-      },
+      "boots": true,
       "parts": [
         {
           "key": "boots",
@@ -19344,10 +19929,6 @@
       "name": "Assault Cuirass",
       "cost": 5125,
       "picture": "assault",
-      "gives": {
-        "haste": 30,
-        "armor": 10
-      },
       "parts": [
         {
           "key": "buckler",
@@ -19370,12 +19951,7 @@
       "name": "Sabatons of Mordiggian",
       "cost": 5950,
       "picture": "berserkers_sabatons",
-      "gives": {
-        "speed": 55,
-        "damage": 40,
-        "haste": 30,
-        "armor": 10
-      },
+      "boots": true,
       "parts": [
         {
           "key": "phase_boots",
@@ -19393,9 +19969,6 @@
       "name": "Battle Fury",
       "cost": 3900,
       "picture": "bfury",
-      "gives": {
-        "damage": 50
-      },
       "parts": [
         {
           "key": "pers",
@@ -19423,10 +19996,6 @@
       "name": "Black King Bar",
       "cost": 4050,
       "picture": "black_king_bar",
-      "gives": {
-        "str": 10,
-        "damage": 24
-      },
       "parts": [
         {
           "key": "mithril_hammer",
@@ -19444,37 +20013,24 @@
       "name": "Blade of Alacrity",
       "cost": 1000,
       "picture": "blade_of_alacrity",
-      "gives": {
-        "agi": 10
-      },
       "parts": []
     },
     "blades_of_attack": {
       "name": "Blades of Attack",
       "cost": 450,
       "picture": "blades_of_attack",
-      "gives": {
-        "damage": 9
-      },
       "parts": []
     },
     "blight_stone": {
       "name": "Orb of Blight",
       "cost": 300,
       "picture": "blight_stone",
-      "gives": {},
       "parts": []
     },
     "bloodstone": {
       "name": "Bloodstone",
       "cost": 4700,
       "picture": "bloodstone",
-      "gives": {
-        "health": 625,
-        "mana": 450,
-        "int": 15,
-        "spellLifesteal": 20
-      },
       "parts": [
         {
           "key": "veil_of_discord",
@@ -19492,12 +20048,6 @@
       "name": "Bracer",
       "cost": 505,
       "picture": "bracer",
-      "gives": {
-        "str": 5,
-        "agi": 2,
-        "int": 2,
-        "health": 50
-      },
       "parts": [
         {
           "key": "circlet",
@@ -19515,21 +20065,12 @@
       "name": "Buckler",
       "cost": 425,
       "picture": "buckler",
-      "gives": {
-        "armor": 2
-      },
       "parts": []
     },
     "butterfly": {
       "name": "Butterfly",
       "cost": 5000,
       "picture": "butterfly",
-      "gives": {
-        "agi": 30,
-        "evasion": 30,
-        "haste": 30,
-        "damage": 30
-      },
       "parts": [
         {
           "key": "eagle",
@@ -19552,10 +20093,6 @@
       "name": "Crimson Guard",
       "cost": 3725,
       "picture": "crimson_guard",
-      "gives": {
-        "health": 250,
-        "armor": 5
-      },
       "parts": [
         {
           "key": "vanguard",
@@ -19583,12 +20120,6 @@
       "cost": 8250,
       "picture": "force_field",
       "event": true,
-      "gives": {
-        "health": 250,
-        "all": 5,
-        "armor": 5,
-        "magic": 30
-      },
       "parts": [
         {
           "key": "consecrated_wraps",
@@ -19612,13 +20143,6 @@
       "cost": 6500,
       "picture": "ballista",
       "event": true,
-      "gives": {
-        "damage": 15,
-        "agi": 15,
-        "str": 10,
-        "int": 10,
-        "range": 400
-      },
       "parts": [
         {
           "key": "dc_enchanted_quiver",
@@ -19640,12 +20164,7 @@
       },
       "cost": 4225,
       "picture": "boots_of_bearing",
-      "gives": {
-        "str": 8,
-        "hastePct": 50,
-        "speedPct": 15,
-        "speed": 65
-      },
+      "boots": true,
       "parts": [
         {
           "key": "dc_tranquil_boots",
@@ -19677,13 +20196,7 @@
       "cost": 4800,
       "picture": "force_boots",
       "event": true,
-      "gives": {
-        "speed": 115,
-        "health": 175,
-        "int": 10,
-        "mana": 300,
-        "castRange": 200
-      },
+      "boots": true,
       "parts": [
         {
           "key": "boots",
@@ -19711,9 +20224,6 @@
       "cost": 5700,
       "picture": "giants_ring",
       "event": true,
-      "gives": {
-        "str": 40
-      },
       "parts": [
         {
           "key": "ring_of_health",
@@ -19737,10 +20247,6 @@
       "cost": 5400,
       "picture": "spell_prism",
       "event": true,
-      "gives": {
-        "all": 15,
-        "cooldown": 20
-      },
       "parts": [
         {
           "key": "dc_quickening_charm",
@@ -19762,9 +20268,7 @@
       },
       "cost": 900,
       "picture": "tranquil_boots",
-      "gives": {
-        "speed": 65
-      },
+      "boots": true,
       "parts": [
         {
           "key": "boots",
@@ -19792,13 +20296,6 @@
       "cost": 5925,
       "picture": "trickster_cloak",
       "event": true,
-      "gives": {
-        "armor": 10,
-        "speed": 35,
-        "magic": 25,
-        "health": 225,
-        "mana": 225
-      },
       "parts": [
         {
           "key": "solar_crest",
@@ -19817,15 +20314,6 @@
       "cost": 7000,
       "picture": "trident",
       "event": true,
-      "gives": {
-        "str": 30,
-        "agi": 30,
-        "int": 30,
-        "damage": 30,
-        "haste": 30,
-        "speedPct": 15,
-        "spell": 15
-      },
       "parts": [
         {
           "key": "kaya",
@@ -19849,12 +20337,6 @@
       "cost": 9425,
       "picture": null,
       "event": true,
-      "gives": {
-        "health": 300,
-        "armor": 6,
-        "damage": 60,
-        "evasion": 25
-      },
       "parts": [
         {
           "key": "radiance",
@@ -19872,11 +20354,6 @@
       "name": "Parasma",
       "cost": 5975,
       "picture": "devastator",
-      "gives": {
-        "int": 40,
-        "haste": 40,
-        "armor": 7
-      },
       "parts": [
         {
           "key": "witch_blade",
@@ -19894,10 +20371,6 @@
       "name": "Echo Sabre",
       "cost": 2700,
       "picture": "echo_sabre",
-      "gives": {
-        "damage": 20,
-        "str": 15
-      },
       "parts": [
         {
           "key": "ogre_axe",
@@ -19920,36 +20393,24 @@
       "name": "Energy Booster",
       "cost": 800,
       "picture": "energy_booster",
-      "gives": {
-        "mana": 250
-      },
       "parts": []
     },
     "fluffy_hat": {
       "name": "Fluffy Hat",
       "cost": 250,
       "picture": "fluffy_hat",
-      "gives": {
-        "health": 125
-      },
       "parts": []
     },
     "gloves": {
       "name": "Gloves of Haste",
       "cost": 450,
       "picture": "gloves",
-      "gives": {
-        "haste": 20
-      },
       "parts": []
     },
     "greater_crit": {
       "name": "Daedalus",
       "cost": 5200,
       "picture": "greater_crit",
-      "gives": {
-        "damage": 88
-      },
       "parts": [
         {
           "key": "lesser_crit",
@@ -19967,11 +20428,7 @@
       "name": "Guardian Greaves",
       "cost": 4350,
       "picture": "guardian_greaves",
-      "gives": {
-        "speed": 55,
-        "armor": 5,
-        "mana": 150
-      },
+      "boots": true,
       "parts": [
         {
           "key": "arcane_boots",
@@ -19989,17 +20446,12 @@
       "name": "Headdress",
       "cost": 425,
       "picture": "headdress",
-      "gives": {},
       "parts": []
     },
     "hydras_breath": {
       "name": "Hydra's Breath",
       "cost": 5900,
       "picture": "hydras_breath",
-      "gives": {
-        "str": 15,
-        "agi": 30
-      },
       "parts": [
         {
           "key": "specialists_array",
@@ -20022,11 +20474,6 @@
       "name": "Kaya and Sange",
       "cost": 4000,
       "picture": "kaya_and_sange",
-      "gives": {
-        "str": 16,
-        "int": 16,
-        "spell": 10
-      },
       "parts": [
         {
           "key": "kaya",
@@ -20044,9 +20491,6 @@
       "name": "Crystalys",
       "cost": 2000,
       "picture": "lesser_crit",
-      "gives": {
-        "damage": 32
-      },
       "parts": [
         {
           "key": "claymore",
@@ -20064,28 +20508,18 @@
       "name": "Morbid Mask",
       "cost": 900,
       "picture": "lifesteal",
-      "gives": {
-        "lifesteal": 18
-      },
       "parts": []
     },
     "mithril_hammer": {
       "name": "Mithril Hammer",
       "cost": 1600,
       "picture": "mithril_hammer",
-      "gives": {
-        "damage": 24
-      },
       "parts": []
     },
     "mjollnir": {
       "name": "Mjollnir",
       "cost": 5500,
       "picture": "mjollnir",
-      "gives": {
-        "damage": 25,
-        "haste": 90
-      },
       "parts": [
         {
           "key": "maelstrom",
@@ -20103,12 +20537,6 @@
       "name": "Null Talisman",
       "cost": 505,
       "picture": "null_talisman",
-      "gives": {
-        "int": 5,
-        "str": 2,
-        "agi": 2,
-        "mana": 60
-      },
       "parts": [
         {
           "key": "circlet",
@@ -20126,11 +20554,6 @@
       "name": "Octarine Core",
       "cost": 5100,
       "picture": "octarine_core",
-      "gives": {
-        "health": 450,
-        "mana": 450,
-        "cooldown": 20
-      },
       "parts": [
         {
           "key": "soul_booster",
@@ -20148,16 +20571,12 @@
       "name": "Ogre Axe",
       "cost": 1000,
       "picture": "ogre_axe",
-      "gives": {
-        "str": 10
-      },
       "parts": []
     },
     "pers": {
       "name": "Perseverance",
       "cost": 1400,
       "picture": "pers",
-      "gives": {},
       "parts": [
         {
           "key": "ring_of_health",
@@ -20175,11 +20594,7 @@
       "name": "Phase Boots",
       "cost": 1450,
       "picture": "phase_boots",
-      "gives": {
-        "speed": 55,
-        "damage": 15,
-        "armor": 4
-      },
+      "boots": true,
       "parts": [
         {
           "key": "boots",
@@ -20202,21 +20617,13 @@
       "name": "Point Booster",
       "cost": 1200,
       "picture": "point_booster",
-      "gives": {
-        "mana": 175,
-        "health": 175
-      },
       "parts": []
     },
     "power_treads": {
       "name": "Power Treads",
       "cost": 1400,
       "picture": "power_treads",
-      "gives": {
-        "speed": 55,
-        "chosen": 10,
-        "haste": 25
-      },
+      "boots": true,
       "parts": [
         {
           "key": "boots",
@@ -20239,9 +20646,6 @@
       "name": "Ristul's Devotion",
       "cost": 3800,
       "picture": "ristuls_devotion",
-      "gives": {
-        "armor": 8
-      },
       "parts": [
         {
           "key": "vladmir",
@@ -20264,21 +20668,12 @@
       "name": "Robe of the Magi",
       "cost": 450,
       "picture": "robe",
-      "gives": {
-        "int": 6
-      },
       "parts": []
     },
     "sange_and_yasha": {
       "name": "Sange and Yasha",
       "cost": 4000,
       "picture": "sange_and_yasha",
-      "gives": {
-        "str": 16,
-        "agi": 16,
-        "haste": 20,
-        "speedPct": 10
-      },
       "parts": [
         {
           "key": "sange",
@@ -20296,11 +20691,6 @@
       "name": "Satanic",
       "cost": 5050,
       "picture": "satanic",
-      "gives": {
-        "str": 25,
-        "damage": 25,
-        "lifesteal": 25
-      },
       "parts": [
         {
           "key": "reaver",
@@ -20323,18 +20713,12 @@
       "name": "Shawl",
       "cost": 450,
       "picture": "shawl",
-      "gives": {
-        "magic": 10
-      },
       "parts": []
     },
     "shivas_guard": {
       "name": "Shiva's Guard",
       "cost": 4500,
       "picture": "shivas_guard",
-      "gives": {
-        "armor": 17
-      },
       "parts": [
         {
           "key": "platemail",
@@ -20357,9 +20741,6 @@
       "name": "Staff of Wizardry",
       "cost": 1000,
       "picture": "staff_of_wizardry",
-      "gives": {
-        "int": 10
-      },
       "parts": []
     },
     "treads_of_ermacor": {
@@ -20371,12 +20752,7 @@
       "cost": 5400,
       "picture": "treads_of_ermacor",
       "event": true,
-      "gives": {
-        "speed": 70,
-        "haste": 30,
-        "all": 12,
-        "chosen": 30
-      },
+      "boots": true,
       "parts": [
         {
           "key": "power_treads",
@@ -20394,11 +20770,6 @@
       "name": "Aghanim's Scepter",
       "cost": 4200,
       "picture": "ultimate_scepter",
-      "gives": {
-        "all": 10,
-        "health": 175,
-        "mana": 175
-      },
       "parts": [
         {
           "key": "point_booster",
@@ -20426,9 +20797,6 @@
       "name": "Vanguard",
       "cost": 1700,
       "picture": "vanguard",
-      "gives": {
-        "health": 250
-      },
       "parts": [
         {
           "key": "vitality_booster",
@@ -20446,9 +20814,6 @@
       "name": "Vladmir's Offering",
       "cost": 2200,
       "picture": "vladmir",
-      "gives": {
-        "armor": 2
-      },
       "parts": [
         {
           "key": "buckler",
@@ -20476,7 +20841,6 @@
       "name": "Void Stone",
       "cost": 700,
       "picture": "void_stone",
-      "gives": {},
       "parts": []
     },
     "watchers_gaze": {
@@ -20488,10 +20852,6 @@
       "cost": 5975,
       "picture": "watchers_gaze",
       "event": true,
-      "gives": {
-        "damage": 80,
-        "armor": 8
-      },
       "parts": [
         {
           "key": "desolator",
@@ -20509,19 +20869,12 @@
       "name": "Wind Lace",
       "cost": 225,
       "picture": "wind_lace",
-      "gives": {
-        "speed": 15
-      },
       "parts": []
     },
     "wind_waker": {
       "name": "Wind Waker",
       "cost": 6800,
       "picture": "wind_waker",
-      "gives": {
-        "speed": 25,
-        "int": 35
-      },
       "parts": [
         {
           "key": "cyclone",
@@ -20539,13 +20892,6 @@
       "name": "Wraith Band",
       "cost": 505,
       "picture": "wraith_band",
-      "gives": {
-        "agi": 5,
-        "str": 2,
-        "int": 2,
-        "haste": 10,
-        "armor": 1.75
-      },
       "parts": [
         {
           "key": "circlet",
@@ -20563,13 +20909,6 @@
       "name": "Yasha and Kaya",
       "cost": 4000,
       "picture": "yasha_and_kaya",
-      "gives": {
-        "agi": 16,
-        "int": 16,
-        "haste": 20,
-        "speedPct": 10,
-        "spell": 10
-      },
       "parts": [
         {
           "key": "yasha",

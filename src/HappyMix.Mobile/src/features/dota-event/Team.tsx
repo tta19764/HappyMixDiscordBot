@@ -4,18 +4,19 @@ import {
   firstFilter,
   heroesFor,
   heroOf,
-  heroPicture,
   kinds,
   type Level,
   levels,
   mostTeammates,
   say,
+  withOpened,
   withTeammate,
 } from '@/features/dota-event/event';
 import { bestWith, missingIn, picksFor } from '@/features/dota-event/picks';
+import { forCogs } from '@/features/dota-event/upgrades';
 import { useServer, useText } from '../../server';
 import { Badge, Button, Card, Empty, Icon, IconButton, Input, Rows, Segments, Toggle, Txt } from '../../ui';
-import { HeroRow, Picture, type Props } from './parts';
+import { Chooser, HeroPicture, HeroRow, type Props } from './parts';
 
 const shownFirst = 6;
 
@@ -43,7 +44,7 @@ function Mates({ run, onChange }: Props) {
       </View>
       {run.team.map(heroOf).map(({ key, name, kind }) => (
         <View key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Picture url={heroPicture(key)} name={name} width={64} height={36} />
+          <HeroPicture hero={key} width={64} />
           <View style={{ flex: 1 }}>
             <Txt bold>{name}</Txt>
             <Txt size="caption" tone="muted">
@@ -100,6 +101,30 @@ function Picks({ run, onChange }: Props) {
           onChange={(level) => onChange({ ...run, level })}
         />
         <Toggle label={t('De_PicksOpen')} value={onlyOpen} onChange={setOnlyOpen} />
+        <Chooser
+          label={t('De_MyHeroes')}
+          icon="check"
+          lead={t('De_ToOpenLead', say(levels[run.level], t.language))}
+          find={t('De_FindName')}
+          many
+          chosen={run.opened}
+          options={(search) =>
+            forCogs(run.level)
+              .filter(({ name }) => name.toLowerCase().includes(search.trim().toLowerCase()))
+              .map((hero) => ({
+                key: hero.key,
+                name: hero.name,
+                hint: t('De_Won', format.number(hero[run.level].winRate)),
+                picture: <HeroPicture hero={hero.key} />,
+                after: run.opened.includes(hero.key) ? (
+                  <Badge tone="good">{t('De_HaveHero')}</Badge>
+                ) : (
+                  <Badge>{t.count('De_Price', hero.cogs)}</Badge>
+                ),
+              }))
+          }
+          onChoose={(key) => onChange(withOpened(run, key))}
+        />
         {run.team.length > 0 && (
           <Txt bold>{missing.length > 0 ? t('De_Missing', missing.join(', ')) : t('De_Whole')}</Txt>
         )}
@@ -112,11 +137,11 @@ function Picks({ run, onChange }: Props) {
             <Pressable
               key={hero.key}
               accessibilityRole="button"
-              onPress={() => onChange({ ...run, hero: hero.key, part: 'builds' })}
+              onPress={() => onChange({ ...run, hero: hero.key, part: 'mine' })}
               style={({ pressed }) => ({ padding: 14, gap: 8, opacity: pressed ? 0.7 : 1 })}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <Picture url={heroPicture(hero.key)} name={hero.name} width={56} height={32} />
+                <HeroPicture hero={hero.key} />
                 <Txt bold style={{ flex: 1 }}>
                   {index + 1}. {hero.name}
                 </Txt>

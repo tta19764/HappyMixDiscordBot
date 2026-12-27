@@ -2,6 +2,18 @@ import { expect, test } from 'vitest';
 import { shapes } from '@/components/icons';
 import { featureGames, tabsFor } from '../games';
 import {
+  augmentKey,
+  augmentsNext,
+  carried,
+  firstBuys,
+  goesInto,
+  itemsNext,
+  itemsToAdd,
+  souvenirsNext,
+  souvenirsToAdd,
+  swapsFor,
+} from './advice';
+import {
   anySouvenir,
   arenaWords,
   basics,
@@ -10,7 +22,6 @@ import {
   findArenas,
   firstFilter,
   firstRun,
-  goesInto,
   goldBy,
   goldOfRun,
   heroes,
@@ -18,41 +29,29 @@ import {
   heroOf,
   isStarted,
   items,
-  leftOf,
   type Name,
   newRun,
   people,
   peopleWords,
+  type Run,
   readRun,
   reasons,
   say,
   souvenirs,
   souvenirsFor,
   stages,
-  stepsOf,
-  totalOf,
   type Words,
+  withAugment,
   withBought,
   withDone,
+  withLearned,
   withOpened,
+  withPoints,
   withSouvenir,
   withTeammate,
 } from './event';
 import { bestWith, missingIn, pairOf, partnersOf, picksFor } from './picks';
-import { carried, stoppedBy, sumsOf } from './sums';
-import {
-  allPoints,
-  cogsFor,
-  forCogs,
-  nextStep,
-  planFor,
-  pointsFor,
-  spentOn,
-  stepWords,
-  upgradeNames,
-  waysOf,
-  wayWords,
-} from './upgrades';
+import { forCogs, spentOn, stepsNext, stepWords, upgradeNames, waysOf, wayWords } from './upgrades';
 import { daysLeft, type EventDates, eventState } from './when';
 import words from './words.json';
 
@@ -115,29 +114,100 @@ test('every hero has two whole builds of items we know', () => {
     for (const build of [low, high]) {
       expect(build.items).toHaveLength(6);
       expect(build.swaps.length).toBeGreaterThan(1);
-      for (const step of stepsOf(build)) {
-        expect(step.pay).toBeGreaterThan(0);
-        expect(stages[step.stage - 1]).toBeDefined();
-      }
+      const next = itemsNext(build, []);
+      expect(next.map((step) => step.key)).toEqual(build.items.map((step) => step.item));
+      expect(next.every(({ stage, pay }) => stages[stage - 1] && pay > 0)).toBe(true);
+      expect(build.items.filter((step) => items[step.item]?.boots).length).toBeLessThan(2);
     }
     expect(partnersOf(key, 'high')).toHaveLength(4);
   }
 });
 
-test('an item made of an earlier one costs only the rest', () => {
-  const build = (...keys: string[]) => ({
-    ...hero('sniper').low,
-    items: keys.map((item) => ({ item, share: 50, stage: 10 })),
+const buildOf = (...keys: string[]) => ({
+  ...hero('sniper').high,
+  items: keys.map((item) => ({ item, share: 50, stage: 10 })),
+});
+const keysOf = (list: { key: string }[]) => list.map(({ key }) => key);
+
+test('what is bought leaves the advice, and what it goes into comes first and costs the rest', () => {
+  const build = buildOf('greater_crit', 'satanic', 'treads_of_ermacor');
+  expect(keysOf(itemsNext(build, []))).toEqual(['greater_crit', 'satanic', 'treads_of_ermacor']);
+  expect(keysOf(itemsNext(build, ['greater_crit']))).toEqual(['satanic', 'treads_of_ermacor']);
+  expect(itemsNext(build, ['power_treads'])[0]).toMatchObject({
+    key: 'treads_of_ermacor',
+    cost: 5400,
+    pay: 4000,
+    from: ['power_treads'],
   });
-  const treads = stepsOf(build('power_treads', 'treads_of_ermacor'));
-  expect(treads.map(({ pay }) => pay)).toEqual([1400, 4000]);
-  expect(treads[1]?.from).toEqual(['power_treads']);
   // Kaya and Sange is no part of Trident by name, but both its halves are.
-  expect(stepsOf(build('kaya_and_sange', 'dc_trident')).map(({ pay }) => pay)).toEqual([4000, 3000]);
-  expect(totalOf(treads)).toBe(5400);
-  expect(leftOf(treads, ['power_treads'])).toBe(4000);
-  expect(goesInto('power_treads', build('treads_of_ermacor'))).toBe('treads_of_ermacor');
-  expect(goesInto('bracer', build('treads_of_ermacor'))).toBeUndefined();
+  expect(itemsNext(buildOf('dc_trident'), ['kaya_and_sange'])[0]).toMatchObject({ pay: 3000 });
+  // A part of something bought is not needed any more.
+  expect(itemsNext(buildOf('power_treads'), ['treads_of_ermacor'])).toEqual([]);
+  expect(carried(['power_treads', 'treads_of_ermacor'])).toEqual(['treads_of_ermacor']);
+});
+
+test('nobody is told to buy a second dear pair of boots or a seventh item', () => {
+  const build = buildOf('greater_crit', 'treads_of_ermacor');
+  expect(keysOf(itemsNext(build, ['guardian_greaves']))).toEqual(['greater_crit']);
+  // Cheap ones are only a start.
+  expect(itemsNext(build, ['phase_boots'])[1]).toMatchObject({ key: 'treads_of_ermacor', instead: 'phase_boots' });
+  const full = ['assault', 'satanic', 'mjollnir', 'butterfly', 'octarine_core', 'power_treads'].filter(
+    (key) => items[key],
+  );
+  expect(full).toHaveLength(6);
+  expect(keysOf(itemsNext(build, full))).toEqual(['treads_of_ermacor']);
+});
+
+test('first purchases are for the start, later only the parts of the build', () => {
+  const build = {
+    ...buildOf('greater_crit', 'treads_of_ermacor'),
+    first: ['power_treads', 'phase_boots', 'vladmir'].map((item) => ({ item, share: 30 })),
+  };
+  expect(firstBuys(build, [])).toEqual([
+    { key: 'power_treads', into: 'treads_of_ermacor' },
+    { key: 'phase_boots', into: undefined },
+    { key: 'vladmir', into: undefined },
+  ]);
+  expect(keysOf(firstBuys(build, ['greater_crit']))).toEqual(['power_treads']);
+  expect(keysOf(firstBuys(build, ['phase_boots']))).toEqual(['vladmir']);
+  expect(goesInto('bracer', build)).toBeUndefined();
+});
+
+test('a trouble something bought helps with is not told about', () => {
+  const build = {
+    ...buildOf('assault'),
+    swaps: [
+      { trouble: 'hits' as const, items: ['shivas_guard', 'assault', 'satanic'] },
+      { trouble: 'magic' as const, items: ['black_king_bar', 'pipe'] },
+      { trouble: 'team' as const, items: ['guardian_greaves', 'dc_trickster_cloak'] },
+    ],
+  };
+  expect(keysOf(swapsFor(build, []))).toEqual(['shivas_guard', 'black_king_bar', 'guardian_greaves']);
+  expect(keysOf(swapsFor(build, ['satanic', 'phase_boots']))).toEqual(['black_king_bar', 'dc_trickster_cloak']);
+});
+
+test('souvenirs and augments that are there are not advised again', () => {
+  const sniper = hero('sniper');
+  const [souvenir, second] = sniper.souvenirs;
+  const [augment] = sniper.augments;
+  if (!souvenir || !second || !augment) throw new Error('Sniper has nothing');
+  let run: Run = { ...firstRun, hero: 'sniper', level: 'high' };
+  expect(augmentsNext(sniper, run)[0]).toMatchObject({ skill: augment.skill, holder: augment.into[0] });
+  const last = augment.into.at(-1) ?? '';
+  expect(augmentsNext(sniper, withBought(run, last))[0]?.holder).toBe(last);
+  run = withAugment(withSouvenir(run, souvenir.key), augmentKey(augment));
+  expect(souvenirsNext(sniper, run)[0]).toEqual(second);
+  expect(augmentsNext(sniper, run)).toHaveLength(sniper.augments.length - 1);
+  expect(readRun(JSON.stringify(run))).toEqual(run);
+});
+
+test('the pickers offer only what is not there, by name in any language', () => {
+  const run = withSouvenir(withBought({ ...firstRun, hero: 'axe' }, 'assault'), 'raging_rotor');
+  expect(itemsToAdd(run, 'assault')).toEqual([]);
+  expect(itemsToAdd(run, 'чоботи ермакора')).toEqual(['treads_of_ermacor']);
+  expect(itemsToAdd(run, '')).toHaveLength(Object.keys(items).length - 1);
+  expect(keysOf(souvenirsToAdd(run, ''))).not.toContain('raging_rotor');
+  expect(keysOf(souvenirsToAdd({ ...run, souvenirs: [] }, ''))[0]).toBe('raging_rotor');
 });
 
 test('heroes are found by name, by item, by kind and by price', () => {
@@ -173,28 +243,34 @@ test('a new run forgets what is done but keeps the hero', () => {
   expect(run.bought).toEqual({ axe: ['assault'] });
   expect(isStarted(withBought(withDone(run, 0), 'assault'))).toBe(false);
   const lasting = withOpened({ ...run, points: [3, 0, 0, 0, 0, 0, 0, 0] }, 'axe');
-  const next = newRun(withTeammate(withSouvenir({ ...lasting, heroLevel: 20 }, 'tether'), 'sniper'));
+  const next = newRun(withTeammate(withSouvenir(withLearned(lasting, 4), 'tether'), 'sniper'));
   expect(next).toEqual({ ...firstRun, hero: 'axe', level: 'high', opened: ['axe'], points: lasting.points });
 });
 
+test('pressing a step opens all before it, and the last one closes', () => {
+  const run = withPoints(firstRun, 2, 5);
+  expect(run.points).toEqual([0, 0, 5, 0, 0, 0, 0, 0]);
+  expect(withPoints(run, 2, 5).points[2]).toBe(4);
+  expect(withPoints(run, 2, 2).points[2]).toBe(2);
+  expect(withLearned(withLearned(firstRun, 3), 3).learned).toEqual({ [firstRun.hero]: 2 });
+});
+
 test('what was kept comes back, and broken or old parts of it do not', () => {
-  const old = withBought(
-    withDone({ ...firstRun, part: 'builds', arenas: { 0: 'combat_1_bubble_frogs' } }, 3),
-    'assault',
-  );
+  const old = withBought(withDone({ ...firstRun, part: 'mine', arenas: { 0: 'combat_1_bubble_frogs' } }, 3), 'assault');
   // The first guide kept less.
-  const { part, stage, done, hero: played, level, bought, arenas } = old;
-  expect(readRun(JSON.stringify({ part, stage, done, hero: played, level, bought, arenas }))).toEqual(old);
+  const { stage, done, hero: played, level, bought, arenas } = old;
+  for (const part of ['mine', 'cogs', 'builds'])
+    expect(readRun(JSON.stringify({ part, stage, done, hero: played, level, bought, arenas }))).toEqual(old);
   const run = {
     ...old,
     team: ['axe', 'sniper'],
     souvenirs: ['old_pebble'],
-    grown: { old_pebble: 4 },
-    heroLevel: 17,
+    learned: { sniper: 4 },
     points: [8, 1, 0, 0, 0, 0, 0, 2],
     opened: ['axe'],
   };
-  expect(readRun(JSON.stringify(run))).toEqual(run);
+  // The level and what a souvenir grew by are not asked any more.
+  expect(readRun(JSON.stringify({ ...run, grown: { old_pebble: 4 }, heroLevel: 17 }))).toEqual(run);
   expect(readRun(null)).toEqual(firstRun);
   expect(readRun('null')).toEqual(firstRun);
   expect(readRun('{oh')).toEqual(firstRun);
@@ -209,8 +285,8 @@ test('what was kept comes back, and broken or old parts of it do not', () => {
         arenas: { 0: 'old' },
         team: ['pudge', 7],
         souvenirs: ['nothing'],
-        grown: { old_pebble: 3 },
-        heroLevel: 'x',
+        learned: { sniper: 'x', axe: -2 },
+        augments: { axe: ['gone.damage', 4], sniper: 'x' },
         points: [-1, 0.5],
         opened: 3,
       }),
@@ -218,22 +294,27 @@ test('what was kept comes back, and broken or old parts of it do not', () => {
   ).toEqual({ ...firstRun, done: [0] });
 });
 
-test('points get dearer, and all of them can be bought', () => {
-  expect([0, 1, 2, 10].map(cogsFor)).toEqual([0, 20, 42, 290]);
-  expect([0, 19, 20, 41, 42, 1_000_000].map(pointsFor)).toEqual([0, 0, 1, 1, 2, allPoints]);
-  expect(allPoints).toBe(146);
-  expect(cogsFor(allPoints)).toBe(24_090);
-  expect(spentOn([4, 0, 0, 0, 0, 0, 0, 1])).toBe(7);
-});
-
-test('a plan spends what there is, on what most players of the hero have', () => {
+test('the next upgrades are those most players of the hero have, of the ones that can be opened', () => {
   const build = hero('sniper').high;
-  for (const budget of [1, 9, 40, allPoints]) expect(spentOn(planFor(build, budget))).toBe(budget);
-  const points = planFor(build, 30);
-  const next = nextStep(build, points);
-  expect(next && points[next.way]).toBe(next?.step);
-  expect(nextStep(build, planFor(build, allPoints))).toBeUndefined();
-  expect(nextStep(build, points, 0)).toBeUndefined();
+  expect(spentOn([4, 0, 0, 0, 0, 0, 0, 1])).toBe(7);
+  const points = [2, 0, 3, 0, 0, 1, 0, 0];
+  const next = stepsNext(build, points, 3);
+  expect(next).toHaveLength(3);
+  const open = [...points];
+  for (const { way, step, share } of next) {
+    expect(step).toBe(open[way]);
+    const others = waysOf.map((_, index) => build.points[index]?.[open[index] ?? 0] ?? 0);
+    expect(share).toBe(Math.max(...others));
+    open[way] = step + 1;
+  }
+  expect(
+    stepsNext(
+      build,
+      waysOf.map(() => 8),
+      3,
+    ),
+  ).toEqual([]);
+  expect(stepsNext(build, firstRun.points, 100)).toHaveLength(64);
   expect(forCogs('high').every(({ cogs }) => cogs > 0)).toBe(true);
 });
 
@@ -278,33 +359,4 @@ test('souvenirs are found by hero, by name in any language and by what they do',
   expect(keys({ whose: 'shared' })).not.toContain('raging_rotor');
   expect(keys({ good: true }).length).toBeLessThan(184);
   expect(keys({ search: 'nothing like it' })).toEqual([]);
-});
-
-test('the calculator follows the rules of the game', () => {
-  const bare = sumsOf({ ...firstRun, hero: 'axe' });
-  expect(bare).toMatchObject({ str: 25, agi: 18, int: 18, health: 700, mana: 291, armor: 3, damage: 58, haste: 118 });
-  expect(bare).toMatchObject({ speed: 315, lives: 2, gold: 0, range: 150 });
-  expect(bare.magic).toBeCloseTo(27.25);
-  expect(bare.hits).toBeCloseTo(1.18 / 1.7);
-  expect(sumsOf({ ...firstRun, hero: 'axe', heroLevel: 11 }).str).toBeCloseTo(52);
-  expect(stoppedBy(65)).toBeCloseTo(0.796, 3);
-  expect(stoppedBy(-10)).toBeCloseTo(-0.375);
-});
-
-test('the calculator adds upgrades, items and souvenirs', () => {
-  const run = { ...firstRun, hero: 'axe', heroLevel: 10 };
-  const bare = sumsOf(run);
-  // All of Resources: 9 health a level and two lives. Two steps of Power: 6 strength.
-  const upgraded = sumsOf({ ...run, points: [1, 8, 2, 0, 0, 0, 0, 0] });
-  expect(upgraded.health - bare.health).toBeCloseTo(9 * 10 + 6 * 20);
-  expect(upgraded).toMatchObject({ lives: 4, gold: 25 });
-  // Only the best boots count, and an item that went into another is not carried.
-  expect(carried(['power_treads', 'treads_of_ermacor', 'gone'])).toEqual(['treads_of_ermacor']);
-  expect(sumsOf({ ...run, bought: { axe: ['phase_boots', 'arcane_boots'] } }).speed).toBe(315 + 55);
-  const pebble = { ...run, souvenirs: ['old_pebble'], grown: { old_pebble: 3 } };
-  expect(sumsOf(pebble).damage - bare.damage).toBeCloseTo(60);
-  expect(sumsOf(pebble).haste).toBeCloseTo(bare.haste * 0.85);
-  // A hero of all three attributes gets a third of the main one to each.
-  const marci = { ...firstRun, hero: 'marci' };
-  expect(sumsOf({ ...marci, points: [0, 0, 1, 0, 0, 0, 0, 0] }).agi - sumsOf(marci).agi).toBeCloseTo(1);
 });
