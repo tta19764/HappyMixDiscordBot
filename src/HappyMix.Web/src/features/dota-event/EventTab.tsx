@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { type ComponentType, useState } from 'react';
 import { Fold, Note } from '@/admin/parts';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Badge, Bar, Button, Card } from '@/components/ui';
 import { useText } from '@/lib/useText';
-import { Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Builds } from './Builds';
+import { Cogs } from './Cogs';
 import {
   basics,
   difficulties,
@@ -16,9 +16,13 @@ import {
   eventSources,
   isStarted,
   lead,
+  levels,
   mode,
   newRun,
   type Part,
+  parts,
+  people,
+  peopleWords,
   type Run,
   read,
   readRun,
@@ -26,13 +30,24 @@ import {
   rules,
   runKept,
   runs,
+  say,
   stages,
 } from './event';
+import { Mine } from './Mine';
+import { Souvenirs } from './Souvenirs';
 import { Stages } from './Stages';
+import { Team } from './Team';
 import { daysLeft, eventDates, eventState } from './when';
 
-const parts = ['about', 'stages', 'builds'] as const satisfies readonly Part[];
-const partNames = { about: 'De_About', stages: 'De_Stages', builds: 'De_Builds' } as const;
+const pages: Record<Part, ComponentType<{ run: Run; onChange: (run: Run) => void }>> = {
+  about: About,
+  team: Team,
+  cogs: Cogs,
+  builds: Builds,
+  souvenirs: Souvenirs,
+  stages: Stages,
+  mine: Mine,
+};
 const tones = { soon: 'info', running: 'good', unsure: 'warn', over: 'plain', gone: 'plain' } as const;
 
 /** The run lives in this browser, so it is still there after the match was found. */
@@ -59,24 +74,29 @@ function useRun() {
 export default function EventTab() {
   const t = useText();
   const [run, setRun] = useRun();
+  const Page = pages[run.part];
   return (
     <div className="page-in space-y-5">
       <Head run={run} onChange={setRun} />
-      <Segments
-        fill
-        label={t('De_Parts')}
-        value={run.part}
-        options={parts.map((part) => ({ value: part, label: t(partNames[part]) }))}
-        onChange={(part) => setRun({ ...run, part })}
-      />
+      <fieldset
+        aria-label={t('De_Parts')}
+        className="grid min-w-0 grid-cols-4 gap-1 rounded-card border border-border bg-surface-2 p-1 md:grid-cols-7"
+      >
+        {parts.map(({ key, label, icon }) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={run.part === key}
+            onClick={() => setRun({ ...run, part: key })}
+            className="icon-host flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-control px-0.5 text-caption font-medium text-text-muted transition-colors duration-120 hover:text-text aria-pressed:bg-sunken aria-pressed:text-text aria-pressed:ring-1 aria-pressed:ring-border-strong md:min-h-12 md:text-small"
+          >
+            <Icon name={icon} className="size-5" />
+            <span className="max-w-full truncate">{t(label)}</span>
+          </button>
+        ))}
+      </fieldset>
       <div key={run.part} className="page-in">
-        {run.part === 'stages' ? (
-          <Stages run={run} onChange={setRun} />
-        ) : run.part === 'builds' ? (
-          <Builds run={run} onChange={setRun} />
-        ) : (
-          <About />
-        )}
+        <Page run={run} onChange={setRun} />
       </div>
       <Sources />
     </div>
@@ -136,15 +156,7 @@ function Head({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
 function About() {
   const t = useText();
   const { format } = useServer();
-  const [form, , first] = rules.cogs;
   const [life, lifeMore, lifeMost] = rules.life;
-  const cogs = [
-    ['De_CogsForm', `+${form}`],
-    ['De_CogsStar', '+1'],
-    ['De_CogsFirst', `+${first}`],
-    ['De_CogsLevel', `+${rules.cogsMore[0]}%`],
-    ['De_CogsParty', `+${rules.cogsMore[1]}%`],
-  ] as const;
   return (
     <div className="space-y-8">
       <section>
@@ -182,10 +194,10 @@ function About() {
           <ol className="divide-y divide-border">
             {difficulties.map((level, index) => (
               <li
-                key={level.name}
+                key={say(level.name, 'en')}
                 className="grid gap-x-6 gap-y-2 px-4 py-3 md:grid-cols-[9rem_minmax(0,1fr)_12rem] md:items-center"
               >
-                <strong className="font-semibold">{level.name}</strong>
+                <strong className="font-semibold">{say(level.name, t.language)}</strong>
                 <span className="text-small text-text-muted max-md:order-last">
                   {difficultyWords[index]?.[t.language]}
                 </span>
@@ -200,30 +212,45 @@ function About() {
           </ol>
         </Card>
       </section>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Card className="p-4">
-          <h3 className="mb-3 font-semibold">{t('De_Rewards')}</h3>
-          <ul className="space-y-2.5">
-            {rewards.map((reward) => (
-              <li key={reward.en} className="flex gap-3 text-text-muted">
-                <Icon name="star" className="mt-0.5 size-4.5 shrink-0 text-c-amber" />
-                {reward[t.language]}
-              </li>
-            ))}
-          </ul>
-        </Card>
-        <Card className="p-4">
-          <h3 className="mb-3 font-semibold">{t('De_Cogs')}</h3>
-          <dl className="space-y-2">
-            {cogs.map(([key, value]) => (
-              <div key={key} className="flex justify-between gap-4">
-                <dt className="text-text-muted">{t(key)}</dt>
-                <dd className="font-medium tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Card>
-      </div>
+      <section>
+        <h3 className="text-heading font-semibold">{t('De_People')}</h3>
+        <p className="mt-1 mb-3 max-w-prose text-small text-text-muted">
+          {t('De_PeopleLead', say(levels.high, t.language))}
+        </p>
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {people.map(({ key, name, choices }) => (
+            <li key={key} className="flex">
+              <Card className="w-full space-y-2 p-4">
+                <strong className="block font-semibold">{say(name, t.language)}</strong>
+                <p className="text-small text-text-muted">{peopleWords[key]?.[t.language]}</p>
+                {choices.length > 0 && (
+                  <ul className="space-y-1.5 border-t border-border pt-2 text-small">
+                    {choices.map((choice) => (
+                      <li key={say(choice.name, 'en')} className="flex flex-wrap justify-between gap-x-3">
+                        <span>{say(choice.name, t.language)}</span>
+                        <span className="text-text-muted tabular-nums">
+                          {t('De_Won', format.number(choice.winRate))} · {t('De_Chosen', choice.share)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Card className="p-4">
+        <h3 className="mb-3 font-semibold">{t('De_Rewards')}</h3>
+        <ul className="grid gap-x-6 gap-y-2.5 md:grid-cols-2">
+          {rewards.map((reward) => (
+            <li key={reward.en} className="flex gap-3 text-text-muted">
+              <Icon name="star" className="mt-0.5 size-4.5 shrink-0 text-c-amber" />
+              {reward[t.language]}
+            </li>
+          ))}
+        </ul>
+      </Card>
     </div>
   );
 }

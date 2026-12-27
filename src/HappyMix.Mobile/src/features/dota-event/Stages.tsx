@@ -6,7 +6,7 @@ import {
   arenaWords,
   findArenas,
   goldBy,
-  type Run,
+  say,
   stageKinds,
   stageMark,
   stages,
@@ -16,14 +16,10 @@ import { Choice } from '../../pickers';
 import { useServer, useText } from '../../server';
 import { useColors } from '../../theme';
 import { Badge, Button, Card, Empty, Icon, Input, Txt } from '../../ui';
+import type { Props } from './parts';
 
 const icons: Record<string, IconName> = { boss: 'shield', show: 'star', final: 'trophy' };
 const acts = [0, 1, 2];
-
-interface Props {
-  run: Run;
-  onChange: (run: Run) => void;
-}
 
 /** The stages of a run: which one is on, what comes there and what is behind. */
 export function Stages({ run, onChange }: Props) {
@@ -43,8 +39,8 @@ export function Stages({ run, onChange }: Props) {
           {found.map(({ stage, arena }) => (
             <Choice
               key={arena.key}
-              label={arena.name}
-              hint={stages[stage]?.name}
+              label={say(arena.name, t.language)}
+              hint={say(stages[stage]?.name ?? '', t.language)}
               selected={false}
               onPress={() => {
                 onChange({ ...run, stage, arenas: { ...run.arenas, [stage]: arena.key } });
@@ -76,12 +72,13 @@ function Road({ run, onChange }: Props) {
               const done = run.done.includes(index);
               const open = run.stage === index;
               const mark = stageMark(stage);
+              const name = say(stage.name, t.language);
               const ink = done ? colors.mint : colors.text;
               return (
                 <Pressable
-                  key={stage.name}
+                  key={index}
                   accessibilityRole="button"
-                  accessibilityLabel={done ? `${stage.name}, ${t('De_MarkDone')}` : stage.name}
+                  accessibilityLabel={done ? `${name}, ${t('De_MarkDone')}` : name}
                   accessibilityState={{ selected: open }}
                   onPress={() => onChange({ ...run, stage: index })}
                   style={({ pressed }) => ({
@@ -147,7 +144,7 @@ function Details({ run, onChange }: Props) {
   return (
     <Card style={{ gap: 16 }}>
       <View style={{ gap: 6 }}>
-        <Txt size="heading">{stage.name}</Txt>
+        <Txt size="heading">{say(stage.name, t.language)}</Txt>
         <Badge tone={stage.kind === 'fight' ? 'plain' : stage.kind === 'show' ? 'info' : 'warn'}>
           {t(stageKinds[stage.kind])}
         </Badge>
@@ -169,7 +166,7 @@ function Details({ run, onChange }: Props) {
                 selected={key === arena?.key}
                 onPress={() => onChange({ ...run, arenas: { ...run.arenas, [run.stage]: key } })}
               >
-                {name}
+                {say(name, t.language)}
               </Button>
             ))}
           </View>
@@ -219,7 +216,7 @@ function Foes({ arena: { boss, enemies } }: { arena: Arena }) {
     <View style={{ gap: 6 }}>
       {boss && (
         <View>
-          <Txt bold>{boss.name}</Txt>
+          <Txt bold>{say(boss.name, t.language)}</Txt>
           <Txt size="small" tone="muted">
             {[t('De_Health', format.number(boss.health)), t('De_Armor', boss.armor), t('De_Magic', boss.magic)].join(
               ' · ',
@@ -228,9 +225,9 @@ function Foes({ arena: { boss, enemies } }: { arena: Arena }) {
         </View>
       )}
       {enemies?.map(({ name, health }) => (
-        <View key={name} style={{ flexDirection: 'row', gap: 12 }}>
+        <View key={say(name, 'en')} style={{ flexDirection: 'row', gap: 12 }}>
           <Txt bold style={{ flex: 1 }}>
-            {name}
+            {say(name, t.language)}
           </Txt>
           <Txt size="small" tone="muted">
             {t('De_Health', format.number(health))}

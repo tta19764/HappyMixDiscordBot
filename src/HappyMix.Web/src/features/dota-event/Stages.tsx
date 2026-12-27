@@ -6,7 +6,18 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Empty } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { type Arena, arenaWords, findArenas, goldBy, type Run, stageKinds, stageMark, stages, withDone } from './event';
+import {
+  type Arena,
+  arenaWords,
+  findArenas,
+  goldBy,
+  type Run,
+  say,
+  stageKinds,
+  stageMark,
+  stages,
+  withDone,
+} from './event';
 import { Search } from './parts';
 
 const icons: Record<string, IconName> = { boss: 'shield', show: 'star', final: 'trophy' };
@@ -34,8 +45,10 @@ export function Stages({ run, onChange }: { run: Run; onChange: (run: Run) => vo
                   className="flex min-h-14 w-full items-center gap-3 rounded-card border border-border bg-surface px-4 py-2 text-left transition-colors duration-120 hover:border-border-hover hover:bg-hover"
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{arena.name}</span>
-                    <span className="block text-small text-text-muted">{stages[stage]?.name}</span>
+                    <span className="block font-medium">{say(arena.name, t.language)}</span>
+                    <span className="block text-small text-text-muted">
+                      {say(stages[stage]?.name ?? '', t.language)}
+                    </span>
                   </span>
                   <Icon name="next" className="shrink-0 text-text-subtle" />
                 </button>
@@ -67,12 +80,13 @@ function Road({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
               const index = act * 5 + place;
               const done = run.done.includes(index);
               const mark = stageMark(stage);
+              const name = say(stage.name, t.language);
               return (
-                <li key={stage.name}>
+                <li key={index}>
                   <button
                     type="button"
-                    aria-label={done ? `${stage.name}, ${t('De_MarkDone')}` : stage.name}
-                    title={stage.name}
+                    aria-label={done ? `${name}, ${t('De_MarkDone')}` : name}
+                    title={name}
                     aria-pressed={run.stage === index}
                     onClick={() => onChange({ ...run, stage: index })}
                     className={cn(
@@ -110,7 +124,7 @@ function Details({ run, onChange }: { run: Run; onChange: (run: Run) => void }) 
     <Card className="page-in space-y-5 p-4 sm:p-5">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <h3 className="text-heading font-semibold">{stage.name}</h3>
+          <h3 className="text-heading font-semibold">{say(stage.name, t.language)}</h3>
           <Badge tone={stage.kind === 'fight' ? 'plain' : stage.kind === 'show' ? 'info' : 'warn'}>
             {t(stageKinds[stage.kind])}
           </Badge>
@@ -134,7 +148,7 @@ function Details({ run, onChange }: { run: Run; onChange: (run: Run) => void }) 
                 onClick={() => onChange({ ...run, arenas: { ...run.arenas, [run.stage]: key } })}
                 className="min-h-10 rounded-control border border-border-strong px-3 text-small font-medium text-text-muted transition-colors duration-120 hover:border-border-hover hover:text-text aria-pressed:border-brand aria-pressed:bg-mint-tint aria-pressed:text-text max-md:min-h-11"
               >
-                {name}
+                {say(name, t.language)}
               </button>
             ))}
           </div>
@@ -192,7 +206,7 @@ function Foes({ arena: { boss, enemies } }: { arena: Arena }) {
       <ul className="flex flex-wrap gap-2">
         {boss && (
           <li className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-control border border-border px-3 py-2">
-            <strong className="font-semibold">{boss.name}</strong>
+            <strong className="font-semibold">{say(boss.name, t.language)}</strong>
             <span className="text-small text-text-muted tabular-nums">
               {t('De_Health', format.number(boss.health))}
               {' · '}
@@ -203,8 +217,8 @@ function Foes({ arena: { boss, enemies } }: { arena: Arena }) {
           </li>
         )}
         {enemies?.map(({ name, health }) => (
-          <li key={name} className="rounded-control border border-border px-3 py-2">
-            <span className="font-medium">{name}</span>
+          <li key={say(name, 'en')} className="rounded-control border border-border px-3 py-2">
+            <span className="font-medium">{say(name, t.language)}</span>
             <span className="block text-caption text-text-muted tabular-nums">
               {t('De_Health', format.number(health))}
             </span>
