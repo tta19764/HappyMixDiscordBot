@@ -245,6 +245,61 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         }
     }
 
+    private const int FaceitPage = 100;
+
+    public async Task<StatsFetch<FaceitMatchPage>> GetFaceitMatchesAsync(ulong userId, string steamId64, string faceitId, DateTimeOffset? from, DateTimeOffset? until,
+        CancellationToken cancellationToken)
+    {
+        if (FaceitKey is not { } key)
+            return new(StatsStatus.NoAccount, null, "Faceit__ApiKey isn't set on the server, so CS2 stats are off.");
+        try
+        {
+            using var client = clients.CreateClient(FaceitClient);
+            // In milliseconds, by when a match finished. Older pages go by time: FACEIT allows an offset of 200 at most.
+            string span = (from is { } first ? string.Create(CultureInfo.InvariantCulture, $"&from={first.ToUnixTimeMilliseconds()}") : "")
+                + (until is { } last ? string.Create(CultureInfo.InvariantCulture, $"&to={last.ToUnixTimeMilliseconds() + 999}") : "");
+            using var stats = await FaceitAsync(client, key, $"players/{Uri.EscapeDataString(faceitId)}/games/cs2/stats?limit={FaceitPage}{span}", true, cancellationToken);
+            return new(StatsStatus.Ok, stats is null ? new FaceitMatchPage([], false, null, null) : ParseFaceitMatches(userId, steamId64, stats.RootElement));
+        }
+        catch (Exception error) when (Reason("FACEIT", error) is { } reason)
+        {
+            LogLookupFailed(logger, "FACEIT matches", reason);
+            return new(StatsStatus.Error, null, reason);
+        }
+    }
+
+    /// <summary>
+    /// A page of FACEIT's stats per match. The names of the numbers aren't documented, so a match without its id, time or
+    /// result is skipped, and so are the ones that aren't five against five.
+    /// </summary>
+    internal static FaceitMatchPage ParseFaceitMatches(ulong userId, string steamId, JsonElement answer)
+    {
+        if (!answer.TryGetProperty("items", out var items) || items.ValueKind != JsonValueKind.Array)
+            return new([], false, null, null);
+        var matches = new List<FaceitMatch>();
+        DateTimeOffset? newest = null, oldest = null;
+        foreach (var item in items.EnumerateArray())
+        {
+            if (!item.TryGetProperty("stats", out var stats) || stats.ValueKind != JsonValueKind.Object || Number(stats, "Match Finished At") is not { } finished)
+                continue;
+            // Whole seconds, like they are saved.
+            var at = DateTimeOffset.FromUnixTimeSeconds((long)finished / 1000);
+            newest = newest is { } late && late >= at ? late : at;
+            oldest = oldest is { } early && early <= at ? early : at;
+            if (Text(stats, "Match Id") is not { Length: > 0 } id || Text(stats, "Result") is not { } result || result is not ("0" or "1") || Text(stats, "Game Mode") is { } mode && mode != "5v5")
+                continue;
+            bool won = result == "1";
+            // "13 / 9" doesn't say whose is whose, but who won has more.
+            int[] score = (Text(stats, "Score") ?? "").Split('/', StringSplitOptions.TrimEntries)
+                .Select(part => int.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out int value) ? value : -1).Where(value => value >= 0).Order().ToArray();
+            int? less = score.Length == 2 ? score[0] : null, more = score.Length == 2 ? score[1] : null;
+            matches.Add(new FaceitMatch(userId, steamId, id, Int(stats, "Match Round") is > 0 and var round ? round : 1, at, won, Text(stats, "Map"), Int(stats, "Kills") ?? 0,
+                Int(stats, "Deaths") ?? 0, Int(stats, "Assists") ?? 0, Number(stats, "K/D Ratio"), Number(stats, "ADR"), Number(stats, "Headshots %"), Int(stats, "Rounds"),
+                won ? more : less, won ? less : more));
+        }
+        return new(matches, items.GetArrayLength() >= FaceitPage, newest, oldest);
+    }
+
     public async Task<StatsFetch<MatchDetail>> GetMatchDetailAsync(StatsGame game, string matchId, CancellationToken cancellationToken)
     {
         string service = game == StatsGame.Cs2 ? "FACEIT" : StratzKey is null ? "OpenDota" : "STRATZ";

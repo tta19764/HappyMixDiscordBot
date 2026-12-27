@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { PageHead, Tabs } from '@/admin/parts';
+import type { Season } from '@/features/seasons';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
@@ -20,7 +21,16 @@ const tabs: [string | undefined, TextKey][] = [
 ];
 
 /** One's own games: the list with marks, what one plays, game accounts and stats. */
-export function MyGamesPage({ tab, steam }: { tab: string | undefined; steam: SteamOutcome | undefined }) {
+export function MyGamesPage({
+  tab,
+  steam,
+  season,
+}: {
+  tab: string | undefined;
+  steam?: SteamOutcome;
+  /** The FACEIT season of the Counter-Strike 2 stats. */
+  season?: Season;
+}) {
   const t = useText();
   const { server, queries } = useServer();
   const navigate = useNavigate();
@@ -43,6 +53,7 @@ export function MyGamesPage({ tab, steam }: { tab: string | undefined; steam: St
         label={t('Games_Title')}
         page="my-games"
         open={open}
+        search={season ? `?season=${season}` : ''}
         items={tabs.map(([key, label]) => ({
           key,
           label: t(label),
@@ -54,7 +65,7 @@ export function MyGamesPage({ tab, steam }: { tab: string | undefined; steam: St
       ) : open === 'accounts' ? (
         <AccountsTab />
       ) : open === 'stats' ? (
-        <MyStatsTab />
+        <MyStatsTab season={season} />
       ) : (
         <ListTab />
       )}

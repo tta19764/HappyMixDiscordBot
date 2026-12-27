@@ -11,18 +11,20 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { SeasonNotes, SeasonPicker } from './SeasonPicker';
+import type { Season } from './seasons';
 
 /** One game's stats of everyone on the server who shares them. */
-export function ServerStats({ game }: { game: StatsGame }) {
+export function ServerStats({ game, season }: { game: StatsGame; season?: Season }) {
   const { queries } = useServer();
   return (
-    <Loaded query={useQuery(queries.serverStats(game))} skeleton="h-120">
-      {(stats) => <Stats stats={stats} />}
+    <Loaded query={useQuery(queries.serverStats(game, season))} skeleton="h-120">
+      {(stats) => <Stats stats={stats} season={season} />}
     </Loaded>
   );
 }
 
-function Stats({ stats }: { stats: ServerStatsPage }) {
+function Stats({ stats, season }: { stats: ServerStatsPage; season: Season | undefined }) {
   const t = useText();
   const { server } = useServer();
   const { page } = stats;
@@ -43,6 +45,12 @@ function Stats({ stats }: { stats: ServerStatsPage }) {
         <Empty title={t('Gf_Nobody')} body={t('Gf_NobodyBody')} />
       ) : (
         <>
+          {page.season && (
+            <div className="space-y-3">
+              <SeasonPicker choice={page.season} asked={season} />
+              <SeasonNotes choice={page.season} />
+            </div>
+          )}
           <Players page={page} />
           <Lists matches={page.matches} />
           <Latest stats={stats} />
@@ -83,7 +91,7 @@ function Latest({ stats: { page } }: { stats: ServerStatsPage }) {
         )}
       </div>
       {matches.length === 0 ? (
-        <p className="px-4 pb-4 text-text-muted">{t('Stat_NoMatches')}</p>
+        <p className="px-4 pb-4 text-text-muted">{t(page.season?.chosen ? 'Season_NoTogether' : 'Stat_NoMatches')}</p>
       ) : (
         <div className="border-t border-border">
           {matches.slice(0, shown).map((match) => (

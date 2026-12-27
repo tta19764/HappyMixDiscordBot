@@ -29,7 +29,7 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
         try
         {
             var icons = await emojis.GetAsync(post.Team.Select(member => member.Profile.Level).OfType<int>().Select(Badge).Distinct(), cancellationToken);
-            await channel.SendMessageAsync(components: Message(post, community.Value.LanguageCode, icons, PageUrl(post.GuildId)), flags: MessageFlags.ComponentsV2,
+            await channel.SendMessageAsync(components: Message(post, community.Value.LanguageCode, icons, PageUrl(post.GuildId, post.Season)), flags: MessageFlags.ComponentsV2,
                 allowedMentions: AllowedMentions.None, options: new RequestOptions { CancelToken = cancellationToken });
             return FaceitPosted.Posted;
         }
@@ -49,7 +49,11 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
         var names = post.Team.ToDictionary(member => member.Profile.FaceitId, member => $"<@{member.UserId}>");
 
         var container = new ContainerBuilder().WithAccentColor(Accent).AddComponent(new TextDisplayBuilder($"## {T("App_Fc_Team")}"
-            + (post.Team.Average(member => (double?)member.Profile.Elo) is { } elo ? $"\n-# {T("App_Fc_TeamElo", elo.ToString("N0", culture))}" : "")));
+            + string.Concat(new[]
+            {
+                post.Season is { } season ? T("App_Season_Faceit", season) : null,
+                post.Team.Average(member => (double?)member.Profile.Elo) is { } elo ? T("App_Fc_TeamElo", elo.ToString("N0", culture)) : null
+            }.OfType<string>().Select(line => "\n-# " + line))));
         container.AddComponent(new TextDisplayBuilder(string.Join('\n', post.Team.Select(member => $"<@{member.UserId}> · "
             + string.Join(" · ", new[]
             {
@@ -75,9 +79,9 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
 
     private static string Badge(int level) => $"faceit-{level}";
 
-    private string? PageUrl(ulong guildId) =>
+    private string? PageUrl(ulong guildId, int? season) =>
         configuration.GetValue<bool>("Dashboard:Enabled") && Uri.TryCreate(configuration["Dashboard:PublicUrl"], UriKind.Absolute, out var site) && site.Scheme == Uri.UriSchemeHttps
-            ? new Uri(site, $"/app/servers/{guildId}/games/cs2/faceit").ToString() : null;
+            ? new Uri(site, $"/app/servers/{guildId}/games/cs2/faceit?season={season?.ToString(CultureInfo.InvariantCulture) ?? SeasonStats.AllTime}").ToString() : null;
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "FACEIT maps for server {GuildId} were not posted in channel {ChannelId}")]
     private static partial void LogNotPosted(ILogger logger, ulong guildId, ulong channelId, Exception error);

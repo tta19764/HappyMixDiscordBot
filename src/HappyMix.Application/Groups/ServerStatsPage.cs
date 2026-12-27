@@ -17,7 +17,8 @@ public sealed record ServerStatsPage(GroupStatsPage Page, IReadOnlyList<MemberMa
 
 /// <summary>One game's stats of the whole server, drawn like those on a group's Stats tab.</summary>
 /// <param name="MemberIds">The server's members, without bots.</param>
-public sealed record GetServerStatsPageQuery(ulong GuildId, ulong UserId, IReadOnlyCollection<ulong> MemberIds, StatsGame Game) : IQuery<ServerStatsPage>;
+/// <param name="Season">For CS2: a FACEIT season's number or <see cref="SeasonStats.AllTime"/>; null for the usual one.</param>
+public sealed record GetServerStatsPageQuery(ulong GuildId, ulong UserId, IReadOnlyCollection<ulong> MemberIds, StatsGame Game, string? Season = null) : IQuery<ServerStatsPage>;
 
 internal sealed partial class GroupStatsPageHandler : IQueryHandler<GetServerStatsPageQuery, ServerStatsPage>
 {
@@ -32,17 +33,17 @@ internal sealed partial class GroupStatsPageHandler : IQueryHandler<GetServerSta
         var mine = (await sender.Send(new GetMyStatsQuery(query.UserId), cancellationToken)).Value;
         bool lol = query.Game == StatsGame.Lol;
         ulong[] people = [.. server.Cards.Select(card => card.UserId).Concat(server.LolCards.Select(card => card.UserId)).Distinct()];
-        var saved = lol || people.Length == 0 ? [] : await store.ListMatchesAsync(people, clock.UtcNow.AddDays(-30));
+        var season = query.Game == StatsGame.Cs2 ? await SeasonStats.ViewAsync(store, server.Cards, query.Season, server.Now) : null;
+        var saved = season?.Season is not null ? season.Matches : lol || people.Length == 0 ? [] : await store.ListMatchesAsync(people, clock.UtcNow.AddDays(-30));
         var matches = saved.Where(match => match.Game == query.Game).GroupBy(match => match.MatchId)
             .Select(match => new GroupRecap(Guid.Empty, query.Game, match.Key, match.First().StartedAt, match.First().DurationSeconds, [.. match.DistinctBy(player => player.UserId)]))
-            .OrderByDescending(match => match.StartedAt).Take(ServerMatches).ToArray();
-        var stats = new GroupStats([query.Game], server.Cards, mine.Shares, true, mine.Accounts.Count > 0, server.Cs2Enabled, server.Now)
+            .OrderByDescending(match => match.StartedAt).Take(season?.Season is null ? ServerMatches : SeasonMatches).ToArray();
+        var stats = new GroupStats([query.Game], season?.Cards ?? server.Cards, mine.Shares, true, mine.Accounts.Count > 0, server.Cs2Enabled, server.Now)
         {
             LolCards = server.LolCards,
             LolAram = server.LolAram,
             RiotEnabled = mine.RiotEnabled,
-            Recaps = MatchRecaps.WithDetails(matches, matches.Length == 0 ? new Dictionary<(StatsGame, string), MatchDetail>()
-                : await store.ListMatchDetailsAsync(matches.Select(match => (match.Game, match.MatchId)).ToArray())),
+            Recaps = await DetailedAsync(matches),
             LolGames = server.LolCards.SelectMany(card => (card.Profile?.Matches ?? []).Select(match => (card.UserId, Match: match)))
                 .GroupBy(item => item.Match.MatchId, StringComparer.Ordinal)
                 .Select(match => new LolTogether(match.Key, match.First().Match.StartedAt, match.First().Match.DurationSeconds, match.First().Match.QueueId, [.. match]))
@@ -51,7 +52,7 @@ internal sealed partial class GroupStatsPageHandler : IQueryHandler<GetServerSta
         var mastery = server.LolCards.Where(card => card is { Account: not null, Profile: not null }).SelectMany(card => card.Profile!.Mastery.Select(item => new MemberMastery(card.UserId, card.Account!.RiotId,
                 item.Champion, item.ChampionKey.Length > 0 ? LolStats.ChampionImage(card.Profile.DataVersion, item.ChampionKey) : null, item.Level, item.Points, item.LastPlayed)))
             .OrderByDescending(item => item.Points).ToArray();
-        return new ServerStatsPage(Page(stats, query.Game), mastery, server.Sharing,
+        return new ServerStatsPage(Page(stats, query.Game) with { Season = season?.Choice }, mastery, server.Sharing,
             query.Game switch { StatsGame.Lol => mine.RiotEnabled, StatsGame.Cs2 => server.Cs2Enabled, _ => true }, mine.Shares, lol ? mine.Riot.Count > 0 : mine.Accounts.Count > 0);
     }
 }

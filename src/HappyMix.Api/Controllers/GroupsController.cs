@@ -227,8 +227,8 @@ public sealed class GroupsController(ISender sender, IDashboardDiscord discord, 
     }
 
     [HttpGet("{groupId:guid}/stats", Name = "getGroupStats")]
-    public async Task<ActionResult<GroupStatsPages>> Stats(ulong guildId, Guid groupId, CancellationToken cancellationToken) =>
-        Found(await sender.Send(new GetGroupStatsPagesQuery(Member.Actor, groupId), cancellationToken));
+    public async Task<ActionResult<GroupStatsPages>> Stats(ulong guildId, Guid groupId, [FromQuery, MaxLength(10)] string? season, CancellationToken cancellationToken) =>
+        Found(await sender.Send(new GetGroupStatsPagesQuery(Member.Actor, groupId, season), cancellationToken));
 
     /// <summary>Reads the member's own stats and matches again; everyone's refresh hourly by themselves.</summary>
     [HttpPost("{groupId:guid}/stats/refresh", Name = "refreshMyStats")]

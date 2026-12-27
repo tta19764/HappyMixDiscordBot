@@ -1633,6 +1633,8 @@
   <data name="App_Job_refresh_game_stats_Hint" xml:space="preserve"><value>Знову читає ранги й числа тих, хто ділиться статистикою, найстаріші першими.</value></data>
   <data name="App_Job_refresh_matches" xml:space="preserve"><value>Спільні матчі</value></data>
   <data name="App_Job_refresh_matches_Hint" xml:space="preserve"><value>Читає останні матчі учасників і публікує ігри, у які вони грали разом.</value></data>
+  <data name="App_Job_read_faceit_matches" xml:space="preserve"><value>Матчі FACEIT минулих сезонів</value></data>
+  <data name="App_Job_read_faceit_matches_Hint" xml:space="preserve"><value>Читає нові матчі FACEIT учасників, які діляться статистикою, і потроху — старіші.</value></data>
   <data name="App_Job_steam_inventory" xml:space="preserve"><value>Інвентарі та ціни</value></data>
   <data name="App_Job_steam_inventory_Hint" xml:space="preserve"><value>Читає кілька інвентарів і цін Steam, зберігає сьогоднішню вартість і надсилає сповіщення про ціни. Дивіться черги.</value></data>
   <data name="App_Job_coins" xml:space="preserve"><value>Монети</value></data>
@@ -2576,7 +2578,7 @@
   <data name="App_Gf_Lead" xml:space="preserve"><value>Статистика, гайди й інструменти для ваших спільних ігор.</value></data>
   <data name="App_Gf_All" xml:space="preserve"><value>Усі ігри</value></data>
   <data name="App_Gf_DotaLead" xml:space="preserve"><value>Ранги й матчі сервера та найсильніші герої патчу.</value></data>
-  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ранги, форма й матчі всіх, хто ділиться статистикою.</value></data>
+  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ранги, форма й матчі всіх, хто ділиться статистикою: за сезоном FACEIT або за весь час.</value></data>
   <data name="App_Gf_LolLead" xml:space="preserve"><value>Ранги, матчі та чемпіони, за яких грають найчастіше.</value></data>
   <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Дізнайтеся, що це за привид і де від нього сховатися.</value></data>
   <data name="App_Gf_BgLead" xml:space="preserve"><value>Усі карти, які зараз можна зустріти, і що змінили патчі.</value></data>
@@ -3194,7 +3196,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Запитайте, у що грати, що купити чи подивитися. Відповісти можна й у Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Задайте звичайний тиждень і змінюйте окремі дні. Позначте години, коли вас не турбувати.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>Люди, з якими ви граєте чи дивитеся: спільний вільний час, ігри, список перегляду, статистика, голосування й події. Сповіщення кожна група налаштовує сама.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Інструменти для Dota 2, CS2, League of Legends і Phasmophobia: ранги, матчі, сильні герої та комбінації, гайд поточної події Dota 2, розкиди гранат і пошук привида.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Інструменти для Dota 2, CS2, League of Legends і Phasmophobia: ранги, матчі, статистика CS2 за сезонами FACEIT, сильні герої та комбінації, гайд поточної події Dota 2, розкиди гранат і пошук привида.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Матчі, форма, плейоф і групові таблиці команд, за якими стежить сервер.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Новини Steam про вибрані ігри. Підпишіться на гру, щоб вас згадували, коли є новини.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Усі кліпи, опубліковані на сервері, в одному місці. Зберігайте улюблені й публікуйте знову в іншому каналі.</value></data>
@@ -4288,6 +4290,29 @@
   <data name="App_Fc_Status_finished" xml:space="preserve"><value>Завершено</value></data>
   <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Скасовано</value></data>
   <data name="App_Fc_Open" xml:space="preserve"><value>Відкрити на FACEIT</value></data>
+  <data name="App_Season_Label" xml:space="preserve"><value>Сезон FACEIT</value></data>
+  <data name="App_Season_Faceit" xml:space="preserve"><value>Сезон FACEIT {0}</value></data>
+  <data name="App_Season_Now" xml:space="preserve"><value>Сезон FACEIT {0}, зараз</value></data>
+  <data name="App_Season_All" xml:space="preserve"><value>За весь час</value></data>
+  <data name="App_Season_Since" xml:space="preserve"><value>з {0}</value></data>
+  <data name="App_Season_NoEnd" xml:space="preserve"><value>{0} – ?</value></data>
+  <data name="App_Season_Matches_one" xml:space="preserve"><value>{0} збережений матч</value></data>
+  <data name="App_Season_Matches_few" xml:space="preserve"><value>{0} збережені матчі</value></data>
+  <data name="App_Season_Matches_many" xml:space="preserve"><value>{0} збережених матчів</value></data>
+  <data name="App_Season_Matches_other" xml:space="preserve"><value>{0} збереженого матчу</value></data>
+  <data name="App_Season_Whose" xml:space="preserve"><value>Це сезони FACEIT. У Premier вони свої, і Valve не віддає його матчів.</value></data>
+  <data name="App_Season_AllNote" xml:space="preserve"><value>Числа за весь час дає FACEIT. У списках матчів — останні 30 днів.</value></data>
+  <data name="App_Season_Reading" xml:space="preserve"><value>Цей сезон ще не повний: старіші матчі дочитуються. Матчі всіх збережено з {0}.</value></data>
+  <data name="App_Season_ReadingAll" xml:space="preserve"><value>Цей сезон ще не повний: матчі дочитуються. Зайдіть за кілька хвилин.</value></data>
+  <data name="App_Season_None" xml:space="preserve"><value>Немає матчів у цьому сезоні</value></data>
+  <data name="App_Season_NoneBody" xml:space="preserve"><value>Виберіть інший сезон або весь час.</value></data>
+  <data name="App_Season_NoTogether" xml:space="preserve"><value>У цьому сезоні немає спільних ігор.</value></data>
+  <data name="App_Season_Compared" xml:space="preserve"><value>Проти сезону {0}</value></data>
+  <data name="App_Season_EloThen" xml:space="preserve"><value>Elo наприкінці: {0}</value></data>
+  <data name="App_Season_NoElo" xml:space="preserve"><value>HappyMix не зберігав Elo в цьому сезоні. FACEIT показує лише сьогоднішнє Elo, тож старіші сезони лишаться без нього.</value></data>
+  <data name="App_Season_EloDays" xml:space="preserve"><value>Elo зберігається раз на день. Показано лише дні цього сезону.</value></data>
+  <data name="App_Season_Explain" xml:space="preserve"><value>Це оцінка за матчами кожного на FACEIT у сезоні {0}, а не за вашими спільними іграми.</value></data>
+  <data name="App_Season_Room" xml:space="preserve"><value>Сезони тут не враховуються: карти суперників FACEIT дає лише за весь час.</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Серії</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Нагадування про те, що ви робите щодня, як-от серія в TikTok, доки не скажете, що зроблено.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>Те, що ви робите щодня: серія в TikTok із другом, урок мови, будь-що. HappyMix нагадує, доки ви не позначите день. Цю сторінку бачите лише ви.</value></data>

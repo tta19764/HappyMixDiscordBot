@@ -20,6 +20,7 @@ export const states: Record<Exclude<StatCardState, 'ready' | 'notShared'>, TextK
   waiting: 'Stat_WaitingState',
   failed: 'Stat_Failed',
   turnedOff: 'Stat_TurnedOff',
+  noMatches: 'Season_None',
 };
 
 /** The kinds of a match. */
@@ -61,8 +62,8 @@ export const rate = (won: number, games: number) => (games === 0 ? 0 : (won / ga
 
 const tiers = 'IRON BRONZE SILVER GOLD PLATINUM EMERALD DIAMOND MASTER GRANDMASTER CHALLENGER'.split(' ');
 
-/** Someone's rank in any of the games: its name, a note, and its order, higher for better. */
-export function rankOf(t: Text, format: Numbers, game: StatsGame, { dota, cs2, lol }: GroupStatsCard) {
+/** Someone's rank in any of the games: its name (empty when it isn't known), a note, and its order, higher for better. */
+export function rankOf(t: Text, format: Numbers, game: StatsGame, { dota, cs2, lol, allTime }: GroupStatsCard) {
   const name =
     game === 'dota2'
       ? dota?.medal
@@ -83,7 +84,8 @@ export function rankOf(t: Text, format: Numbers, game: StatsGame, { dota, cs2, l
         : tiers.indexOf(lol?.tier ?? '') * 1000 +
           'IV III II I'.split(' ').indexOf(lol?.division ?? '') * 100 +
           (lol?.points ?? 0);
-  return { name: name || t('Yours_Unranked'), note: note || null, order };
+  // In an older season the level may just not be known.
+  return { name: name || (game === 'cs2' && !allTime ? '' : t('Yours_Unranked')), note: note || null, order };
 }
 
 const lanes = ['safe', 'mid', 'off', 'jungle', 'roam', 'top', 'middle', 'bottom', 'utility'];

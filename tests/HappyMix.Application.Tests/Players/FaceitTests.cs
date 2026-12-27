@@ -99,5 +99,8 @@ public sealed class FaceitTests
         Assert.EndsWith("FACEIT", text, StringComparison.Ordinal);
         Assert.DoesNotContain("App_", text, StringComparison.Ordinal);
         Assert.InRange(text.Length, 1, 4000);
+        Assert.DoesNotContain("FACEIT 9", text, StringComparison.Ordinal);
+        var ofSeason = DiscordFaceitPublisher.Message(new FaceitMapsPost(1, 2, 3, team.Select((card, index) => new FaceitMember((ulong)index + 10, card, default)).ToArray(), maps, 9), language, new Dictionary<string, string>(), null);
+        Assert.Matches("(FACEIT season|Сезон FACEIT) 9", string.Join('\n', ofSeason.Components.OfType<Discord.ContainerComponent>().Single().Components.OfType<Discord.TextDisplayComponent>().Select(part => part.Content)));
     }
 }

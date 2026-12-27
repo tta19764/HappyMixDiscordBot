@@ -183,6 +183,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 GroupGame.IgdbProvider, "115"), stoppingToken);
             var dotaOrganizer = new GroupActor(Guild, P(3), false);
             await sender.Send(new AddGroupGameCommand(dotaOrganizer, ids["Dota squad"], "Dota 2", "570"), stoppingToken);
+            await sender.Send(new AddGroupGameCommand(new GroupActor(Guild, P(0), false), ids["CS Friday stack"], "Counter-Strike 2", "730"), stoppingToken);
             await sender.Send(new AddGroupGameCommand(dotaOrganizer, ids["Dota squad"], "League of Legends", null, GroupGame.IgdbProvider, "115"), stoppingToken);
             foreach (int person in PreviewRiot.Linked.Select(item => item.Person).Distinct())
                 await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
@@ -265,20 +266,13 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                     SucceededAt = seededAt
                 });
             // A few FACEIT matches of the last days for each of them.
-            string[] maps = ["de_mirage", "de_inferno", "de_dust2", "de_nuke", "de_anubis", "de_ancient"];
-            var matches = new List<HappyMix.Application.Abstractions.Stats.PlayerMatch>();
-            foreach (var (person, _) in PreviewFaceit.Players)
-                for (int i = 0; i < 6; i++)
-                {
-                    bool won = (person + i) % 3 != 0;
-                    int kills = 12 + (person * 7 + i * 5) % 18, deaths = 10 + (person * 3 + i * 4) % 12;
-                    matches.Add(new HappyMix.Application.Abstractions.Stats.PlayerMatch(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Cs2,
-                        $"1-preview-{person}-{i}", seededAt.AddHours(-(i * 19 + person * 3 + 2)), 2100 + i * 90, won, maps[(person + i) % maps.Length], null,
-                        kills, deaths, 3 + i % 5, 35 + (person * 5 + i * 3) % 30, won ? "13 / " + (6 + i % 6).ToString(System.Globalization.CultureInfo.InvariantCulture)
-                            : (7 + i % 5).ToString(System.Globalization.CultureInfo.InvariantCulture) + " / 13"));
-                }
-            await statsStore.SaveMatchesAsync(matches);
+            await statsStore.SaveMatchesAsync([.. PreviewFaceit.Players.SelectMany(player => PreviewFaceit.Matches(player.Key, P(player.Key), seededAt).Take(8)).Select(match =>
+                new HappyMix.Application.Abstractions.Stats.PlayerMatch(match.UserId, HappyMix.Application.Abstractions.Stats.StatsGame.Cs2, match.MatchId,
+                    match.FinishedAt.AddSeconds(-match.Rounds!.Value * 105), match.Rounds!.Value * 105, match.Won, match.Map, null, match.Kills, match.Deaths, match.Assists,
+                    match.Headshots, $"{match.OurScore} / {match.TheirScore}"))]);
         }
+        // Their matches of every season, like the job reads them.
+        await sender.Send(new Application.Stats.ReadFaceitMatchesCommand(200), stoppingToken);
 
         // Steam inventories: items and prices from the fake Steam Community's catalog, 45 days of values, a twink that isn't
         // proven yet, members who share their value, and two price alerts of yours (one already under its target, so the

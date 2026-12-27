@@ -19,6 +19,7 @@ import { Icon } from './components/Icon';
 import { Button, LinkButton } from './components/ui';
 import { type EsportsGame, esportsGames } from './esports/games';
 import { type CardChoice, readCards } from './features/battlegrounds';
+import { readSeason, type Season } from './features/seasons';
 import { type SteamOutcome, steamOutcomes } from './games/steam';
 import { type GroupView, groupViews } from './groups/rules';
 import { HomePage } from './home/HomePage';
@@ -198,9 +199,10 @@ const groups = createRoute({
 const group = createRoute({
   getParentRoute: () => server,
   path: 'groups/$groupId/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): { season?: Season } => ({ season: readSeason(search.season) }),
   component: page([GroupPage], () => {
     const { groupId, tab } = group.useParams();
-    return <GroupPage key={groupId} groupId={groupId} tab={tab} />;
+    return <GroupPage key={groupId} groupId={groupId} tab={tab} season={group.useSearch().season} />;
   }),
 });
 const settings = createRoute({ getParentRoute: () => server, path: 'settings', component: SettingsPage });
@@ -293,10 +295,11 @@ const help = createRoute({
 const myGames = createRoute({
   getParentRoute: () => server,
   path: 'my-games/{-$tab}',
-  validateSearch: (search: Record<string, unknown>): { steam?: SteamOutcome } => ({
+  validateSearch: (search: Record<string, unknown>): { steam?: SteamOutcome; season?: Season } => ({
     steam: Object.hasOwn(steamOutcomes, String(search.steam)) ? (search.steam as SteamOutcome) : undefined,
+    season: readSeason(search.season),
   }),
-  component: page([MyGamesPage], () => <MyGamesPage tab={myGames.useParams().tab} steam={myGames.useSearch().steam} />),
+  component: page([MyGamesPage], () => <MyGamesPage {...myGames.useSearch()} tab={myGames.useParams().tab} />),
 });
 const inventory = createRoute({
   getParentRoute: () => server,
@@ -358,16 +361,19 @@ const esports = createRoute({
 const games = createRoute({
   getParentRoute: () => server,
   path: 'games/{-$game}/{-$tab}',
-  validateSearch: (search: Record<string, unknown>): { map?: string; part?: string; spot?: string } & CardChoice => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { map?: string; part?: string; spot?: string; season?: Season } & CardChoice => ({
     ...readCards(search),
     map: typeof search.map === 'string' && /^[a-z0-9-]{1,40}$/.test(search.map) ? search.map : undefined,
     part: typeof search.part === 'string' && /^[a-z-]{1,40}$/.test(search.part) ? search.part : undefined,
     spot: typeof search.spot === 'string' && search.spot.length <= 40 ? search.spot : undefined,
+    season: readSeason(search.season),
   }),
   component: page([GamesPage], () => {
     const { game, tab } = games.useParams();
-    const { map, part, spot, ...cards } = games.useSearch();
-    return <GamesPage game={game} tab={tab} map={map} part={part} spot={spot} cards={cards} />;
+    const { map, part, spot, season, ...cards } = games.useSearch();
+    return <GamesPage game={game} tab={tab} map={map} part={part} spot={spot} season={season} cards={cards} />;
   }),
 });
 const news = createRoute({

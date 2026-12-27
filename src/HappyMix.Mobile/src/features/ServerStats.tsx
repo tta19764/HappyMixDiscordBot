@@ -3,21 +3,32 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { ServerStatsPage, StatsGame } from '@/api/generated';
+import type { Season } from '@/features/seasons';
 import { Matches } from '../games/Matches';
 import { RiotNotice } from '../games/Rank';
+import { SeasonPicker } from '../games/Season';
 import { Lists, Players } from '../games/Stats';
 import { Select } from '../pickers';
 import { useServer, useText } from '../server';
 import { Button, Card, Empty, Loaded, Txt } from '../ui';
 import { Warning } from './parts';
 
-/** One game's stats of everyone on the server who shares them. */
-export function ServerStats({ game }: { game: StatsGame }) {
-  const { queries } = useServer();
-  return <Loaded query={useQuery(queries.serverStats(game))}>{(stats) => <Stats stats={stats} />}</Loaded>;
+interface Chosen {
+  season?: Season;
+  onSeason: (season: Season | undefined) => void;
 }
 
-function Stats({ stats }: { stats: ServerStatsPage }) {
+/** One game's stats of everyone on the server who shares them. */
+export function ServerStats({ game, ...chosen }: { game: StatsGame } & Chosen) {
+  const { queries } = useServer();
+  return (
+    <Loaded query={useQuery(queries.serverStats(game, chosen.season))}>
+      {(stats) => <Stats stats={stats} {...chosen} />}
+    </Loaded>
+  );
+}
+
+function Stats({ stats, season, onSeason }: { stats: ServerStatsPage } & Chosen) {
   const t = useText();
   const { page } = stats;
   const needsAccount = stats.youShare && !stats.linked;
@@ -39,6 +50,7 @@ function Stats({ stats }: { stats: ServerStatsPage }) {
         <Empty title={t('Gf_Nobody')} body={t('Gf_NobodyBody')} />
       ) : (
         <>
+          {page.season && <SeasonPicker choice={page.season} asked={season} onChange={onSeason} />}
           <Players page={page} />
           <Lists matches={page.matches} />
           <Latest stats={stats} />
@@ -71,9 +83,9 @@ function Latest({ stats: { page } }: { stats: ServerStatsPage }) {
         </View>
       )}
       {matches.length === 0 ? (
-        <Txt tone="muted">{t('Stat_NoMatches')}</Txt>
+        <Txt tone="muted">{t(page.season?.chosen ? 'Season_NoTogether' : 'Stat_NoMatches')}</Txt>
       ) : (
-        <Matches key={who} everyone matches={matches} league={page.game === 'lol'} />
+        <Matches key={`${who}-${page.season?.chosen}`} everyone matches={matches} league={page.game === 'lol'} />
       )}
     </>
   );

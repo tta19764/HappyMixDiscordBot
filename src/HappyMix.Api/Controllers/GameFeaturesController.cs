@@ -68,11 +68,12 @@ public sealed class GameFeaturesController(ISender sender, IDashboardDiscord dis
     private static readonly bool[] Rules = [true, false];
 
     /// <summary>The cards, latest matches and best champions of everyone in the server who shares their stats.</summary>
+    /// <param name="season">For CS2: a FACEIT season's number, or "all" for all time. Without it, this season once it has enough matches.</param>
     [HttpGet("stats/{game}", Name = "getServerStats")]
-    public async Task<ActionResult<ServerStatsPage>> Stats(ulong guildId, StatsGame game, CancellationToken cancellationToken)
+    public async Task<ActionResult<ServerStatsPage>> Stats(ulong guildId, StatsGame game, [FromQuery, MaxLength(10)] string? season, CancellationToken cancellationToken)
     {
         var people = await discord.PeopleAsync(guildId, cancellationToken);
-        return Answer(await sender.Send(new GetServerStatsPageQuery(guildId, UserId, people.Values.Where(person => person is { InServer: true, IsBot: false }).Select(person => person.Id).Append(UserId).Distinct().ToArray(), game),
+        return Answer(await sender.Send(new GetServerStatsPageQuery(guildId, UserId, people.Values.Where(person => person is { InServer: true, IsBot: false }).Select(person => person.Id).Append(UserId).Distinct().ToArray(), game, season),
             cancellationToken));
     }
 

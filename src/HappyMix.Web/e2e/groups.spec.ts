@@ -100,7 +100,7 @@ async function shot(page: Page, name: string) {
 }
 
 const withStats = (page: Page) =>
-  page.route('**/api/v1/**/groups/*/stats', (route) => route.fulfill({ json: statsPage() }));
+  page.route(/\/api\/v1\/.*\/groups\/[^/]+\/stats(\?|$)/, (route) => route.fulfill({ json: statsPage() }));
 
 test('stats show cards, a table and whole matches', async ({ page }) => {
   await signIn(page);

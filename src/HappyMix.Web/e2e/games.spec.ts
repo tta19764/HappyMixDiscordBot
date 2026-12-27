@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, saved, signIn } from './helpers';
+import { app, fits, groupHref, saved, shot, signIn } from './helpers';
 
 test('games are found, marked and removed, and a removal can be undone', async ({ page }) => {
   await signIn(page);
@@ -83,6 +83,32 @@ test('the sign-in with Steam says how it went, once', async ({ page }) => {
     /\/steam\/signin\?app=true$/,
   );
   expect(await fits(page)).toBe(true);
+});
+
+test('own Counter-Strike 2 stats and a group’s are split by season', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/my-games/stats?season=9`);
+  const main = page.getByRole('main');
+  const season = main.getByRole('combobox', { name: 'FACEIT season' });
+  // An address with a season opens the game that has them.
+  await expect(season).toHaveValue('9');
+  await expect(main.getByText('Against season 8').first()).toBeVisible();
+  await shot(page, 'season-my', true);
+  expect(await fits(page)).toBe(true);
+
+  await page.goto(`${await groupHref(page, 'CS Friday stack')}/stats`);
+  await expect(season).toBeVisible();
+  await expect(main.getByRole('button', { name: '7 days' })).toHaveCount(0);
+  await season.selectOption('9');
+  await expect(main.getByText('Against season 8').first()).toBeVisible();
+  await expect(main.getByText('Average game')).toHaveCount(0);
+  await shot(page, 'season-group', true);
+  await page.getByRole('link', { name: 'Overview' }).click();
+  await page.getByRole('link', { name: 'Stats', exact: true }).click();
+  await expect(season).toHaveValue('9');
+  expect(await fits(page)).toBe(true);
+  await season.selectOption('all');
+  await expect(main.getByRole('button', { name: '7 days' })).toBeVisible();
 });
 
 test('own stats show a card and the latest matches', async ({ page }) => {
