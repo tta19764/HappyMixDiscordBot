@@ -3194,7 +3194,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Ask what to play, buy or watch. Votes can also be answered in Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Set your usual week and change single days. Mark hours when you don’t want to be disturbed.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>People you play or watch with: shared free time, games, a watchlist, stats, votes and events. Each group picks its own notifications.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, grenade lineups and a ghost finder.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, a guide of the current Dota 2 event, grenade lineups and a ghost finder.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Matches, form, playoffs and group tables of the teams this server follows.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
@@ -4464,4 +4464,97 @@
   <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Sports</value></data>
   <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Supernatural</value></data>
   <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Thriller</value></data>
+  <data name="App_De_Tab" xml:space="preserve"><value>Event guide</value></data>
+  <data name="App_De_Parts" xml:space="preserve"><value>Parts of the guide</value></data>
+  <data name="App_De_About" xml:space="preserve"><value>How it works</value></data>
+  <data name="App_De_Stages" xml:space="preserve"><value>Stages</value></data>
+  <data name="App_De_Builds" xml:space="preserve"><value>Item builds</value></data>
+  <data name="App_De_State_soon" xml:space="preserve"><value>Starts soon</value></data>
+  <data name="App_De_State_running" xml:space="preserve"><value>On now</value></data>
+  <data name="App_De_State_unsure" xml:space="preserve"><value>Maybe over</value></data>
+  <data name="App_De_State_over" xml:space="preserve"><value>Over</value></data>
+  <data name="App_De_Since" xml:space="preserve"><value>Since {0}</value></data>
+  <data name="App_De_Until" xml:space="preserve"><value>{0} to {1}</value></data>
+  <data name="App_De_NoEnd" xml:space="preserve"><value>Valve named no last day.</value></data>
+  <data name="App_De_DaysLeft_one" xml:space="preserve"><value>{0} day left</value></data>
+  <data name="App_De_DaysLeft_few" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="App_De_DaysLeft_many" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="App_De_DaysLeft_other" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="App_De_Unsure" xml:space="preserve"><value>Nobody has checked this guide since {0}. The event may be over: look in the game.</value></data>
+  <data name="App_De_OverNote" xml:space="preserve"><value>The event is over. This page goes away by itself soon.</value></data>
+  <data name="App_De_Run" xml:space="preserve"><value>Your run</value></data>
+  <data name="App_De_RunOf" xml:space="preserve"><value>{0} of {1} stages</value></data>
+  <data name="App_De_NewRun" xml:space="preserve"><value>New run</value></data>
+  <data name="App_De_HowToWin" xml:space="preserve"><value>How to win</value></data>
+  <data name="App_De_Levels" xml:space="preserve"><value>Levels of difficulty</value></data>
+  <data name="App_De_LevelsLead" xml:space="preserve"><value>How often teams won, out of {0} runs.</value></data>
+  <data name="App_De_Won" xml:space="preserve"><value>{0}% won</value></data>
+  <data name="App_De_Rewards" xml:space="preserve"><value>Rewards</value></data>
+  <data name="App_De_Cogs" xml:space="preserve"><value>How many Cogs a run gives</value></data>
+  <data name="App_De_CogsForm" xml:space="preserve"><value>For each form of Cogliacci you beat</value></data>
+  <data name="App_De_CogsStar" xml:space="preserve"><value>For every star</value></data>
+  <data name="App_De_CogsFirst" xml:space="preserve"><value>For the first win on a level</value></data>
+  <data name="App_De_CogsLevel" xml:space="preserve"><value>For each level above the first</value></data>
+  <data name="App_De_CogsParty" xml:space="preserve"><value>For each friend in your party</value></data>
+  <data name="App_De_Lives" xml:space="preserve"><value>Lives</value></data>
+  <data name="App_De_LivesText" xml:space="preserve"><value>You start with {0} returns to life. One more costs {1} gold, and {2} more with each level, up to {3}. Keep that gold for the finale.</value></data>
+  <data name="App_De_Fight" xml:space="preserve"><value>Fight</value></data>
+  <data name="App_De_Boss" xml:space="preserve"><value>Boss</value></data>
+  <data name="App_De_Show" xml:space="preserve"><value>Sideshow</value></data>
+  <data name="App_De_Final" xml:space="preserve"><value>Finale</value></data>
+  <data name="App_De_Act" xml:space="preserve"><value>Act {0}</value></data>
+  <data name="App_De_FindArena" xml:space="preserve"><value>Find an arena, an enemy or a boss</value></data>
+  <data name="App_De_NoArena" xml:space="preserve"><value>Nothing has this name</value></data>
+  <data name="App_De_NoArenaBody" xml:space="preserve"><value>The game writes these names in English.</value></data>
+  <data name="App_De_WhichArena" xml:space="preserve"><value>Which one came?</value></data>
+  <data name="App_De_Comes" xml:space="preserve"><value>What comes</value></data>
+  <data name="App_De_Todo" xml:space="preserve"><value>What to do</value></data>
+  <data name="App_De_Gold" xml:space="preserve"><value>{0} gold for each player</value></data>
+  <data name="App_De_ShowGold" xml:space="preserve"><value>200 or 400 gold for first place</value></data>
+  <data name="App_De_Seconds" xml:space="preserve"><value>{0} seconds</value></data>
+  <data name="App_De_Reroll" xml:space="preserve"><value>New shop items: from {0} gold</value></data>
+  <data name="App_De_Health" xml:space="preserve"><value>{0} health</value></data>
+  <data name="App_De_Armor" xml:space="preserve"><value>{0} armor</value></data>
+  <data name="App_De_Magic" xml:space="preserve"><value>{0}% magic resistance</value></data>
+  <data name="App_De_FirstLevel" xml:space="preserve"><value>Numbers of the first level. Each next one adds 9% health and 6% damage.</value></data>
+  <data name="App_De_MarkDone" xml:space="preserve"><value>Stage passed</value></data>
+  <data name="App_De_Undo" xml:space="preserve"><value>Not passed yet</value></data>
+  <data name="App_De_GoldSoFar" xml:space="preserve"><value>By the end of this stage a player can have earned about {0} gold.</value></data>
+  <data name="App_De_FindHero" xml:space="preserve"><value>Find a hero or an item</value></data>
+  <data name="App_De_Kind" xml:space="preserve"><value>How the hero fights</value></data>
+  <data name="App_De_KindAll" xml:space="preserve"><value>All</value></data>
+  <data name="App_De_KindAttack" xml:space="preserve"><value>Attacks</value></data>
+  <data name="App_De_KindSpells" xml:space="preserve"><value>Spells</value></data>
+  <data name="App_De_KindFront" xml:space="preserve"><value>Front line</value></data>
+  <data name="App_De_Free" xml:space="preserve"><value>Only free heroes</value></data>
+  <data name="App_De_HeroesHint" xml:space="preserve"><value>The number is how often runs with the hero were won.</value></data>
+  <data name="App_De_NoHero" xml:space="preserve"><value>No heroes fit</value></data>
+  <data name="App_De_NoHeroBody" xml:space="preserve"><value>Change the search or the filters.</value></data>
+  <data name="App_De_IsFree" xml:space="preserve"><value>Free</value></data>
+  <data name="App_De_Price" xml:space="preserve"><value>{0} Cogs</value></data>
+  <data name="App_De_Story" xml:space="preserve"><value>After chapter 2 of Act II</value></data>
+  <data name="App_De_Level" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="App_De_From" xml:space="preserve"><value>Runs: {0}</value></data>
+  <data name="App_De_Order" xml:space="preserve"><value>What to buy, in order</value></data>
+  <data name="App_De_Total" xml:space="preserve"><value>Whole build</value></data>
+  <data name="App_De_Left" xml:space="preserve"><value>Left to buy</value></data>
+  <data name="App_De_TooMuch" xml:space="preserve"><value>A run gives a player about {0} gold, so few finish all six. Buy from the top.</value></data>
+  <data name="App_De_Share" xml:space="preserve"><value>In {0}% of winning builds, usually by {1}</value></data>
+  <data name="App_De_Saved" xml:space="preserve"><value>{0} goes into it</value></data>
+  <data name="App_De_Only" xml:space="preserve"><value>Only here</value></data>
+  <data name="App_De_Bought" xml:space="preserve"><value>Bought</value></data>
+  <data name="App_De_Start" xml:space="preserve"><value>For the first shops</value></data>
+  <data name="App_De_StartLead" xml:space="preserve"><value>The shop shows only a few items, so take what comes.</value></data>
+  <data name="App_De_Into" xml:space="preserve"><value>Later becomes {0}</value></data>
+  <data name="App_De_Swaps" xml:space="preserve"><value>If something goes wrong</value></data>
+  <data name="App_De_NeedArmor" xml:space="preserve"><value>The boss takes little damage from attacks</value></data>
+  <data name="App_De_NeedHits" xml:space="preserve"><value>You die from attacks</value></data>
+  <data name="App_De_NeedMagic" xml:space="preserve"><value>You die from spells</value></data>
+  <data name="App_De_NeedCooldown" xml:space="preserve"><value>Your spells are never ready</value></data>
+  <data name="App_De_NeedTeam" xml:space="preserve"><value>Your team needs help</value></data>
+  <data name="App_De_NeedEscape" xml:space="preserve"><value>You can't get away</value></data>
+  <data name="App_De_Souvenirs" xml:space="preserve"><value>Souvenirs to look for</value></data>
+  <data name="App_De_Partners" xml:space="preserve"><value>Wins best with</value></data>
+  <data name="App_De_From_Title" xml:space="preserve"><value>Where this comes from</value></data>
+  <data name="App_De_Sources" xml:space="preserve"><value>Names, prices and stages come from the game. The builds come from {0} runs that players shared, read on {1}. The advice is ours.</value></data>
 </root>

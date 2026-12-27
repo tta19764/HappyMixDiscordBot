@@ -12,7 +12,7 @@ import { ModsTab } from './barotrauma/ModsTab';
 import type { CardChoice } from './battlegrounds';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
-import { type FeatureGame, featureGames } from './games';
+import { type FeatureGame, featureGames, tabsFor } from './games';
 import { HeroCombos } from './HeroCombos';
 import { LineupChannels } from './lineups/LineupChannels';
 import { Lineups } from './lineups/Lineups';
@@ -23,6 +23,8 @@ import { ServerStats } from './ServerStats';
 
 // The wiki brings its pictures along, so only those who open it load it.
 const WikiTab = lazy(() => import('./barotrauma/WikiTab'));
+// The guide's facts are large too, and go when the event does.
+const EventTab = lazy(() => import('./dota-event/EventTab'));
 
 /** Every game with pages of its own, or one of them. */
 export function GamesPage({
@@ -53,7 +55,7 @@ export function GamesPage({
 
 function useTabs() {
   const { server } = useServer();
-  return (game: FeatureGame) => game.tabs.filter((tab) => !tab.admin || server.administrator);
+  return (game: FeatureGame) => tabsFor(game, server.administrator);
 }
 
 function Games() {
@@ -154,6 +156,10 @@ function Game({
         <DotaMeta />
       ) : open === 'combos' ? (
         <HeroCombos />
+      ) : open === 'event' ? (
+        <Suspense fallback={<Skeleton className="h-96" />}>
+          <EventTab />
+        </Suspense>
       ) : open === 'posting' ? (
         <MetaPosting />
       ) : open === 'faceit' ? (
