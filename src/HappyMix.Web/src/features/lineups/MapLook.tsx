@@ -10,6 +10,7 @@ import { Empty, inputClass, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { zoneLooks } from '../names';
 import { AllShapes, MapBoard, MapShape, ZoneDot } from './MapBoard';
+import { RenameSheet } from './RenameSheet';
 import { byZone, called, spotAt, zones } from './shapes';
 
 const same = (one: string | null, other: string) => one?.toLocaleLowerCase() === other.toLocaleLowerCase();
@@ -23,6 +24,7 @@ export function MapLook({ map, lineups }: { map: LineupMap; lineups: Lineup[] })
   const [names, setNames] = useState(true);
   const [text, setText] = useState('');
   const [chosen, setChosen] = useState<string>();
+  const [renaming, setRenaming] = useState(false);
   const board = useRef<HTMLDivElement>(null);
   const spot = map.positions.find(({ name }) => name === chosen);
   const here = (name: string) => lineups.filter((lineup) => lineup.map === map.id && same(lineup.landing, name)).length;
@@ -100,6 +102,10 @@ export function MapLook({ map, lineups }: { map: LineupMap; lineups: Lineup[] })
                     <p className="text-small text-text-muted">{t('Ln_LandsHere', here(spot.name))}</p>
                   )}
                 </div>
+                <Button onClick={() => setRenaming(true)}>
+                  <Icon name="pencil" />
+                  {t('Ln_Rename')}
+                </Button>
                 {here(spot.name) + from(spot.name) > 0 && (
                   <Button
                     onClick={() =>
@@ -162,6 +168,16 @@ export function MapLook({ map, lineups }: { map: LineupMap; lineups: Lineup[] })
         ))}
         {found.length === 0 && <p className="text-text-muted">{t('Ln_NoSpot')}</p>}
       </div>
+      {renaming && spot && (
+        <RenameSheet
+          map={map.id}
+          position={spot}
+          close={(name) => {
+            setRenaming(false);
+            if (name) setChosen(name);
+          }}
+        />
+      )}
     </div>
   );
 }

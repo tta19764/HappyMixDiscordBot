@@ -458,6 +458,28 @@ test('one video gets several lineups', async ({ page, isMobile }) => {
   }
 });
 
+test('a place of a map gets another name', async ({ page, isMobile }) => {
+  const [name, other] = isMobile ? ['Sandwich', 'Toast'] : ['Stairs', 'Steps'];
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/positions?map=mirage`);
+  const main = page.getByRole('main');
+  const sheet = page.getByRole('dialog');
+  const rename = async (from: string, to: string) => {
+    await main.getByRole('button', { name: 'Rename' }).click();
+    await expect(sheet.getByRole('textbox', { name: 'English' })).toHaveValue(from);
+    await sheet.getByRole('textbox', { name: 'English' }).fill(to);
+    expect(await fits(page)).toBe(true);
+    await sheet.getByRole('button', { name: 'Save' }).click();
+    await expect(sheet).toHaveCount(0);
+    await expect(main.getByRole('status').getByText(to, { exact: true })).toBeVisible();
+  };
+  await main.getByRole('button', { name, exact: true }).click();
+  await rename(name, other);
+  await expect(main.getByRole('button', { name, exact: true })).toHaveCount(0);
+  await rename(other, name);
+  await expect(main.getByRole('button', { name: other, exact: true })).toHaveCount(0);
+});
+
 test('a hidden position can be shown again', async ({ page, isMobile }) => {
   const name = isMobile ? 'Triple' : 'Ninja';
   await signIn(page, 'oleh');

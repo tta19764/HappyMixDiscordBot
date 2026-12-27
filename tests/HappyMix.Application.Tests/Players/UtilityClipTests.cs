@@ -210,6 +210,19 @@ public sealed class UtilityClipTests
     }
 
     [Fact]
+    public void ARenamedCalloutKeepsItsZoneAndIsNotHidden()
+    {
+        foreach (var map in UtilityMaps.Known)
+            foreach (var spot in UtilityMaps.Positions(map.Id, []))
+            {
+                UtilityPosition[] saved = [new(map.Id, spot.Name, Hidden: true), new(map.Id, "Our name", Area: PositionArea.Parse(spot.Area!.Shape))];
+                Assert.Equal(spot.Zone, UtilityMaps.Positions(map.Id, saved).Single(position => position.Name == "Our name").Zone);
+                Assert.Empty(UtilityMaps.HiddenPositions(map.Id, saved));
+                Assert.Equal(spot.Name, Assert.Single(UtilityMaps.HiddenPositions(map.Id, saved[..1])).Name);
+            }
+    }
+
+    [Fact]
     public async Task RenamingAPositionUpdatesLineupsAndHidesTheOldCallout()
     {
         using var database = await SqliteTestDatabase.CreateAsync();

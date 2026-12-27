@@ -9,7 +9,7 @@ import {
   type ShapePoint,
   saveLineupPosition,
 } from '@/api/generated';
-import { byZone, called, mostPoints, polygon, rectangle, spotAt } from '@/features/lineups/shapes';
+import { byZone, called, mostPoints, nameFields, polygon, rectangle, spotAt } from '@/features/lineups/shapes';
 import { zoneLooks } from '@/features/names';
 import { useChange } from '../../changes';
 import { useServer, useText } from '../../server';
@@ -154,13 +154,7 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       )}
       {draft ? (
         <Section title={t(draft.original === null ? 'Ln_NewSpot' : 'Ln_EditSpot')}>
-          {(
-            [
-              ['name', 'English'],
-              ['nameUk', 'Українська'],
-              ['nameRu', 'Русский'],
-            ] as const
-          ).map(([key, language]) => (
+          {nameFields.map(([key, language]) => (
             <Input
               key={key}
               label={language}

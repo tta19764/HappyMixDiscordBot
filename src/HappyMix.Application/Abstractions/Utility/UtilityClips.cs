@@ -302,16 +302,22 @@ public static class UtilityMaps
             .OrderBy(position => position.Name, StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
-    /// <summary>The map's built-in callouts the server hid, as the game's guide has them.</summary>
+    /// <summary>
+    /// The map's built-in callouts the server hid, as the game's guide has them. One that only got another name is there
+    /// under it, so it isn't one of them.
+    /// </summary>
     public static IReadOnlyList<UtilityPosition> HiddenPositions(string map, IEnumerable<UtilityPosition> saved)
     {
-        var hidden = saved.Where(position => position.Map == map && position.Hidden).Select(position => position.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return (MapGuides.Find(map)?.Spots ?? []).Where(spot => hidden.Contains(spot.Name)).ToArray();
+        var here = saved.Where(position => position.Map == map).ToArray();
+        var hidden = here.Where(position => position.Hidden).Select(position => position.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var shown = here.Where(position => !position.Hidden).Select(position => position.Area?.Shape).OfType<string>().ToHashSet();
+        return (MapGuides.Find(map)?.Spots ?? []).Where(spot => hidden.Contains(spot.Name) && !(spot.Area is { } area && shown.Contains(area.Shape))).ToArray();
     }
 
-    /// <summary>The zone of the spots around a shape of the server's own.</summary>
+    /// <summary>The zone of a shape of the server's own: of the callout that got another name, or of the spots around it.</summary>
     private static MapZone? ZoneAt(MapGuide? guide, PositionArea? area) => area is null ? null
-        : guide?.Spots.Where(spot => spot.Area?.Contains(area.CenterX, area.CenterY) == true).MinBy(spot => spot.Area!.W * spot.Area.H)?.Zone;
+        : guide?.Spots.FirstOrDefault(spot => spot.Area?.Shape == area.Shape)?.Zone
+            ?? guide?.Spots.Where(spot => spot.Area?.Contains(area.CenterX, area.CenterY) == true).MinBy(spot => spot.Area!.W * spot.Area.H)?.Zone;
 
     /// <summary>
     /// What to save of a position: names and a shape that are the game's own are left out, so a better guide in a later
