@@ -836,6 +836,7 @@ export type ExtraVotes = {
 export type FaceitMapsPostInput = {
     channelId: string;
     members: Array<string>;
+    season?: null | string;
 };
 
 export type FaceitPage = {
@@ -843,6 +844,7 @@ export type FaceitPage = {
     players: Array<FaceitPlayer>;
     teamSize: number;
     historyDays: number;
+    season: null | SeasonChoice;
 };
 
 export type FaceitPlayer = {
@@ -857,10 +859,12 @@ export type FaceitPlayer = {
     matches: number;
     winRate: null | number;
     killDeath: null | number;
+    damagePerRound: null | number;
     week: null | number;
     month: null | number;
     history: Array<EloDay>;
     updatedAt: string;
+    before: null | SeasonBefore;
 };
 
 export type FaceitRoomInput = {
@@ -1240,6 +1244,7 @@ export type GroupStatsCard = {
     aramGames: number;
     links: Array<StatLink>;
     updatedAt: null | string;
+    before?: null | SeasonBefore;
 };
 
 export type GroupStatsPage = {
@@ -1253,6 +1258,7 @@ export type GroupStatsPage = {
     picks: Array<StatPick>;
     pairs: Array<StatPair>;
     matches: Array<GroupMatch>;
+    season?: null | SeasonChoice;
 };
 
 export type GroupStatsPages = {
@@ -2607,6 +2613,7 @@ export type MyStatsPage = {
     game: StatsGame;
     cards: Array<GroupStatsCard>;
     matches: Array<GroupMatch>;
+    season?: null | SeasonChoice;
 };
 
 export type MyStatsPages = {
@@ -3503,7 +3510,31 @@ export type SavedRole = {
 
 export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
 
+export type SeasonBefore = {
+    season: number;
+    games: number;
+    winRate: null | number;
+    killDeath: null | number;
+    damagePerRound: null | number;
+    elo: null | number;
+};
+
+export type SeasonChoice = {
+    seasons: Array<SeasonOption>;
+    current: number;
+    chosen: null | number;
+    reading: boolean;
+    readFrom: null | string;
+};
+
 export type SeasonName = 'winter' | 'spring' | 'summer' | 'autumn';
+
+export type SeasonOption = {
+    number: number;
+    startsAt: string;
+    endsAt: null | string;
+    matches: number;
+};
 
 export type SeriesBets = {
     open: boolean;
@@ -3786,7 +3817,7 @@ export type StandingRecord = {
     regularSince: null | string;
 };
 
-export type StatCardState = 'ready' | 'notShared' | 'noAccount' | 'private' | 'waiting' | 'failed' | 'turnedOff';
+export type StatCardState = 'ready' | 'notShared' | 'noAccount' | 'private' | 'waiting' | 'failed' | 'turnedOff' | 'noMatches';
 
 export type StatLink = {
     name: string;
@@ -7597,7 +7628,9 @@ export type GetFaceitData = {
     path: {
         guildId: string;
     };
-    query?: never;
+    query?: {
+        season?: string;
+    };
     url: '/api/v1/servers/{guildId}/games/cs2/faceit';
 };
 
@@ -7634,6 +7667,7 @@ export type GetFaceitMapsData = {
     };
     query: {
         members: Array<string>;
+        season?: string;
     };
     url: '/api/v1/servers/{guildId}/games/cs2/faceit/maps';
 };
@@ -7746,7 +7780,9 @@ export type GetServerStatsData = {
         guildId: string;
         game: StatsGame;
     };
-    query?: never;
+    query?: {
+        season?: string;
+    };
     url: '/api/v1/servers/{guildId}/games/stats/{game}';
 };
 
@@ -8808,7 +8844,9 @@ export type GetGroupStatsData = {
         guildId: string;
         groupId: string;
     };
-    query?: never;
+    query?: {
+        season?: string;
+    };
     url: '/api/v1/servers/{guildId}/groups/{groupId}/stats';
 };
 
@@ -11959,7 +11997,9 @@ export type GetMyStatsData = {
     path: {
         guildId: string;
     };
-    query?: never;
+    query?: {
+        season?: string;
+    };
     url: '/api/v1/servers/{guildId}/me/stats';
 };
 

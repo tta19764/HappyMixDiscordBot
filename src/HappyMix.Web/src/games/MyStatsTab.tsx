@@ -11,6 +11,8 @@ import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { GameName } from '@/components/Logos';
 import { Button, Card, IconButton, LinkButton } from '@/components/ui';
+import { SeasonNotes, SeasonPicker } from '@/features/SeasonPicker';
+import type { Season } from '@/features/seasons';
 import { MatchRow } from '@/groups/MatchRow';
 import { Block, Confirm, Toggle } from '@/groups/parts';
 import { PlayerCard } from '@/groups/StatsTab';
@@ -22,26 +24,26 @@ import { useServer } from '@/shell/ServerContext';
 
 const refresh = [['my-games'], ['profiles'], ['cards'], ['home'], ['groups']];
 
-export function MyStatsTab() {
+export function MyStatsTab({ season }: { season: Season | undefined }) {
   const { queries } = useServer();
   return (
-    <Loaded query={useQuery(queries.myStats)} skeleton="h-120">
+    <Loaded query={useQuery(queries.myStats(season))} skeleton="h-120">
       {(stats) => (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <Own stats={stats} />
-          <Sharing stats={stats} />
+          <Own stats={stats} season={season} />
+          <Sharing stats={stats} season={season} />
         </div>
       )}
     </Loaded>
   );
 }
 
-function Own({ stats }: { stats: MyStatsPages }) {
+function Own({ stats, season }: { stats: MyStatsPages; season: Season | undefined }) {
   const t = useText();
   const { server, format } = useServer();
-  // The first game with numbers opens first.
+  // The first game with numbers opens first; an address with a season is about Counter-Strike 2.
   const best = stats.games.find((page) => page.cards.some((card) => card.state === 'ready')) ?? stats.games[0];
-  const [game, setGame] = useState<StatsGame>();
+  const [game, setGame] = useState<StatsGame | undefined>(season ? 'cs2' : undefined);
   const [shown, setShown] = useState(8);
   const page = stats.games.find((item) => item.game === game) ?? best;
   const again = useChange({
@@ -89,6 +91,12 @@ function Own({ stats }: { stats: MyStatsPages }) {
           </IconButton>
         </span>
       </div>
+      {page.season && (
+        <div className="space-y-3">
+          <SeasonPicker choice={page.season} asked={season} />
+          <SeasonNotes choice={page.season} />
+        </div>
+      )}
       {ready.length > 0 && (
         <ul className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(19rem,1fr))]">
           {ready.map((card) => (
@@ -111,7 +119,7 @@ function Own({ stats }: { stats: MyStatsPages }) {
       <Card className="overflow-hidden">
         <h2 className="p-4 text-heading font-semibold">{t('Mg_Matches')}</h2>
         {page.matches.length === 0 ? (
-          <p className="px-4 pb-4 text-text-muted">{t('Mg_NoMatches')}</p>
+          <p className="px-4 pb-4 text-text-muted">{t(page.season?.chosen ? 'Season_None' : 'Mg_NoMatches')}</p>
         ) : (
           <div className="border-t border-border">
             {page.matches.slice(0, shown).map((match) => (
@@ -132,7 +140,7 @@ function Own({ stats }: { stats: MyStatsPages }) {
   );
 }
 
-function Sharing({ stats }: { stats: MyStatsPages }) {
+function Sharing({ stats, season }: { stats: MyStatsPages; season: Season | undefined }) {
   const t = useText();
   const { server, queries } = useServer();
   const [asking, setAsking] = useState(false);
@@ -140,14 +148,14 @@ function Sharing({ stats }: { stats: MyStatsPages }) {
     refresh,
     send: (shares) => saveMyStatsSharing({ path: { guildId: server.id }, body: { shares }, throwOnError: true }),
     done: (shares) => t(shares ? 'Prof_StatsOn' : 'Prof_StatsOff'),
-    show: (shares, set) => set(queries.myStats, (page) => ({ ...page, shares })),
+    show: (shares, set) => set(queries.myStats(season), (page) => ({ ...page, shares })),
   });
   const choose = useChange<{ id: string; shows: boolean }>({
     refresh,
     send: ({ id, shows }) =>
       showMyStatsAccount({ path: { guildId: server.id, accountId: id }, body: { shows }, throwOnError: true }),
     show: ({ id, shows }, set) =>
-      set(queries.myStats, (page) => ({
+      set(queries.myStats(season), (page) => ({
         ...page,
         accounts: page.accounts.map((account) => (account.id === id ? { ...account, shown: shows } : account)),
       })),

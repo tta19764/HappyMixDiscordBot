@@ -66,9 +66,13 @@ export function MatchRow({ match, groupId, everyone, league }: { match: GroupMat
             <Txt size="small" tone="subtle">
               {[
                 ...rest,
-                `${format.day(match.startedAt)}, ${format.time(match.startedAt)}`,
-                t('Minutes', Math.round(match.seconds / 60)),
-              ].join(' · ')}
+                format.daysAway(match.startedAt) < -300
+                  ? format.date(match.startedAt)
+                  : `${format.day(match.startedAt)}, ${format.time(match.startedAt)}`,
+                match.seconds > 0 && t('Minutes', Math.round(match.seconds / 60)),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </Txt>
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>

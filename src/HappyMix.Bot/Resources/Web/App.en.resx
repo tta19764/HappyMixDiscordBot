@@ -1633,6 +1633,8 @@
   <data name="App_Job_refresh_game_stats_Hint" xml:space="preserve"><value>Reads ranks and numbers again for people who share their stats, oldest first.</value></data>
   <data name="App_Job_refresh_matches" xml:space="preserve"><value>Matches played together</value></data>
   <data name="App_Job_refresh_matches_Hint" xml:space="preserve"><value>Reads members’ latest matches and posts games they played together.</value></data>
+  <data name="App_Job_read_faceit_matches" xml:space="preserve"><value>FACEIT matches of past seasons</value></data>
+  <data name="App_Job_read_faceit_matches_Hint" xml:space="preserve"><value>Reads new FACEIT matches of members who share their stats, and their older ones little by little.</value></data>
   <data name="App_Job_steam_inventory" xml:space="preserve"><value>Inventories and prices</value></data>
   <data name="App_Job_steam_inventory_Hint" xml:space="preserve"><value>Reads a few Steam inventories and prices, saves today’s value and sends price alerts. See the queues.</value></data>
   <data name="App_Job_coins" xml:space="preserve"><value>Coins</value></data>
@@ -2576,7 +2578,7 @@
   <data name="App_Gf_Lead" xml:space="preserve"><value>Stats, guides and tools for the games you play together.</value></data>
   <data name="App_Gf_All" xml:space="preserve"><value>All games</value></data>
   <data name="App_Gf_DotaLead" xml:space="preserve"><value>Ranks and matches of the server, and the strongest heroes of the patch.</value></data>
-  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ranks, form and matches of everyone who shares their stats.</value></data>
+  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ranks, form and matches of everyone who shares their stats, by FACEIT season or of all time.</value></data>
   <data name="App_Gf_LolLead" xml:space="preserve"><value>Ranks, matches and the champions members play the most.</value></data>
   <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Find out which ghost it is, and where to hide from it.</value></data>
   <data name="App_Gf_BgLead" xml:space="preserve"><value>Every card you can meet right now, and what patches changed.</value></data>
@@ -3194,7 +3196,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Ask what to play, buy or watch. Votes can also be answered in Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Set your usual week and change single days. Mark hours when you don’t want to be disturbed.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>People you play or watch with: shared free time, games, a watchlist, stats, votes and events. Each group picks its own notifications.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, a guide of the current Dota 2 event, grenade lineups and a ghost finder.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, CS2 stats by FACEIT season, strong heroes and combos, a guide of the current Dota 2 event, grenade lineups and a ghost finder.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Matches, form, playoffs and group tables of the teams this server follows.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
@@ -4288,6 +4290,29 @@
   <data name="App_Fc_Status_finished" xml:space="preserve"><value>Finished</value></data>
   <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="App_Fc_Open" xml:space="preserve"><value>Open on FACEIT</value></data>
+  <data name="App_Season_Label" xml:space="preserve"><value>FACEIT season</value></data>
+  <data name="App_Season_Faceit" xml:space="preserve"><value>FACEIT season {0}</value></data>
+  <data name="App_Season_Now" xml:space="preserve"><value>FACEIT season {0}, now</value></data>
+  <data name="App_Season_All" xml:space="preserve"><value>All time</value></data>
+  <data name="App_Season_Since" xml:space="preserve"><value>since {0}</value></data>
+  <data name="App_Season_NoEnd" xml:space="preserve"><value>{0} – ?</value></data>
+  <data name="App_Season_Matches_one" xml:space="preserve"><value>{0} saved match</value></data>
+  <data name="App_Season_Matches_few" xml:space="preserve"><value>{0} saved matches</value></data>
+  <data name="App_Season_Matches_many" xml:space="preserve"><value>{0} saved matches</value></data>
+  <data name="App_Season_Matches_other" xml:space="preserve"><value>{0} saved matches</value></data>
+  <data name="App_Season_Whose" xml:space="preserve"><value>These are FACEIT’s seasons. Premier has its own, and Valve doesn’t give out its matches.</value></data>
+  <data name="App_Season_AllNote" xml:space="preserve"><value>Numbers of all time come from FACEIT. Lists of matches show the last 30 days.</value></data>
+  <data name="App_Season_Reading" xml:space="preserve"><value>This season isn’t whole yet: older matches are still being read. Everyone’s matches are saved since {0}.</value></data>
+  <data name="App_Season_ReadingAll" xml:space="preserve"><value>This season isn’t whole yet: matches are still being read. Come back in a few minutes.</value></data>
+  <data name="App_Season_None" xml:space="preserve"><value>No matches in this season</value></data>
+  <data name="App_Season_NoneBody" xml:space="preserve"><value>Choose another season or all time.</value></data>
+  <data name="App_Season_NoTogether" xml:space="preserve"><value>No games together in this season.</value></data>
+  <data name="App_Season_Compared" xml:space="preserve"><value>Against season {0}</value></data>
+  <data name="App_Season_EloThen" xml:space="preserve"><value>Elo at its end: {0}</value></data>
+  <data name="App_Season_NoElo" xml:space="preserve"><value>HappyMix hasn’t saved Elo in this season. FACEIT gives only today’s Elo, so older seasons stay without it.</value></data>
+  <data name="App_Season_EloDays" xml:space="preserve"><value>Elo is saved once a day. Only the days of this season are shown.</value></data>
+  <data name="App_Season_Explain" xml:space="preserve"><value>It is an estimate from everyone’s own FACEIT matches of season {0}, not from games you played together.</value></data>
+  <data name="App_Season_Room" xml:space="preserve"><value>Seasons don’t count here: FACEIT gives the maps of opponents only for all time.</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Streaks</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Reminders for things you do every day, like a TikTok streak, until you say it’s done.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>Things you do every day: a TikTok streak with a friend, a language lesson, anything. HappyMix reminds you until you mark the day as done. Only you see this page.</value></data>

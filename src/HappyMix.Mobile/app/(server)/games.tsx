@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { type CardChoice, readCards } from '@/features/battlegrounds';
 import { type FeatureGame, featureGames, tabsFor } from '@/features/games';
+import { readSeason, type Season } from '@/features/seasons';
 import { Battlegrounds } from '../../src/features/BattlegroundsTab';
 import { Crew } from '../../src/features/barotrauma/Crew';
 import { Mods } from '../../src/features/barotrauma/Mods';
@@ -37,8 +38,8 @@ const fresh = [
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
-  const params = useLocalSearchParams<{ game?: string; tab?: string; map?: string }>();
-  const { game: key, tab, map } = params;
+  const params = useLocalSearchParams<{ game?: string; tab?: string; map?: string; season?: string }>();
+  const { game: key, tab, map, season } = params;
   const { queries } = useServer();
   const cache = useQueryClient();
   const game = featureGames.find((item) => item.key === key);
@@ -56,7 +57,14 @@ export default function GamesScreen() {
         }
       />
       {game ? (
-        <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} cards={readCards(params)} />
+        <Game
+          key={`${game.key}-${tab}-${map}-${season}`}
+          game={game}
+          asked={tab}
+          wanted={map}
+          from={readSeason(season)}
+          cards={readCards(params)}
+        />
       ) : (
         <Games />
       )}
@@ -106,11 +114,14 @@ function Game({
   game,
   asked,
   wanted,
+  from,
   cards,
 }: {
   game: FeatureGame;
   asked?: string;
   wanted?: string;
+  /** The FACEIT season a link asks for. */
+  from?: Season;
   /** What a link looks for among the Battlegrounds cards. */
   cards: CardChoice;
 }) {
@@ -118,6 +129,7 @@ function Game({
   const tabs = useTabs()(game);
   const [tab, setTab] = useState(asked);
   const [map, setMap] = useState(wanted);
+  const [season, setSeason] = useState(from);
   const open = tabs.find((item) => item.key === tab)?.key;
   return (
     <>
@@ -166,7 +178,7 @@ function Game({
       ) : open === 'posting' ? (
         <MetaPosting />
       ) : open === 'faceit' ? (
-        <FaceitTab />
+        <FaceitTab season={season} onSeason={setSeason} />
       ) : open === 'lineups' || open === 'positions' ? (
         <Lineups view={open} map={map} onMap={setMap} onLineups={() => setTab('lineups')} />
       ) : open === 'channels' ? (
@@ -174,7 +186,7 @@ function Game({
       ) : open === 'mastery' ? (
         <Mastery />
       ) : (
-        game.stats && <ServerStats game={game.stats} />
+        game.stats && <ServerStats game={game.stats} season={season} onSeason={setSeason} />
       )}
     </>
   );

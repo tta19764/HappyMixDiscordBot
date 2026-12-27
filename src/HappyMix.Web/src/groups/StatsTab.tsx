@@ -14,6 +14,8 @@ import { RankPicture, RiotNotice, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { GameName, RoleIcon } from '@/components/Logos';
 import { Bar, Button, Card, IconButton, LinkButton } from '@/components/ui';
+import { SeasonChanges, SeasonNotes, SeasonPicker } from '@/features/SeasonPicker';
+import type { Season } from '@/features/seasons';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
@@ -26,19 +28,22 @@ import { Block, useGroupChange } from './parts';
 import { gameNames, rankOf, rate, roleName, states } from './statNames';
 import { together } from './stats';
 
-export function StatsTab({ group }: { group: Group }) {
+export function StatsTab({ group, season }: { group: Group; season: Season | undefined }) {
   const { queries } = useServer();
   return (
-    <Loaded query={useQuery(queries.groupStats(group.id))} skeleton="h-120">
-      {(stats) => <Stats group={group} stats={stats} />}
+    <Loaded query={useQuery(queries.groupStats(group.id, season))} skeleton="h-120">
+      {(stats) => <Stats group={group} stats={stats} season={season} />}
     </Loaded>
   );
 }
 
-function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
+function Stats({ group, stats, season }: { group: Group; stats: GroupStatsPages; season: Season | undefined }) {
   const t = useText();
   const { server, session, format } = useServer();
-  const [game, setGame] = useState(stats.games[0]?.game);
+  const [game, setGame] = useState(
+    // An address with a season is about Counter-Strike 2.
+    (stats.games.find((item) => season && item.game === 'cs2') ?? stats.games[0])?.game,
+  );
   const [days, setDays] = useState<'30' | '7'>('30');
   const refresh = useGroupChange({
     refresh: [['groups', group.id, 'stats']],
@@ -47,7 +52,8 @@ function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
   });
   const page = stats.games.find((item) => item.game === game);
   if (!page) return <Empty title={t('Stat_NoGameTitle')} body={t('Stat_NoGameBody')} />;
-  const since = Date.now() - Number(days) * 86_400_000;
+  // A season has its own dates.
+  const since = page.season?.chosen ? 0 : Date.now() - Number(days) * 86_400_000;
   const matches = page.matches.filter((match) => Date.parse(match.startedAt) >= since);
   const mine = page.cards.find((card) => card.userId === session.userId);
   const needsLink = stats.isMember && !(page.game === 'lol' ? stats.riotLinked : stats.steamLinked);
@@ -65,12 +71,15 @@ function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
             }))}
           />
         )}
-        <Segments
-          label={t('Stat_Period')}
-          value={days}
-          onChange={setDays}
-          options={(['30', '7'] as const).map((value) => ({ value, label: t.count('Stat_Days', Number(value)) }))}
-        />
+        {page.season && <SeasonPicker choice={page.season} asked={season} />}
+        {!page.season?.chosen && (
+          <Segments
+            label={t('Stat_Period')}
+            value={days}
+            onChange={setDays}
+            options={(['30', '7'] as const).map((value) => ({ value, label: t.count('Stat_Days', Number(value)) }))}
+          />
+        )}
         {stats.isMember && (
           <span className="ml-auto flex items-center gap-3 text-small text-text-subtle">
             {mine?.updatedAt && t('Stat_Updated', format.ago(mine.updatedAt))}
@@ -80,6 +89,7 @@ function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
           </span>
         )}
       </div>
+      {page.season && <SeasonNotes choice={page.season} />}
       {needsLink ? (
         <Hint text={t(page.game === 'lol' ? 'Stat_LinkRiot' : 'Stat_LinkSteam')}>
           <LinkButton href={`/app/servers/${server.id}/my-games/accounts`}>{t('Games_Title')}</LinkButton>
@@ -112,11 +122,18 @@ function Summary({ matches }: { matches: GroupStatsPage['matches'] }) {
     ['Stat_Together', format.number(matches.length), t('Stat_WonLost', won, lost)],
     ['Stat_WinRate', format.percent(rate(won, won + lost)), t('Stat_WonOf', won, won + lost)],
     ['Stat_BestStreak', format.number(streak), t('Stat_WinsInRow')],
-    ['Stat_AverageGame', t('Minutes', Math.round(seconds / 60)), ''],
+    ...(seconds > 0
+      ? [['Stat_AverageGame', t('Minutes', Math.round(seconds / 60)), ''] satisfies [TextKey, string, string]]
+      : []),
     ['Stat_Squad', format.number(members, 1), t('Stat_SquadHint')],
   ];
   return (
-    <Card className="grid grid-cols-2 gap-px overflow-hidden bg-border md:grid-cols-5">
+    <Card
+      className={cn(
+        'grid grid-cols-2 gap-px overflow-hidden bg-border',
+        facts.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-4',
+      )}
+    >
       {facts.map(([name, value, note], index) => (
         <div key={name} className={cn('bg-surface px-4 py-3.5', index === 4 && 'max-md:col-span-2')}>
           <p className="text-small text-text-muted">{t(name)}</p>
@@ -155,7 +172,10 @@ export function Players({ page }: { page: GroupStatsPage }) {
         )}
       </div>
       {ready.length === 0 ? (
-        <Empty title={t('Stat_NobodyTitle')} body={t('Stat_NobodyBody')} />
+        <Empty
+          title={t(page.season?.chosen ? 'Season_None' : 'Stat_NobodyTitle')}
+          body={t(page.season?.chosen ? 'Season_NoneBody' : 'Stat_NobodyBody')}
+        />
       ) : view === 'table' ? (
         <PlayersTable game={page.game} cards={ready} />
       ) : (
@@ -222,6 +242,7 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
   const rank = useRank()(game, card);
   const { name, avatarUrl } = person(card.userId);
   const winRate = card.winRate ?? (card.wins === null ? null : rate(card.wins, card.games));
+  const numberOf = (kind: StatNumber) => card.numbers.find((item) => item.kind === kind)?.value ?? null;
   const partner = (pair: { first: string; second: string }) =>
     person(pair.first === card.userId ? pair.second : pair.first).name.split(' ')[0];
   const extra = [
@@ -286,6 +307,12 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
             </div>
           ))}
         </dl>
+      )}
+      {card.before && (
+        <SeasonChanges
+          before={card.before}
+          now={{ winRate: card.winRate, killDeath: numberOf('killDeath'), damagePerRound: numberOf('damagePerRound') }}
+        />
       )}
       {card.top.length > 0 && (
         <div>
@@ -370,7 +397,7 @@ function PlayersTable({ game, cards }: { game: StatsGame; cards: GroupStatsCard[
         return (
           <span className="flex items-center gap-2">
             {rank.pictures.length > 0 && <RankPicture pictures={rank.pictures} className="size-7" />}
-            {rank.name}
+            {rank.name || '–'}
           </span>
         );
       },
@@ -556,7 +583,9 @@ function Matches({ group, page, matches }: { group: Group; page: GroupStatsPage;
         )}
       </div>
       {filtered.length === 0 ? (
-        <p className="px-4 pb-4 text-text-muted">{t('Stat_NoMatches')}</p>
+        <p className="px-4 pb-4 text-text-muted">
+          {t(page.season?.chosen && !who ? 'Season_NoTogether' : 'Stat_NoMatches')}
+        </p>
       ) : (
         <div className="border-t border-border">
           {filtered.slice(0, shown).map((match) => (
@@ -577,7 +606,7 @@ function Matches({ group, page, matches }: { group: Group; page: GroupStatsPage;
 export function StatsGlance({ group, aside }: { group: Group; aside: ReactNode }) {
   const t = useText();
   const { queries, format } = useServer();
-  const { data } = useQuery({ ...queries.groupStats(group.id), enabled: group.statsGames.length > 0 });
+  const { data } = useQuery({ ...queries.groupStats(group.id, 'all'), enabled: group.statsGames.length > 0 });
   const all = data?.games.flatMap((page) => page.matches.map((match) => ({ match, game: page.game }))) ?? [];
   const [last] = all.toSorted((a, b) => Date.parse(b.match.startedAt) - Date.parse(a.match.startedAt));
   if (!last) return null;

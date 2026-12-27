@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { type GroupPage, type GroupSharingChoice, setGroupSharing } from '@/api/generated';
+import { readSeason, type Season } from '@/features/seasons';
 import { isMine } from '@/groups/rules';
 import { useGroupChange } from '../../../src/changes';
 import { Games } from '../../../src/group/Games';
@@ -41,11 +42,12 @@ type Tab = keyof typeof tabs;
 
 export default function Group() {
   const { queries } = useServer();
-  const { id, tab } = useLocalSearchParams<{ id: string; tab?: string }>();
+  const { id, tab, season: from } = useLocalSearchParams<{ id: string; tab?: string; season?: string }>();
+  const [season, setSeason] = useState(readSeason(from));
   const query = useQuery(queries.group(id));
   const week = useQuery({ ...queries.groupWeek(id), enabled: false });
   const watchlist = useQuery({ ...queries.watchlist(id), enabled: false });
-  const stats = useQuery({ ...queries.groupStats(id), enabled: false });
+  const stats = useQuery({ ...queries.groupStats(id, season), enabled: false });
   return (
     <Screen
       onRefresh={() =>
@@ -53,12 +55,25 @@ export default function Group() {
       }
     >
       <BackButton to="/groups" />
-      <Loaded query={query}>{(group) => <Page key={`${group.id}-${tab}`} group={group} asked={tab} />}</Loaded>
+      <Loaded query={query}>
+        {(group) => <Page key={`${group.id}-${tab}`} group={group} asked={tab} season={season} onSeason={setSeason} />}
+      </Loaded>
     </Screen>
   );
 }
 
-function Page({ group, asked = '' }: { group: GroupPage; asked?: string }) {
+function Page({
+  group,
+  asked = '',
+  season,
+  onSeason,
+}: {
+  group: GroupPage;
+  asked?: string;
+  /** The FACEIT season of the Counter-Strike 2 stats, kept while other tabs are open. */
+  season: Season | undefined;
+  onSeason: (season: Season | undefined) => void;
+}) {
   const t = useText();
   const { queries, person } = useServer();
   const { data: votes } = useQuery(queries.votes);
@@ -98,7 +113,7 @@ function Page({ group, asked = '' }: { group: GroupPage; asked?: string }) {
           {tab === 'games' && <Games group={group} />}
           {tab === 'watchlist' && <Watchlist groupId={group.id} />}
           {tab === 'messages' && <Messages group={group} />}
-          {tab === 'stats' && <Stats group={group} />}
+          {tab === 'stats' && <Stats group={group} season={season} onSeason={onSeason} />}
         </>
       ) : (
         <Section title={t('Members_Title')}>

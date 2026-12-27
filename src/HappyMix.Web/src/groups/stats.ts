@@ -5,6 +5,7 @@ export interface Together {
   lost: number;
   /** The most wins in a row. */
   streak: number;
+  /** How long a game takes; 0 when that isn't known. */
   seconds: number;
   members: number;
   /** Heroes and champions the members played, or the maps they played on. */
@@ -22,8 +23,8 @@ export function together(matches: GroupMatch[]): Together {
     run = match.won ? run + 1 : 0;
     streak = Math.max(streak, run);
   }
-  const average = (of: (match: GroupMatch) => number) =>
-    matches.length === 0 ? 0 : matches.reduce((sum, match) => sum + of(match), 0) / matches.length;
+  const average = (of: (match: GroupMatch) => number, among = matches) =>
+    among.length === 0 ? 0 : among.reduce((sum, match) => sum + of(match), 0) / among.length;
 
   const pairs = new Map<string, StatPair>();
   const picks = new Map<string, { imageUrl: string | null; games: number; wins: number; by: string[] }>();
@@ -54,7 +55,11 @@ export function together(matches: GroupMatch[]): Together {
     won,
     lost: decided.length - won,
     streak,
-    seconds: average((match) => match.seconds),
+    // Matches of older seasons come without their length.
+    seconds: average(
+      (match) => match.seconds,
+      matches.filter((match) => match.seconds > 0),
+    ),
     members: average((match) => new Set(match.players.flatMap((player) => player.userId ?? [])).size),
     picks: [...picks]
       .map(([name, { imageUrl, games, wins, by }]) => ({

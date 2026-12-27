@@ -22,7 +22,11 @@ public sealed record PlayerStatsCard(ulong UserId, bool Shares, string? SteamId,
     /// <summary>The member's name for the account, if they gave it one.</summary>
     public string? Label { get; init; }
     public DotaProfile? DotaProfile => GameStats.Read<DotaProfile>(Dota);
-    public Cs2Profile? Cs2Profile => GameStats.Read<Cs2Profile>(Cs2);
+    public Cs2Profile? Cs2Profile => SeasonProfile ?? GameStats.Read<Cs2Profile>(Cs2);
+    /// <summary>The numbers of one FACEIT season instead of all time.</summary>
+    internal Cs2Profile? SeasonProfile { get; init; }
+    /// <summary>The season before that one.</summary>
+    internal SeasonBefore? Before { get; init; }
     public CachedStats? For(StatsGame game) => game == StatsGame.Dota2 ? Dota : Cs2;
 }
 
@@ -191,6 +195,8 @@ public static class GameStats
         9 => (1751, 2001),
         _ => (2001, null)
     };
+
+    public static int FaceitLevel(int elo) => Enumerable.Range(1, 10).Last(level => level == 1 || FaceitLevelRange(level).From <= elo);
 
     /// <summary>The card games a group plays, from its Steam games.</summary>
     public static IReadOnlyList<StatsGame> GamesOf(IEnumerable<GroupGame> games)
@@ -530,7 +536,10 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
             await FetchLolAsync(account, command.GuildId, cancellationToken);
         }
         if (any)
+        {
             await sender.Send(new RefreshPlayerMatchesCommand(command.UserId, command.GuildId), cancellationToken);
+            await sender.Send(new ReadFaceitMatchesCommand(3, command.UserId), cancellationToken);
+        }
         return await MineAsync(command.UserId);
     }
 

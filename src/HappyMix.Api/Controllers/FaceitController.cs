@@ -16,13 +16,15 @@ public sealed record EloDay(DateOnly Day, int Elo);
 /// <param name="LevelTo">Where the next one starts; null at level 10.</param>
 /// <param name="Week">Elo won or lost in 7 days, or since the first saved day; null with one day only.</param>
 /// <param name="Month">The same for 30 days; null until there is more than a week.</param>
-/// <param name="History">One Elo per day, oldest first, from when HappyMix began to save it.</param>
+/// <param name="History">One Elo per day, oldest first, from when HappyMix began to save it; only the chosen season's days.</param>
+/// <param name="Before">Their season before the chosen one.</param>
 public sealed record FaceitPlayer(ulong UserId, string FaceitId, string Nickname, string Url, int? Level, int? Elo, int? LevelFrom, int? LevelTo, int Matches,
-    double? WinRate, double? KillDeath, int? Week, int? Month, IReadOnlyList<EloDay> History, DateTimeOffset UpdatedAt);
+    double? WinRate, double? KillDeath, double? DamagePerRound, int? Week, int? Month, IReadOnlyList<EloDay> History, DateTimeOffset UpdatedAt, SeasonBefore? Before);
 
 /// <param name="Enabled">Whether the bot has a FACEIT key.</param>
 /// <param name="Players">Members who share their stats, highest Elo first.</param>
-public sealed record FaceitPage(bool Enabled, IReadOnlyList<FaceitPlayer> Players, int TeamSize, int HistoryDays);
+/// <param name="Season">Which season the numbers are from; null when nobody has a FACEIT card.</param>
+public sealed record FaceitPage(bool Enabled, IReadOnlyList<FaceitPlayer> Players, int TeamSize, int HistoryDays, SeasonChoice? Season);
 
 /// <summary>Which maps suit the chosen members, best first.</summary>
 /// <param name="Elo">Their average Elo.</param>
@@ -30,7 +32,8 @@ public sealed record FaceitPage(bool Enabled, IReadOnlyList<FaceitPlayer> Player
 public sealed record FaceitTeam(int? Elo, IReadOnlyList<TeamMap> Maps, int Marked);
 
 /// <param name="ChannelId">One of the channels from getClipChannels.</param>
-public sealed record FaceitMapsPostInput(ulong ChannelId, [Required, MinLength(1), MaxLength(Faceit.TeamSize)] IReadOnlyList<ulong> Members);
+/// <param name="Season">The season the page shows, or "all".</param>
+public sealed record FaceitMapsPostInput(ulong ChannelId, [Required, MinLength(1), MaxLength(Faceit.TeamSize)] IReadOnlyList<ulong> Members, [MaxLength(10)] string? Season = null);
 
 /// <param name="Link">A FACEIT room's address or match id.</param>
 public sealed record FaceitRoomInput([Required, MaxLength(300)] string Link);
@@ -56,26 +59,30 @@ public sealed class FaceitController(ISender sender, IDashboardDiscord discord, 
     private const int RoomsAtOnce = 10;
     private static readonly TimeSpan RoomsFor = TimeSpan.FromMinutes(10);
 
+    /// <param name="season">A FACEIT season's number, or "all" for all time. Without it, this season once it has enough matches.</param>
     [HttpGet(Name = "getFaceit")]
-    public async Task<ActionResult<FaceitPage>> Get(ulong guildId, CancellationToken cancellationToken)
+    public async Task<ActionResult<FaceitPage>> Get(ulong guildId, [FromQuery, MaxLength(10)] string? season, CancellationToken cancellationToken)
     {
-        var found = (await sender.Send(new GetFaceitMembersQuery(guildId, await PeopleAsync(guildId, cancellationToken)), cancellationToken)).Value;
+        var found = (await sender.Send(new GetFaceitMembersQuery(guildId, await PeopleAsync(guildId, cancellationToken), season), cancellationToken)).Value;
+        // The last days of a season that is over say nothing about its players now.
+        bool now = found.Season is null || found.Season.Chosen is null || found.Season.Chosen == found.Season.Current;
         return new FaceitPage(found.Enabled, found.Members.Select(member =>
         {
             var card = member.Profile;
             (int From, int? To)? range = card.Level is { } level ? GameStats.FaceitLevelRange(level) : null;
             bool older = card.EloHistory.Count > 0 && card.EloHistory[0].Day < found.Today.AddDays(-7);
-            return new FaceitPlayer(member.UserId, card.FaceitId, card.Nickname, PlayerUrl(card.Nickname), card.Level, card.Elo, range?.From, range?.To, card.Matches, card.WinRate, card.KillDeath,
-                Faceit.EloChange(card, found.Today, 7), older ? Faceit.EloChange(card, found.Today, 30) : null, card.EloHistory.Select(point => new EloDay(point.Day, point.Elo)).ToArray(), member.UpdatedAt);
-        }).ToArray(), Faceit.TeamSize, Faceit.HistoryDays);
+            return new FaceitPlayer(member.UserId, card.FaceitId, card.Nickname, PlayerUrl(card.Nickname), card.Level, card.Elo, range?.From, range?.To, card.Matches, card.WinRate, card.KillDeath, card.Adr,
+                now ? Faceit.EloChange(card, found.Today, 7) : null, now && older ? Faceit.EloChange(card, found.Today, 30) : null, card.EloHistory.Select(point => new EloDay(point.Day, point.Elo)).ToArray(), member.UpdatedAt, member.Before);
+        }).ToArray(), Faceit.TeamSize, Faceit.HistoryDays, found.Season);
     }
 
     /// <param name="members">Up to five members who share their stats; others are left out.</param>
+    /// <param name="season">The season the page shows. Without it all time, because a few people may have too few matches this season.</param>
     [HttpGet("maps", Name = "getFaceitMaps")]
-    public async Task<ActionResult<FaceitTeam>> Maps(ulong guildId, [FromQuery, Required, MinLength(1), MaxLength(Faceit.TeamSize)] ulong[] members, CancellationToken cancellationToken)
+    public async Task<ActionResult<FaceitTeam>> Maps(ulong guildId, [FromQuery, Required, MinLength(1), MaxLength(Faceit.TeamSize)] ulong[] members, [FromQuery, MaxLength(10)] string? season, CancellationToken cancellationToken)
     {
         var people = await PeopleAsync(guildId, cancellationToken);
-        var found = (await sender.Send(new GetFaceitMembersQuery(guildId, members.Intersect(people).ToArray()), cancellationToken)).Value;
+        var found = (await sender.Send(new GetFaceitMembersQuery(guildId, members.Intersect(people).ToArray(), season ?? SeasonStats.AllTime), cancellationToken)).Value;
         var team = found.Members.Select(member => member.Profile).ToArray();
         var maps = Faceit.Rate(team, found.Pool);
         return new FaceitTeam(Average(team), maps, Faceit.Marked(maps));
@@ -90,7 +97,7 @@ public sealed class FaceitController(ISender sender, IDashboardDiscord discord, 
         if ((await discord.ClipPostChannelsAsync(guildId, UserId, cancellationToken)).All(channel => channel.Id != input.ChannelId))
             return Refused(new ErrorDescriptor("Combos.NoChannel", "Combos_NoChannel"));
         var team = input.Members.Intersect(await PeopleAsync(guildId, cancellationToken)).ToArray();
-        var posted = await sender.Send(new PostFaceitMapsCommand(guildId, input.ChannelId, UserId, team), cancellationToken);
+        var posted = await sender.Send(new PostFaceitMapsCommand(guildId, input.ChannelId, UserId, team, input.Season ?? SeasonStats.AllTime), cancellationToken);
         return posted.IsSuccess ? NoContent() : Refused(posted.Error);
     }
 

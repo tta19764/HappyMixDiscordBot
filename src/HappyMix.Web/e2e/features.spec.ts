@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from '@playwright/test';
-import { app, fits, signIn } from './helpers';
+import { app, fits, shot, signIn } from './helpers';
 
 test('every game opens from the games page', async ({ page }) => {
   await signIn(page, 'anna');
@@ -114,6 +114,41 @@ test('hero combos by size, lane and hero', async ({ page }) => {
   await expect(combos.first().getByRole('listitem')).toHaveCount(5);
   expect(await fits(page)).toBe(true);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/combos-${test.info().project.name}.png` });
+});
+
+test('Counter-Strike 2 stats are split by season', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2`);
+  const main = page.getByRole('main');
+  const season = main.getByRole('combobox', { name: 'FACEIT season' });
+  // This season opens by itself and is compared with the one before.
+  await expect(season.getByRole('option', { selected: true })).toHaveText(/^FACEIT season \d+(, now)? · /);
+  await expect(main.getByText('These are FACEIT’s seasons')).toBeVisible();
+  await expect(main.getByText(/^Against season \d+/).first()).toBeVisible();
+  await season.selectOption('8');
+  await expect(page).toHaveURL(/season=8$/);
+  await expect(main.getByText('Against season 7').first()).toBeVisible();
+  await shot(page, 'season', true);
+  expect(await fits(page)).toBe(true);
+
+  // It stays on the next tab, also after the lineups, which have no seasons.
+  await main.getByRole('link', { name: 'Faceit', exact: true }).click();
+  await expect(season).toHaveValue('8');
+  await expect(main.getByText('Average Elo')).toHaveCount(0);
+  await main.getByRole('button', { name: 'Elo', exact: true }).click();
+  await expect(main.getByText(/^\d+ games · \d+% wins · K\/D/).first()).toBeVisible();
+  await main.getByRole('button', { name: 'Elo by day: Oleh Kovalenko' }).click();
+  await expect(main.getByText('HappyMix hasn’t saved Elo in this season')).toBeVisible();
+  await shot(page, 'season-elo', true);
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('link', { name: 'Lineups' }).click();
+  await page.getByRole('link', { name: 'Server stats' }).click();
+  await expect(season).toHaveValue('8');
+
+  await season.selectOption('All time');
+  await expect(page).toHaveURL(/season=all$/);
+  await expect(main.getByText('(all time)').first()).toBeVisible();
+  await expect(main.getByText(/^Against season/)).toHaveCount(0);
 });
 
 test('Faceit: maps for a team, Elo by day and the opponents', async ({ page }) => {

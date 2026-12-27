@@ -17,8 +17,8 @@ public sealed record MapName(string Id, string Name);
 /// <summary>The rules of the Faceit page: Elo by day, which maps suit a team, and match links.</summary>
 public static partial class Faceit
 {
-    /// <summary>How long a member's daily Elo is kept.</summary>
-    public const int HistoryDays = 180;
+    /// <summary>How long a member's daily Elo is kept: long enough to compare a season with the one before.</summary>
+    public const int HistoryDays = 400;
     public const int TeamSize = 5;
     /// <summary>A map counts as much as this many games at the player's usual level, so a few lucky games don't decide.</summary>
     internal const int UsualGames = 20;

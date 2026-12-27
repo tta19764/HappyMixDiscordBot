@@ -5,6 +5,7 @@ using HappyMix.Api.Controllers;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Groups;
 using HappyMix.Application.Phasmophobia;
+using HappyMix.Application.Stats;
 using Microsoft.Extensions.DependencyInjection;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 
@@ -126,6 +127,29 @@ public sealed class GameFeaturesTests
         Assert.Equal(HttpStatusCode.UnprocessableEntity, await PostAsync(new(50, [Admin])));
         Assert.Equal(HttpStatusCode.BadRequest, await PostAsync(new(50, [1, 2, 3, 4, 5, 6])));
         Assert.Equal(Member, Assert.Single(fixture.FaceitPosts.Posts).Team.Single().UserId);
+
+        // Seasons: this one opens by itself with ten matches, and an earlier one or all time when asked.
+        var current = FaceitSeasons.Current(DateTimeOffset.UtcNow);
+        var before = FaceitSeasons.Before(current)!;
+        FaceitMatch Match(FaceitSeason season, int number, bool won) => new(Member, steam, $"{season.Number}-{number}", 1, season.StartsAt.AddMinutes(number), won, "de_nuke", 20, 10, 5, 2, 90, 50, 20, 13, 7);
+        await store.SaveFaceitMatchesAsync([.. Enumerable.Range(1, 9).Select(number => Match(current, number, true)), .. Enumerable.Range(1, 4).Select(number => Match(before, number, number > 2))]);
+        await store.SaveFaceitReadingAsync(new FaceitReading(Member, steam, "f-1", DateTimeOffset.UtcNow, 200, current.StartsAt, FaceitSeasons.All[0].StartsAt, true));
+        Assert.Null((await GetAsync<FaceitPage>(client, "games/cs2/faceit")).Season!.Chosen);
+        await store.SaveFaceitMatchesAsync([Match(current, 10, false)]);
+        var page = await GetAsync<FaceitPage>(client, "games/cs2/faceit");
+        Assert.Equal((current.Number, false), (page.Season!.Chosen, page.Season.Reading));
+        Assert.Equal((10, 90, 90), (page.Players[0].Matches, page.Players[0].WinRate, page.Players[0].DamagePerRound));
+        Assert.Equal((before.Number, 4, 50), (page.Players[0].Before!.Season, page.Players[0].Before!.Games, page.Players[0].Before!.WinRate));
+        var older = await GetAsync<FaceitPage>(client, $"games/cs2/faceit?season={before.Number}");
+        Assert.Equal((before.Number, 4, null), (older.Season!.Chosen, older.Players[0].Matches, older.Players[0].Week));
+        Assert.Equal((null, 200), ((await GetAsync<FaceitPage>(client, "games/cs2/faceit?season=all")).Season!.Chosen, (await GetAsync<FaceitPage>(client, "games/cs2/faceit?season=all")).Players[0].Matches));
+        Assert.Equal((4, 10, 100), ((await MapAsync($"&season={before.Number}")).Games, (await MapAsync($"&season={current.Number}")).Games, (await MapAsync("")).Games));
+        async Task<TeamMap> MapAsync(string season) =>
+            (await GetAsync<FaceitTeam>(client, $"games/cs2/faceit/maps?members={Member}{season}")).Maps.Single(map => map.Name == (season.Length > 0 ? "Nuke" : "Mirage"));
+        var stats = await GetAsync<ServerStatsPage>(client, $"games/stats/cs2?season={before.Number}");
+        Assert.Equal(before.Number, stats.Page.Season!.Chosen);
+        Assert.Equal(4, stats.Page.Matches.Count);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(Base + "games/cs2/faceit?season=12345678901")).StatusCode);
     }
 
     [Fact]

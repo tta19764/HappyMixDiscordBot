@@ -223,8 +223,8 @@ public sealed class MyGamesController(ISender sender, IDashboardDiscord discord,
         Done(await sender.Send(new UnlinkRiotCommand(UserId, riotId), cancellationToken));
 
     [HttpGet("stats", Name = "getMyStats")]
-    public async Task<ActionResult<MyStatsPages>> Stats(ulong guildId, CancellationToken cancellationToken) =>
-        Answer(await sender.Send(new GetMyStatsPagesQuery(UserId), cancellationToken));
+    public async Task<ActionResult<MyStatsPages>> Stats(ulong guildId, [FromQuery, MaxLength(10)] string? season, CancellationToken cancellationToken) =>
+        Answer(await sender.Send(new GetMyStatsPagesQuery(UserId, season), cancellationToken));
 
     /// <summary>Shows or hides the stats of one Steam or Riot account while stats are shared.</summary>
     [HttpPut("stats/accounts/{accountId}", Name = "showMyStatsAccount")]

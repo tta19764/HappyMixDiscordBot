@@ -8,18 +8,20 @@ using MediatR;
 namespace HappyMix.Application.Stats;
 
 /// <summary>A member who shares their stats, with the FACEIT card of their first shown account that has one.</summary>
-public sealed record FaceitMember(ulong UserId, Cs2Profile Profile, DateTimeOffset UpdatedAt);
+/// <param name="Before">Their season before the chosen one.</param>
+public sealed record FaceitMember(ulong UserId, Cs2Profile Profile, DateTimeOffset UpdatedAt, SeasonBefore? Before = null);
 
 /// <param name="Enabled">Whether the bot has a FACEIT key.</param>
 /// <param name="Members">Highest Elo first.</param>
 /// <param name="Pool">The maps played on FACEIT now.</param>
-public sealed record FaceitMembers(bool Enabled, IReadOnlyList<FaceitMember> Members, IReadOnlyList<MapName> Pool, DateOnly Today);
+public sealed record FaceitMembers(bool Enabled, IReadOnlyList<FaceitMember> Members, IReadOnlyList<MapName> Pool, DateOnly Today, SeasonChoice? Season = null);
 
 /// <param name="MemberIds">Everyone in the server who may be shown.</param>
-public sealed record GetFaceitMembersQuery(ulong GuildId, IReadOnlyCollection<ulong> MemberIds) : IQuery<FaceitMembers>;
+/// <param name="Season">A FACEIT season's number or <see cref="SeasonStats.AllTime"/>; null for the usual one.</param>
+public sealed record GetFaceitMembersQuery(ulong GuildId, IReadOnlyCollection<ulong> MemberIds, string? Season = SeasonStats.AllTime) : IQuery<FaceitMembers>;
 
 /// <summary>Shares which maps suit up to five members in a channel.</summary>
-public sealed record PostFaceitMapsCommand(ulong GuildId, ulong ChannelId, ulong UserId, IReadOnlyCollection<ulong> Team) : ICommand;
+public sealed record PostFaceitMapsCommand(ulong GuildId, ulong ChannelId, ulong UserId, IReadOnlyCollection<ulong> Team, string? Season = SeasonStats.AllTime) : ICommand;
 
 /// <summary>Both teams of a FACEIT match and the maps that suit them.</summary>
 /// <param name="Link">The room's address or the match id.</param>
@@ -35,7 +37,7 @@ public sealed record FaceitRoomSide(string Name, IReadOnlyList<FaceitRoomPlayer>
 /// <param name="OurSide">The side with the reader, or else with the most members; null when there's none or both are the same.</param>
 public sealed record FaceitRoomView(FaceitRoom Room, IReadOnlyList<FaceitRoomSide> Sides, int? OurSide);
 
-internal sealed class FaceitHandlers(ISender sender, IGameStatsDirectory directory, IGameFeatureStore store, IEnumerable<IFaceitPublisher> publishers, IClock clock) :
+internal sealed class FaceitHandlers(ISender sender, IGameStatsDirectory directory, IGameFeatureStore store, IGameStatsStore matches, IEnumerable<IFaceitPublisher> publishers, IClock clock) :
     IQueryHandler<GetFaceitMembersQuery, FaceitMembers>, ICommandHandler<PostFaceitMapsCommand>, IQueryHandler<GetFaceitRoomQuery, FaceitRoomView>
 {
     private static readonly ErrorDescriptor NoTeam = new("Faceit.NoTeam", "Faceit_NoTeam");
@@ -51,20 +53,22 @@ internal sealed class FaceitHandlers(ISender sender, IGameStatsDirectory directo
     public async Task<Result<FaceitMembers>> Handle(GetFaceitMembersQuery query, CancellationToken cancellationToken)
     {
         var stats = (await sender.Send(new GetServerStatsQuery(query.GuildId, query.MemberIds, StatsGame.Cs2), cancellationToken)).Value;
-        var members = stats.Cards.Where(card => card.Cs2Profile is not null).GroupBy(card => card.UserId).Select(cards => cards.First())
-            .Select(card => new FaceitMember(card.UserId, card.Cs2Profile!, card.Cs2!.ShownAt)).OrderByDescending(member => member.Profile.Elo ?? 0).ToArray();
-        return new FaceitMembers(directory.Cs2Enabled, members, await PoolAsync(), DateOnly.FromDateTime(clock.UtcNow.UtcDateTime));
+        var season = await SeasonStats.ViewAsync(matches, stats.Cards, query.Season, clock.UtcNow);
+        var members = (season?.Cards ?? stats.Cards).Where(card => card.Cs2Profile is not null).GroupBy(card => card.UserId).Select(cards => cards.First())
+            .Select(card => new FaceitMember(card.UserId, card.Cs2Profile!, card.Cs2!.ShownAt, card.Before))
+            .OrderByDescending(member => member.Profile.Elo ?? 0).ThenByDescending(member => season?.Season is null ? 0 : member.Profile.Matches).ToArray();
+        return new FaceitMembers(directory.Cs2Enabled, members, await PoolAsync(), DateOnly.FromDateTime(clock.UtcNow.UtcDateTime), season?.Choice);
     }
 
     public async Task<Result> Handle(PostFaceitMapsCommand command, CancellationToken cancellationToken)
     {
-        var found = (await Handle(new GetFaceitMembersQuery(command.GuildId, command.Team), cancellationToken)).Value;
+        var found = (await Handle(new GetFaceitMembersQuery(command.GuildId, command.Team, command.Season), cancellationToken)).Value;
         if (found.Members.Count == 0)
             return Result.Failure(NoTeam);
         if (publishers.FirstOrDefault() is not { } publisher)
             return Result.Failure(NotPosted);
         return await publisher.PublishAsync(new FaceitMapsPost(command.GuildId, command.ChannelId, command.UserId, found.Members,
-            Faceit.Rate(found.Members.Select(member => member.Profile).ToArray(), found.Pool)), cancellationToken) switch
+            Faceit.Rate(found.Members.Select(member => member.Profile).ToArray(), found.Pool), found.Season?.Chosen), cancellationToken) switch
         {
             FaceitPosted.Posted => Result.Success(),
             FaceitPosted.TooSoon => Result.Failure(TooSoon),

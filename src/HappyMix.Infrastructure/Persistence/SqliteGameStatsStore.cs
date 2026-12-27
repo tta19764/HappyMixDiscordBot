@@ -68,6 +68,8 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
         await using var db = await factory.CreateDbContextAsync();
         string user = Id(userId);
         await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM GameStatsCache WHERE UserId = {user}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitMatches WHERE UserId = {user}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitReadings WHERE UserId = {user}");
     }
 
     public async Task RemoveCachedAsync(ulong userId, string steamId)
@@ -75,6 +77,85 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
         await using var db = await factory.CreateDbContextAsync();
         string user = Id(userId);
         await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM GameStatsCache WHERE UserId = {user} AND SteamId = {steamId}");
+        await RemoveFaceitMatchesAsync(userId, steamId);
+    }
+
+    public async Task SaveFaceitMatchesAsync(IReadOnlyCollection<FaceitMatch> matches)
+    {
+        if (matches.Count == 0)
+            return;
+        await using var db = await factory.CreateDbContextAsync();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        // The card goes when someone stops sharing or hides the account, also while matches are on their way.
+        foreach (var match in matches)
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT OR IGNORE INTO FaceitMatches (UserId, SteamId, MatchId, Round, FinishedUtc, Won, Map, Kills, Deaths, Assists, KillDeath, Adr, Headshots, Rounds, OurScore, TheirScore)
+                SELECT {Id(match.UserId)}, {match.SteamId}, {match.MatchId}, {match.Round}, {match.FinishedAt.ToUnixTimeSeconds()}, {(match.Won ? 1 : 0)}, {match.Map},
+                    {match.Kills}, {match.Deaths}, {match.Assists}, {match.KillDeath}, {match.Adr}, {match.Headshots}, {match.Rounds}, {match.OurScore}, {match.TheirScore}
+                WHERE EXISTS (SELECT 1 FROM GameStatsCache WHERE UserId = {Id(match.UserId)} AND SteamId = {match.SteamId} AND Game = 'Cs2')
+                """);
+        await transaction.CommitAsync();
+    }
+
+    public async Task<IReadOnlyList<FaceitMatch>> ListFaceitMatchesAsync(IReadOnlyCollection<ulong> userIds, DateTimeOffset from, DateTimeOffset until)
+    {
+        if (userIds.Count == 0)
+            return [];
+        await using var db = await factory.CreateDbContextAsync();
+        string ids = Ids(userIds);
+        long first = from.ToUnixTimeSeconds(), end = until.ToUnixTimeSeconds();
+        return (await db.Database.SqlQuery<FaceitRow>(
+                $"SELECT * FROM FaceitMatches WHERE UserId IN (SELECT value FROM json_each({ids})) AND FinishedUtc >= {first} AND FinishedUtc < {end}").ToListAsync())
+            .Select(row => new FaceitMatch(Parse(row.UserId), row.SteamId, row.MatchId, (int)row.Round, DateTimeOffset.FromUnixTimeSeconds(row.FinishedUtc), row.Won == 1, row.Map,
+                (int)row.Kills, (int)row.Deaths, (int)row.Assists, row.KillDeath, row.Adr, row.Headshots, (int?)row.Rounds, (int?)row.OurScore, (int?)row.TheirScore)).ToArray();
+    }
+
+    public async Task<IReadOnlyList<int>> CountFaceitMatchesAsync(IReadOnlyCollection<ulong> userIds, IReadOnlyList<(DateTimeOffset From, DateTimeOffset Until)> spans)
+    {
+        var counts = new int[spans.Count];
+        if (userIds.Count == 0 || spans.Count == 0)
+            return counts;
+        await using var db = await factory.CreateDbContextAsync();
+        string ids = Ids(userIds), times = JsonSerializer.Serialize(spans.Select(span => new[] { span.From.ToUnixTimeSeconds(), span.Until.ToUnixTimeSeconds() }));
+        var rows = await db.Database.SqlQuery<CountRow>($"""
+            SELECT span.key AS Span, COUNT(*) AS Matches FROM json_each({times}) AS span
+            JOIN FaceitMatches ON UserId IN (SELECT value FROM json_each({ids})) AND FinishedUtc >= json_extract(span.value, '$[0]') AND FinishedUtc < json_extract(span.value, '$[1]')
+            GROUP BY span.key
+            """).ToListAsync();
+        foreach (var row in rows)
+            counts[row.Span] = (int)row.Matches;
+        return counts;
+    }
+
+    public async Task<IReadOnlyList<FaceitReading>> ListFaceitReadingsAsync(IReadOnlyCollection<ulong> userIds)
+    {
+        if (userIds.Count == 0)
+            return [];
+        await using var db = await factory.CreateDbContextAsync();
+        string ids = Ids(userIds);
+        static DateTimeOffset? At(long? seconds) => seconds is { } value ? DateTimeOffset.FromUnixTimeSeconds(value) : null;
+        return (await db.Database.SqlQuery<ReadingRow>($"SELECT * FROM FaceitReadings WHERE UserId IN (SELECT value FROM json_each({ids}))").ToListAsync())
+            .Select(row => new FaceitReading(Parse(row.UserId), row.SteamId, row.FaceitId, DateTimeOffset.FromUnixTimeSeconds(row.CheckedUtc), (int)row.Total,
+                At(row.NewestUtc), At(row.OldestUtc), row.Whole == 1)).ToArray();
+    }
+
+    public async Task SaveFaceitReadingAsync(FaceitReading reading)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT OR REPLACE INTO FaceitReadings (UserId, SteamId, FaceitId, CheckedUtc, Total, NewestUtc, OldestUtc, Whole)
+            SELECT {Id(reading.UserId)}, {reading.SteamId}, {reading.FaceitId}, {reading.CheckedAt.ToUnixTimeSeconds()}, {reading.Total}, {reading.NewestAt?.ToUnixTimeSeconds()},
+                {reading.OldestAt?.ToUnixTimeSeconds()}, {(reading.Whole ? 1 : 0)}
+            WHERE EXISTS (SELECT 1 FROM GameStatsCache WHERE UserId = {Id(reading.UserId)} AND SteamId = {reading.SteamId} AND Game = 'Cs2')
+            """);
+    }
+
+    public async Task RemoveFaceitMatchesAsync(ulong userId, string steamId)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        string user = Id(userId);
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitMatches WHERE UserId = {user} AND SteamId = {steamId}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitReadings WHERE UserId = {user} AND SteamId = {steamId}");
     }
 
     public async Task SaveMatchesAsync(IReadOnlyCollection<PlayerMatch> matches)
@@ -238,6 +319,10 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
 
     private sealed record MatchRow(string UserId, string Game, string MatchId, long StartedUtc, long Duration, long Won, string? Pick, string? Image,
         long Kills, long Deaths, long Assists, double? Headshots, string? Score, string? Kind);
+    private sealed record FaceitRow(string UserId, string SteamId, string MatchId, long Round, long FinishedUtc, long Won, string? Map, long Kills, long Deaths, long Assists,
+        double? KillDeath, double? Adr, double? Headshots, long? Rounds, long? OurScore, long? TheirScore);
+    private sealed record ReadingRow(string UserId, string SteamId, string FaceitId, long CheckedUtc, long Total, long? NewestUtc, long? OldestUtc, long Whole);
+    private sealed record CountRow(long Span, long Matches);
     private sealed record DetailRow(string Game, string MatchId, string Payload);
     private sealed record CacheRow(string UserId, string SteamId, string Game, string Status, string? Payload, long FetchedUtc, string? Reason, long? SucceededUtc);
 }
