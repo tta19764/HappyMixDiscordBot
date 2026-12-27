@@ -84,8 +84,8 @@
   "rewards": [
     {
       "en": "Seeing Stones for playing, and half a reroll in the Candyworks for beating Cogliacci.",
-      "uk": "Seeing Stones за гру й пів оновлення в Candyworks за перемогу над Кольячі.",
-      "ru": "Seeing Stones за игру и половина обновления в Candyworks за победу над Кольяччи."
+      "uk": "Віщі камені за гру й пів оновлення в Майстерні цукерок за перемогу над Кольячі.",
+      "ru": "Камни ясновидения за игру и половина обновления в Лавке конфет за победу над Кольяччи."
     },
     {
       "en": "The story of Act II and its cosmetics: this mode and normal matches both move it on.",
@@ -99,8 +99,8 @@
     },
     {
       "en": "Cogs, the money of the mode: they open heroes and lasting upgrades.",
-      "uk": "Cogs — гроші режиму: за них відкривають героїв і постійні покращення.",
-      "ru": "Cogs — деньги режима: за них открывают героев и постоянные улучшения."
+      "uk": "Шестерні — гроші режиму: за них відкривають героїв і постійні покращення.",
+      "ru": "Шестерёнки — деньги режима: за них открывают героев и постоянные улучшения."
     }
   ],
   "difficulties": [
@@ -115,19 +115,19 @@
       "ru": "Умения больше не восстанавливаются между этапами, а святыни не лечат полностью."
     },
     {
-      "en": "Eldritch enemies, augments and souvenirs appear.",
-      "uk": "З’являються вороги, поліпшення й сувеніри Eldritch.",
-      "ru": "Появляются враги, примочки и сувениры Eldritch."
+      "en": "Eldritch augments and souvenirs appear: strong, but each has a flaw.",
+      "uk": "З’являються страхітливі поліпшення й сувеніри: сильні, але з вадою.",
+      "ru": "Появляются жуткие примочки и сувениры: сильные, но с изъяном."
     },
     {
       "en": "Cogliacci is stronger and shows his true form; bosses get an Eldritch power at half health.",
-      "uk": "Кольячі сильніший і показує справжню подобу; боси на половині здоров’я дістають силу Eldritch.",
-      "ru": "Кольяччи сильнее и показывает истинный облик; боссы на половине здоровья получают силу Eldritch."
+      "uk": "Кольячі сильніший і показує справжню подобу; боси на половині здоров’я дістають страхітливу силу.",
+      "ru": "Кольяччи сильнее и показывает истинный облик; боссы на половине здоровья получают жуткую силу."
     },
     {
       "en": "Eldritch enemies come twice as often and are nastier. The biggest reward is here.",
-      "uk": "Вороги Eldritch приходять удвічі частіше й зліші. Найбільша нагорода саме тут.",
-      "ru": "Враги Eldritch приходят вдвое чаще и злее. Самая большая награда именно здесь."
+      "uk": "Страхітливі вороги приходять удвічі частіше й зліші. Найбільша нагорода саме тут.",
+      "ru": "Жуткие враги приходят вдвое чаще и злее. Самая большая награда именно здесь."
     },
     {
       "en": "No end: each win makes the next run harder. The party plays the level of its lowest member.",
@@ -927,6 +927,334 @@
       "en": "You move, attack and cast faster.",
       "uk": "Швидше бігаєте, атакуєте й застосовуєте вміння.",
       "ru": "Быстрее бегаете, атакуете и применяете умения."
+    }
+  },
+  "upgrades": {
+    "bonus_starting_gold": {
+      "en": "+{n} gold at the start",
+      "uk": "+{n} золота на початку",
+      "ru": "+{n} золота в начале"
+    },
+    "shop_reroll_cost": {
+      "en": "Rerolls {n}% cheaper",
+      "uk": "Заміни на {n}% дешевші",
+      "ru": "Замены на {n}% дешевле"
+    },
+    "shop_free_reroll": {
+      "en": "+{n} free reroll in a run",
+      "uk": "+{n} безкоштовна заміна за забіг",
+      "ru": "+{n} бесплатная замена за забег"
+    },
+    "shop_discount_amount": {
+      "en": "Discounts {n}% bigger",
+      "uk": "Знижки більші на {n}%",
+      "ru": "Скидки больше на {n}%"
+    },
+    "shop_discount_item": {
+      "en": "{n}% chance of one more discount",
+      "uk": "{n}% шансу на ще одну знижку",
+      "ru": "{n}% шанса на ещё одну скидку"
+    },
+    "life_cost": {
+      "en": "Lives {n}% cheaper",
+      "uk": "Життя на {n}% дешевші",
+      "ru": "Жизни на {n}% дешевле"
+    },
+    "augment_cost": {
+      "en": "Augments {n}% cheaper",
+      "uk": "Поліпшення на {n}% дешевші",
+      "ru": "Примочки на {n}% дешевле"
+    },
+    "augment_frequency": {
+      "en": "+{n} part with an augment in the shop",
+      "uk": "+{n} деталь із поліпшенням у крамниці",
+      "ru": "+{n} деталь с примочкой в лавке"
+    },
+    "legendary_augment_chance": {
+      "en": "Legendary augments twice as often",
+      "uk": "Легендарні поліпшення вдвічі частіше",
+      "ru": "Легендарные примочки вдвое чаще"
+    },
+    "luck_increase": {
+      "en": "+{n} luck",
+      "uk": "+{n} удачі",
+      "ru": "+{n} удачи"
+    },
+    "limited_time_offer_slot": {
+      "en": "+{n} limited offer in the shop",
+      "uk": "+{n} тимчасова пропозиція в крамниці",
+      "ru": "+{n} временное предложение в лавке"
+    },
+    "shop_item_slot": {
+      "en": "+{n} item in the shop",
+      "uk": "+{n} предмет у крамниці",
+      "ru": "+{n} предмет в лавке"
+    },
+    "max_health_per_level": {
+      "en": "+{n} health for every level",
+      "uk": "+{n} здоров’я за кожен рівень",
+      "ru": "+{n} здоровья за каждый уровень"
+    },
+    "max_mana_per_level": {
+      "en": "+{n} mana for every level",
+      "uk": "+{n} мани за кожен рівень",
+      "ru": "+{n} маны за каждый уровень"
+    },
+    "potion_effectiveness": {
+      "en": "Potions {n}% stronger",
+      "uk": "Зілля на {n}% сильніші",
+      "ru": "Зелья на {n}% сильнее"
+    },
+    "bonus_armor": {
+      "en": "+{n} armor",
+      "uk": "+{n} броні",
+      "ru": "+{n} брони"
+    },
+    "bonus_magic_resistance": {
+      "en": "+{n}% magic resistance",
+      "uk": "+{n}% опору магії",
+      "ru": "+{n}% сопротивления магии"
+    },
+    "starting_life": {
+      "en": "+{n} life at the start",
+      "uk": "+{n} життя на початку",
+      "ru": "+{n} жизнь в начале"
+    },
+    "bonus_movement_speed": {
+      "en": "+{n} movement speed",
+      "uk": "+{n} швидкості руху",
+      "ru": "+{n} скорости передвижения"
+    },
+    "bonus_movement_speed_pct": {
+      "en": "+{n}% movement speed",
+      "uk": "+{n}% швидкості руху",
+      "ru": "+{n}% скорости передвижения"
+    },
+    "bonus_primary_stat": {
+      "en": "+{n} main attribute",
+      "uk": "+{n} до основної характеристики",
+      "ru": "+{n} к основному атрибуту"
+    },
+    "bonus_all_stat": {
+      "en": "+{n} to all attributes",
+      "uk": "+{n} до всіх характеристик",
+      "ru": "+{n} ко всем атрибутам"
+    },
+    "bonus_attack_speed": {
+      "en": "+{n} attack speed",
+      "uk": "+{n} швидкості атаки",
+      "ru": "+{n} скорости атаки"
+    },
+    "bonus_attack_speed_pct": {
+      "en": "+{n}% attack speed",
+      "uk": "+{n}% швидкості атаки",
+      "ru": "+{n}% скорости атаки"
+    },
+    "bonus_cast_range": {
+      "en": "+{n} cast range",
+      "uk": "+{n} дальності вмінь",
+      "ru": "+{n} дальности умений"
+    },
+    "bonus_attack_range": {
+      "en": "+{n} attack range, half for melee",
+      "uk": "+{n} дальності атаки, у ближньому бою половина",
+      "ru": "+{n} дальности атаки, в ближнем бою половина"
+    },
+    "starting_enchantment_scroll": {
+      "en": "A random common augment at the start",
+      "uk": "Випадкове звичайне поліпшення на початку",
+      "ru": "Случайная обычная примочка в начале"
+    },
+    "starting_enchantment_scroll_upgrade": {
+      "en": "That augment is one rarity better",
+      "uk": "Це поліпшення на рівень рідкісніше",
+      "ru": "Эта примочка на уровень реже"
+    },
+    "bonus_spell_amp": {
+      "en": "+{n}% spell damage",
+      "uk": "+{n}% шкоди вмінь",
+      "ru": "+{n}% урона умений"
+    },
+    "bonus_lifesteal": {
+      "en": "+{n}% lifesteal",
+      "uk": "+{n}% вампіризму",
+      "ru": "+{n}% вампиризма"
+    },
+    "bonus_aoe": {
+      "en": "+{n} to the size of areas",
+      "uk": "+{n} до розміру площі",
+      "ru": "+{n} к размеру площади"
+    },
+    "bonus_spell_lifesteal": {
+      "en": "+{n}% spell lifesteal",
+      "uk": "+{n}% вампіризму від умінь",
+      "ru": "+{n}% вампиризма от умений"
+    },
+    "cooldown_reduction": {
+      "en": "Cooldowns {n}% shorter",
+      "uk": "Зарядка на {n}% коротша",
+      "ru": "Перезарядка на {n}% короче"
+    },
+    "max_life_starting_life": {
+      "en": "+{n} life at the start and room for one more",
+      "uk": "+{n} життя на початку й місце ще для одного",
+      "ru": "+{n} жизнь в начале и место ещё для одной"
+    },
+    "bonus_attack_damage": {
+      "en": "+{n} attack damage",
+      "uk": "+{n} шкоди атаки",
+      "ru": "+{n} урона атаки"
+    },
+    "bonus_evasion": {
+      "en": "+{n}% evasion",
+      "uk": "+{n}% ухилення",
+      "ru": "+{n}% уклонения"
+    }
+  },
+  "paths": {
+    "shop": {
+      "en": "For everyone. More offers and free rerolls find the parts of your items sooner.",
+      "uk": "Для всіх. Більше пропозицій і безкоштовні заміни швидше знаходять деталі ваших предметів.",
+      "ru": "Для всех. Больше предложений и бесплатные замены быстрее находят детали ваших предметов."
+    },
+    "resources": {
+      "en": "For those who die a lot. The 4th step gives one more life for 6 points.",
+      "uk": "Для тих, хто часто гине. Четвертий крок дає ще одне життя за 6 очок.",
+      "ru": "Для тех, кто часто гибнет. Четвёртый шаг даёт ещё одну жизнь за 6 очков."
+    },
+    "power": {
+      "en": "For every hero: attributes give health, armor, mana and damage at once, and the start comes with an augment.",
+      "uk": "Для кожного героя: характеристики дають здоров’я, броню, ману й шкоду разом, а на старті є поліпшення.",
+      "ru": "Для каждого героя: атрибуты дают здоровье, броню, ману и урон сразу, а на старте есть примочка."
+    },
+    "discounts": {
+      "en": "For long runs. Small savings add up; the 4th step makes lives cheaper.",
+      "uk": "Для довгих забігів. Дрібна економія накопичується; четвертий крок здешевлює життя.",
+      "ru": "Для долгих забегов. Мелкая экономия накапливается; четвёртый шаг удешевляет жизни."
+    },
+    "fortune": {
+      "en": "For heroes who live on augments. Better ones come more often.",
+      "uk": "Для героїв, що живуть поліпшеннями. Кращі трапляються частіше.",
+      "ru": "Для героев, которые живут примочками. Лучшие выпадают чаще."
+    },
+    "survival": {
+      "en": "For the front line. Armor and evasion stop attacks, speed gets you out.",
+      "uk": "Для передньої лінії. Броня й ухилення спиняють атаки, швидкість виводить із бою.",
+      "ru": "Для передней линии. Броня и уклонение останавливают атаки, скорость выводит из боя."
+    },
+    "attack": {
+      "en": "For heroes who shoot and hit. The range at the 4th step keeps ranged heroes safe.",
+      "uk": "Для героїв, що стріляють і б’ють. Дальність на четвертому кроці береже стрільців.",
+      "ru": "Для героев, которые стреляют и бьют. Дальность на четвёртом шаге бережёт стрелков."
+    },
+    "spells": {
+      "en": "For casters. The 4th step cuts all cooldowns.",
+      "uk": "Для чаклунів. Четвертий крок скорочує всі зарядки.",
+      "ru": "Для заклинателей. Четвёртый шаг сокращает все перезарядки."
+    }
+  },
+  "cogTips": [
+    {
+      "en": "Cogs buy two things for good: heroes and upgrade points. Points can be moved to other upgrades before every run, for free.",
+      "uk": "За шестерні назавжди купують дві речі: героїв і очки покращень. Очки можна безкоштовно переставляти перед кожним забігом.",
+      "ru": "За шестерёнки навсегда покупают две вещи: героев и очки улучшений. Очки можно бесплатно переставлять перед каждым забегом."
+    },
+    {
+      "en": "Start with points, not heroes: the free heroes win too, and points help every one of them.",
+      "uk": "Почніть з очок, а не з героїв: безкоштовні герої теж перемагають, а очки допомагають кожному.",
+      "ru": "Начните с очков, а не с героев: бесплатные герои тоже побеждают, а очки помогают каждому."
+    },
+    {
+      "en": "Each new point costs 2 Cogs more than the one before, so the first ones are the cheapest help you can get.",
+      "uk": "Кожне нове очко на 2 шестерні дорожче за попереднє, тож перші — найдешевша допомога.",
+      "ru": "Каждое новое очко на 2 шестерёнки дороже предыдущего, поэтому первые — самая дешёвая помощь."
+    },
+    {
+      "en": "Win every level of difficulty once: the first win on each gives as much as a hero costs.",
+      "uk": "Виграйте кожен рівень складності по разу: перша перемога на кожному дає стільки, скільки коштує герой.",
+      "ru": "Выиграйте каждый уровень сложности по разу: первая победа на каждом даёт столько, сколько стоит герой."
+    },
+    {
+      "en": "Even a lost run pays: one Cog for every star. Play in a party to get more.",
+      "uk": "Навіть програний забіг платить: одна шестерня за кожну зірку. Грайте групою, щоб мати більше.",
+      "ru": "Даже проигранный забег платит: одна шестерёнка за каждую звезду. Играйте группой, чтобы получать больше."
+    }
+  ],
+  "people": {
+    "door_prize": {
+      "en": "A free souvenir at the start of the run; take one of your hero’s own if it is offered. Later he gives one more, or an augment for one you have.",
+      "uk": "Безкоштовний сувенір на початку забігу; беріть сувенір свого героя, якщо пропонують. Згодом дає ще один або поліпшення для вашого.",
+      "ru": "Бесплатный сувенир в начале забега; берите сувенир своего героя, если предлагают. Позже даёт ещё один или примочку для вашего."
+    },
+    "scroll_dealer": {
+      "en": "Sells augments. A chosen one is far better than a random one.",
+      "uk": "Продає поліпшення. Обране значно краще за випадкове.",
+      "ru": "Продаёт примочки. Выбранная намного лучше случайной."
+    },
+    "doozy": {
+      "en": "One more charge for an item, or a stronger augment. Both are good.",
+      "uk": "Ще один заряд предмета або сильніше поліпшення. Добре й те, й те.",
+      "ru": "Ещё один заряд предмета или более сильная примочка. Хорошо и то, и другое."
+    },
+    "bashy": {
+      "en": "More damage dealt and taken, or gold.",
+      "uk": "Більше шкоди завданої й отриманої — або золото.",
+      "ru": "Больше урона нанесённого и полученного — или золото."
+    },
+    "tonko": {
+      "en": "Shorter cooldowns, wider areas, or gold.",
+      "uk": "Коротші зарядки, ширша площа — або золото.",
+      "ru": "Короче перезарядки, шире площадь — или золото."
+    },
+    "tubby": {
+      "en": "More health but slower, more speed but weaker, or gold.",
+      "uk": "Більше здоров’я, але повільніше; більше швидкості, але слабше; або золото.",
+      "ru": "Больше здоровья, но медленнее; больше скорости, но слабее; или золото."
+    },
+    "zappy": {
+      "en": "Spell damage, magic resistance, or gold.",
+      "uk": "Шкода вмінь, опір магії — або золото.",
+      "ru": "Урон умений, сопротивление магии — или золото."
+    },
+    "splashy": {
+      "en": "One attribute up, another down, or gold. Take it only if the one you lose is not yours.",
+      "uk": "Одна характеристика вгору, інша вниз — або золото. Беріть, лише якщо втрачаєте не свою.",
+      "ru": "Один атрибут вверх, другой вниз — или золото. Берите, только если теряете не свой."
+    },
+    "ogre_magi": {
+      "en": "A chest with 100 to 1000 gold, or 300 for sure.",
+      "uk": "Скриня зі 100–1000 золота або 300 напевно.",
+      "ru": "Шкатулка со 100–1000 золота или 300 наверняка."
+    },
+    "egg_keeper": {
+      "en": "Carry the egg past the next boss without dying, and the whole team gets gold. While you carry it, healing works worse on you.",
+      "uk": "Пронесіть яйце повз наступного боса й не загиньте — золото дістане вся команда. Поки несете, лікування діє на вас гірше.",
+      "ru": "Пронесите яйцо мимо следующего босса и не погибните — золото получит вся команда. Пока несёте, лечение действует на вас хуже."
+    },
+    "ditto": {
+      "en": "Copies a random augment of an item. Bring the item with your best ones.",
+      "uk": "Копіює випадкове поліпшення предмета. Несіть предмет із найкращими.",
+      "ru": "Копирует случайную примочку предмета. Несите предмет с лучшими."
+    },
+    "scrappy": {
+      "en": "Breaks an item and gives all its augments back. Use it on a cheap part you no longer need.",
+      "uk": "Ламає предмет і повертає всі його поліпшення. Віддайте дешеву деталь, яка вже не потрібна.",
+      "ru": "Ломает предмет и возвращает все его примочки. Отдайте дешёвую деталь, которая уже не нужна."
+    },
+    "augment_smith": {
+      "en": "Takes an item for 2 stages and fills its empty slots with augments. Don’t give what you need for the next boss.",
+      "uk": "Забирає предмет на 2 етапи й заповнює порожні ланки поліпшеннями. Не віддавайте того, що потрібне на наступного боса.",
+      "ru": "Забирает предмет на 2 этапа и заполняет пустые ячейки примочками. Не отдавайте того, что нужно на следующего босса."
+    },
+    "augment_tuner": {
+      "en": "Turns all augments of an item towards one random ability or souvenir.",
+      "uk": "Перетворює всі поліпшення предмета на поліпшення одного випадкового вміння чи сувеніра.",
+      "ru": "Превращает все примочки предмета в примочки одного случайного умения или сувенира."
+    },
+    "life_broker": {
+      "en": "Trades room for one life for gold, cheaper shops or a condition. Good only if you rarely die.",
+      "uk": "Міняє місце для одного життя на золото, дешевшу крамницю чи стан. Варто, лише якщо ви рідко гинете.",
+      "ru": "Меняет место для одной жизни на золото, более дешёвую лавку или состояние. Стоит, только если вы редко гибнете."
     }
   }
 }

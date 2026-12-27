@@ -6,9 +6,13 @@ The tab "Event guide" of Dota 2, on the site and in the app. It needs no server:
 | File | What it holds |
 | --- | --- |
 | `when.ts` | the dates; decides whether the tab shows |
-| `facts.json` | names, prices, stages, bosses and builds; written by `node tools/dota-event.mjs`, never by hand |
+| `facts.json` | names, prices, stages, bosses, builds, upgrades, souvenirs, heroes' numbers and pairs; written by `node tools/dota-event.mjs`, never by hand |
 | `words.json` | our own sentences in English, Ukrainian and Russian; written by hand |
+| `souvenirWords.json` | our sentences about souvenirs; the tool puts numbers and skill names in and writes them to `facts.json` |
 | `event.ts` | the rules: prices of a build, search, the remembered run |
+| `upgrades.ts` | what points cost in Cogs, and the order most players of a hero take them in |
+| `picks.ts` | whom to take to the chosen teammates: the average of how often each pair won, few runs count for less |
+| `sums.ts` | the calculator of "My hero"; the rules of Dota 2 stand at its top |
 | `*.tsx` | the page of the site; the app's is in `src/HappyMix.Mobile/src/features/dota-event/` |
 
 ## Keep it true
@@ -17,24 +21,32 @@ The tab "Event guide" of Dota 2, on the site and in the app. It needs no server:
   45 days after `checked`, and the tab goes after 120 days.
 - **Valve named the last day?** Set `ends`. The page counts the days, then says it is over; the tab goes 14 days later.
 - **New patch?** Run `node tools/dota-event.mjs`, then `npm run format` in `src/HappyMix.Web`, then `npm test` there: the
-  test names every arena, item and level that has no words yet.
+  test names every arena, item and upgrade that has no words yet. The tool stops at a souvenir without words.
+- **Rules of attributes or armor changed?** Correct the numbers at the top of `sums.ts`.
 
 ## The next event
 
 1. Set the dates in `when.ts`, and give `runKept` in `event.ts` another name, so everyone starts with an empty run.
 2. Replace the names, the steps, the rewards and the arenas in `words.json`, and the links and the picture in `event.ts`.
-   Take names from the event's page on dota2.com in each language; what the game shows only in English stays so.
-3. The same kind of event (stages, bosses, a shop): point `tools/dota-event.mjs` at its files and run it.
+   The event's own name is on its page on dota2.com in each language. The tool takes the other names from the game itself.
+3. In `souvenirWords.json`, `<Counter Helix>` becomes the skill's name in the reader's language, and `{duration}` a value
+   of the souvenir from the game's files. `adds` and `grows` in the tool say which souvenirs the calculator counts.
+4. The same kind of event (stages, bosses, a shop): point `tools/dota-event.mjs` at its files and run it.
    Another kind: write a new `facts.json` with the same fields, or change the page.
-4. The first run of the page is `firstRun` in `event.ts`; its hero must exist.
-5. Some labels name this event's own things, such as Cogs and Cogliacci: look through `App_De_*` in the bot's `App.*.resx`,
+5. The first run of the page is `firstRun` in `event.ts`; its hero must exist.
+6. Some labels name this event's own things, such as Cogs and Cogliacci: look through `App_De_*` in the bot's `App.*.resx`,
    then run `npm run texts`.
-6. `event.test.ts` and `e2e/dota-event.spec.ts` name a few heroes, stages and prices of this event: put the new ones in.
-7. Between events nothing has to be removed: the tab is gone by itself.
+7. `event.test.ts` and `e2e/dota-event.spec.ts` name a few heroes, stages and prices of this event: put the new ones in.
+8. Between events nothing has to be removed: the tab is gone by itself.
 
 ## Sources
 
-The builds come from [madonchik123/dc-build-brain](https://github.com/madonchik123/dc-build-brain). Its owner allows any use
-if the project is named, so the page must keep the link. Names, prices and stages come from the game's files in
-[GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2). Pictures load from Valve's own site; one item
-without a picture there shows its first letter.
+- Builds, pairs of heroes, the order of upgrades and win rates:
+  [madonchik123/dc-build-brain](https://github.com/madonchik123/dc-build-brain). Its owner allows any use if the project
+  is named, so the page must keep the link.
+- Names, prices, stages, upgrades, souvenirs and heroes' numbers: the game's files in
+  [GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2). Names in Ukrainian and Russian: the copy in
+  [muk-as/DOTA2_CLIENT](https://github.com/muk-as/DOTA2_CLIENT).
+- Pictures load from Valve's own site; what has none there shows its first letter. That site has no souvenirs, so their
+  pictures (Valve's art) load from [highestop/dota2-midway-of-madness](https://github.com/highestop/dota2-midway-of-madness)
+  through jsDelivr, at the commit the tool found. Nothing of it is kept in this repository.

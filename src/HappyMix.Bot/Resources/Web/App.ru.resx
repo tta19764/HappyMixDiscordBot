@@ -4466,9 +4466,9 @@
   <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Триллер</value></data>
   <data name="App_De_Tab" xml:space="preserve"><value>Гайд события</value></data>
   <data name="App_De_Parts" xml:space="preserve"><value>Части гайда</value></data>
-  <data name="App_De_About" xml:space="preserve"><value>Как всё устроено</value></data>
+  <data name="App_De_About" xml:space="preserve"><value>Как играть</value></data>
   <data name="App_De_Stages" xml:space="preserve"><value>Этапы</value></data>
-  <data name="App_De_Builds" xml:space="preserve"><value>Сборки предметов</value></data>
+  <data name="App_De_Builds" xml:space="preserve"><value>Сборки</value></data>
   <data name="App_De_State_soon" xml:space="preserve"><value>Скоро начнётся</value></data>
   <data name="App_De_State_running" xml:space="preserve"><value>Идёт</value></data>
   <data name="App_De_State_unsure" xml:space="preserve"><value>Возможно, закончилось</value></data>
@@ -4490,7 +4490,7 @@
   <data name="App_De_LevelsLead" xml:space="preserve"><value>Как часто команды побеждали, из {0} забегов.</value></data>
   <data name="App_De_Won" xml:space="preserve"><value>{0}% побед</value></data>
   <data name="App_De_Rewards" xml:space="preserve"><value>Награды</value></data>
-  <data name="App_De_Cogs" xml:space="preserve"><value>Сколько Cogs даёт забег</value></data>
+  <data name="App_De_Cogs" xml:space="preserve"><value>Сколько шестерёнок даёт забег</value></data>
   <data name="App_De_CogsForm" xml:space="preserve"><value>За каждую побеждённую форму Кольяччи</value></data>
   <data name="App_De_CogsStar" xml:space="preserve"><value>За каждую звезду</value></data>
   <data name="App_De_CogsFirst" xml:space="preserve"><value>За первую победу на уровне</value></data>
@@ -4505,14 +4505,14 @@
   <data name="App_De_Act" xml:space="preserve"><value>Акт {0}</value></data>
   <data name="App_De_FindArena" xml:space="preserve"><value>Найти арену, врага или босса</value></data>
   <data name="App_De_NoArena" xml:space="preserve"><value>Ничего с таким названием</value></data>
-  <data name="App_De_NoArenaBody" xml:space="preserve"><value>Игра пишет эти названия по-английски.</value></data>
+  <data name="App_De_NoArenaBody" xml:space="preserve"><value>Ищите на языке своей игры или по-английски.</value></data>
   <data name="App_De_WhichArena" xml:space="preserve"><value>Что выпало?</value></data>
   <data name="App_De_Comes" xml:space="preserve"><value>Что будет</value></data>
   <data name="App_De_Todo" xml:space="preserve"><value>Что делать</value></data>
   <data name="App_De_Gold" xml:space="preserve"><value>{0} золота каждому игроку</value></data>
   <data name="App_De_ShowGold" xml:space="preserve"><value>200 или 400 золота за первое место</value></data>
   <data name="App_De_Seconds" xml:space="preserve"><value>{0} секунд</value></data>
-  <data name="App_De_Reroll" xml:space="preserve"><value>Обновить магазин: от {0} золота</value></data>
+  <data name="App_De_Reroll" xml:space="preserve"><value>Замена в лавке: от {0} золота</value></data>
   <data name="App_De_Health" xml:space="preserve"><value>{0} здоровья</value></data>
   <data name="App_De_Armor" xml:space="preserve"><value>{0} брони</value></data>
   <data name="App_De_Magic" xml:space="preserve"><value>{0}% сопротивления магии</value></data>
@@ -4531,7 +4531,6 @@
   <data name="App_De_NoHero" xml:space="preserve"><value>Нет таких героев</value></data>
   <data name="App_De_NoHeroBody" xml:space="preserve"><value>Измените поиск или фильтры.</value></data>
   <data name="App_De_IsFree" xml:space="preserve"><value>Бесплатно</value></data>
-  <data name="App_De_Price" xml:space="preserve"><value>{0} Cogs</value></data>
   <data name="App_De_Story" xml:space="preserve"><value>После главы 2 второго акта</value></data>
   <data name="App_De_Level" xml:space="preserve"><value>Сложность</value></data>
   <data name="App_De_From" xml:space="preserve"><value>Забегов: {0}</value></data>
@@ -4539,7 +4538,7 @@
   <data name="App_De_Total" xml:space="preserve"><value>Вся сборка</value></data>
   <data name="App_De_Left" xml:space="preserve"><value>Осталось купить</value></data>
   <data name="App_De_TooMuch" xml:space="preserve"><value>Забег даёт игроку около {0} золота, поэтому все шесть собирают редко. Покупайте сверху.</value></data>
-  <data name="App_De_Share" xml:space="preserve"><value>В {0}% победных сборок, обычно к {1}</value></data>
+  <data name="App_De_Share" xml:space="preserve"><value>В {0}% победных сборок, чаще всего к: {1}</value></data>
   <data name="App_De_Saved" xml:space="preserve"><value>Сюда идёт {0}</value></data>
   <data name="App_De_Only" xml:space="preserve"><value>Только здесь</value></data>
   <data name="App_De_Bought" xml:space="preserve"><value>Куплено</value></data>
@@ -4553,8 +4552,129 @@
   <data name="App_De_NeedCooldown" xml:space="preserve"><value>Ваши умения никогда не готовы</value></data>
   <data name="App_De_NeedTeam" xml:space="preserve"><value>Команде нужна помощь</value></data>
   <data name="App_De_NeedEscape" xml:space="preserve"><value>Вы не успеваете убежать</value></data>
-  <data name="App_De_Souvenirs" xml:space="preserve"><value>Какие сувениры искать</value></data>
+  <data name="App_De_Souvenirs" xml:space="preserve"><value>Какой сувенир брать первым</value></data>
   <data name="App_De_Partners" xml:space="preserve"><value>Лучше всего побеждает с</value></data>
   <data name="App_De_From_Title" xml:space="preserve"><value>Откуда эти данные</value></data>
-  <data name="App_De_Sources" xml:space="preserve"><value>Названия, цены и этапы — из игры. Сборки — из {0} забегов, которыми поделились игроки, на {1}. Советы наши.</value></data>
+  <data name="App_De_Sources" xml:space="preserve"><value>Названия, числа и этапы — из игры. Сборки, пары и доля побед — из {0} забегов, которыми поделились игроки, на {1}. Изображения сувениров принадлежат Valve, взяты из фанатского проекта. Советы наши.</value></data>
+  <data name="App_De_Team" xml:space="preserve"><value>Команда</value></data>
+  <data name="App_De_CogsPart" xml:space="preserve"><value>Шестерёнки</value></data>
+  <data name="App_De_SouvenirsPart" xml:space="preserve"><value>Сувениры</value></data>
+  <data name="App_De_Mine" xml:space="preserve"><value>Мой герой</value></data>
+  <data name="App_De_Price_one" xml:space="preserve"><value>{0} шестерёнка</value></data>
+  <data name="App_De_Price_few" xml:space="preserve"><value>{0} шестерёнки</value></data>
+  <data name="App_De_Price_many" xml:space="preserve"><value>{0} шестерёнок</value></data>
+  <data name="App_De_Price_other" xml:space="preserve"><value>{0} шестерёнки</value></data>
+  <data name="App_De_Points_one" xml:space="preserve"><value>{0} очко</value></data>
+  <data name="App_De_Points_few" xml:space="preserve"><value>{0} очка</value></data>
+  <data name="App_De_Points_many" xml:space="preserve"><value>{0} очков</value></data>
+  <data name="App_De_Points_other" xml:space="preserve"><value>{0} очка</value></data>
+  <data name="App_De_People" xml:space="preserve"><value>Кто ждёт между этапами</value></data>
+  <data name="App_De_PeopleLead" xml:space="preserve"><value>Что выбирали игроки на уровне «{0}» и как часто побеждали. Сравнивайте только выбор у одного персонажа: кто зашёл далеко, и так побеждает чаще.</value></data>
+  <data name="App_De_Chosen" xml:space="preserve"><value>Берут {0}%</value></data>
+  <data name="App_De_Skills" xml:space="preserve"><value>Какое умение учить</value></data>
+  <data name="App_De_SkillsLead" xml:space="preserve"><value>Порядок большинства победителей, уровень за уровнем.</value></data>
+  <data name="App_De_Augments" xml:space="preserve"><value>Какие примочки искать</value></data>
+  <data name="App_De_AugmentsLead" xml:space="preserve"><value>У скольких игроков есть эта примочка.</value></data>
+  <data name="App_De_GrowsDamage" xml:space="preserve"><value>урон</value></data>
+  <data name="App_De_GrowsHeal" xml:space="preserve"><value>лечение</value></data>
+  <data name="App_De_GrowsCooldown" xml:space="preserve"><value>перезарядка</value></data>
+  <data name="App_De_GrowsArea" xml:space="preserve"><value>размер и дальность</value></data>
+  <data name="App_De_GrowsTime" xml:space="preserve"><value>длительность</value></data>
+  <data name="App_De_GrowsSpeed" xml:space="preserve"><value>скорость</value></data>
+  <data name="App_De_GrowsPower" xml:space="preserve"><value>сила эффекта</value></data>
+  <data name="App_De_SouvenirsLead" xml:space="preserve"><value>Как часто побеждали забеги, которые начались с него.</value></data>
+  <data name="App_De_AllSouvenirs" xml:space="preserve"><value>Все сувениры героя</value></data>
+  <data name="App_De_TeamTitle" xml:space="preserve"><value>Кто играет с вами?</value></data>
+  <data name="App_De_TeamLead" xml:space="preserve"><value>Выберите до трёх союзников и увидите, кто лучше всего им подходит.</value></data>
+  <data name="App_De_TeamEmpty" xml:space="preserve"><value>Свободное место</value></data>
+  <data name="App_De_TeamClear" xml:space="preserve"><value>Очистить</value></data>
+  <data name="App_De_TeamRemove" xml:space="preserve"><value>Убрать: {0}</value></data>
+  <data name="App_De_TeamHeroes" xml:space="preserve"><value>Союзники</value></data>
+  <data name="App_De_Picks" xml:space="preserve"><value>Кого взять</value></data>
+  <data name="App_De_PicksFirst" xml:space="preserve"><value>Сильнейшие герои. Выберите союзников — и список подстроится.</value></data>
+  <data name="App_De_PicksLead" xml:space="preserve"><value>По тому, как часто герой побеждал с каждым из них. Целые четвёрки никто не считает, поэтому это среднее по парам.</value></data>
+  <data name="App_De_PicksOpen" xml:space="preserve"><value>Только герои, которые у меня есть</value></data>
+  <data name="App_De_With" xml:space="preserve"><value>с {0}: {1}%</value></data>
+  <data name="App_De_Better" xml:space="preserve"><value>С {1} побеждает на {0}% чаще обычного</value></data>
+  <data name="App_De_Fills" xml:space="preserve"><value>В команде нет: {0}</value></data>
+  <data name="App_De_Missing" xml:space="preserve"><value>Команде не хватает: {0}</value></data>
+  <data name="App_De_Whole" xml:space="preserve"><value>В команде есть передняя линия, атаки и умения.</value></data>
+  <data name="App_De_ShowAll" xml:space="preserve"><value>Показать всех: {0}</value></data>
+  <data name="App_De_ShowMore" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="App_De_OpenBuild" xml:space="preserve"><value>Сборка</value></data>
+  <data name="App_De_CogsTips" xml:space="preserve"><value>На что тратить шестерёнки</value></data>
+  <data name="App_De_Planner" xml:space="preserve"><value>Планировщик улучшений</value></data>
+  <data name="App_De_PlannerLead" xml:space="preserve"><value>Нажмите шаг, чтобы открыть его со всеми предыдущими. Это учтёт и «Мой герой».</value></data>
+  <data name="App_De_MyCogs" xml:space="preserve"><value>Сколько шестерёнок потрачено или есть на очки</value></data>
+  <data name="App_De_MyCogsHint" xml:space="preserve"><value>Хватит на: {0}</value></data>
+  <data name="App_De_Fill" xml:space="preserve"><value>Потратить, как игроки за {0}</value></data>
+  <data name="App_De_Clear" xml:space="preserve"><value>Забрать всё</value></data>
+  <data name="App_De_Spent" xml:space="preserve"><value>Потрачено</value></data>
+  <data name="App_De_NextPoint" xml:space="preserve"><value>Следующее очко</value></data>
+  <data name="App_De_Free_Points" xml:space="preserve"><value>Не потрачено</value></data>
+  <data name="App_De_OverSpent" xml:space="preserve"><value>На этот план нужно ещё {0}.</value></data>
+  <data name="App_De_NextStep" xml:space="preserve"><value>Лучший следующий шаг</value></data>
+  <data name="App_De_NextStepText" xml:space="preserve"><value>{0}, шаг {1}: {2}. Он есть у {3}% игроков за {4}.</value></data>
+  <data name="App_De_Step" xml:space="preserve"><value>Шаг {0}</value></data>
+  <data name="App_De_Steps" xml:space="preserve"><value>{0} из {1}</value></data>
+  <data name="App_De_ToOpen" xml:space="preserve"><value>Каких героев открывать</value></data>
+  <data name="App_De_ToOpenLead" xml:space="preserve"><value>Сначала те, кто чаще побеждает на уровне «{0}». Отметьте тех, кто у вас есть.</value></data>
+  <data name="App_De_Have" xml:space="preserve"><value>Есть у меня</value></data>
+  <data name="App_De_HaveHero" xml:space="preserve"><value>Открыт</value></data>
+  <data name="App_De_FindSouvenir" xml:space="preserve"><value>Найти сувенир или его действие</value></data>
+  <data name="App_De_Whose" xml:space="preserve"><value>Чьи сувениры</value></data>
+  <data name="App_De_WhoseAll" xml:space="preserve"><value>Все сувениры</value></data>
+  <data name="App_De_WhoseShared" xml:space="preserve"><value>Для нескольких героев</value></data>
+  <data name="App_De_OnlyGood" xml:space="preserve"><value>Только те, что заметно помогают</value></data>
+  <data name="App_De_More" xml:space="preserve"><value>{0}% к победам</value></data>
+  <data name="App_De_MoreHint" xml:space="preserve"><value>Насколько чаще побеждали забеги с ним, чем все забеги того же героя.</value></data>
+  <data name="App_De_FewRuns" xml:space="preserve"><value>Мало забегов</value></data>
+  <data name="App_De_Best" xml:space="preserve"><value>Лучше всего для: {0}</value></data>
+  <data name="App_De_OnlyFor" xml:space="preserve"><value>Только для: {0}</value></data>
+  <data name="App_De_SouvenirFacts" xml:space="preserve"><value>Первый сувенир дают на старте, остальные выбирают по пути. Одни сувениры есть только у вашего героя, другие — общие, поэтому сначала посмотрите на своего героя. Процент сравнивает забеги того же героя, поэтому в нём есть и везение.</value></data>
+  <data name="App_De_NoSouvenir" xml:space="preserve"><value>Нет таких сувениров</value></data>
+  <data name="App_De_Hero" xml:space="preserve"><value>Герой</value></data>
+  <data name="App_De_HeroLevel" xml:space="preserve"><value>Уровень героя: {0}</value></data>
+  <data name="App_De_MyItems" xml:space="preserve"><value>Предметы</value></data>
+  <data name="App_De_MyItemsLead" xml:space="preserve"><value>Сначала сборка героя. Те же отметки — в «Сборках».</value></data>
+  <data name="App_De_OtherItem" xml:space="preserve"><value>Другой предмет</value></data>
+  <data name="App_De_MySouvenirs" xml:space="preserve"><value>Сувениры</value></data>
+  <data name="App_De_AddSouvenir" xml:space="preserve"><value>Добавить сувенир</value></data>
+  <data name="App_De_Times" xml:space="preserve"><value>Сколько раз вырос</value></data>
+  <data name="App_De_Fewer" xml:space="preserve"><value>Меньше</value></data>
+  <data name="App_De_MoreOf" xml:space="preserve"><value>Больше</value></data>
+  <data name="App_De_MyUpgrades" xml:space="preserve"><value>Улучшения</value></data>
+  <data name="App_De_Change" xml:space="preserve"><value>Изменить</value></data>
+  <data name="App_De_Result" xml:space="preserve"><value>Что есть у вашего героя</value></data>
+  <data name="App_De_ResultLead" xml:space="preserve"><value>Зелёным — то, что добавляют улучшения, сувениры и предметы. Не учтено то, что действует лишь иногда: критические удары, умения, ауры, зелья.</value></data>
+  <data name="App_De_NotCounted" xml:space="preserve"><value>Действует, но не в числах</value></data>
+  <data name="App_De_SumLive" xml:space="preserve"><value>Живучесть</value></data>
+  <data name="App_De_SumHit" xml:space="preserve"><value>Атаки</value></data>
+  <data name="App_De_SumCast" xml:space="preserve"><value>Умения</value></data>
+  <data name="App_De_SumRest" xml:space="preserve"><value>Остальное</value></data>
+  <data name="App_De_SumHealth" xml:space="preserve"><value>Здоровье</value></data>
+  <data name="App_De_SumArmor" xml:space="preserve"><value>Броня</value></data>
+  <data name="App_De_SumStopped" xml:space="preserve"><value>Гасит урона атак</value></data>
+  <data name="App_De_SumMagic" xml:space="preserve"><value>Сопротивление магии</value></data>
+  <data name="App_De_SumEvasion" xml:space="preserve"><value>Уклонение</value></data>
+  <data name="App_De_SumAgainstHits" xml:space="preserve"><value>Сколько урона атак выдержит</value></data>
+  <data name="App_De_SumAgainstSpells" xml:space="preserve"><value>Сколько урона умений выдержит</value></data>
+  <data name="App_De_SumDamage" xml:space="preserve"><value>Урон удара</value></data>
+  <data name="App_De_SumHaste" xml:space="preserve"><value>Скорость атаки</value></data>
+  <data name="App_De_SumHits" xml:space="preserve"><value>Ударов в секунду</value></data>
+  <data name="App_De_SumPerSecond" xml:space="preserve"><value>Урона в секунду</value></data>
+  <data name="App_De_SumOnBoss" xml:space="preserve"><value>То же по Кольяччи</value></data>
+  <data name="App_De_SumRange" xml:space="preserve"><value>Дальность атаки</value></data>
+  <data name="App_De_SumLifesteal" xml:space="preserve"><value>Вампиризм</value></data>
+  <data name="App_De_SumMana" xml:space="preserve"><value>Мана</value></data>
+  <data name="App_De_SumSpell" xml:space="preserve"><value>Урон умений</value></data>
+  <data name="App_De_SumCooldown" xml:space="preserve"><value>Короче перезарядка</value></data>
+  <data name="App_De_SumCastRange" xml:space="preserve"><value>Дальность умений</value></data>
+  <data name="App_De_SumSpellLifesteal" xml:space="preserve"><value>Вампиризм от умений</value></data>
+  <data name="App_De_SumStr" xml:space="preserve"><value>Сила</value></data>
+  <data name="App_De_SumAgi" xml:space="preserve"><value>Ловкость</value></data>
+  <data name="App_De_SumInt" xml:space="preserve"><value>Интеллект</value></data>
+  <data name="App_De_SumSpeed" xml:space="preserve"><value>Скорость передвижения</value></data>
+  <data name="App_De_SumLives" xml:space="preserve"><value>Жизни в начале</value></data>
+  <data name="App_De_SumGold" xml:space="preserve"><value>Больше золота в начале</value></data>
 </root>
