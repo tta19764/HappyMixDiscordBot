@@ -15,13 +15,13 @@ public interface IUtilityLibrary
     /// remembered for the map.
     /// </summary>
     Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side, UtilityKind? kind,
-        string? landing, string? throwFrom, CancellationToken ct);
+        string? landing, string? throwFrom, int? startsAt, CancellationToken ct);
 
     /// <summary>Adds another lineup to the video of <paramref name="clip"/>.</summary>
-    Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct);
+    Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct);
 
     /// <summary>Sets a lineup's details (or an unsorted video's first ones) and remembers new position names; false when the server doesn't have it.</summary>
-    Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct);
+    Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct);
 
     /// <summary>The server's map channels: which map each channel is for.</summary>
     Task<IReadOnlyDictionary<ulong, string>> ChannelsAsync(ulong guildId, CancellationToken ct);

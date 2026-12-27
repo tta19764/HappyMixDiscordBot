@@ -3068,6 +3068,11 @@
   <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Ещё одна раскидка из этого видео</value></data>
   <data name="App_Ln_SaveMore" xml:space="preserve"><value>Сохранить и добавить ещё</value></data>
   <data name="App_Ln_InVideo" xml:space="preserve"><value>В этом видео: {0}</value></data>
+  <data name="App_Ln_StartsAt" xml:space="preserve"><value>Начало в видео</value></data>
+  <data name="App_Ln_StartsHint" xml:space="preserve"><value>Минуты и секунды, например 0:41</value></data>
+  <data name="App_Ln_SetTimes" xml:space="preserve"><value>Отметить время</value></data>
+  <data name="App_Ln_SetTimesDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="App_Ln_SetTimesHint" xml:space="preserve"><value>Смотрите видео и нажмите раскидку, когда она начинается.</value></data>
   <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>Другие раскидки из этого видео останутся.</value></data>
   <data name="App_Ln_Hidden" xml:space="preserve"><value>Скрытые позиции</value></data>
   <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Показать снова</value></data>

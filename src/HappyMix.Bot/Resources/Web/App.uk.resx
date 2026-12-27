@@ -3068,6 +3068,11 @@
   <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Ще одна розкидка з цього відео</value></data>
   <data name="App_Ln_SaveMore" xml:space="preserve"><value>Зберегти й додати ще</value></data>
   <data name="App_Ln_InVideo" xml:space="preserve"><value>У цьому відео: {0}</value></data>
+  <data name="App_Ln_StartsAt" xml:space="preserve"><value>Початок у відео</value></data>
+  <data name="App_Ln_StartsHint" xml:space="preserve"><value>Хвилини й секунди, наприклад 0:41</value></data>
+  <data name="App_Ln_SetTimes" xml:space="preserve"><value>Позначити час</value></data>
+  <data name="App_Ln_SetTimesDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="App_Ln_SetTimesHint" xml:space="preserve"><value>Дивіться відео й натисніть розкидку, коли вона починається.</value></data>
   <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>Інші розкидки з цього відео залишаться.</value></data>
   <data name="App_Ln_Hidden" xml:space="preserve"><value>Приховані позиції</value></data>
   <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Показати знову</value></data>

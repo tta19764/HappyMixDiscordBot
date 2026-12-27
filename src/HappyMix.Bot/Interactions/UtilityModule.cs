@@ -40,7 +40,7 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
             return;
         }
         var (outcome, clip) = await library.AddAsync(Context.Guild.Id, Context.User.Id, link, map, (UtilitySide)side, (UtilityKind)grenade, landing,
-            throwFrom, CancellationToken.None);
+            throwFrom, null, CancellationToken.None);
         string reply = outcome switch
         {
             AddOutcome.Added => $"Added: **{UtilityMaps.NameOf(clip!.Map)}** · {side} · {Label(clip.Kind)} → **{Format.Sanitize(clip.Landing!)}**"
@@ -73,7 +73,8 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
             .OrderBy(clip => clip.Landing, StringComparer.OrdinalIgnoreCase).Take(15).ToArray();
         string reply = found.Length == 0 ? "No lineups found."
             : string.Join("\n", found.Select(clip => $"{clip.Side} · {Label(clip.Kind)} → **{Format.Sanitize(clip.Landing!)}**"
-                + (clip.ThrowFrom is { } from ? $" (from {Format.Sanitize(from)})" : "") + $" · <{clip.Url}>"));
+                + (clip.ThrowFrom is { } from ? $" (from {Format.Sanitize(from)})" : "")
+                + (clip.StartsAt is { } start ? $" · at {start / 60}:{start % 60:00}" : "") + $" · <{clip.Url}>"));
         await FollowupAsync(reply, allowedMentions: AllowedMentions.None, ephemeral: true);
     }
 

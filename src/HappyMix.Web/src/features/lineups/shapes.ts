@@ -169,9 +169,25 @@ export const labelOn = (maps: LineupMap[], map: string, name: string | null) => 
   return positions.find((position) => plain(position.name) === plain(name ?? ''))?.label ?? name ?? '';
 };
 
+/** Lineups in the order the video shows them; those without a time come last. */
+export const byStart = <Item extends Pick<Lineup, 'startsAt'>>(lineups: Item[]) =>
+  lineups.toSorted((one, other) => (one.startsAt ?? Infinity) - (other.startsAt ?? Infinity) || 0);
+
 /** The sorted lineups the same video shows, this one too. */
 export const inVideo = (lineups: Lineup[], { videoId }: Lineup) =>
-  lineups.filter((lineup) => lineup.videoId === videoId && lineup.side);
+  byStart(lineups.filter((lineup) => lineup.videoId === videoId && lineup.side));
+
+/** Seconds as people read them: 65 is 1:05. */
+export const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+/** What people write as a time, in seconds: "1:05", "1.05" or "65"; null when empty, undefined when it isn't a time. */
+export function secondsOf(text: string): number | null | undefined {
+  if (!text.trim()) return null;
+  const [, minutes, seconds] = /^(?:(\d{1,2})[:.,])?(\d{1,3})$/.exec(text.trim()) ?? [];
+  if (!seconds || (minutes && (seconds.length !== 2 || Number(seconds) > 59))) return undefined;
+  return Number(minutes ?? 0) * 60 + Number(seconds);
+}
 
 export const rectangle = (from: ShapePoint, to: ShapePoint): ShapePoint[] => [
   from,

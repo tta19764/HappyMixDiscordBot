@@ -3068,6 +3068,11 @@
   <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Another lineup from this video</value></data>
   <data name="App_Ln_SaveMore" xml:space="preserve"><value>Save and add another</value></data>
   <data name="App_Ln_InVideo" xml:space="preserve"><value>In this video: {0}</value></data>
+  <data name="App_Ln_StartsAt" xml:space="preserve"><value>Starts at</value></data>
+  <data name="App_Ln_StartsHint" xml:space="preserve"><value>Minutes and seconds, like 0:41</value></data>
+  <data name="App_Ln_SetTimes" xml:space="preserve"><value>Set times</value></data>
+  <data name="App_Ln_SetTimesDone" xml:space="preserve"><value>Done</value></data>
+  <data name="App_Ln_SetTimesHint" xml:space="preserve"><value>Play the video and press a lineup when it starts.</value></data>
   <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>The video's other lineups stay.</value></data>
   <data name="App_Ln_Hidden" xml:space="preserve"><value>Hidden positions</value></data>
   <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Show again</value></data>

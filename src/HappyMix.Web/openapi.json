@@ -31255,7 +31255,8 @@
           "addedBy",
           "addedAt",
           "canEdit",
-          "canRemove"
+          "canRemove",
+          "startsAt"
         ],
         "type": "object",
         "properties": {
@@ -31333,6 +31334,13 @@
           },
           "canRemove": {
             "type": "boolean"
+          },
+          "startsAt": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -31448,6 +31456,15 @@
               "null",
               "string"
             ]
+          },
+          "startsAt": {
+            "maximum": 3600,
+            "minimum": 0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
           }
         }
       },

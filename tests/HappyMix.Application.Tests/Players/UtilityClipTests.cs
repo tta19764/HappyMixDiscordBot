@@ -75,11 +75,12 @@ public sealed class UtilityClipTests
             DateTimeOffset.FromUnixTimeSeconds(1_800_000_000));
         Assert.True(await store.AddAsync(clip, CancellationToken.None));
         Assert.False(await store.AddAsync(clip with { Id = Guid.NewGuid(), Url = "other" }, CancellationToken.None));
-        Assert.True(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", "T Spawn", 4, CancellationToken.None));
+        Assert.True(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", "T Spawn", 41, 4, CancellationToken.None));
         var saved = Assert.Single(await store.ListAsync(7, CancellationToken.None));
         Assert.True(saved.Sorted);
         Assert.Equal((clip.Id, clip.Id, 3UL, 4UL), (saved.Id, saved.VideoId, saved.AddedBy, saved.SortedBy!.Value));
         Assert.Equal(("Window", "T Spawn", 9UL), (saved.Landing, saved.ThrowFrom, saved.ChannelId!.Value));
+        Assert.Equal(41, saved.StartsAt);
         await store.AddPositionAsync(7, "mirage", "Window Ledge", 3, CancellationToken.None);
         await store.AddPositionAsync(7, "mirage", "window ledge", 3, CancellationToken.None);
         Assert.Single(await store.PositionsAsync(7, CancellationToken.None));
@@ -98,19 +99,20 @@ public sealed class UtilityClipTests
         Assert.True(await store.AddAsync(clip, CancellationToken.None));
         // The same lineup isn't added twice, another one is; also when somebody posts the link again.
         Assert.False(await store.AddAsync(clip with { Id = Guid.NewGuid(), Landing = "window" }, CancellationToken.None));
-        Assert.True(await store.AddAsync(clip.Another("mirage", UtilitySide.T, UtilityKind.Flash, "Window", "Top Mid", 4), CancellationToken.None));
+        Assert.True(await store.AddAsync(clip.Another("mirage", UtilitySide.T, UtilityKind.Flash, "Window", "Top Mid", 12, 4), CancellationToken.None));
         Assert.True(await store.AddAsync(clip with { Id = Guid.NewGuid(), Map = "nuke", Landing = "Heaven", AddedBy = 5 }, CancellationToken.None));
         Assert.False(await store.AddAsync(clip with { Id = Guid.NewGuid(), Side = null, Kind = null, Landing = null }, CancellationToken.None));
         var lineups = await ListAsync();
         Assert.Equal([("mirage", UtilityKind.Smoke, 3UL), ("mirage", UtilityKind.Flash, 4UL), ("nuke", UtilityKind.Smoke, 5UL)],
             lineups.Select(lineup => (lineup.Map, lineup.Kind!.Value, lineup.SortedBy!.Value)));
         Assert.All(lineups, lineup => Assert.Equal((clip.Id, 3UL), (lineup.VideoId, lineup.AddedBy)));
+        Assert.Equal([null, 12, null], lineups.Select(lineup => lineup.StartsAt));
         Assert.Equal(3, lineups.DistinctBy(lineup => lineup.Id).Count());
 
         // The video goes with its last lineup, also when its first one went before.
         Assert.True(await store.RemoveAsync(7, clip.Id, CancellationToken.None));
         Assert.False(await store.RemoveAsync(7, clip.Id, CancellationToken.None));
-        Assert.False(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Decoy, "Window", null, 3, CancellationToken.None));
+        Assert.False(await store.UpdateAsync(7, clip.Id, "mirage", UtilitySide.T, UtilityKind.Decoy, "Window", null, null, 3, CancellationToken.None));
         Assert.True(await store.RemoveAsync(7, lineups[1].Id, CancellationToken.None));
         Assert.Equal("nuke", Assert.Single(await ListAsync()).Map);
         Assert.True(await store.RemoveAsync(7, lineups[2].Id, CancellationToken.None));

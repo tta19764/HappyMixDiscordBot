@@ -75,6 +75,23 @@ public sealed class LineupsTests
     }
 
     [Fact]
+    public async Task ALineupKeepsItsPlaceInTheVideoUntilItIsTakenAway()
+    {
+        await using var fixture = await CreateAsync();
+        var member = await fixture.SignInAsync(Member);
+        await member.PostAsJsonAsync(Path, Smoke(), ApiJson.Options);
+        var lineup = (await GetAsync<LineupsPage>(member)).Lineups.Single();
+        Assert.Null(lineup.StartsAt);
+        async Task<(HttpStatusCode, int?)> SaveAsync(object input) =>
+            ((await member.PutAsJsonAsync($"{Path}/{lineup.Id}", input, ApiJson.Options)).StatusCode, (await GetAsync<LineupsPage>(member)).Lineups.Single().StartsAt);
+        Assert.Equal((HttpStatusCode.NoContent, 41), await SaveAsync(new { map = "mirage", side = "t", kind = "smoke", landing = "Window", startsAt = 41 }));
+        // The app of an earlier version doesn't know about it.
+        Assert.Equal((HttpStatusCode.NoContent, 41), await SaveAsync(new { map = "mirage", side = "t", kind = "flash", landing = "Window" }));
+        Assert.Equal((HttpStatusCode.BadRequest, 41), await SaveAsync(new { map = "mirage", side = "t", kind = "flash", landing = "Window", startsAt = -1 }));
+        Assert.Equal((HttpStatusCode.NoContent, null), await SaveAsync(new { map = "mirage", side = "t", kind = "flash", landing = "Window", startsAt = (int?)null }));
+    }
+
+    [Fact]
     public async Task SpotsGetNamesAndShapesAndLineupsFollowANewName()
     {
         await using var fixture = await CreateAsync();

@@ -1,10 +1,35 @@
 import { expect, test } from 'vitest';
 import type { LineupPosition } from '@/api/generated';
-import { byZone, inside, layered, middle, placeNames, polygon, rectangle, spotAt, spotNamed } from './shapes';
+import {
+  byStart,
+  byZone,
+  clock,
+  inside,
+  layered,
+  middle,
+  placeNames,
+  polygon,
+  rectangle,
+  secondsOf,
+  spotAt,
+  spotNamed,
+} from './shapes';
 
 const big = rectangle({ x: 0.1, y: 0.1 }, { x: 0.9, y: 0.9 });
 const small = rectangle({ x: 0.4, y: 0.4 }, { x: 0.6, y: 0.6 });
 const spot = (name: string, shape: LineupPosition['shape']) => ({ name, shape }) as LineupPosition;
+
+test('times are read as people write them', () => {
+  expect(['0:41', '1:05', '1.05', '65', ' 0:00 '].map(secondsOf)).toEqual([41, 65, 65, 65, 0]);
+  expect(['', '  '].map(secondsOf)).toEqual([null, null]);
+  expect(['1:5', '0:75', 'soon', '-3', '1:2:3'].map(secondsOf)).toEqual(Array(5).fill(undefined));
+  expect([0, 41, 65, 600].map(clock)).toEqual(['0:00', '0:41', '1:05', '10:00']);
+});
+
+test('lineups stand in the order of the video', () => {
+  const lineups = [null, 41, null, 4].map((startsAt, id) => ({ startsAt, id }));
+  expect(byStart(lineups).map(({ id }) => id)).toEqual([3, 1, 0, 2]);
+});
 
 test('a point is inside a shape or not', () => {
   expect(inside(big, { x: 0.5, y: 0.5 })).toBe(true);

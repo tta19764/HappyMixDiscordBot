@@ -26,7 +26,11 @@ internal sealed partial class PreviewSeeder
         {
             string video = (7_000_000_000_000_000_000 + number).ToString(System.Globalization.CultureInfo.InvariantCulture);
             await store.AddAsync(new UtilityClip(Guid.NewGuid(), Guild, ClipProvider.TikTok, video, $"https://www.tiktok.com/@preview/video/{video}", place, side, kind, landing, from,
-                null, null, people[person], now.AddDays(-number)), cancellationToken);
+                null, null, people[person], now.AddDays(-number))
+            {
+                // One lineup of the video with three has no time yet.
+                StartsAt = (number, landing) switch { (1, "Jungle") => 4, (1, "Connector") => 41, _ => null }
+            }, cancellationToken);
         }
     }
 }
