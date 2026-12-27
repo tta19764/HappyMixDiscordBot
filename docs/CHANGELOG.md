@@ -4,6 +4,56 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.6 A guide of the Dota 2 event and times of lineups in a video
+
+- Dota 2 has the tab "Event guide" for Dark Carnival: Cosmic Chaos, on the site and in the app: how to win, levels and rewards, 15 stages with their arenas and enemies, and item builds of 31 heroes with order, reasons, prices, swaps and partners. The run is kept in the browser or on the phone. It needs no server; `docs/DOTA_EVENT.md` says how to renew it and where the data comes from.
+- Valve named no last day of the event, so the page says "Maybe over" 45 days after the last check, and the tab goes after 120 days (`when.ts`).
+- A lineup knows the second of its video it starts at (`startsAt`). Watching one on the site starts TikTok's player there, and pressing another in the list of the video goes to it. "Set times" marks them while the video plays; the time can be written in the lineup's panel too, on the site and in the app. `/utility find` shows it.
+- Instagram's player can't go to a moment, and the app opens videos outside of it: there the times are only shown.
+- `PUT …/lineups/{id}` without `startsAt` keeps the time, so the Android app of v0.4.5 doesn't take it away; null does.
+- Migration `20270121000100_AddLineupStarts`. No new settings. The app was not tried on a real phone.
+
+## v0.4.5 Pictures of items in the Barotrauma wiki and names of map positions
+
+- All 576 items of the Barotrauma wiki show the game's own pictures, with the developers' permission, on the site and in the app. They are one sheet (`items.webp`, 742 KB) that loads only with the wiki; `tools/baro-items.mjs` cuts it from an installed game, after `tools/baro-wiki.mjs`. Talents, illnesses, creatures and submarines keep the icons from game-icons.net. `CREDITS.md` says whose the pictures are.
+- "Rename" by the chosen place of a CS2 map changes its English, Ukrainian and Russian names without switching editing on, on the site and in the app. Every member can do it, as before under Edit positions; lineups follow the new name.
+- A ready position that got another English name keeps its part of the map (its color) and isn't listed under hidden positions.
+- The app shows its version as 0.4.5; the pictures and the renaming in it were not tried on a real phone.
+- No migrations, no new settings.
+
+## v0.4.4 Several lineups in one CS2 video
+
+- A lineup video (`UtilityClips`) holds any number of lineups (`UtilityLineups`), each with its own map, side, grenade, landing and throwing spot. `GET …/games/cs2/lineups` still gives one row per lineup, now with `videoId`, so the Android app of v0.4.3 keeps working. `POST` takes `with`, a lineup whose video gets another one; the same link does it too, also in `/utility add`. The same lineup isn't saved twice.
+- Site and app: "Save and add another" in the panel, "Add another from this video" in the menu of a lineup, and how many lineups the video has. The video's window on the site lists them.
+- Whoever added a lineup can change it, besides who added the video and administrators. The last lineup takes the video with it, so only who added the video and administrators remove that one.
+- Administrators see the positions their server hid under Edit positions and can show them again; before, only typing the English name as a new position did it.
+- Migration `20270120000100_AddUtilityLineups` moves the lineup each video had; a video without one still waits to be sorted. No new settings.
+- The app shows its version as 0.4.4; it was not tried on a real phone, and `/utility add` with a known link not in Discord itself.
+
+## v0.4.3 CS2 positions put right and Looks in the app
+
+- Positions of all ten maps (`Cs2/maps.json`) were compared with the game's own zones and with lists of positions. Mirage's T Ramp was named "Palace Alley"; Car and Sandbags (Inferno) and Upper B and Lower B (Train) were swapped; Control and Radio (Nuke), Elbow (Ancient), Goose, A Cross and A Ramp (Dust II), Cubby (Cache), Truck and Short (Overpass) and others stood in a wrong place. Every position has a shape now, and missing common ones were added. `MapGuideTests` presses points of the maps and expects the right name.
+- Lineups keep the English name of their position. Mini (Nuke), Green Train and Ladder Room (Train) lead to their new names; one saved on a position whose name moved shows at the new place until its position is chosen again.
+- Ukrainian and Russian names follow lists of positions in these languages; Ukrainian ones have no number words. Some names have no source and are our own, most of them on Vertigo.
+- Changing the language asks the server again for everything that is shown, on the site and in the app; before, only notices were. Positions, evidence and others stayed in the old language until the page was loaded again.
+- Looks are a tab of Coins in the Android app, as on the site; their old address still opens them.
+- Tests: the calendar test finds its day by date, so it passes between midnight and 2:00 in Kyiv too.
+- The app shows its version as 0.4.3; the Looks tab and the change of language in it were not tried on a real phone.
+- No migrations, no new settings.
+
+## v0.4.2 Anime in your language, releases in the calendar and the order of roles
+
+- "Download for Android" stands under the last release note when `Dashboard:PublicUrl` is https and the file is there. `/download/android` gives it to signed-in people who share a server with the bot. A tag builds the APK first (`android.yml` is called by `ci-cd.yml`), and the deployment puts it into the data volume as `android/happymix.apk`; it isn't in the public image or in backups. A tag without the app's own signing key fails.
+- Anime titles: `IAnimeNames` (`AnimeNameBook`) asks Hikka for Ukrainian titles and Shikimori for Russian ones, by MyAnimeList number, many at once. They are kept in the media cache for 30 days; a missing one is asked for again after a day, and a site that fails is left alone for 10 minutes. No key is needed. Shikimori asks applications to register with it; the bot isn't registered.
+- Genres are translated in the pages' own texts; a genre AniList adds later shows in English. Chinese, Taiwanese and Korean titles (`countryOfOrigin`) are hidden until the switch is on, kept in the browser or phone, except those on one's lists.
+- Releases in the calendar (`calendar/releases`): one's own list and those of one's groups, never anybody else's, also not for moderators. The job `renew-release-dates` (every 3 hours) keeps dates from TVmaze, AniList and, with `Media:TmdbApiKey`, TMDB in the media cache. A title without a known date is missing, and one with only a day has no time.
+- Order of roles (`roles/order`): everybody with a right that depends on the order is compared with every member and role before and after; any difference refuses the order and names the roles. With an incomplete member list only roles below every role with such rights move. All moves are one request; an order made from an old list is refused.
+- Fixed: a role made for one person (or moved under the administrators) pushed the roles below it down until some shared a place, and Discord sorts those by age, so their order changed. Now the others keep their order.
+- Barotrauma wiki icons: 226 from game-icons.net (CC BY 3.0), built by `tools/baro-icons.mjs`; authors are named on the page and in `features/barotrauma/CREDITS.md`. New entries get the icon of their kind.
+- Tests close only their own database; closing all of them sometimes broke a test that ran beside.
+- The Android app has all of it and shows its version as 0.4.2. It was tried on an Android emulator, not on a real phone. The order of roles was not tried on a real Discord server, film dates not with a real TMDB key, and the build of the APK in a release first runs with this one.
+- No migrations, no new settings.
+
 ## v0.4.1 Barotrauma, Battlegrounds, anime, CS2 maps and profiles to share
 
 - Barotrauma crew (`/games/barotrauma`, `/barotrauma crew`): one main job and up to two to stand in for. With roles switched on, the bot makes or takes a server role per job and keeps it in step. The job pictures (`crew-*.webp`) are drawn by `tools/crew-pictures.mjs`; the game's license doesn't allow using its art.

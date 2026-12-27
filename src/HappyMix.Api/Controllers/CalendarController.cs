@@ -25,6 +25,24 @@ public sealed record VacationCard(Guid Id, ulong UserId, DateOnly From, DateOnly
 /// <param name="Today">In the server's time zone.</param>
 public sealed record CalendarView(DateOnly Today, IReadOnlyList<CelebrationCard> Celebrations, IReadOnlyList<CalendarBirthday> Birthdays, IReadOnlyList<VacationCard> Vacations);
 
+/// <param name="Name">The group's name; null for one's own list.</param>
+public sealed record CalendarReleaseList(Guid GroupId, string? Name);
+
+/// <summary>What of one title comes out on one day.</summary>
+/// <param name="Id">One for each title, day and season or run of episodes.</param>
+/// <param name="Source">The catalog the title is in, with its id there.</param>
+/// <param name="Kind">series, anime or film.</param>
+/// <param name="Date">In the server's time zone.</param>
+/// <param name="At">Null when only the day is known.</param>
+/// <param name="Season">Only of a series.</param>
+/// <param name="First">The first episode of that day. Null for a film, and when only the start of a season or an anime is known.</param>
+/// <param name="Last">The last one; the same as <paramref name="First"/> for a single episode.</param>
+/// <param name="Lists">The reader's lists that have the title, one's own first.</param>
+/// <param name="TitleUk">An anime's title in Ukrainian; null while nobody has translated it.</param>
+/// <param name="TitleRu">An anime's title in Russian; null while nobody has translated it.</param>
+public sealed record CalendarRelease(string Id, string Source, string ExternalId, string Kind, string Title, string? Url, string? ImageUrl, DateOnly Date, DateTimeOffset? At,
+    int? Season, int? First, int? Last, IReadOnlyList<CalendarReleaseList> Lists, string? TitleUk, string? TitleRu);
+
 /// <param name="Vacations">Those that go on now or are to come.</param>
 public sealed record VacationList(DateOnly Today, IReadOnlyList<VacationCard> Vacations);
 
@@ -47,8 +65,8 @@ public sealed class CalendarController(ISender sender, IDashboardDiscord discord
     [HttpGet(Name = "getCalendar")]
     public async Task<ActionResult<CalendarView>> Get(ulong guildId, DateOnly from, DateOnly to, CancellationToken cancellationToken)
     {
-        if (to < from || to.DayNumber - from.DayNumber >= MostDays || from.Year < 1900 || to.Year > 2099)
-            return Refused(new ErrorDescriptor("Calendar.Range", "Calendar_BadRange"));
+        if (IsBad(from, to))
+            return Refused(BadRange);
         var people = await MembersAsync(guildId, cancellationToken);
         var celebrations = (await sender.Send(new GetCelebrationsQuery(guildId, from, to), cancellationToken)).Value;
         var vacations = (await sender.Send(new GetVacationsQuery(guildId, from, to), cancellationToken)).Value;
@@ -56,6 +74,25 @@ public sealed class CalendarController(ISender sender, IDashboardDiscord discord
             .Where(birthday => birthday.Date <= to).OrderBy(birthday => birthday.Date).ToArray();
         return new CalendarView(await TodayAsync(guildId, cancellationToken), celebrations.Select(Card).ToArray(), born,
             vacations.Where(vacation => people.Contains(vacation.UserId)).Select(Card).ToArray());
+    }
+
+    /// <summary>
+    /// Episodes, seasons and films from one's own watchlist and those of one's groups, from one day to another, both
+    /// included; at most two months. Each person gets their own, and titles without a known date are missing.
+    /// </summary>
+    [HttpGet("releases", Name = "getCalendarReleases")]
+    public async Task<ActionResult<IReadOnlyList<CalendarRelease>>> Releases(ulong guildId, DateOnly from, DateOnly to, CancellationToken cancellationToken)
+    {
+        if (IsBad(from, to))
+            return Refused(BadRange);
+        var releases = (await sender.Send(new GetWatchedReleasesQuery(guildId, UserId, from, to, await ZoneAsync(guildId, cancellationToken)), cancellationToken)).Value;
+        return Ok(releases.Select(release =>
+        {
+            var item = release.Item;
+            return new CalendarRelease($"{item.Source}-{item.ExternalId}-{release.Date:yyyyMMdd}-{release.Season}-{release.First}", item.Source!, item.ExternalId!, item.Kind, item.Title,
+                item.Url, item.ImageUrl, release.Date, release.At, release.Season, release.First, release.Last, release.Lists.Select(list => new CalendarReleaseList(list.GroupId, list.Name)).ToArray(),
+                release.Names?.Ukrainian, release.Names?.Russian);
+        }).ToArray());
     }
 
     /// <summary>Every celebration with its next date, also those turned off.</summary>
@@ -113,11 +150,15 @@ public sealed class CalendarController(ISender sender, IDashboardDiscord discord
     private async Task<IActionResult> SaveAsync(ulong guildId, Guid? id, CelebrationInput input, CancellationToken cancellationToken) =>
         Done(await sender.Send(new SaveCelebrationCommand(guildId, UserId, Member.Administrator, id, input.Name, input.About, input.Month, input.Day, input.Year), cancellationToken));
 
-    private async Task<DateOnly> TodayAsync(ulong guildId, CancellationToken cancellationToken)
-    {
-        string zone = (await sender.Send(new GetGuildSettingsQuery(guildId), cancellationToken)).Value?.TimeZoneId ?? Host.DefaultTimeZone;
-        return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), LocalTimes.FindZone(zone) ?? TimeZoneInfo.Utc).DateTime);
-    }
+    private static readonly ErrorDescriptor BadRange = new("Calendar.Range", "Calendar_BadRange");
+
+    private static bool IsBad(DateOnly from, DateOnly to) => to < from || to.DayNumber - from.DayNumber >= MostDays || from.Year < 1900 || to.Year > 2099;
+
+    private async Task<TimeZoneInfo> ZoneAsync(ulong guildId, CancellationToken cancellationToken) =>
+        LocalTimes.FindZone((await sender.Send(new GetGuildSettingsQuery(guildId), cancellationToken)).Value?.TimeZoneId ?? Host.DefaultTimeZone) ?? TimeZoneInfo.Utc;
+
+    private async Task<DateOnly> TodayAsync(ulong guildId, CancellationToken cancellationToken) =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), await ZoneAsync(guildId, cancellationToken)).DateTime);
 
     private async Task<HashSet<ulong>> MembersAsync(ulong guildId, CancellationToken cancellationToken) =>
         (await discord.PeopleAsync(guildId, cancellationToken)).Where(entry => entry.Value is { InServer: true, IsBot: false }).Select(entry => entry.Key).ToHashSet();

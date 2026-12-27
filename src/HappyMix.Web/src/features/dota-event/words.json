@@ -1,0 +1,932 @@
+{
+  "name": {
+    "en": "Dark Carnival: Cosmic Chaos",
+    "uk": "Темний карнавал: Хтонічний хаос",
+    "ru": "Тёмный карнавал: Вселенский хаос"
+  },
+  "mode": {
+    "en": "Midway of Madness",
+    "uk": "Несамовитий намет",
+    "ru": "Балаган безумия"
+  },
+  "lead": {
+    "en": "A co-op mode for four: fifteen stages, shops between them, and Cogliacci at the end.",
+    "uk": "Спільний режим для чотирьох: 15 етапів, крамниці між ними, а наприкінці — Кольячі.",
+    "ru": "Совместный режим для четверых: 15 этапов, магазины между ними, а в конце — Кольяччи."
+  },
+  "basics": [
+    {
+      "icon": "groups",
+      "title": {
+        "en": "Get four",
+        "uk": "Зберіть четвірку",
+        "ru": "Соберите четвёрку"
+      },
+      "text": {
+        "en": "The mode is for four players against the carnival. Pick heroes together: one who takes the hits, one who helps, and two who deal damage.",
+        "uk": "Режим для чотирьох гравців проти карнавалу. Обирайте героїв разом: хто тримає удар, хто допомагає і двоє, що завдають шкоди.",
+        "ru": "Режим для четырёх игроков против карнавала. Выбирайте героев вместе: кто держит удар, кто помогает и двое, кто наносит урон."
+      }
+    },
+    {
+      "icon": "availability",
+      "title": {
+        "en": "Fight until the horn",
+        "uk": "Бийтеся до сигналу",
+        "ru": "Деритесь до сигнала"
+      },
+      "text": {
+        "en": "In every stage earn gold and experience until the time ends. Stars on the ground are gold too. Do the side task: it gives a helper with a gift.",
+        "uk": "На кожному етапі заробляйте золото й досвід, доки не вийде час. Зірки на землі — теж золото. Виконуйте додаткове завдання: воно дає помічника з подарунком.",
+        "ru": "На каждом этапе зарабатывайте золото и опыт, пока не выйдет время. Звёзды на земле — тоже золото. Выполняйте дополнительное задание: оно даёт помощника с подарком."
+      }
+    },
+    {
+      "icon": "door",
+      "title": {
+        "en": "Get backstage",
+        "uk": "Тікайте за лаштунки",
+        "ru": "Бегите за кулисы"
+      },
+      "text": {
+        "en": "When the horn sounds, run to the exit: Roshan comes for those who stay.",
+        "uk": "Коли пролунає сигнал, біжіть до виходу: по тих, хто лишився, прийде Roshan.",
+        "ru": "Когда прозвучит сигнал, бегите к выходу: за теми, кто остался, придёт Roshan."
+      }
+    },
+    {
+      "icon": "crate",
+      "title": {
+        "en": "Shop",
+        "uk": "Скуповуйтеся",
+        "ru": "Закупайтесь"
+      },
+      "text": {
+        "en": "Three items, one of them 20% off. Spend everything in the first act. Buying one part makes the whole item come up more often, and a pinned item stays.",
+        "uk": "Три предмети, один зі знижкою 20%. У першому акті витрачайте все. Куплена частина робить цілий предмет частішим, а закріплений предмет лишається.",
+        "ru": "Три предмета, один со скидкой 20%. В первом акте тратьте всё. Купленная часть делает целый предмет чаще, а закреплённый предмет остаётся."
+      }
+    },
+    {
+      "icon": "trophy",
+      "title": {
+        "en": "Beat Cogliacci twice",
+        "uk": "Здолайте Кольячі двічі",
+        "ru": "Победите Кольяччи дважды"
+      },
+      "text": {
+        "en": "After three acts comes the finale: two fights in a row, no shop between them. Winning opens the next level of difficulty.",
+        "uk": "Після трьох актів — фінал: два бої поспіль, без крамниці між ними. Перемога відкриває наступний рівень складності.",
+        "ru": "После трёх актов — финал: два боя подряд, без магазина между ними. Победа открывает следующий уровень сложности."
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "en": "Seeing Stones for playing, and half a reroll in the Candyworks for beating Cogliacci.",
+      "uk": "Seeing Stones за гру й пів оновлення в Candyworks за перемогу над Кольячі.",
+      "ru": "Seeing Stones за игру и половина обновления в Candyworks за победу над Кольяччи."
+    },
+    {
+      "en": "The story of Act II and its cosmetics: this mode and normal matches both move it on.",
+      "uk": "Історія другого акту та її косметика: її просувають і цей режим, і звичайні матчі.",
+      "ru": "История второго акта и её косметика: её продвигают и этот режим, и обычные матчи."
+    },
+    {
+      "en": "Achievements of the mode.",
+      "uk": "Досягнення режиму.",
+      "ru": "Достижения режима."
+    },
+    {
+      "en": "Cogs, the money of the mode: they open heroes and lasting upgrades.",
+      "uk": "Cogs — гроші режиму: за них відкривають героїв і постійні покращення.",
+      "ru": "Cogs — деньги режима: за них открывают героев и постоянные улучшения."
+    }
+  ],
+  "difficulties": [
+    {
+      "en": "The first level. Good for learning the bosses.",
+      "uk": "Перший рівень. Добрий, щоб вивчити босів.",
+      "ru": "Первый уровень. Хорош, чтобы выучить боссов."
+    },
+    {
+      "en": "Cooldowns no longer refresh between stages, and shrines don't heal you to full.",
+      "uk": "Уміння більше не відновлюються між етапами, а святині не лікують повністю.",
+      "ru": "Умения больше не восстанавливаются между этапами, а святыни не лечат полностью."
+    },
+    {
+      "en": "Eldritch enemies, augments and souvenirs appear.",
+      "uk": "З’являються вороги, поліпшення й сувеніри Eldritch.",
+      "ru": "Появляются враги, примочки и сувениры Eldritch."
+    },
+    {
+      "en": "Cogliacci is stronger and shows his true form; bosses get an Eldritch power at half health.",
+      "uk": "Кольячі сильніший і показує справжню подобу; боси на половині здоров’я дістають силу Eldritch.",
+      "ru": "Кольяччи сильнее и показывает истинный облик; боссы на половине здоровья получают силу Eldritch."
+    },
+    {
+      "en": "Eldritch enemies come twice as often and are nastier. The biggest reward is here.",
+      "uk": "Вороги Eldritch приходять удвічі частіше й зліші. Найбільша нагорода саме тут.",
+      "ru": "Враги Eldritch приходят вдвое чаще и злее. Самая большая награда именно здесь."
+    },
+    {
+      "en": "No end: each win makes the next run harder. The party plays the level of its lowest member.",
+      "uk": "Без кінця: кожна перемога робить наступний забіг важчим. Група грає на найнижчому рівні серед учасників.",
+      "ru": "Без конца: каждая победа делает следующий забег сложнее. Группа играет на самом низком уровне среди участников."
+    }
+  ],
+  "arenas": {
+    "combat_1_melee_clowns": {
+      "comes": {
+        "en": "Crowds of small clowns run straight at you.",
+        "uk": "Натовпи дрібних клоунів біжать просто на вас.",
+        "ru": "Толпы мелких клоунов бегут прямо на вас."
+      },
+      "todo": {
+        "en": "Stand together, clear them with area spells and pick up every star.",
+        "uk": "Станьте разом, чистіть їх уміннями по площі й підбирайте всі зірки.",
+        "ru": "Встаньте вместе, чистите их умениями по площади и подбирайте все звёзды."
+      }
+    },
+    "combat_1_bubble_frogs": {
+      "comes": {
+        "en": "Frogs with shields in front, frogs with bubble cannons behind.",
+        "uk": "Попереду жаби в ближньому бою, позаду — з бульбашковими гарматами.",
+        "ru": "Впереди лягушки ближнего боя, сзади — с пузырьковыми пушками."
+      },
+      "todo": {
+        "en": "Kill the ones who shoot first, then finish the crowd.",
+        "uk": "Спершу вбийте тих, хто стріляє, потім добийте натовп.",
+        "ru": "Сначала убейте тех, кто стреляет, потом добейте толпу."
+      }
+    },
+    "combat_1_cosmic_horrors": {
+      "comes": {
+        "en": "Small horrors in crowds and blobs that burst into acid.",
+        "uk": "Натовпи дрібних жахів і слизні, що лопаються кислотою.",
+        "ru": "Толпы мелких ужасов и слизни, которые лопаются кислотой."
+      },
+      "todo": {
+        "en": "Kill the blobs from afar and step out of the acid.",
+        "uk": "Бийте слизнів здалеку й виходьте з кислоти.",
+        "ru": "Бейте слизней издалека и выходите из кислоты."
+      }
+    },
+    "combat_2_ranged_clowns": {
+      "comes": {
+        "en": "Clowns who throw things from afar behind a crowd.",
+        "uk": "Клоуни, що кидаються здалеку з-за натовпу.",
+        "ru": "Клоуны, которые бросаются издалека из-за толпы."
+      },
+      "todo": {
+        "en": "Keep moving and jump on the throwers first.",
+        "uk": "Не стійте на місці й спершу стрибайте на тих, хто кидає.",
+        "ru": "Не стойте на месте и сначала прыгайте на тех, кто бросает."
+      }
+    },
+    "combat_2_stun_frogs": {
+      "comes": {
+        "en": "Frogs with whips who stun you among many small ones.",
+        "uk": "Жаби з батогами, що оглушують, серед багатьох дрібних.",
+        "ru": "Лягушки с кнутами, которые оглушают, среди множества мелких."
+      },
+      "todo": {
+        "en": "Don't stand still: step aside when the ground is marked.",
+        "uk": "Не стійте на місці: відходьте, коли позначено землю.",
+        "ru": "Не стойте на месте: отходите, когда отмечена земля."
+      }
+    },
+    "combat_2_cosmic_siphon": {
+      "comes": {
+        "en": "Ghosts who suck life out of you.",
+        "uk": "Привиди, що висмоктують ваше здоров’я.",
+        "ru": "Призраки, которые высасывают ваше здоровье."
+      },
+      "todo": {
+        "en": "Hit the ghost that drains you, or run from it until the link breaks.",
+        "uk": "Бийте того, хто висмоктує, або тікайте, доки зв’язок не обірветься.",
+        "ru": "Бейте того, кто высасывает, или убегайте, пока связь не порвётся."
+      }
+    },
+    "combat_3_giant_clowns": {
+      "comes": {
+        "en": "Big slow clowns with a heavy smash.",
+        "uk": "Великі повільні клоуни з важким ударом.",
+        "ru": "Большие медленные клоуны с тяжёлым ударом."
+      },
+      "todo": {
+        "en": "Step out of the smash and hit while they raise their hands again.",
+        "uk": "Відійдіть з-під удару й бийте, доки вони замахуються знову.",
+        "ru": "Отойдите из-под удара и бейте, пока они замахиваются снова."
+      }
+    },
+    "combat_3_frog_shaman": {
+      "comes": {
+        "en": "Frog shamans who turn heroes into fish.",
+        "uk": "Жаби-шамани, що перетворюють героїв на рибу.",
+        "ru": "Лягушки-шаманы, которые превращают героев в рыбу."
+      },
+      "todo": {
+        "en": "Don't stand in one heap; kill the shamans first.",
+        "uk": "Не стійте купою; спершу вбивайте шаманів.",
+        "ru": "Не стойте кучей; сначала убивайте шаманов."
+      }
+    },
+    "combat_3_cosmic_impale": {
+      "comes": {
+        "en": "Beetles whose spikes hit in a line, and helpers they call.",
+        "uk": "Жуки, що б’ють шипами по лінії, і їхні помічники.",
+        "ru": "Жуки, которые бьют шипами по линии, и их помощники."
+      },
+      "todo": {
+        "en": "Step sideways, not back, and kill the beetles before the helpers.",
+        "uk": "Відходьте вбік, а не назад; спершу жуки, потім помічники.",
+        "ru": "Отходите в сторону, а не назад; сначала жуки, потом помощники."
+      }
+    },
+    "combat_3_cosmic_tentacle_valley": {
+      "comes": {
+        "en": "Tentacles that stay in place and strike those who come near.",
+        "uk": "Щупальця, що стоять на місці й б’ють тих, хто поруч.",
+        "ru": "Щупальца, которые стоят на месте и бьют тех, кто рядом."
+      },
+      "todo": {
+        "en": "Fight outside their reach and take them down one by one.",
+        "uk": "Бийтеся поза їхнім досягом і знищуйте по одному.",
+        "ru": "Сражайтесь вне их досягаемости и уничтожайте по одному."
+      }
+    },
+    "combat_4_pugna_automaton": {
+      "comes": {
+        "en": "An automaton Pugna: wards, a blast on the ground, Life Drain. It swaps places with its wards.",
+        "uk": "Автоматон Pugna: варди, вибух на землі, Life Drain. Міняється місцями з вардами.",
+        "ru": "Автоматон Pugna: варды, взрыв на земле, Life Drain. Меняется местами с вардами."
+      },
+      "todo": {
+        "en": "Break the wards first, then hit the boss. Run far away when it drains you.",
+        "uk": "Спершу ламайте варди, потім бийте боса. Коли він висмоктує — тікайте далеко.",
+        "ru": "Сначала ломайте варды, потом бейте босса. Когда он высасывает — убегайте далеко."
+      }
+    },
+    "combat_4_tidehunter_automaton": {
+      "comes": {
+        "en": "An automaton Tidehunter: Gush, Anchor Smash, anchors that hold you, and Ravage.",
+        "uk": "Автоматон Tidehunter: Gush, Anchor Smash, якорі, що тримають, і Ravage.",
+        "ru": "Автоматон Tidehunter: Gush, Anchor Smash, якоря, которые держат, и Ravage."
+      },
+      "todo": {
+        "en": "Fight at a distance from each other and keep an escape for Ravage.",
+        "uk": "Не стійте купою й бережіть утечу на Ravage.",
+        "ru": "Не стойте кучей и берегите побег на Ravage."
+      }
+    },
+    "combat_4_life_stealer_automaton": {
+      "comes": {
+        "en": "An automaton Lifestealer: it hides in others, slows you and heals from its hits.",
+        "uk": "Автоматон Lifestealer: ховається в інших, сповільнює й лікується ударами.",
+        "ru": "Автоматон Lifestealer: прячется в других, замедляет и лечится ударами."
+      },
+      "todo": {
+        "en": "Least health of the three: save strong spells for when its Rage ends.",
+        "uk": "Найменше здоров’я з трьох: бережіть сильні вміння на кінець його Rage.",
+        "ru": "Меньше всего здоровья из трёх: берегите сильные умения на конец его Rage."
+      }
+    },
+    "bonus_unicycle_race": {
+      "comes": {
+        "en": "A race on unicycles: laps and coins.",
+        "uk": "Перегони на одноколісних велосипедах: кола й монети.",
+        "ru": "Гонка на одноколёсных велосипедах: круги и монеты."
+      },
+      "todo": {
+        "en": "Brake in the corners, go round the bananas, take the coins on your way.",
+        "uk": "Гальмуйте в поворотах, оминайте банани, беріть монети дорогою.",
+        "ru": "Тормозите в поворотах, объезжайте бананы, берите монеты по пути."
+      }
+    },
+    "bonus_tight_rope": {
+      "comes": {
+        "en": "A walk over ropes under flying daggers.",
+        "uk": "Прогулянка канатами під кинджалами.",
+        "ru": "Прогулка по канатам под кинжалами."
+      },
+      "todo": {
+        "en": "Jump to the next rope before a dagger comes; keep the shield for when you can't.",
+        "uk": "Стрибайте на сусідній канат до кинджала; щит бережіть на безвихідь.",
+        "ru": "Прыгайте на соседний канат до кинжала; щит берегите на безвыходный случай."
+      }
+    },
+    "bonus_rolling_globe": {
+      "comes": {
+        "en": "You ride a ball, collect coins and dodge bombs. The wind pushes you.",
+        "uk": "Ви їдете на кулі, збираєте монети й ухиляєтеся від бомб. Вітер зносить.",
+        "ru": "Вы едете на шаре, собираете монеты и уклоняетесь от бомб. Ветер сносит."
+      },
+      "todo": {
+        "en": "Turn early: the ball is slow to stop. Stay away from the edge in the wind.",
+        "uk": "Повертайте завчасно: куля довго спиняється. На вітрі тримайтеся далі від краю.",
+        "ru": "Поворачивайте заранее: шар долго останавливается. На ветру держитесь дальше от края."
+      }
+    },
+    "combat_6_acrobat": {
+      "comes": {
+        "en": "Monkeys jump from the trees and hit in a line; gas clowns blow up.",
+        "uk": "Мавпи стрибають з дерев і б’ють по лінії; газові клоуни вибухають.",
+        "ru": "Обезьяны прыгают с деревьев и бьют по линии; газовые клоуны взрываются."
+      },
+      "todo": {
+        "en": "Break the tree a monkey sits on: it falls down. Kill gas clowns from afar.",
+        "uk": "Зрубайте дерево з мавпою — вона впаде. Газових клоунів бийте здалеку.",
+        "ru": "Срубите дерево с обезьяной — она упадёт. Газовых клоунов бейте издалека."
+      }
+    },
+    "combat_6_submerge": {
+      "comes": {
+        "en": "Creatures dive under the ground and come up next to you.",
+        "uk": "Істоти пірнають під землю й виринають поруч.",
+        "ru": "Существа ныряют под землю и выныривают рядом."
+      },
+      "todo": {
+        "en": "Move when they dive, hit when they come up.",
+        "uk": "Рухайтеся, коли вони пірнають, і бийте, коли виринають.",
+        "ru": "Двигайтесь, когда они ныряют, и бейте, когда выныривают."
+      }
+    },
+    "combat_6_splitting_horrors": {
+      "comes": {
+        "en": "Big horrors fall apart into smaller ones.",
+        "uk": "Великі жахи розпадаються на менших.",
+        "ru": "Большие ужасы распадаются на меньших."
+      },
+      "todo": {
+        "en": "Keep area spells for after they split.",
+        "uk": "Бережіть уміння по площі на мить після поділу.",
+        "ru": "Берегите умения по площади на момент после распада."
+      }
+    },
+    "combat_7_pie_catapults": {
+      "comes": {
+        "en": "Pie catapults shoot from afar. Half of magic damage doesn't work on them.",
+        "uk": "Катапульти з пирогами стріляють здалеку. Половина магічної шкоди по них не проходить.",
+        "ru": "Катапульты с пирогами стреляют издалека. Половина магического урона по ним не проходит."
+      },
+      "todo": {
+        "en": "Run to them first and break them with attacks. They can't be stunned.",
+        "uk": "Спершу добіжіть і зламайте їх атаками. Оглушити їх не можна.",
+        "ru": "Сначала добегите и сломайте их атаками. Оглушить их нельзя."
+      }
+    },
+    "combat_7_broodmother": {
+      "comes": {
+        "en": "Spiders with webs and eggs; one can carry a hero away.",
+        "uk": "Павуки з павутинням і яйцями; можуть потягти героя.",
+        "ru": "Пауки с паутиной и яйцами; могут утащить героя."
+      },
+      "todo": {
+        "en": "Stay close, break the eggs and free the one who was taken.",
+        "uk": "Тримайтеся поруч, бийте яйця й рятуйте того, кого потягли.",
+        "ru": "Держитесь рядом, бейте яйца и спасайте того, кого утащили."
+      }
+    },
+    "combat_7_cosmic_ogre_seals": {
+      "comes": {
+        "en": "Heavy beasts jump and fall on you with their belly.",
+        "uk": "Важкі звірі стрибають і падають на вас черевом.",
+        "ru": "Тяжёлые звери прыгают и падают на вас животом."
+      },
+      "todo": {
+        "en": "Leave the place they jump to. They can't be stunned.",
+        "uk": "Виходьте з місця, куди вони стрибають. Оглушити їх не можна.",
+        "ru": "Уходите с места, куда они прыгают. Оглушить их нельзя."
+      }
+    },
+    "combat_8_jester_archers": {
+      "comes": {
+        "en": "Clown archers: a rain of arrows and boxes with a surprise.",
+        "uk": "Клоуни-лучники: злива стріл і скриньки з сюрпризом.",
+        "ru": "Клоуны-лучники: ливень стрел и коробки с сюрпризом."
+      },
+      "todo": {
+        "en": "Come from different sides and don't walk near the boxes.",
+        "uk": "Заходьте з різних боків і не ходіть біля скриньок.",
+        "ru": "Заходите с разных сторон и не ходите возле коробок."
+      }
+    },
+    "combat_8_frog_mystics": {
+      "comes": {
+        "en": "Frog mystics throw bubbles and make the others faster and stronger.",
+        "uk": "Жаби-містики кидають бульбашки й підсилюють інших.",
+        "ru": "Лягушки-мистики бросают пузыри и усиливают других."
+      },
+      "todo": {
+        "en": "Kill the mystics first: the crowd is weak without them.",
+        "uk": "Спершу вбийте містиків: без них натовп слабкий.",
+        "ru": "Сначала убейте мистиков: без них толпа слабая."
+      }
+    },
+    "combat_8_cosmic_tusks": {
+      "comes": {
+        "en": "Walruses roll at you as balls of bones and kick you away.",
+        "uk": "Моржі котяться на вас кістяними кулями й відкидають копняком.",
+        "ru": "Моржи катятся на вас костяными шарами и отбрасывают пинком."
+      },
+      "todo": {
+        "en": "Get out of the ball's way and hit after it stops.",
+        "uk": "Зійдіть зі шляху кулі й бийте, коли вона спиниться.",
+        "ru": "Уйдите с пути шара и бейте, когда он остановится."
+      }
+    },
+    "combat_9_lich_automaton": {
+      "comes": {
+        "en": "An automaton Lich: Chain Frost in a line, ice spires, icicles from above, a shield.",
+        "uk": "Автоматон Lich: Chain Frost по лінії, крижані шпилі, бурульки згори, щит.",
+        "ru": "Автоматон Lich: Chain Frost по линии, ледяные шпили, сосульки сверху, щит."
+      },
+      "todo": {
+        "en": "Don't stand on one line with friends, break the spires, watch the marks on the ground.",
+        "uk": "Не стійте з друзями на одній лінії, ламайте шпилі, стежте за позначками на землі.",
+        "ru": "Не стойте с друзьями на одной линии, ломайте шпили, следите за отметками на земле."
+      }
+    },
+    "combat_9_sven_automaton": {
+      "comes": {
+        "en": "An automaton Sven: Storm Hammer, a cleaving wave, shields that circle round him, God's Strength.",
+        "uk": "Автоматон Sven: Storm Hammer, хвиля від меча, щити, що кружляють, God's Strength.",
+        "ru": "Автоматон Sven: Storm Hammer, волна от меча, кружащие щиты, God's Strength."
+      },
+      "todo": {
+        "en": "Stay at his side, not in front. Step back while God's Strength is on.",
+        "uk": "Стійте збоку, а не спереду. Відходьте, поки діє God's Strength.",
+        "ru": "Стойте сбоку, а не спереди. Отходите, пока действует God's Strength."
+      }
+    },
+    "combat_9_morphling_automaton": {
+      "comes": {
+        "en": "An automaton Morphling: Waveform, a tidal wave, and it copies a hero's ability.",
+        "uk": "Автоматон Morphling: Waveform, приливна хвиля; копіює вміння героя.",
+        "ru": "Автоматон Morphling: Waveform, приливная волна; копирует умение героя."
+      },
+      "todo": {
+        "en": "Dodge the waves sideways, and expect it to use a strong ability of your own team.",
+        "uk": "Ухиляйтеся від хвиль убік і чекайте від нього сильного вміння вашої ж команди.",
+        "ru": "Уклоняйтесь от волн в сторону и ждите от него сильного умения вашей же команды."
+      }
+    },
+    "bonus_player_battle": {
+      "comes": {
+        "en": "The four of you fight each other until time runs out.",
+        "uk": "Четверо гравців б’ються між собою, доки не вийде час.",
+        "ru": "Четверо игроков дерутся между собой, пока не выйдет время."
+      },
+      "todo": {
+        "en": "Use everything you have: a death here costs no life.",
+        "uk": "Використовуйте все: смерть тут не забирає життя.",
+        "ru": "Используйте всё: смерть здесь не забирает жизнь."
+      }
+    },
+    "bonus_hero_cannonball": {
+      "comes": {
+        "en": "You shoot heroes from a cannon at targets.",
+        "uk": "Ви стріляєте героями з гармати по мішенях.",
+        "ru": "Вы стреляете героями из пушки по мишеням."
+      },
+      "todo": {
+        "en": "Aim at the golden targets, don't hit the red ones.",
+        "uk": "Цільтеся в золоті мішені, не влучайте в червоні.",
+        "ru": "Цельтесь в золотые мишени, не попадайте в красные."
+      }
+    },
+    "bonus_mystery_box": {
+      "comes": {
+        "en": "Boxes change places, then you open three.",
+        "uk": "Скриньки міняються місцями, потім ви відкриваєте три.",
+        "ru": "Коробки меняются местами, потом вы открываете три."
+      },
+      "todo": {
+        "en": "Follow one box with your eyes, not all of them.",
+        "uk": "Стежте очима за однією скринькою, а не за всіма.",
+        "ru": "Следите глазами за одной коробкой, а не за всеми."
+      }
+    },
+    "combat_11_undying": {
+      "comes": {
+        "en": "A clown Undying: he steals strength and puts a tombstone with zombies.",
+        "uk": "Клоун-Undying: краде силу й ставить надгробок із зомбі.",
+        "ru": "Клоун-Undying: крадёт силу и ставит надгробие с зомби."
+      },
+      "todo": {
+        "en": "Break the tombstone at once, then go back to him.",
+        "uk": "Одразу ламайте надгробок, потім повертайтеся до нього.",
+        "ru": "Сразу ломайте надгробие, потом возвращайтесь к нему."
+      }
+    },
+    "combat_11_primal_beast": {
+      "comes": {
+        "en": "A beast that charges, tramples and smashes one hero on the ground; clowns with fire.",
+        "uk": "Звір, що розбігається, топче й б’є героя об землю; клоуни з вогнем.",
+        "ru": "Зверь, который разбегается, топчет и бьёт героя о землю; клоуны с огнём."
+      },
+      "todo": {
+        "en": "Step aside when it runs. Help the one it holds with heals and shields.",
+        "uk": "Відходьте вбік, коли він біжить. Лікуйте й прикривайте того, кого він тримає.",
+        "ru": "Отходите в сторону, когда он бежит. Лечите и прикрывайте того, кого он держит."
+      }
+    },
+    "combat_11_giga_frog": {
+      "comes": {
+        "en": "A giant frog smashes and throws rocks, with all the frogs of the earlier stages.",
+        "uk": "Велетенська жаба б’є й кидає каміння, з нею всі жаби попередніх етапів.",
+        "ru": "Гигантская лягушка бьёт и бросает камни, с ней все лягушки прошлых этапов."
+      },
+      "todo": {
+        "en": "Clear the shamans and mystics first, the giant after them.",
+        "uk": "Спершу шамани й містики, велетень — після них.",
+        "ru": "Сначала шаманы и мистики, гигант — после них."
+      }
+    },
+    "combat_12_clown_confluence": {
+      "comes": {
+        "en": "A giant clown jumps and smashes, with all the clowns of the earlier stages.",
+        "uk": "Велетенський клоун стрибає й б’є, з ним усі клоуни попередніх етапів.",
+        "ru": "Гигантский клоун прыгает и бьёт, с ним все клоуны прошлых этапов."
+      },
+      "todo": {
+        "en": "Leave the place it jumps to; clear those who shoot, then hit the giant.",
+        "uk": "Виходьте з місця стрибка; приберіть стрільців, потім бийте велетня.",
+        "ru": "Уходите с места прыжка; уберите стрелков, потом бейте гиганта."
+      }
+    },
+    "combat_12_cosmic_voids": {
+      "comes": {
+        "en": "A void creature jumps to you and stops time around itself.",
+        "uk": "Істота порожнечі стрибає до вас і спиняє час навколо.",
+        "ru": "Существо пустоты прыгает к вам и останавливает время вокруг."
+      },
+      "todo": {
+        "en": "Stay apart so one time zone doesn't catch everyone; shooters stay far.",
+        "uk": "Тримайтеся нарізно, щоб зона часу не накрила всіх; стрільці — подалі.",
+        "ru": "Держитесь порознь, чтобы зона времени не накрыла всех; стрелки — подальше."
+      }
+    },
+    "combat_12_gaolers": {
+      "comes": {
+        "en": "Jailers with a smash and a shock, sirens with nets that hold you.",
+        "uk": "Тюремники з ударом і розрядом, сирени з сітками, що тримають.",
+        "ru": "Тюремщики с ударом и разрядом, сирены с сетями, которые держат."
+      },
+      "todo": {
+        "en": "Kill the sirens first; keep a dispel for the net.",
+        "uk": "Спершу сирени; бережіть розвіювання на сітку.",
+        "ru": "Сначала сирены; берегите развеивание на сеть."
+      }
+    },
+    "combat_13_holdout_stadium": {
+      "comes": {
+        "en": "Two minutes of waves in the stadium: the last fight before the finale.",
+        "uk": "Дві хвилини хвиль на стадіоні: останній бій перед фіналом.",
+        "ru": "Две минуты волн на стадионе: последний бой перед финалом."
+      },
+      "todo": {
+        "en": "Hold one place together and don't use all ultimates at once. This is the last big gold.",
+        "uk": "Тримайте одне місце разом і не витрачайте всі ульти одразу. Це останнє велике золото.",
+        "ru": "Держите одно место вместе и не тратьте все ульты сразу. Это последнее большое золото."
+      }
+    },
+    "combat_15_cogliacci": {
+      "comes": {
+        "en": "Cogliacci: a whip, a unicycle rush with a slowing cloud, the Wheel of Wonder, a box that locks a hero, daggers that bleed.",
+        "uk": "Кольячі: батіг, наїзд на одноколісному з хмарою сповільнення, Wheel of Wonder, скриня, що замикає героя, кинджали з кровотечею.",
+        "ru": "Кольяччи: кнут, наезд на одноколёсном с облаком замедления, Wheel of Wonder, ящик, который запирает героя, кинжалы с кровотечением."
+      },
+      "todo": {
+        "en": "Turn away from the wheel's waves, break the box at once, stay in the spotlight. 65 armor stops most attack damage: lower it or bring magic.",
+        "uk": "Ухиляйтеся від хвиль колеса, одразу ламайте скриню, стійте у світлі прожектора. 65 броні гасять майже всі атаки: знижуйте її або беріть магію.",
+        "ru": "Уклоняйтесь от волн колеса, сразу ломайте ящик, стойте в свете прожектора. 65 брони гасят почти все атаки: снижайте её или берите магию."
+      }
+    },
+    "combat_16_cogliacci_transformed": {
+      "comes": {
+        "en": "The second form, with no shop before it. Outside the spotlight you see little and lose health; healing gets weaker.",
+        "uk": "Друга форма, крамниці перед нею немає. Поза світлом мало видно й тане здоров’я; лікування слабшає.",
+        "ru": "Вторая форма, магазина перед ней нет. Вне света мало видно и тает здоровье; лечение слабеет."
+      },
+      "todo": {
+        "en": "Keep big spells and one life for this fight. Stay in the light and don't count on lifesteal.",
+        "uk": "Бережіть сильні вміння й одне життя на цей бій. Стійте у світлі й не покладайтеся на вампіризм.",
+        "ru": "Берегите сильные умения и одну жизнь на этот бой. Стойте в свете и не рассчитывайте на вампиризм."
+      }
+    }
+  },
+  "items": {
+    "aether_lens": {
+      "en": "You cast from farther away and stay out of the crowd.",
+      "uk": "Застосовуєте вміння здалеку й не лізете в натовп.",
+      "ru": "Применяете умения издалека и не лезете в толпу."
+    },
+    "arcane_boots": {
+      "en": "Mana for you and everyone near.",
+      "uk": "Мана для вас і всіх поруч.",
+      "ru": "Мана для вас и всех рядом."
+    },
+    "assault": {
+      "en": "Armor and attack speed for the whole team, and less armor on bosses.",
+      "uk": "Броня й швидкість атаки для всієї команди, а в босів — менше броні.",
+      "ru": "Броня и скорость атаки для всей команды, а у боссов — меньше брони."
+    },
+    "berserkers_sabatons": {
+      "en": "Run through the crowd with more damage, strength and armor.",
+      "uk": "Біжите крізь натовп із більшою шкодою, силою й бронею.",
+      "ru": "Бежите сквозь толпу с большим уроном, силой и бронёй."
+    },
+    "bfury": {
+      "en": "Your hits also reach everyone near the target.",
+      "uk": "Ваші удари дістають і всіх біля цілі.",
+      "ru": "Ваши удары достают и всех возле цели."
+    },
+    "black_king_bar": {
+      "en": "Enemy spells don't work on you for a while. The Wheel of Wonder goes through it.",
+      "uk": "Чужі вміння певний час на вас не діють. Wheel of Wonder крізь нього проходить.",
+      "ru": "Чужие умения какое-то время на вас не действуют. Wheel of Wonder проходит сквозь него."
+    },
+    "blade_of_alacrity": {
+      "en": "Cheap agility: more speed and armor early.",
+      "uk": "Дешева спритність: більше швидкості й броні на початку.",
+      "ru": "Дешёвая ловкость: больше скорости и брони в начале."
+    },
+    "blades_of_attack": {
+      "en": "Cheap damage for the first stages.",
+      "uk": "Дешева шкода на перші етапи.",
+      "ru": "Дешёвый урон на первые этапы."
+    },
+    "blight_stone": {
+      "en": "Your attacks lower armor from the very start.",
+      "uk": "Ваші атаки знижують броню з самого початку.",
+      "ru": "Ваши атаки снижают броню с самого начала."
+    },
+    "bloodstone": {
+      "en": "Spells heal you, and enemies near you take more damage from spells.",
+      "uk": "Уміння вас лікують, а вороги поруч отримують більше шкоди від умінь.",
+      "ru": "Умения вас лечат, а враги рядом получают больше урона от умений."
+    },
+    "bracer": {
+      "en": "Health for little gold.",
+      "uk": "Здоров’я за малі гроші.",
+      "ru": "Здоровье за малые деньги."
+    },
+    "buckler": {
+      "en": "Cheap armor for the whole team.",
+      "uk": "Дешева броня для всієї команди.",
+      "ru": "Дешёвая броня для всей команды."
+    },
+    "butterfly": {
+      "en": "Many attacks at you miss, and you hit faster.",
+      "uk": "Багато атак по вас не влучає, а ви б’єте швидше.",
+      "ru": "Многие атаки по вам не попадают, а вы бьёте быстрее."
+    },
+    "crimson_guard": {
+      "en": "Takes a part of every hit off the whole team against crowds.",
+      "uk": "Знімає частину кожного удару з усієї команди проти натовпу.",
+      "ru": "Снимает часть каждого удара со всей команды против толпы."
+    },
+    "dc_arcanists_armor": {
+      "en": "A shield for the whole team that also returns damage, plus armor and magic resistance.",
+      "uk": "Щит для всієї команди, що ще й повертає шкоду, плюс броня й опір магії.",
+      "ru": "Щит для всей команды, который ещё и возвращает урон, плюс броня и сопротивление магии."
+    },
+    "dc_ballista": {
+      "en": "You shoot farther, push enemies back and add magic damage, which armor doesn't stop.",
+      "uk": "Стріляєте далі, відкидаєте ворогів і додаєте магічну шкоду, яку броня не спиняє.",
+      "ru": "Стреляете дальше, отбрасываете врагов и добавляете магический урон, который броня не останавливает."
+    },
+    "dc_boots_of_bearing": {
+      "en": "The whole team runs and hits faster and heals a little.",
+      "uk": "Уся команда бігає й б’є швидше та потроху лікується.",
+      "ru": "Вся команда бегает и бьёт быстрее и понемногу лечится."
+    },
+    "dc_force_boots": {
+      "en": "Pushes you or a friend out of danger, and spells reach farther.",
+      "uk": "Виштовхують вас або друга з небезпеки, а вміння дістають далі.",
+      "ru": "Выталкивают вас или друга из опасности, а умения достают дальше."
+    },
+    "dc_giants_ring": {
+      "en": "You walk over the crowd and hurt it with your strength.",
+      "uk": "Ходите просто по натовпу й раните його своєю силою.",
+      "ru": "Ходите прямо по толпе и раните её своей силой."
+    },
+    "dc_spell_prism": {
+      "en": "Spells and items come back sooner. Adds up with Octarine Core.",
+      "uk": "Уміння й предмети повертаються швидше. Додається до Octarine Core.",
+      "ru": "Умения и предметы возвращаются быстрее. Складывается с Octarine Core."
+    },
+    "dc_tranquil_boots": {
+      "en": "Fast, cheap, and you heal between fights.",
+      "uk": "Швидкі, дешеві, і ви лікуєтеся між боями.",
+      "ru": "Быстрые, дешёвые, и вы лечитесь между боями."
+    },
+    "dc_trickster_cloak": {
+      "en": "A shield, armor and invisibility for you and a friend.",
+      "uk": "Щит, броня й невидимість для вас і друга.",
+      "ru": "Щит, броня и невидимость для вас и друга."
+    },
+    "dc_trident": {
+      "en": "A bit of everything: damage, spells, speed, and slows hold you less.",
+      "uk": "Усього потроху: шкода, вміння, швидкість, а сповільнення тримають менше.",
+      "ru": "Всего понемногу: урон, умения, скорость, а замедления держат меньше."
+    },
+    "dc_vermillion_robe": {
+      "en": "Takes a part of every hit off the team and burns everyone near you.",
+      "uk": "Знімає частину кожного удару з команди й палить усіх біля вас.",
+      "ru": "Снимает часть каждого удара с команды и жжёт всех возле вас."
+    },
+    "devastator": {
+      "en": "Your attacks poison with magic damage and lower magic resistance.",
+      "uk": "Ваші атаки отруюють магічною шкодою й знижують опір магії.",
+      "ru": "Ваши атаки отравляют магическим уроном и снижают сопротивление магии."
+    },
+    "echo_sabre": {
+      "en": "Two hits at once and mana for spells.",
+      "uk": "Два удари одразу й мана на вміння.",
+      "ru": "Два удара сразу и мана на умения."
+    },
+    "energy_booster": {
+      "en": "A lot of mana early.",
+      "uk": "Багато мани на початку.",
+      "ru": "Много маны в начале."
+    },
+    "fluffy_hat": {
+      "en": "Health for the price of almost nothing.",
+      "uk": "Здоров’я майже задарма.",
+      "ru": "Здоровье почти даром."
+    },
+    "gloves": {
+      "en": "Cheap attack speed; many boots and weapons need it.",
+      "uk": "Дешева швидкість атаки; потрібні для багатьох предметів.",
+      "ru": "Дешёвая скорость атаки; нужны для многих предметов."
+    },
+    "greater_crit": {
+      "en": "The strongest hits for those who attack.",
+      "uk": "Найсильніші удари для тих, хто атакує.",
+      "ru": "Самые сильные удары для тех, кто атакует."
+    },
+    "guardian_greaves": {
+      "en": "Heals the whole team, gives mana and takes bad effects off you.",
+      "uk": "Лікують усю команду, дають ману й знімають з вас погані ефекти.",
+      "ru": "Лечат всю команду, дают ману и снимают с вас плохие эффекты."
+    },
+    "headdress": {
+      "en": "Slow healing for everyone near.",
+      "uk": "Повільне лікування для всіх поруч.",
+      "ru": "Медленное лечение для всех рядом."
+    },
+    "hydras_breath": {
+      "en": "Shots hit several enemies and poison them by a part of their health: good on bosses.",
+      "uk": "Постріли влучають у кількох ворогів і отруюють на частку їхнього здоров’я: добре проти босів.",
+      "ru": "Выстрелы попадают в нескольких врагов и отравляют на долю их здоровья: хорошо против боссов."
+    },
+    "kaya_and_sange": {
+      "en": "Stronger spells, stronger healing and more health.",
+      "uk": "Сильніші вміння, сильніше лікування й більше здоров’я.",
+      "ru": "Сильнее умения, сильнее лечение и больше здоровья."
+    },
+    "lesser_crit": {
+      "en": "The first strong hits.",
+      "uk": "Перші сильні удари.",
+      "ru": "Первые сильные удары."
+    },
+    "lifesteal": {
+      "en": "You heal with every attack: fewer walks to the shrine.",
+      "uk": "Лікуєтеся кожною атакою: рідше ходите до святині.",
+      "ru": "Лечитесь каждой атакой: реже ходите к святыне."
+    },
+    "mithril_hammer": {
+      "en": "A lot of damage at once.",
+      "uk": "Одразу багато шкоди.",
+      "ru": "Сразу много урона."
+    },
+    "mjollnir": {
+      "en": "Lightning jumps over the crowd; its damage is magic, so armor doesn't stop it.",
+      "uk": "Блискавка стрибає натовпом; шкода магічна, тож броня її не спиняє.",
+      "ru": "Молния прыгает по толпе; урон магический, поэтому броня его не останавливает."
+    },
+    "null_talisman": {
+      "en": "Mana and stronger spells for little gold.",
+      "uk": "Мана й розум за малі гроші.",
+      "ru": "Мана и интеллект за малые деньги."
+    },
+    "octarine_core": {
+      "en": "Spells come back sooner, and you get health and mana.",
+      "uk": "Уміння повертаються швидше, а ще здоров’я й мана.",
+      "ru": "Умения возвращаются быстрее, а ещё здоровье и мана."
+    },
+    "ogre_axe": {
+      "en": "Strength early.",
+      "uk": "Сила на початку.",
+      "ru": "Сила в начале."
+    },
+    "pers": {
+      "en": "Health and mana come back by themselves.",
+      "uk": "Здоров’я й мана відновлюються самі.",
+      "ru": "Здоровье и мана восстанавливаются сами."
+    },
+    "phase_boots": {
+      "en": "Damage, armor and a way out of the crowd.",
+      "uk": "Шкода, броня й вихід із натовпу.",
+      "ru": "Урон, броня и выход из толпы."
+    },
+    "point_booster": {
+      "en": "Health and mana in one item.",
+      "uk": "Здоров’я й мана в одному предметі.",
+      "ru": "Здоровье и мана в одном предмете."
+    },
+    "power_treads": {
+      "en": "Attack speed early and the attribute you need.",
+      "uk": "Швидкість атаки на початку й потрібна вам характеристика.",
+      "ru": "Скорость атаки в начале и нужная вам характеристика."
+    },
+    "ristuls_devotion": {
+      "en": "Lifesteal for attacks and spells, damage, mana and armor for the whole team.",
+      "uk": "Вампіризм для атак і вмінь, шкода, мана й броня для всієї команди.",
+      "ru": "Вампиризм для атак и умений, урон, мана и броня для всей команды."
+    },
+    "robe": {
+      "en": "Cheap mana and stronger spells.",
+      "uk": "Дешевий розум: більше мани.",
+      "ru": "Дешёвый интеллект: больше маны."
+    },
+    "sange_and_yasha": {
+      "en": "Health, speed, and stuns and slows last less.",
+      "uk": "Здоров’я, швидкість, а оглушення й сповільнення коротші.",
+      "ru": "Здоровье, скорость, а оглушения и замедления короче."
+    },
+    "satanic": {
+      "en": "In a hard moment one button gives you your health back while you attack.",
+      "uk": "У скрутну мить одна кнопка повертає здоров’я, поки ви атакуєте.",
+      "ru": "В трудный момент одна кнопка возвращает здоровье, пока вы атакуете."
+    },
+    "shawl": {
+      "en": "Cheap protection from magic.",
+      "uk": "Дешевий захист від магії.",
+      "ru": "Дешёвая защита от магии."
+    },
+    "shivas_guard": {
+      "en": "A lot of armor; the crowd around you is slower and hits less often.",
+      "uk": "Багато броні; натовп навколо повільніший і б’є рідше.",
+      "ru": "Много брони; толпа вокруг медленнее и бьёт реже."
+    },
+    "staff_of_wizardry": {
+      "en": "Intelligence early: more mana.",
+      "uk": "Розум на початку: більше мани.",
+      "ru": "Интеллект в начале: больше маны."
+    },
+    "treads_of_ermacor": {
+      "en": "Like Power Treads, but with far more of every attribute.",
+      "uk": "Як Power Treads, але значно більше всіх характеристик.",
+      "ru": "Как Power Treads, но намного больше всех характеристик."
+    },
+    "ultimate_scepter": {
+      "en": "Makes your ultimate or another spell stronger, and gives health and mana.",
+      "uk": "Підсилює ульту або інше вміння, дає здоров’я й ману.",
+      "ru": "Усиливает ульту или другое умение, даёт здоровье и ману."
+    },
+    "vanguard": {
+      "en": "Takes a part of every hit off you.",
+      "uk": "Знімає частину кожного удару з вас.",
+      "ru": "Снимает часть каждого удара с вас."
+    },
+    "vladmir": {
+      "en": "Lifesteal, damage and mana for the whole team.",
+      "uk": "Вампіризм, шкода й мана для всієї команди.",
+      "ru": "Вампиризм, урон и мана для всей команды."
+    },
+    "void_stone": {
+      "en": "Mana comes back faster.",
+      "uk": "Мана відновлюється швидше.",
+      "ru": "Мана восстанавливается быстрее."
+    },
+    "watchers_gaze": {
+      "en": "Lowers the armor of what you hit; the enemies in front of you turn to stone and take more attack damage.",
+      "uk": "Знижує броню цілі; вороги перед вами кам’яніють і отримують більше шкоди від атак.",
+      "ru": "Снижает броню цели; враги перед вами каменеют и получают больше урона от атак."
+    },
+    "wind_lace": {
+      "en": "Move faster for almost nothing.",
+      "uk": "Швидший біг майже задарма.",
+      "ru": "Быстрее бег почти даром."
+    },
+    "wind_waker": {
+      "en": "You can't be hurt in the whirlwind and fly out of danger. Works on friends too.",
+      "uk": "У вихорі вас не поранити, і ви вилітаєте з небезпеки. Працює й на друзях.",
+      "ru": "В вихре вас не ранить, и вы вылетаете из опасности. Работает и на друзьях."
+    },
+    "wraith_band": {
+      "en": "Attack speed and agility for little gold.",
+      "uk": "Швидкість атаки й спритність за малі гроші.",
+      "ru": "Скорость атаки и ловкость за малые деньги."
+    },
+    "yasha_and_kaya": {
+      "en": "You move, attack and cast faster.",
+      "uk": "Швидше бігаєте, атакуєте й застосовуєте вміння.",
+      "ru": "Быстрее бегаете, атакуете и применяете умения."
+    }
+  }
+}

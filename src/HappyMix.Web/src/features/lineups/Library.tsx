@@ -1,4 +1,3 @@
-import { Dialog } from '@base-ui/react/dialog';
 import { useState } from 'react';
 import {
   type Lineup,
@@ -18,7 +17,8 @@ import { useServer } from '@/shell/ServerContext';
 import { kindLooks, utilityKinds } from '../names';
 import { LineupSheet } from './LineupSheet';
 import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
-import { spotAt } from './shapes';
+import { clock, inVideo, spotAt } from './shapes';
+import { Video } from './Video';
 
 export const refresh = [['lineups']];
 
@@ -34,7 +34,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
   const [playing, setPlaying] = useState<Lineup>();
-  const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
+  const [editing, setEditing] = useState<{ lineup?: Lineup; from?: Lineup; landing?: string }>();
   const [removing, setRemoving] = useState<Lineup>();
   const remove = useChange<Lineup>({
     refresh,
@@ -64,7 +64,12 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   const loose = map.imageUrl ? landings.filter((item) => item.shape.length === 0) : landings;
   const toggle = (name: string) => setSpot(same(name, spot) ? undefined : name);
   const actions = (lineup: Lineup): Action[] => [
-    ...(lineup.canEdit ? [{ label: t('Ln_Edit'), icon: 'pencil' as const, onSelect: () => setEditing(lineup) }] : []),
+    ...(lineup.canEdit
+      ? [{ label: t('Ln_Edit'), icon: 'pencil' as const, onSelect: () => setEditing({ lineup }) }]
+      : []),
+    ...(lineup.side
+      ? [{ label: t('Ln_Another'), icon: 'plus' as const, onSelect: () => setEditing({ from: lineup }) }]
+      : []),
     {
       label: t('Ln_OpenSite'),
       icon: 'external' as const,
@@ -112,9 +117,13 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
               <p className="truncate text-small text-text-muted">
                 {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
               </p>
-              <p className="mt-1.5 flex gap-1.5">
+              <p className="mt-1.5 flex flex-wrap gap-1.5">
                 {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
                 <Badge>{lineup.side?.toUpperCase()}</Badge>
+                {lineup.startsAt !== null && <Badge>{clock(lineup.startsAt)}</Badge>}
+                {inVideo(page.lineups, lineup).length > 1 && (
+                  <Badge>{t('Ln_InVideo', inVideo(page.lineups, lineup).length)}</Badge>
+                )}
               </p>
             </div>
             <Menu lineup={lineup} name={label(lineup.landing)} actions={actions(lineup)} />
@@ -145,7 +154,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
           ]}
           onChange={setKind}
         />
-        <Button variant="primary" className="sm:ml-auto max-sm:w-full" onClick={() => setEditing('new')}>
+        <Button variant="primary" className="sm:ml-auto max-sm:w-full" onClick={() => setEditing({})}>
           <Icon name="plus" />
           {t('Ln_Add')}
         </Button>
@@ -220,7 +229,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
             <>
               <Empty title={t('Ln_None')} body={t('Ln_NoneBody')} />
               {spot && (
-                <Button className="w-full" onClick={() => setEditing('here')}>
+                <Button className="w-full" onClick={() => setEditing({ landing: spot })}>
                   <Icon name="plus" />
                   {t('Ln_AddTo', label(spot) ?? '')}
                 </Button>
@@ -249,7 +258,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
               <Waiting
                 key={lineup.id}
                 lineup={lineup}
-                sort={() => setEditing(lineup)}
+                sort={() => setEditing({ lineup })}
                 watch={() => setPlaying(lineup)}
                 actions={actions(lineup).slice(1)}
               />
@@ -259,16 +268,18 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
       )}
       <Video
         lineup={playing}
+        page={page}
         title={playing?.landing ? (label(playing.landing) ?? map.name) : map.name}
         close={() => setPlaying(undefined)}
       />
       {editing && (
         <LineupSheet
-          key={typeof editing === 'string' ? editing : editing.id}
           maps={page.maps}
+          lineups={page.lineups}
           map={map.id}
-          landing={editing === 'here' ? spot : undefined}
-          lineup={typeof editing === 'string' ? undefined : editing}
+          landing={editing.landing}
+          lineup={editing.lineup}
+          from={editing.from}
           close={() => setEditing(undefined)}
         />
       )}
@@ -281,6 +292,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
         onConfirm={() => removing && remove.mutate(removing)}
       >
         <p>{t('Ln_RemoveBody')}</p>
+        {removing && inVideo(page.lineups, removing).length > 1 && <p>{t('Ln_RemoveOthers')}</p>}
       </Confirm>
     </>
   );
@@ -345,46 +357,5 @@ function Waiting({
         </a>
       )}
     </li>
-  );
-}
-
-/** The video in its site's own player. */
-function Video({ lineup, title, close }: { lineup: Lineup | undefined; title: string; close: () => void }) {
-  const t = useText();
-  return (
-    <Dialog.Root open={lineup !== undefined} onOpenChange={(open) => !open && close()}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/80 transition-opacity duration-180 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="fixed inset-x-0 top-1/2 z-40 mx-auto flex h-[min(56rem,100dvh)] w-full max-w-110 -translate-y-1/2 flex-col border border-border-strong bg-surface shadow-float outline-none transition-opacity duration-180 data-ending-style:opacity-0 data-starting-style:opacity-0 md:h-[min(56rem,calc(100dvh-3rem))] md:rounded-card">
-          <header className="flex items-center gap-2 py-2 pr-2 pl-4">
-            <Dialog.Title className="min-w-0 flex-1 truncate text-heading font-semibold">{title}</Dialog.Title>
-            <Dialog.Close render={<IconButton label={t('Close')} className="border-border" />}>
-              <Icon name="close" />
-            </Dialog.Close>
-          </header>
-          {lineup?.embedUrl ? (
-            <iframe
-              src={lineup.embedUrl}
-              title={title}
-              allow="fullscreen; encrypted-media"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="min-h-0 w-full flex-1 border-0 bg-black"
-            />
-          ) : (
-            <p className="flex-1 p-4 text-text-muted">{t('Ln_NoPlayer')}</p>
-          )}
-          {lineup && (
-            <a
-              href={lineup.url}
-              target="_blank"
-              rel="noreferrer"
-              className="m-3 flex min-h-11 items-center justify-center rounded-control border border-border-strong font-medium hover:border-border-hover hover:bg-hover"
-            >
-              {t('Ln_OpenSite')}
-            </a>
-          )}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
   );
 }

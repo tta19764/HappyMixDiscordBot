@@ -43,6 +43,14 @@ public interface IServerRoles
     /// <summary>Moves a role right below another one that is higher now.</summary>
     Task MoveBelowAsync(ulong guildId, ulong adminId, ulong roleId, ulong upperId, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Puts the roles in another order with one request and changes nothing else. Returns the order Discord has afterwards, or null when nothing was done
+    /// because the roles don't stand as in <paramref name="before"/> any more.
+    /// </summary>
+    /// <param name="before">Every role but @everyone, highest first.</param>
+    /// <param name="order">The same roles; those at or above HappyMix's highest one stay where they are.</param>
+    Task<IReadOnlyList<ulong>?> ReorderAsync(ulong guildId, ulong adminId, IReadOnlyList<ulong> before, IReadOnlyList<ulong> order, CancellationToken cancellationToken = default);
+
     /// <summary>Sends only what is different from <paramref name="before"/>.</summary>
     Task UpdateAsync(ulong guildId, ulong adminId, GuildRole before, RoleDraft role, CancellationToken cancellationToken = default);
 

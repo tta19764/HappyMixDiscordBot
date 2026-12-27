@@ -1,6 +1,7 @@
 import type { StatsGame } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import type { TextKey } from '@/lib/textKey';
+import { eventState } from './dota-event/when';
 
 export interface GameTab {
   /** Its part of the address; the first tab has none. */
@@ -8,6 +9,8 @@ export interface GameTab {
   label: TextKey;
   icon: IconName;
   admin?: boolean;
+  /** For a tab that comes and goes by itself. */
+  shown?: () => boolean;
 }
 
 export interface FeatureGame {
@@ -33,6 +36,7 @@ export const featureGames: FeatureGame[] = [
       { label: 'Gf_ServerStats', icon: 'stats' },
       { key: 'meta', label: 'Meta_Tab', icon: 'trophy' },
       { key: 'combos', label: 'Cb_Tab', icon: 'groups' },
+      { key: 'event', label: 'De_Tab', icon: 'ticket', shown: () => eventState() !== 'gone' },
       { key: 'posting', label: 'Meta_Posting', icon: 'bell', admin: true },
     ],
   },
@@ -100,3 +104,7 @@ export const featureGames: FeatureGame[] = [
     ],
   },
 ];
+
+/** What this person sees of a game now. */
+export const tabsFor = (game: FeatureGame, administrator: boolean) =>
+  game.tabs.filter(({ admin, shown }) => (!admin || administrator) && (!shown || shown()));

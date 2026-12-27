@@ -1651,6 +1651,10 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Looks for a new version of the game and reads its cards.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>New episodes</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Checks series and films from the lists, and tells people when something is out.</value></data>
+  <data name="App_Job_refresh_anime" xml:space="preserve"><value>Anime</value></data>
+  <data name="App_Job_refresh_anime_Hint" xml:space="preserve"><value>Asks AniList every day for all announced anime, and for their Ukrainian and Russian titles.</value></data>
+  <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Release dates</value></data>
+  <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Asks when episodes, seasons and films from the watchlists come out, for the calendar. Series and films are asked about once a day.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Clip links</value></data>
   <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Checks each clip about once a day, and hides those that are gone.</value></data>
   <data name="App_Job_voice_habits" xml:space="preserve"><value>Voice habits</value></data>
@@ -3060,13 +3064,28 @@
   <data name="App_Ln_Message" xml:space="preserve"><value>Message in Discord</value></data>
   <data name="App_Ln_RemoveTitle" xml:space="preserve"><value>Remove this lineup?</value></data>
   <data name="App_Ln_RemoveBody" xml:space="preserve"><value>It disappears for everyone. The video stays on its site.</value></data>
+  <data name="App_Ln_Another" xml:space="preserve"><value>Add another from this video</value></data>
+  <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Another lineup from this video</value></data>
+  <data name="App_Ln_SaveMore" xml:space="preserve"><value>Save and add another</value></data>
+  <data name="App_Ln_InVideo" xml:space="preserve"><value>In this video: {0}</value></data>
+  <data name="App_Ln_StartsAt" xml:space="preserve"><value>Starts at</value></data>
+  <data name="App_Ln_StartsHint" xml:space="preserve"><value>Minutes and seconds, like 0:41</value></data>
+  <data name="App_Ln_SetTimes" xml:space="preserve"><value>Set times</value></data>
+  <data name="App_Ln_SetTimesDone" xml:space="preserve"><value>Done</value></data>
+  <data name="App_Ln_SetTimesHint" xml:space="preserve"><value>Play the video and press a lineup when it starts.</value></data>
+  <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>The video's other lineups stay.</value></data>
+  <data name="App_Ln_Hidden" xml:space="preserve"><value>Hidden positions</value></data>
+  <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Show again</value></data>
+  <data name="App_Ln_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="App_Ln_RenameTitle" xml:space="preserve"><value>Rename {0}</value></data>
+  <data name="App_Ln_RenameBody" xml:space="preserve"><value>Everyone on this server sees the new names, and lineups follow them.</value></data>
   <data name="App_Ln_Removed" xml:space="preserve"><value>Lineup removed</value></data>
   <data name="App_Ln_Saved" xml:space="preserve"><value>Lineup saved</value></data>
   <data name="App_Ln_Added" xml:space="preserve"><value>Lineup added</value></data>
   <data name="App_Ln_AddTitle" xml:space="preserve"><value>Add a lineup</value></data>
   <data name="App_Ln_EditTitle" xml:space="preserve"><value>Edit the lineup</value></data>
   <data name="App_Ln_SortTitle" xml:space="preserve"><value>What does it throw?</value></data>
-  <data name="App_Ln_AddBody" xml:space="preserve"><value>A short video that shows how to throw a grenade.</value></data>
+  <data name="App_Ln_AddBody" xml:space="preserve"><value>A short video that shows how to throw grenades. If it shows several lineups, add them one after another.</value></data>
   <data name="App_Ln_Link" xml:space="preserve"><value>Video link</value></data>
   <data name="App_Ln_LinkHint" xml:space="preserve"><value>From TikTok or Instagram</value></data>
   <data name="App_Ln_Landing" xml:space="preserve"><value>Lands at</value></data>
@@ -3129,7 +3148,7 @@
   <data name="App_Ln_PositionGone" xml:space="preserve"><value>This position isn't here any more.</value></data>
   <data name="App_Ln_PositionExists" xml:space="preserve"><value>This map already has a position with that name.</value></data>
   <data name="App_Ln_TooFewPoints" xml:space="preserve"><value>The shape is too small or has too few dots.</value></data>
-  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>This video is here already.</value></data>
+  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>This video already has this lineup.</value></data>
   <data name="App_Ln_Add_Dead" xml:space="preserve"><value>This video isn't available any more.</value></data>
   <data name="App_Ln_Add_NotAVideo" xml:space="preserve"><value>This isn't a link to a TikTok or Instagram video.</value></data>
   <data name="App_Ln_Add_MissingDetails" xml:space="preserve"><value>Choose the map, side, grenade and where it lands.</value></data>
@@ -3175,7 +3194,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Ask what to play, buy or watch. Votes can also be answered in Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Set your usual week and change single days. Mark hours when you don’t want to be disturbed.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>People you play or watch with: shared free time, games, a watchlist, stats, votes and events. Each group picks its own notifications.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, grenade lineups and a ghost finder.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, a guide of the current Dota 2 event, grenade lineups and a ghost finder.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Matches, form, playoffs and group tables of the teams this server follows.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
@@ -3594,9 +3613,9 @@
   <data name="App_Day_HumanRights" xml:space="preserve"><value>Human Rights Day</value></data>
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>The UN adopted the Universal Declaration of Human Rights on 10 December 1948.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Calendar</value></data>
-  <data name="App_Help_Calendar" xml:space="preserve"><value>Celebrations with a short explanation, members’ birthdays, and who is on vacation when.</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Celebrations with a short explanation, members’ birthdays, who is on vacation when, and what comes out from your watchlists.</value></data>
   <data name="App_Help_Places" xml:space="preserve"><value>Places you have been to on a map, with stars, reviews, prices and who was there.</value></data>
-  <data name="App_Calendar_Lead" xml:space="preserve"><value>Celebrations, birthdays and vacations of the server.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Celebrations, birthdays and vacations of the server, and what comes out from your watchlists.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Month</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Celebrations</value></data>
   <data name="App_Calendar_Vacations" xml:space="preserve"><value>Vacations</value></data>
@@ -3643,6 +3662,16 @@
   <data name="App_Calendar_Change" xml:space="preserve"><value>Change</value></data>
   <data name="App_Calendar_Remove" xml:space="preserve"><value>Remove</value></data>
   <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, things on this day: {1}</value></data>
+  <data name="App_Calendar_Releases" xml:space="preserve"><value>Releases from my watchlists</value></data>
+  <data name="App_Calendar_ReleasesHint" xml:space="preserve"><value>From your own list and your groups’ lists. Everyone sees only theirs.</value></data>
+  <data name="App_Calendar_KindSeries" xml:space="preserve"><value>Series</value></data>
+  <data name="App_Calendar_Episode" xml:space="preserve"><value>Episode {0}</value></data>
+  <data name="App_Calendar_Episodes" xml:space="preserve"><value>Episodes {0}–{1}</value></data>
+  <data name="App_Calendar_SeasonEpisode" xml:space="preserve"><value>Season {0}, episode {1}</value></data>
+  <data name="App_Calendar_SeasonEpisodes" xml:space="preserve"><value>Season {0}, episodes {1}–{2}</value></data>
+  <data name="App_Calendar_SeasonStarts" xml:space="preserve"><value>Season {0} starts</value></data>
+  <data name="App_Calendar_Premiere" xml:space="preserve"><value>Premiere</value></data>
+  <data name="App_Calendar_MoreReleases" xml:space="preserve"><value>More on this day: {0}</value></data>
   <data name="App_Role_Title" xml:space="preserve"><value>Roles and rights</value></data>
   <data name="App_Help_Roles" xml:space="preserve"><value>See who may do what on the server, change it, and tidy up roles nobody needs.</value></data>
   <data name="App_Role_Lead" xml:space="preserve"><value>Who may do what on this server. Changes go straight to Discord.</value></data>
@@ -3700,6 +3729,21 @@
   <data name="App_Role_Block_app" xml:space="preserve"><value>An app or Discord itself manages this role</value></data>
   <data name="App_Role_Block_aboveBot" xml:space="preserve"><value>Above HappyMix’s role, so only Discord can change it</value></data>
   <data name="App_Role_Block_aboveYou" xml:space="preserve"><value>Not below your highest role, so you can’t change it</value></data>
+  <data name="App_Role_Tab_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Role_Order_Lead" xml:space="preserve"><value>How roles stand on the server: this decides the groups in the member list and the color of names. Drag a role or use its arrows, then save. Nobody’s rights change.</value></data>
+  <data name="App_Role_Order_AboveBot" xml:space="preserve"><value>Roles above HappyMix’s own can’t be moved here. To move them, put HappyMix’s role higher in Discord: Server Settings → Roles.</value></data>
+  <data name="App_Role_Order_Group" xml:space="preserve"><value>Own group</value></data>
+  <data name="App_Role_Order_Groups" xml:space="preserve"><value>Own groups</value></data>
+  <data name="App_Role_Order_Back" xml:space="preserve"><value>Undo</value></data>
+  <data name="App_Role_Order_Clash" xml:space="preserve"><value>This order can’t be saved: somebody would get or lose power over other people or roles. These roles can’t change places:</value></data>
+  <data name="App_Role_Order_Under" xml:space="preserve"><value>This order can’t be saved: Discord didn’t give the whole member list, so only roles below “{0}” can be moved safely.</value></data>
+  <data name="App_Role_Order_Stale" xml:space="preserve"><value>The roles changed in Discord meanwhile. Discard your changes and start again.</value></data>
+  <data name="App_Role_Order_Saved" xml:space="preserve"><value>The order is saved in Discord.</value></data>
+  <data name="App_Role_Order_LeaveBody" xml:space="preserve"><value>The new order of roles will be lost.</value></data>
+  <data name="App_Role_Lock_noRight" xml:space="preserve"><value>HappyMix has no permission to manage roles</value></data>
+  <data name="App_Role_Lock_botRole" xml:space="preserve"><value>HappyMix’s own role</value></data>
+  <data name="App_Role_Lock_aboveBot" xml:space="preserve"><value>Above HappyMix’s role</value></data>
+  <data name="App_Role_Lock_aboveYou" xml:space="preserve"><value>Not below your highest role</value></data>
   <data name="App_Role_Kind_everyone" xml:space="preserve"><value>Everyone</value></data>
   <data name="App_Role_Kind_app" xml:space="preserve"><value>App</value></data>
   <data name="App_Role_Kind_booster" xml:space="preserve"><value>Boosters</value></data>
@@ -4401,4 +4445,116 @@
   <data name="App_Anime_When" xml:space="preserve"><value>When</value></data>
   <data name="App_Anime_When_all" xml:space="preserve"><value>Any time</value></data>
   <data name="App_Anime_Order_date" xml:space="preserve"><value>By date</value></data>
+  <data name="App_Anime_Foreign" xml:space="preserve"><value>Show Chinese and Korean titles</value></data>
+  <data name="App_Anime_Genre_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="App_Anime_Genre_Adventure" xml:space="preserve"><value>Adventure</value></data>
+  <data name="App_Anime_Genre_Comedy" xml:space="preserve"><value>Comedy</value></data>
+  <data name="App_Anime_Genre_Drama" xml:space="preserve"><value>Drama</value></data>
+  <data name="App_Anime_Genre_Ecchi" xml:space="preserve"><value>Ecchi</value></data>
+  <data name="App_Anime_Genre_Fantasy" xml:space="preserve"><value>Fantasy</value></data>
+  <data name="App_Anime_Genre_Horror" xml:space="preserve"><value>Horror</value></data>
+  <data name="App_Anime_Genre_MahouShoujo" xml:space="preserve"><value>Magical girls</value></data>
+  <data name="App_Anime_Genre_Mecha" xml:space="preserve"><value>Mecha</value></data>
+  <data name="App_Anime_Genre_Music" xml:space="preserve"><value>Music</value></data>
+  <data name="App_Anime_Genre_Mystery" xml:space="preserve"><value>Mystery</value></data>
+  <data name="App_Anime_Genre_Psychological" xml:space="preserve"><value>Psychological</value></data>
+  <data name="App_Anime_Genre_Romance" xml:space="preserve"><value>Romance</value></data>
+  <data name="App_Anime_Genre_SciFi" xml:space="preserve"><value>Sci-fi</value></data>
+  <data name="App_Anime_Genre_SliceOfLife" xml:space="preserve"><value>Slice of life</value></data>
+  <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Sports</value></data>
+  <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Supernatural</value></data>
+  <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Thriller</value></data>
+  <data name="App_De_Tab" xml:space="preserve"><value>Event guide</value></data>
+  <data name="App_De_Parts" xml:space="preserve"><value>Parts of the guide</value></data>
+  <data name="App_De_About" xml:space="preserve"><value>How it works</value></data>
+  <data name="App_De_Stages" xml:space="preserve"><value>Stages</value></data>
+  <data name="App_De_Builds" xml:space="preserve"><value>Item builds</value></data>
+  <data name="App_De_State_soon" xml:space="preserve"><value>Starts soon</value></data>
+  <data name="App_De_State_running" xml:space="preserve"><value>On now</value></data>
+  <data name="App_De_State_unsure" xml:space="preserve"><value>Maybe over</value></data>
+  <data name="App_De_State_over" xml:space="preserve"><value>Over</value></data>
+  <data name="App_De_Since" xml:space="preserve"><value>Since {0}</value></data>
+  <data name="App_De_Until" xml:space="preserve"><value>{0} to {1}</value></data>
+  <data name="App_De_NoEnd" xml:space="preserve"><value>Valve named no last day.</value></data>
+  <data name="App_De_DaysLeft_one" xml:space="preserve"><value>{0} day left</value></data>
+  <data name="App_De_DaysLeft_few" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="App_De_DaysLeft_many" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="App_De_DaysLeft_other" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="App_De_Unsure" xml:space="preserve"><value>Nobody has checked this guide since {0}. The event may be over: look in the game.</value></data>
+  <data name="App_De_OverNote" xml:space="preserve"><value>The event is over. This page goes away by itself soon.</value></data>
+  <data name="App_De_Run" xml:space="preserve"><value>Your run</value></data>
+  <data name="App_De_RunOf" xml:space="preserve"><value>{0} of {1} stages</value></data>
+  <data name="App_De_NewRun" xml:space="preserve"><value>New run</value></data>
+  <data name="App_De_HowToWin" xml:space="preserve"><value>How to win</value></data>
+  <data name="App_De_Levels" xml:space="preserve"><value>Levels of difficulty</value></data>
+  <data name="App_De_LevelsLead" xml:space="preserve"><value>How often teams won, out of {0} runs.</value></data>
+  <data name="App_De_Won" xml:space="preserve"><value>{0}% won</value></data>
+  <data name="App_De_Rewards" xml:space="preserve"><value>Rewards</value></data>
+  <data name="App_De_Cogs" xml:space="preserve"><value>How many Cogs a run gives</value></data>
+  <data name="App_De_CogsForm" xml:space="preserve"><value>For each form of Cogliacci you beat</value></data>
+  <data name="App_De_CogsStar" xml:space="preserve"><value>For every star</value></data>
+  <data name="App_De_CogsFirst" xml:space="preserve"><value>For the first win on a level</value></data>
+  <data name="App_De_CogsLevel" xml:space="preserve"><value>For each level above the first</value></data>
+  <data name="App_De_CogsParty" xml:space="preserve"><value>For each friend in your party</value></data>
+  <data name="App_De_Lives" xml:space="preserve"><value>Lives</value></data>
+  <data name="App_De_LivesText" xml:space="preserve"><value>You start with {0} returns to life. One more costs {1} gold, and {2} more with each level, up to {3}. Keep that gold for the finale.</value></data>
+  <data name="App_De_Fight" xml:space="preserve"><value>Fight</value></data>
+  <data name="App_De_Boss" xml:space="preserve"><value>Boss</value></data>
+  <data name="App_De_Show" xml:space="preserve"><value>Sideshow</value></data>
+  <data name="App_De_Final" xml:space="preserve"><value>Finale</value></data>
+  <data name="App_De_Act" xml:space="preserve"><value>Act {0}</value></data>
+  <data name="App_De_FindArena" xml:space="preserve"><value>Find an arena, an enemy or a boss</value></data>
+  <data name="App_De_NoArena" xml:space="preserve"><value>Nothing has this name</value></data>
+  <data name="App_De_NoArenaBody" xml:space="preserve"><value>The game writes these names in English.</value></data>
+  <data name="App_De_WhichArena" xml:space="preserve"><value>Which one came?</value></data>
+  <data name="App_De_Comes" xml:space="preserve"><value>What comes</value></data>
+  <data name="App_De_Todo" xml:space="preserve"><value>What to do</value></data>
+  <data name="App_De_Gold" xml:space="preserve"><value>{0} gold for each player</value></data>
+  <data name="App_De_ShowGold" xml:space="preserve"><value>200 or 400 gold for first place</value></data>
+  <data name="App_De_Seconds" xml:space="preserve"><value>{0} seconds</value></data>
+  <data name="App_De_Reroll" xml:space="preserve"><value>New shop items: from {0} gold</value></data>
+  <data name="App_De_Health" xml:space="preserve"><value>{0} health</value></data>
+  <data name="App_De_Armor" xml:space="preserve"><value>{0} armor</value></data>
+  <data name="App_De_Magic" xml:space="preserve"><value>{0}% magic resistance</value></data>
+  <data name="App_De_FirstLevel" xml:space="preserve"><value>Numbers of the first level. Each next one adds 9% health and 6% damage.</value></data>
+  <data name="App_De_MarkDone" xml:space="preserve"><value>Stage passed</value></data>
+  <data name="App_De_Undo" xml:space="preserve"><value>Not passed yet</value></data>
+  <data name="App_De_GoldSoFar" xml:space="preserve"><value>By the end of this stage a player can have earned about {0} gold.</value></data>
+  <data name="App_De_FindHero" xml:space="preserve"><value>Find a hero or an item</value></data>
+  <data name="App_De_Kind" xml:space="preserve"><value>How the hero fights</value></data>
+  <data name="App_De_KindAll" xml:space="preserve"><value>All</value></data>
+  <data name="App_De_KindAttack" xml:space="preserve"><value>Attacks</value></data>
+  <data name="App_De_KindSpells" xml:space="preserve"><value>Spells</value></data>
+  <data name="App_De_KindFront" xml:space="preserve"><value>Front line</value></data>
+  <data name="App_De_Free" xml:space="preserve"><value>Only free heroes</value></data>
+  <data name="App_De_HeroesHint" xml:space="preserve"><value>The number is how often runs with the hero were won.</value></data>
+  <data name="App_De_NoHero" xml:space="preserve"><value>No heroes fit</value></data>
+  <data name="App_De_NoHeroBody" xml:space="preserve"><value>Change the search or the filters.</value></data>
+  <data name="App_De_IsFree" xml:space="preserve"><value>Free</value></data>
+  <data name="App_De_Price" xml:space="preserve"><value>{0} Cogs</value></data>
+  <data name="App_De_Story" xml:space="preserve"><value>After chapter 2 of Act II</value></data>
+  <data name="App_De_Level" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="App_De_From" xml:space="preserve"><value>Runs: {0}</value></data>
+  <data name="App_De_Order" xml:space="preserve"><value>What to buy, in order</value></data>
+  <data name="App_De_Total" xml:space="preserve"><value>Whole build</value></data>
+  <data name="App_De_Left" xml:space="preserve"><value>Left to buy</value></data>
+  <data name="App_De_TooMuch" xml:space="preserve"><value>A run gives a player about {0} gold, so few finish all six. Buy from the top.</value></data>
+  <data name="App_De_Share" xml:space="preserve"><value>In {0}% of winning builds, usually by {1}</value></data>
+  <data name="App_De_Saved" xml:space="preserve"><value>{0} goes into it</value></data>
+  <data name="App_De_Only" xml:space="preserve"><value>Only here</value></data>
+  <data name="App_De_Bought" xml:space="preserve"><value>Bought</value></data>
+  <data name="App_De_Start" xml:space="preserve"><value>For the first shops</value></data>
+  <data name="App_De_StartLead" xml:space="preserve"><value>The shop shows only a few items, so take what comes.</value></data>
+  <data name="App_De_Into" xml:space="preserve"><value>Later becomes {0}</value></data>
+  <data name="App_De_Swaps" xml:space="preserve"><value>If something goes wrong</value></data>
+  <data name="App_De_NeedArmor" xml:space="preserve"><value>The boss takes little damage from attacks</value></data>
+  <data name="App_De_NeedHits" xml:space="preserve"><value>You die from attacks</value></data>
+  <data name="App_De_NeedMagic" xml:space="preserve"><value>You die from spells</value></data>
+  <data name="App_De_NeedCooldown" xml:space="preserve"><value>Your spells are never ready</value></data>
+  <data name="App_De_NeedTeam" xml:space="preserve"><value>Your team needs help</value></data>
+  <data name="App_De_NeedEscape" xml:space="preserve"><value>You can't get away</value></data>
+  <data name="App_De_Souvenirs" xml:space="preserve"><value>Souvenirs to look for</value></data>
+  <data name="App_De_Partners" xml:space="preserve"><value>Wins best with</value></data>
+  <data name="App_De_From_Title" xml:space="preserve"><value>Where this comes from</value></data>
+  <data name="App_De_Sources" xml:space="preserve"><value>Names, prices and stages come from the game. The builds come from {0} runs that players shared, read on {1}. The advice is ours.</value></data>
 </root>

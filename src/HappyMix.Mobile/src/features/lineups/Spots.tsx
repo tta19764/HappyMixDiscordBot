@@ -9,7 +9,7 @@ import {
   type ShapePoint,
   saveLineupPosition,
 } from '@/api/generated';
-import { byZone, called, mostPoints, polygon, rectangle, spotAt } from '@/features/lineups/shapes';
+import { byZone, called, mostPoints, nameFields, polygon, rectangle, spotAt } from '@/features/lineups/shapes';
 import { zoneLooks } from '@/features/names';
 import { useChange } from '../../changes';
 import { useServer, useText } from '../../server';
@@ -72,7 +72,19 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       close();
     },
   });
+  const show = useChange<LineupPosition>({
+    parts,
+    // Only its name: the ready names and shape come back with it.
+    send: ({ name }) =>
+      saveLineupPosition({
+        path,
+        body: { original: null, name, nameUk: null, nameRu: null, shape: [] },
+        throwOnError: true,
+      }),
+    done: () => t('Ln_SpotSaved'),
+  });
   const found = map.positions.filter((position) => called(position, text));
+  const hidden = server.administrator ? map.hidden.filter((position) => called(position, text)) : [];
   const used = (name: string) =>
     lineups.filter(
       (lineup) => lineup.map === map.id && lineup.landing?.toLocaleLowerCase() === name.toLocaleLowerCase(),
@@ -142,13 +154,7 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       )}
       {draft ? (
         <Section title={t(draft.original === null ? 'Ln_NewSpot' : 'Ln_EditSpot')}>
-          {(
-            [
-              ['name', 'English'],
-              ['nameUk', 'Українська'],
-              ['nameRu', 'Русский'],
-            ] as const
-          ).map(([key, language]) => (
+          {nameFields.map(([key, language]) => (
             <Input
               key={key}
               label={language}
@@ -210,7 +216,30 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
             {t('Ln_NewSpot')}
           </Button>
           <Input label={t('Ln_FindSpot')} value={text} onChangeText={setText} />
-          {found.length === 0 ? (
+          {hidden.length > 0 && (
+            <View style={{ gap: 8 }}>
+              <Txt bold>{`${t('Ln_Hidden')} (${hidden.length})`}</Txt>
+              <Rows>
+                {hidden.map((position) => (
+                  <View
+                    key={position.name}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, padding: 8 }}
+                  >
+                    <View style={{ flex: 1 }}>
+                      <Txt>{position.label}</Txt>
+                    </View>
+                    <Button
+                      busy={show.isPending && show.variables.name === position.name}
+                      onPress={() => show.mutate(position)}
+                    >
+                      {t('Ln_ShowAgain')}
+                    </Button>
+                  </View>
+                ))}
+              </Rows>
+            </View>
+          )}
+          {found.length + hidden.length === 0 ? (
             <Txt tone="muted">{t('Ln_NoSpot')}</Txt>
           ) : (
             byZone(found).map(({ zone, positions }) => (

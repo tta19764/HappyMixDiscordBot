@@ -1,0 +1,7405 @@
+{
+  "read": "2026-12-26",
+  "runs": 317544,
+  "winRate": 38.5,
+  "levels": {
+    "low": "Jester",
+    "high": "Puppet King"
+  },
+  "rules": {
+    "respawns": 2,
+    "life": [500, 100, 800],
+    "cogs": [16, 16, 100],
+    "cogsMore": [10, 5],
+    "point": [20, 2]
+  },
+  "difficulties": [
+    {
+      "name": "Clown",
+      "runs": 23378,
+      "winRate": 77.6
+    },
+    {
+      "name": "Joker",
+      "runs": 24016,
+      "winRate": 68.8
+    },
+    {
+      "name": "Jester",
+      "runs": 35657,
+      "winRate": 40.3
+    },
+    {
+      "name": "Harlequin",
+      "runs": 54427,
+      "winRate": 21.4
+    },
+    {
+      "name": "Puppet King",
+      "runs": 145112,
+      "winRate": 36.8
+    },
+    {
+      "name": "Insanity",
+      "runs": 23239,
+      "winRate": 22.3
+    }
+  ],
+  "stages": [
+    {
+      "name": "Stage 1-1",
+      "kind": "fight",
+      "gold": 800,
+      "shop": 1000,
+      "reroll": 50,
+      "arenas": [
+        {
+          "key": "combat_1_melee_clowns",
+          "name": "Comedy Clubbers",
+          "seconds": 70,
+          "enemies": [
+            {
+              "name": "Wisecracker",
+              "health": 165
+            },
+            {
+              "name": "Punchliners",
+              "health": 40
+            }
+          ]
+        },
+        {
+          "key": "combat_1_bubble_frogs",
+          "name": "There's Bubble Brewing",
+          "seconds": 70,
+          "enemies": [
+            {
+              "name": "Amphibimage",
+              "health": 143
+            },
+            {
+              "name": "Hoplite",
+              "health": 55
+            }
+          ]
+        },
+        {
+          "key": "combat_1_cosmic_horrors",
+          "name": "From Beyond the Big Top",
+          "seconds": 70,
+          "enemies": [
+            {
+              "name": "Blob Lobber",
+              "health": 500
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 1-2",
+      "kind": "fight",
+      "gold": 1100,
+      "shop": 2000,
+      "reroll": 50,
+      "arenas": [
+        {
+          "key": "combat_2_ranged_clowns",
+          "name": "Comedy Roast",
+          "seconds": 75,
+          "enemies": [
+            {
+              "name": "Crowdworker",
+              "health": 300
+            },
+            {
+              "name": "Punchliners",
+              "health": 40
+            }
+          ]
+        },
+        {
+          "key": "combat_2_stun_frogs",
+          "name": "Ribbited in Place",
+          "seconds": 75,
+          "enemies": [
+            {
+              "name": "Bullwhip",
+              "health": 625
+            },
+            {
+              "name": "Hoplite",
+              "health": 55
+            }
+          ]
+        },
+        {
+          "key": "combat_2_cosmic_siphon",
+          "name": "Lost Souls",
+          "seconds": 75,
+          "enemies": [
+            {
+              "name": "Soultergeist",
+              "health": 700
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 1-3",
+      "kind": "fight",
+      "gold": 1500,
+      "shop": 3000,
+      "reroll": 50,
+      "arenas": [
+        {
+          "key": "combat_3_giant_clowns",
+          "name": "Mass Hysteria",
+          "seconds": 80,
+          "enemies": [
+            {
+              "name": "Buffoon",
+              "health": 1400
+            },
+            {
+              "name": "Punchliners",
+              "health": 40
+            }
+          ]
+        },
+        {
+          "key": "combat_3_frog_shaman",
+          "name": "Hocus Croakus",
+          "seconds": 80,
+          "enemies": [
+            {
+              "name": "Polymorph Polliwog",
+              "health": 1350
+            },
+            {
+              "name": "Hoplite",
+              "health": 55
+            }
+          ]
+        },
+        {
+          "key": "combat_3_cosmic_impale",
+          "name": "Painstaking Performance",
+          "seconds": 80,
+          "enemies": [
+            {
+              "name": "Skewer Scarab",
+              "health": 1350
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        },
+        {
+          "key": "combat_3_cosmic_tentacle_valley",
+          "name": "Garden of the Cosmos",
+          "seconds": 80,
+          "enemies": [
+            {
+              "name": "Tendril of Beyond",
+              "health": 1100
+            },
+            {
+              "name": "Blob Lobber",
+              "health": 500
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 1: Finale",
+      "kind": "boss",
+      "gold": 2000,
+      "shop": 3000,
+      "reroll": 50,
+      "arenas": [
+        {
+          "key": "combat_4_pugna_automaton",
+          "name": "Save Your Soul",
+          "boss": {
+            "name": "Mechanical Messiah",
+            "health": 12500,
+            "armor": 4,
+            "magic": 30
+          }
+        },
+        {
+          "key": "combat_4_tidehunter_automaton",
+          "name": "Anchor Management",
+          "boss": {
+            "name": "Maelrawn's Fabrication",
+            "health": 15000,
+            "armor": 4,
+            "magic": 30
+          }
+        },
+        {
+          "key": "combat_4_life_stealer_automaton",
+          "name": "Devils Inside",
+          "boss": {
+            "name": "Toothy Toothums Mk2",
+            "health": 8500,
+            "armor": 4,
+            "magic": 35
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sideshow 1",
+      "kind": "show",
+      "gold": 0,
+      "shop": 4000,
+      "reroll": 125,
+      "arenas": [
+        {
+          "key": "bonus_unicycle_race",
+          "name": "Unicycle Derby"
+        },
+        {
+          "key": "bonus_tight_rope",
+          "name": "Balance Act"
+        },
+        {
+          "key": "bonus_rolling_globe",
+          "name": "Globetrotting"
+        }
+      ]
+    },
+    {
+      "name": "Stage 2-1",
+      "kind": "fight",
+      "gold": 2000,
+      "shop": 6000,
+      "reroll": 125,
+      "arenas": [
+        {
+          "key": "combat_6_acrobat",
+          "name": "Monkey See, Monkey Deux",
+          "seconds": 85,
+          "enemies": [
+            {
+              "name": "Pierrot Primate",
+              "health": 2200
+            },
+            {
+              "name": "Gasbag",
+              "health": 1013
+            },
+            {
+              "name": "Wisecracker",
+              "health": 165
+            }
+          ]
+        },
+        {
+          "key": "combat_6_submerge",
+          "name": "Jump Scares",
+          "seconds": 85,
+          "enemies": [
+            {
+              "name": "Murklurk",
+              "health": 2000
+            },
+            {
+              "name": "Amphibimage",
+              "health": 143
+            },
+            {
+              "name": "Hoplite",
+              "health": 55
+            }
+          ]
+        },
+        {
+          "key": "combat_6_splitting_horrors",
+          "name": "Multiplying Madness",
+          "seconds": 85,
+          "enemies": [
+            {
+              "name": "Bloated Horror",
+              "health": 1500
+            },
+            {
+              "name": "Blob Lobber",
+              "health": 500
+            },
+            {
+              "name": "Engorged Horror",
+              "health": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 2-2",
+      "kind": "fight",
+      "gold": 2250,
+      "shop": 10000,
+      "reroll": 125,
+      "arenas": [
+        {
+          "key": "combat_7_pie_catapults",
+          "name": "Die à la Mode",
+          "seconds": 90,
+          "enemies": [
+            {
+              "name": "Tartillery",
+              "health": 1800
+            },
+            {
+              "name": "Wisecracker",
+              "health": 165
+            },
+            {
+              "name": "Punchliners",
+              "health": 40
+            }
+          ]
+        },
+        {
+          "key": "combat_7_broodmother",
+          "name": "Silk And Destroy",
+          "seconds": 90,
+          "enemies": [
+            {
+              "name": "Silk Spinner",
+              "health": 3850
+            },
+            {
+              "name": "Amphibimage",
+              "health": 143
+            },
+            {
+              "name": "Hoplite",
+              "health": 55
+            }
+          ]
+        },
+        {
+          "key": "combat_7_cosmic_ogre_seals",
+          "name": "The Flop House",
+          "seconds": 90,
+          "enemies": [
+            {
+              "name": "Putriped",
+              "health": 5250
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 2-3",
+      "kind": "fight",
+      "gold": 2500,
+      "shop": 10000,
+      "reroll": 125,
+      "arenas": [
+        {
+          "key": "combat_8_jester_archers",
+          "name": "Bow-zos",
+          "seconds": 95,
+          "enemies": [
+            {
+              "name": "Bow-zo",
+              "health": 5000
+            },
+            {
+              "name": "Punchliners",
+              "health": 40
+            }
+          ]
+        },
+        {
+          "key": "combat_8_frog_mystics",
+          "name": "Dark Ribbituals",
+          "seconds": 95,
+          "enemies": [
+            {
+              "name": "Amphibimancer",
+              "health": 5275
+            },
+            {
+              "name": "Croaker",
+              "health": 250
+            },
+            {
+              "name": "Hoplite",
+              "health": 55
+            }
+          ]
+        },
+        {
+          "key": "combat_8_cosmic_tusks",
+          "name": "Roll the Bones",
+          "seconds": 95,
+          "enemies": [
+            {
+              "name": "Rolling Revenant",
+              "health": 7871
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 2: Finale",
+      "kind": "boss",
+      "gold": 3000,
+      "shop": 10000,
+      "reroll": 125,
+      "arenas": [
+        {
+          "key": "combat_9_lich_automaton",
+          "name": "Rimes with Death",
+          "boss": {
+            "name": "Construct of Ethreain",
+            "health": 35000,
+            "armor": 11,
+            "magic": 30
+          }
+        },
+        {
+          "key": "combat_9_sven_automaton",
+          "name": "Clockwork Cleaver",
+          "boss": {
+            "name": "Rogue Replica",
+            "health": 33000,
+            "armor": 11,
+            "magic": 30
+          }
+        },
+        {
+          "key": "combat_9_morphling_automaton",
+          "name": "Liquid Metal",
+          "boss": {
+            "name": "Elemental Mimictron",
+            "health": 30000,
+            "armor": 11,
+            "magic": 30
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sideshow 2",
+      "kind": "show",
+      "gold": 0,
+      "shop": 10000,
+      "reroll": 200,
+      "arenas": [
+        {
+          "key": "bonus_player_battle",
+          "name": "Big Top Brawl"
+        },
+        {
+          "key": "bonus_hero_cannonball",
+          "name": "Hero Cannonball"
+        },
+        {
+          "key": "bonus_mystery_box",
+          "name": "Mystery Shuffle"
+        }
+      ]
+    },
+    {
+      "name": "Stage 3-1",
+      "kind": "fight",
+      "gold": 3000,
+      "shop": 10000,
+      "reroll": 200,
+      "arenas": [
+        {
+          "key": "combat_11_undying",
+          "name": "Grave Mistake",
+          "seconds": 100,
+          "enemies": [
+            {
+              "name": "Festering Jester",
+              "health": 18000
+            },
+            {
+              "name": "Soultergeist",
+              "health": 700
+            },
+            {
+              "name": "Blob Lobber",
+              "health": 500
+            }
+          ]
+        },
+        {
+          "key": "combat_11_primal_beast",
+          "name": "Pride and Predators",
+          "seconds": 100,
+          "enemies": [
+            {
+              "name": "Mane Attraction",
+              "health": 15000
+            },
+            {
+              "name": "Roastmaster",
+              "health": 3400
+            },
+            {
+              "name": "Wisecracker",
+              "health": 165
+            }
+          ]
+        },
+        {
+          "key": "combat_11_giga_frog",
+          "name": "Pondemonium",
+          "seconds": 100,
+          "enemies": [
+            {
+              "name": "Bullfrog",
+              "health": 26500
+            },
+            {
+              "name": "Amphibimancer",
+              "health": 5275
+            },
+            {
+              "name": "Murklurk",
+              "health": 2000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 3-2",
+      "kind": "fight",
+      "gold": 3500,
+      "shop": 10000,
+      "reroll": 200,
+      "arenas": [
+        {
+          "key": "combat_12_clown_confluence",
+          "name": "Mass Clownfusion",
+          "seconds": 105,
+          "enemies": [
+            {
+              "name": "Gutbuster",
+              "health": 33000
+            },
+            {
+              "name": "Roastmaster",
+              "health": 3400
+            },
+            {
+              "name": "Buffoon",
+              "health": 1400
+            }
+          ]
+        },
+        {
+          "key": "combat_12_cosmic_voids",
+          "name": "Killing Time",
+          "seconds": 105,
+          "enemies": [
+            {
+              "name": "The Time Out of Space",
+              "health": 18500
+            },
+            {
+              "name": "Blob Lobber",
+              "health": 500
+            },
+            {
+              "name": "Cosmic Horror",
+              "health": 70
+            }
+          ]
+        },
+        {
+          "key": "combat_12_gaolers",
+          "name": "Jailhouse Croak",
+          "seconds": 105,
+          "enemies": [
+            {
+              "name": "Gaoler",
+              "health": 13250
+            },
+            {
+              "name": "Amphibimancer",
+              "health": 5275
+            },
+            {
+              "name": "Siren",
+              "health": 2175
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stage 3-3",
+      "kind": "fight",
+      "gold": 4000,
+      "shop": 10000,
+      "reroll": 200,
+      "arenas": [
+        {
+          "key": "combat_13_holdout_stadium",
+          "name": "Midway Massacre",
+          "seconds": 120,
+          "enemies": []
+        }
+      ]
+    },
+    {
+      "name": "Grand Finale",
+      "kind": "final",
+      "gold": 0,
+      "shop": 10000,
+      "reroll": 200,
+      "arenas": [
+        {
+          "key": "combat_15_cogliacci",
+          "name": "The Puppet King",
+          "boss": {
+            "name": "Cogliacci, The Puppet King",
+            "health": 150000,
+            "armor": 65,
+            "magic": 35
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encore",
+      "kind": "final",
+      "gold": 0,
+      "shop": 0,
+      "reroll": 0,
+      "arenas": [
+        {
+          "key": "combat_16_cogliacci_transformed",
+          "name": "The Encore",
+          "boss": {
+            "name": "Cogliacci, The Puppet King",
+            "health": 150000,
+            "armor": 65,
+            "magic": 35
+          }
+        }
+      ]
+    }
+  ],
+  "heroes": [
+    {
+      "key": "arc_warden",
+      "name": "Arc Warden",
+      "kind": "attack",
+      "cogs": 100,
+      "story": true,
+      "games": 14630,
+      "winRate": 41.8,
+      "low": {
+        "games": 974,
+        "winRate": 41.4,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 64,
+            "stage": 3
+          },
+          {
+            "item": "hydras_breath",
+            "share": 54,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 51,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 37,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 51,
+            "stage": 11
+          },
+          {
+            "item": "satanic",
+            "share": 34,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "gloves",
+            "share": 18
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 15
+          },
+          {
+            "item": "mithril_hammer",
+            "share": 10
+          },
+          {
+            "item": "wraith_band",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 9134,
+        "winRate": 42.9,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 62,
+            "stage": 3
+          },
+          {
+            "item": "mjollnir",
+            "share": 44,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 69,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 53,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 36,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 36,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "blade_of_alacrity",
+            "share": 16
+          },
+          {
+            "item": "gloves",
+            "share": 16
+          },
+          {
+            "item": "wraith_band",
+            "share": 14
+          },
+          {
+            "item": "bracer",
+            "share": 13
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Blastfire Wraith",
+          "winRate": 50.2
+        },
+        {
+          "name": "Side Gunner",
+          "winRate": 50.1
+        },
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 48.2
+        }
+      ],
+      "partners": [
+        {
+          "hero": "kez",
+          "winRate": 49.8
+        },
+        {
+          "hero": "oracle",
+          "winRate": 49.7
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 49.7
+        }
+      ]
+    },
+    {
+      "key": "axe",
+      "name": "Axe",
+      "kind": "front",
+      "cogs": 100,
+      "story": false,
+      "games": 61121,
+      "winRate": 36.1,
+      "low": {
+        "games": 7915,
+        "winRate": 37.6,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 61,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 37,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "crimson_guard",
+            "share": 22,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 33
+          },
+          {
+            "item": "power_treads",
+            "share": 19
+          },
+          {
+            "item": "bracer",
+            "share": 14
+          },
+          {
+            "item": "vanguard",
+            "share": 14
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 27017,
+        "winRate": 34.8,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 59,
+            "stage": 8
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 49,
+            "stage": 8
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 35,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 27,
+            "stage": 10
+          },
+          {
+            "item": "dc_vermillion_robe",
+            "share": 26,
+            "stage": 11
+          },
+          {
+            "item": "dc_arcanists_armor",
+            "share": 30,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 30
+          },
+          {
+            "item": "power_treads",
+            "share": 19
+          },
+          {
+            "item": "bracer",
+            "share": 18
+          },
+          {
+            "item": "buckler",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Rizzrak's Saw",
+          "winRate": 47
+        },
+        {
+          "name": "Raging Rotor",
+          "winRate": 45.7
+        },
+        {
+          "name": "Nothl Spear",
+          "winRate": 41.7
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 46.9
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 43.3
+        },
+        {
+          "hero": "keeper_of_the_light",
+          "winRate": 41.6
+        }
+      ]
+    },
+    {
+      "key": "bex",
+      "name": "Bex & Bogg",
+      "kind": "spells",
+      "cogs": 0,
+      "story": false,
+      "games": 35745,
+      "winRate": 36.8,
+      "low": {
+        "games": 4445,
+        "winRate": 29.9,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 59,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 37,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 32,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 24,
+            "stage": 10
+          },
+          {
+            "item": "guardian_greaves",
+            "share": 22,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 22,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 18
+          },
+          {
+            "item": "arcane_boots",
+            "share": 16
+          },
+          {
+            "item": "power_treads",
+            "share": 12
+          },
+          {
+            "item": "null_talisman",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "assault"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 15063,
+        "winRate": 33.4,
+        "items": [
+          {
+            "item": "ristuls_devotion",
+            "share": 34,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 48,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 28,
+            "stage": 11
+          },
+          {
+            "item": "dc_trident",
+            "share": 25,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 37,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 17
+          },
+          {
+            "item": "arcane_boots",
+            "share": 12
+          },
+          {
+            "item": "null_talisman",
+            "share": 10
+          },
+          {
+            "item": "power_treads",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Staff of the Scion",
+          "winRate": 46.8
+        },
+        {
+          "name": "Frostburn Skull",
+          "winRate": 45.2
+        },
+        {
+          "name": "Shadow Priest's Chasuble",
+          "winRate": 45
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 43.9
+        },
+        {
+          "hero": "marci",
+          "winRate": 43.3
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 42.6
+        }
+      ]
+    },
+    {
+      "key": "crystal_maiden",
+      "name": "Crystal Maiden",
+      "kind": "spells",
+      "cogs": 0,
+      "story": false,
+      "games": 38468,
+      "winRate": 37.2,
+      "low": {
+        "games": 4010,
+        "winRate": 34.4,
+        "items": [
+          {
+            "item": "dc_boots_of_bearing",
+            "share": 37,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 76,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 43,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 26,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 23,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 22,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 34
+          },
+          {
+            "item": "arcane_boots",
+            "share": 18
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 12
+          },
+          {
+            "item": "wind_lace",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 19032,
+        "winRate": 33.5,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 65,
+            "stage": 8
+          },
+          {
+            "item": "dc_boots_of_bearing",
+            "share": 39,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 54,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 20,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 42,
+            "stage": 11
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 34,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 30
+          },
+          {
+            "item": "arcane_boots",
+            "share": 13
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 13
+          },
+          {
+            "item": "wind_lace",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Staff of the Scion",
+          "winRate": 47.6
+        },
+        {
+          "name": "Keen Beacon",
+          "winRate": 47.2
+        },
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 44.2
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 46.7
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 43
+        },
+        {
+          "hero": "marci",
+          "winRate": 42.4
+        }
+      ]
+    },
+    {
+      "key": "dark_seer",
+      "name": "Dark Seer",
+      "kind": "spells",
+      "cogs": 0,
+      "story": false,
+      "games": 35544,
+      "winRate": 40.2,
+      "low": {
+        "games": 4116,
+        "winRate": 38.5,
+        "items": [
+          {
+            "item": "guardian_greaves",
+            "share": 29,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 55,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 38,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 37,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 28,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 18
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 18
+          },
+          {
+            "item": "power_treads",
+            "share": 12
+          },
+          {
+            "item": "null_talisman",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "assault"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 16974,
+        "winRate": 38.1,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 51,
+            "stage": 8
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 50,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 26,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 35,
+            "stage": 12
+          },
+          {
+            "item": "dc_arcanists_armor",
+            "share": 29,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 15
+          },
+          {
+            "item": "arcane_boots",
+            "share": 14
+          },
+          {
+            "item": "power_treads",
+            "share": 12
+          },
+          {
+            "item": "null_talisman",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Pocket Mirror",
+          "winRate": 50
+        },
+        {
+          "name": "Staff of the Scion",
+          "winRate": 48.4
+        },
+        {
+          "name": "Frostburn Skull",
+          "winRate": 46.6
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 52.5
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 47.5
+        },
+        {
+          "hero": "marci",
+          "winRate": 46.6
+        }
+      ]
+    },
+    {
+      "key": "dawnbreaker",
+      "name": "Dawnbreaker",
+      "kind": "front",
+      "cogs": 100,
+      "story": true,
+      "games": 24469,
+      "winRate": 38.4,
+      "low": {
+        "games": 1697,
+        "winRate": 44.3,
+        "items": [
+          {
+            "item": "assault",
+            "share": 36,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 32,
+            "stage": 10
+          },
+          {
+            "item": "sange_and_yasha",
+            "share": 26,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 25
+          },
+          {
+            "item": "power_treads",
+            "share": 22
+          },
+          {
+            "item": "bracer",
+            "share": 16
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          }
+        ]
+      },
+      "high": {
+        "games": 14694,
+        "winRate": 38.4,
+        "items": [
+          {
+            "item": "ristuls_devotion",
+            "share": 41,
+            "stage": 8
+          },
+          {
+            "item": "echo_sabre",
+            "share": 27,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 49,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 40,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 28,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 24
+          },
+          {
+            "item": "power_treads",
+            "share": 21
+          },
+          {
+            "item": "bracer",
+            "share": 19
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 14
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 45.5
+        },
+        {
+          "name": "Solar Battery",
+          "winRate": 44.3
+        },
+        {
+          "name": "Sunward Armor",
+          "winRate": 42.3
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 48.3
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 47.1
+        },
+        {
+          "hero": "mirana",
+          "winRate": 45.7
+        }
+      ]
+    },
+    {
+      "key": "dazzle",
+      "name": "Dazzle",
+      "kind": "spells",
+      "cogs": 100,
+      "story": true,
+      "games": 17337,
+      "winRate": 39.3,
+      "low": {
+        "games": 1175,
+        "winRate": 42.3,
+        "items": [
+          {
+            "item": "aether_lens",
+            "share": 19,
+            "stage": 7
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 75,
+            "stage": 8
+          },
+          {
+            "item": "guardian_greaves",
+            "share": 41,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 61,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 22,
+            "stage": 11
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 32,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 27
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 13
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 13
+          },
+          {
+            "item": "void_stone",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 10018,
+        "winRate": 40.2,
+        "items": [
+          {
+            "item": "guardian_greaves",
+            "share": 34,
+            "stage": 7
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 61,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 65,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 27,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 41,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 37,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 24
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 12
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 12
+          },
+          {
+            "item": "power_treads",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Frogling Bell",
+          "winRate": 52.5
+        },
+        {
+          "name": "Ultimyr Hellchains",
+          "winRate": 45.1
+        },
+        {
+          "name": "Fundamental Threads",
+          "winRate": 44.8
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 50.9
+        },
+        {
+          "hero": "kez",
+          "winRate": 48.1
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 47.6
+        }
+      ]
+    },
+    {
+      "key": "gyrocopter",
+      "name": "Gyrocopter",
+      "kind": "attack",
+      "cogs": 0,
+      "story": false,
+      "games": 77774,
+      "winRate": 37.8,
+      "low": {
+        "games": 10226,
+        "winRate": 38.4,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 35,
+            "stage": 3
+          },
+          {
+            "item": "greater_crit",
+            "share": 54,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 46,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 43,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 30,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 20
+          },
+          {
+            "item": "lifesteal",
+            "share": 14
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 13
+          },
+          {
+            "item": "gloves",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 30459,
+        "winRate": 32.4,
+        "items": [
+          {
+            "item": "greater_crit",
+            "share": 60,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 32,
+            "stage": 10
+          },
+          {
+            "item": "treads_of_ermacor",
+            "share": 30,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 25,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 30
+          },
+          {
+            "item": "wraith_band",
+            "share": 17
+          },
+          {
+            "item": "phase_boots",
+            "share": 17
+          },
+          {
+            "item": "lifesteal",
+            "share": 13
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Jaw of the Vile",
+          "winRate": 43.6
+        },
+        {
+          "name": "Olympian Gauntlets",
+          "winRate": 43.2
+        },
+        {
+          "name": "Slyrak's Heart",
+          "winRate": 42.7
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 46
+        },
+        {
+          "hero": "oracle",
+          "winRate": 45.1
+        },
+        {
+          "hero": "marci",
+          "winRate": 42.8
+        }
+      ]
+    },
+    {
+      "key": "hoodwink",
+      "name": "Hoodwink",
+      "kind": "attack",
+      "cogs": 0,
+      "story": false,
+      "games": 56171,
+      "winRate": 39.3,
+      "low": {
+        "games": 6324,
+        "winRate": 42.9,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 45,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 71,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 63,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 58,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 31,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "gloves",
+            "share": 14
+          },
+          {
+            "item": "wraith_band",
+            "share": 13
+          },
+          {
+            "item": "blight_stone",
+            "share": 12
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 25292,
+        "winRate": 36.6,
+        "items": [
+          {
+            "item": "greater_crit",
+            "share": 83,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 62,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 50,
+            "stage": 10
+          },
+          {
+            "item": "treads_of_ermacor",
+            "share": 43,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 29,
+            "stage": 11
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 37,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 37
+          },
+          {
+            "item": "wraith_band",
+            "share": 18
+          },
+          {
+            "item": "gloves",
+            "share": 14
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Yurnero's Katana",
+          "winRate": 47.8
+        },
+        {
+          "name": "Seed Repeater",
+          "winRate": 47.1
+        },
+        {
+          "name": "Olympian Gauntlets",
+          "winRate": 41.9
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 47.5
+        },
+        {
+          "hero": "oracle",
+          "winRate": 47
+        },
+        {
+          "hero": "marci",
+          "winRate": 46.4
+        }
+      ]
+    },
+    {
+      "key": "invoker",
+      "name": "Invoker",
+      "kind": "spells",
+      "cogs": 100,
+      "story": true,
+      "games": 29655,
+      "winRate": 35.3,
+      "low": {
+        "games": 2411,
+        "winRate": 32.8,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 27,
+            "stage": 5
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 62,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 58,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 25,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 23,
+            "stage": 11
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 23,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "null_talisman",
+            "share": 15
+          },
+          {
+            "item": "arcane_boots",
+            "share": 14
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 12
+          },
+          {
+            "item": "point_booster",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 16256,
+        "winRate": 34.8,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 27,
+            "stage": 6
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 43,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 52,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 29,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 33,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "null_talisman",
+            "share": 15
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 11
+          },
+          {
+            "item": "arcane_boots",
+            "share": 10
+          },
+          {
+            "item": "robe",
+            "share": 8
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 50.5
+        },
+        {
+          "name": "Staff of the Scion",
+          "winRate": 48.3
+        },
+        {
+          "name": "Frostburn Skull",
+          "winRate": 43.8
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 47.2
+        },
+        {
+          "hero": "marci",
+          "winRate": 42.5
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 41.7
+        }
+      ]
+    },
+    {
+      "key": "keeper_of_the_light",
+      "name": "Keeper of the Light",
+      "kind": "spells",
+      "cogs": 100,
+      "story": true,
+      "games": 14080,
+      "winRate": 41.7,
+      "low": {
+        "games": 879,
+        "winRate": 43.7,
+        "items": [
+          {
+            "item": "dc_boots_of_bearing",
+            "share": 27,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 51,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 47,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 20,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 22,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 24,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 27
+          },
+          {
+            "item": "arcane_boots",
+            "share": 13
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 11
+          },
+          {
+            "item": "fluffy_hat",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "high": {
+        "games": 8873,
+        "winRate": 43.6,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 38,
+            "stage": 8
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 31,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 55,
+            "stage": 10
+          },
+          {
+            "item": "dc_boots_of_bearing",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 35,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 47,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 26
+          },
+          {
+            "item": "wind_lace",
+            "share": 11
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 11
+          },
+          {
+            "item": "arcane_boots",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Keen Beacon",
+          "winRate": 53.7
+        },
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 51.7
+        },
+        {
+          "name": "Voodoo Staff",
+          "winRate": 51
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 53.4
+        },
+        {
+          "hero": "oracle",
+          "winRate": 51.9
+        },
+        {
+          "hero": "kez",
+          "winRate": 48.2
+        }
+      ]
+    },
+    {
+      "key": "kez",
+      "name": "Kez",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 17244,
+      "winRate": 42.3,
+      "low": {
+        "games": 1239,
+        "winRate": 40.9,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 37,
+            "stage": 3
+          },
+          {
+            "item": "greater_crit",
+            "share": 69,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 50,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 32,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "lifesteal",
+            "share": 20
+          },
+          {
+            "item": "phase_boots",
+            "share": 19
+          },
+          {
+            "item": "wraith_band",
+            "share": 16
+          },
+          {
+            "item": "blight_stone",
+            "share": 15
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "ristuls_devotion"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 10331,
+        "winRate": 42.4,
+        "items": [
+          {
+            "item": "treads_of_ermacor",
+            "share": 33,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 84,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 47,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 28,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 36,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 37
+          },
+          {
+            "item": "wraith_band",
+            "share": 25
+          },
+          {
+            "item": "lifesteal",
+            "share": 21
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 18
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "ristuls_devotion"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Yurnero's Katana",
+          "winRate": 55.2
+        },
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 53.4
+        },
+        {
+          "name": "Azwraith's Spear",
+          "winRate": 52.6
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 51.7
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 51.3
+        },
+        {
+          "hero": "arc_warden",
+          "winRate": 49.8
+        }
+      ]
+    },
+    {
+      "key": "kunkka",
+      "name": "Kunkka",
+      "kind": "front",
+      "cogs": 0,
+      "story": false,
+      "games": 68274,
+      "winRate": 37.5,
+      "low": {
+        "games": 7794,
+        "winRate": 38.7,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 62,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 41,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 37,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 26,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 36
+          },
+          {
+            "item": "power_treads",
+            "share": 17
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 14
+          },
+          {
+            "item": "bracer",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 29903,
+        "winRate": 34.4,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 66,
+            "stage": 8
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 42,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 51,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 32,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 29,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 33
+          },
+          {
+            "item": "power_treads",
+            "share": 16
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 14
+          },
+          {
+            "item": "bracer",
+            "share": 14
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Captain's Wheel",
+          "winRate": 47.8
+        },
+        {
+          "name": "Aggron's Lucky Tibia",
+          "winRate": 40.9
+        },
+        {
+          "name": "Nishai Totem",
+          "winRate": 39.8
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 46
+        },
+        {
+          "hero": "marci",
+          "winRate": 45.3
+        },
+        {
+          "hero": "oracle",
+          "winRate": 44.2
+        }
+      ]
+    },
+    {
+      "key": "largo",
+      "name": "Largo",
+      "kind": "spells",
+      "cogs": 100,
+      "story": false,
+      "games": 18811,
+      "winRate": 41.7,
+      "low": {
+        "games": 1818,
+        "winRate": 45.6,
+        "items": [
+          {
+            "item": "guardian_greaves",
+            "share": 50,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 83,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 58,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 45,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 35,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 30,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 36
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 16
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 11
+          },
+          {
+            "item": "headdress",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "assault"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 10090,
+        "winRate": 43.2,
+        "items": [
+          {
+            "item": "ristuls_devotion",
+            "share": 54,
+            "stage": 8
+          },
+          {
+            "item": "guardian_greaves",
+            "share": 46,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 71,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 47,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 33,
+            "stage": 12
+          },
+          {
+            "item": "dc_arcanists_armor",
+            "share": 27,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 30
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 15
+          },
+          {
+            "item": "vladmir",
+            "share": 11
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Circlet of the Omniscience",
+          "winRate": 49.6
+        },
+        {
+          "name": "Veil of Avernus",
+          "winRate": 48.3
+        },
+        {
+          "name": "Ball of Light",
+          "winRate": 48.1
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 52.1
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 48.2
+        },
+        {
+          "hero": "oracle",
+          "winRate": 47.1
+        }
+      ]
+    },
+    {
+      "key": "legion_commander",
+      "name": "Legion Commander",
+      "kind": "front",
+      "cogs": 0,
+      "story": false,
+      "games": 97239,
+      "winRate": 45.4,
+      "low": {
+        "games": 12594,
+        "winRate": 48,
+        "items": [
+          {
+            "item": "greater_crit",
+            "share": 51,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 44,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 28,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 35
+          },
+          {
+            "item": "power_treads",
+            "share": 19
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 16
+          },
+          {
+            "item": "lifesteal",
+            "share": 15
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          }
+        ]
+      },
+      "high": {
+        "games": 36096,
+        "winRate": 44.1,
+        "items": [
+          {
+            "item": "ristuls_devotion",
+            "share": 42,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 61,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 38,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 27,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 25,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 34
+          },
+          {
+            "item": "power_treads",
+            "share": 20
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 17
+          },
+          {
+            "item": "bracer",
+            "share": 15
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Stonehall Gauntlet",
+          "winRate": 53.9
+        },
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 51.9
+        },
+        {
+          "name": "Yurnero's Katana",
+          "winRate": 50.2
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 54
+        },
+        {
+          "hero": "oracle",
+          "winRate": 53.3
+        },
+        {
+          "hero": "kez",
+          "winRate": 51.3
+        }
+      ]
+    },
+    {
+      "key": "lina",
+      "name": "Lina",
+      "kind": "attack",
+      "cogs": 0,
+      "story": false,
+      "games": 88469,
+      "winRate": 36.9,
+      "low": {
+        "games": 11663,
+        "winRate": 38.9,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 31,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 32,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 28,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 12
+          },
+          {
+            "item": "gloves",
+            "share": 10
+          },
+          {
+            "item": "null_talisman",
+            "share": 10
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 34886,
+        "winRate": 31.9,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 24,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 44,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 35,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "yasha_and_kaya",
+            "share": 26,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "null_talisman",
+            "share": 15
+          },
+          {
+            "item": "phase_boots",
+            "share": 10
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 9
+          },
+          {
+            "item": "gloves",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "satanic"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 48.1
+        },
+        {
+          "name": "Olympian Gauntlets",
+          "winRate": 42.6
+        },
+        {
+          "name": "Splintered Bolt",
+          "winRate": 41.1
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 44
+        },
+        {
+          "hero": "oracle",
+          "winRate": 42
+        },
+        {
+          "hero": "marci",
+          "winRate": 40.2
+        }
+      ]
+    },
+    {
+      "key": "marci",
+      "name": "Marci",
+      "kind": "front",
+      "cogs": 100,
+      "story": false,
+      "games": 17174,
+      "winRate": 45.2,
+      "low": {
+        "games": 1326,
+        "winRate": 47,
+        "items": [
+          {
+            "item": "greater_crit",
+            "share": 68,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 65,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 41,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 36,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "sange_and_yasha",
+            "share": 27,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 32
+          },
+          {
+            "item": "power_treads",
+            "share": 21
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 18
+          },
+          {
+            "item": "lifesteal",
+            "share": 16
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 9836,
+        "winRate": 47.2,
+        "items": [
+          {
+            "item": "ristuls_devotion",
+            "share": 26,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 86,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 63,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 40,
+            "stage": 10
+          },
+          {
+            "item": "sange_and_yasha",
+            "share": 26,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 33
+          },
+          {
+            "item": "power_treads",
+            "share": 22
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 20
+          },
+          {
+            "item": "lifesteal",
+            "share": 17
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 56.4
+        },
+        {
+          "name": "Old Pebble",
+          "winRate": 51
+        },
+        {
+          "name": "Tempest Wraps",
+          "winRate": 49.9
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 55.1
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 54
+        },
+        {
+          "hero": "keeper_of_the_light",
+          "winRate": 53.5
+        }
+      ]
+    },
+    {
+      "key": "mars",
+      "name": "Mars",
+      "kind": "front",
+      "cogs": 100,
+      "story": true,
+      "games": 49302,
+      "winRate": 36.4,
+      "low": {
+        "games": 4318,
+        "winRate": 48.4,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 75,
+            "stage": 8
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 52,
+            "stage": 8
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "assault",
+            "share": 24,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 21,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 29,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 29
+          },
+          {
+            "item": "power_treads",
+            "share": 20
+          },
+          {
+            "item": "bracer",
+            "share": 16
+          },
+          {
+            "item": "lifesteal",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 24214,
+        "winRate": 36,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 76,
+            "stage": 8
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 59,
+            "stage": 8
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 38,
+            "stage": 11
+          },
+          {
+            "item": "dc_arcanists_armor",
+            "share": 25,
+            "stage": 12
+          },
+          {
+            "item": "wind_waker",
+            "share": 24,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 27
+          },
+          {
+            "item": "power_treads",
+            "share": 19
+          },
+          {
+            "item": "bracer",
+            "share": 17
+          },
+          {
+            "item": "vladmir",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Colosseum",
+          "winRate": 43.3
+        },
+        {
+          "name": "Rigwarl's Backplate",
+          "winRate": 40.6
+        },
+        {
+          "name": "Aggron's Lucky Tibia",
+          "winRate": 39.9
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 45.7
+        },
+        {
+          "hero": "marci",
+          "winRate": 44
+        },
+        {
+          "hero": "kez",
+          "winRate": 41.9
+        }
+      ]
+    },
+    {
+      "key": "mirana",
+      "name": "Mirana",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 17146,
+      "winRate": 42.7,
+      "low": {
+        "games": 1172,
+        "winRate": 42.6,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 32,
+            "stage": 3
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 35,
+            "stage": 9
+          },
+          {
+            "item": "hydras_breath",
+            "share": 53,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 32,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 50,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 14
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 14
+          },
+          {
+            "item": "wraith_band",
+            "share": 13
+          },
+          {
+            "item": "gloves",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "satanic"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 10513,
+        "winRate": 42.5,
+        "items": [
+          {
+            "item": "greater_crit",
+            "share": 67,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 49,
+            "stage": 10
+          },
+          {
+            "item": "treads_of_ermacor",
+            "share": 37,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 32,
+            "stage": 11
+          },
+          {
+            "item": "dc_trident",
+            "share": 28,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 29
+          },
+          {
+            "item": "wraith_band",
+            "share": 20
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 13
+          },
+          {
+            "item": "gloves",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Side Gunner",
+          "winRate": 56.6
+        },
+        {
+          "name": "Sunburst Quiver",
+          "winRate": 48.3
+        },
+        {
+          "name": "Gatling Core",
+          "winRate": 48.2
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 52.1
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 50.7
+        },
+        {
+          "hero": "oracle",
+          "winRate": 50.3
+        }
+      ]
+    },
+    {
+      "key": "muerta",
+      "name": "Muerta",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 47821,
+      "winRate": 37,
+      "low": {
+        "games": 5425,
+        "winRate": 42,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 41,
+            "stage": 3
+          },
+          {
+            "item": "greater_crit",
+            "share": 82,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 71,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 70,
+            "stage": 10
+          },
+          {
+            "item": "devastator",
+            "share": 28,
+            "stage": 11
+          },
+          {
+            "item": "dc_ballista",
+            "share": 25,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "gloves",
+            "share": 21
+          },
+          {
+            "item": "phase_boots",
+            "share": 16
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 14
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 22061,
+        "winRate": 34.8,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 32,
+            "stage": 3
+          },
+          {
+            "item": "greater_crit",
+            "share": 90,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 65,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 58,
+            "stage": 10
+          },
+          {
+            "item": "dc_ballista",
+            "share": 36,
+            "stage": 11
+          },
+          {
+            "item": "devastator",
+            "share": 33,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "gloves",
+            "share": 18
+          },
+          {
+            "item": "phase_boots",
+            "share": 17
+          },
+          {
+            "item": "null_talisman",
+            "share": 14
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 14
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 53.6
+        },
+        {
+          "name": "Gatling Core",
+          "winRate": 48.5
+        },
+        {
+          "name": "Side Gunner",
+          "winRate": 47.6
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 43.8
+        },
+        {
+          "hero": "marci",
+          "winRate": 43.5
+        },
+        {
+          "hero": "largo",
+          "winRate": 43.3
+        }
+      ]
+    },
+    {
+      "key": "oracle",
+      "name": "Oracle",
+      "kind": "spells",
+      "cogs": 100,
+      "story": true,
+      "games": 10268,
+      "winRate": 46.9,
+      "low": {
+        "games": 488,
+        "winRate": 52.6,
+        "items": [
+          {
+            "item": "aether_lens",
+            "share": 19,
+            "stage": 7
+          },
+          {
+            "item": "guardian_greaves",
+            "share": 48,
+            "stage": 7
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 41,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 50,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 26,
+            "stage": 11
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 24,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 33
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 16
+          },
+          {
+            "item": "fluffy_hat",
+            "share": 10
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "high": {
+        "games": 6711,
+        "winRate": 47.9,
+        "items": [
+          {
+            "item": "guardian_greaves",
+            "share": 42,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 34,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 66,
+            "stage": 10
+          },
+          {
+            "item": "dc_trickster_cloak",
+            "share": 24,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 45,
+            "stage": 11
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 40,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 28
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 15
+          },
+          {
+            "item": "void_stone",
+            "share": 10
+          },
+          {
+            "item": "fluffy_hat",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Keen Beacon",
+          "winRate": 63.8
+        },
+        {
+          "name": "False Prophet's Manuscripts",
+          "winRate": 60.5
+        },
+        {
+          "name": "Frogling Bell",
+          "winRate": 56.1
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 55.1
+        },
+        {
+          "hero": "techies",
+          "winRate": 54.3
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 53.3
+        }
+      ]
+    },
+    {
+      "key": "snapfire",
+      "name": "Snapfire",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 36108,
+      "winRate": 39.3,
+      "low": {
+        "games": 3087,
+        "winRate": 42.7,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 32,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 76,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 55,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 41,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 36,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 40,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 21
+          },
+          {
+            "item": "blight_stone",
+            "share": 15
+          },
+          {
+            "item": "lifesteal",
+            "share": 12
+          },
+          {
+            "item": "mithril_hammer",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_giants_ring"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_trickster_cloak"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 18102,
+        "winRate": 39.5,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 28,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 85,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 54,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 41,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 42,
+            "stage": 11
+          },
+          {
+            "item": "dc_ballista",
+            "share": 30,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 18
+          },
+          {
+            "item": "blight_stone",
+            "share": 14
+          },
+          {
+            "item": "bracer",
+            "share": 14
+          },
+          {
+            "item": "lifesteal",
+            "share": 13
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_giants_ring"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_trickster_cloak"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Side Gunner",
+          "winRate": 51.3
+        },
+        {
+          "name": "Spread Shooter",
+          "winRate": 47.6
+        },
+        {
+          "name": "Nightsilver Glaive",
+          "winRate": 43.7
+        }
+      ],
+      "partners": [
+        {
+          "hero": "marci",
+          "winRate": 50.2
+        },
+        {
+          "hero": "oracle",
+          "winRate": 49.9
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 47.2
+        }
+      ]
+    },
+    {
+      "key": "sniper",
+      "name": "Sniper",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 107655,
+      "winRate": 36.3,
+      "low": {
+        "games": 16247,
+        "winRate": 38.1,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 38,
+            "stage": 3
+          },
+          {
+            "item": "hydras_breath",
+            "share": 67,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 66,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 44,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 34,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 18
+          },
+          {
+            "item": "gloves",
+            "share": 16
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 15
+          },
+          {
+            "item": "wraith_band",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 37447,
+        "winRate": 31.6,
+        "items": [
+          {
+            "item": "treads_of_ermacor",
+            "share": 34,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 81,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 66,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 35,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 36,
+            "stage": 11
+          },
+          {
+            "item": "dc_ballista",
+            "share": 24,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 35
+          },
+          {
+            "item": "wraith_band",
+            "share": 18
+          },
+          {
+            "item": "phase_boots",
+            "share": 17
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 15
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Zaru'Kina Cape",
+          "winRate": 44.2
+        },
+        {
+          "name": "Side Gunner",
+          "winRate": 42.5
+        },
+        {
+          "name": "Flightless Tachi",
+          "winRate": 42
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 43.5
+        },
+        {
+          "hero": "oracle",
+          "winRate": 41.2
+        },
+        {
+          "hero": "marci",
+          "winRate": 40.6
+        }
+      ]
+    },
+    {
+      "key": "spirit_breaker",
+      "name": "Spirit Breaker",
+      "kind": "front",
+      "cogs": 100,
+      "story": true,
+      "games": 28949,
+      "winRate": 29.7,
+      "low": {
+        "games": 2578,
+        "winRate": 30.6,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 70,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 43,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 36,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 24,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 20,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 53
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 10
+          },
+          {
+            "item": "ogre_axe",
+            "share": 10
+          },
+          {
+            "item": "bracer",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          }
+        ]
+      },
+      "high": {
+        "games": 16176,
+        "winRate": 27.3,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 65,
+            "stage": 8
+          },
+          {
+            "item": "dc_trident",
+            "share": 50,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 45,
+            "stage": 10
+          },
+          {
+            "item": "berserkers_sabatons",
+            "share": 40,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 34,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 50
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 11
+          },
+          {
+            "item": "ogre_axe",
+            "share": 9
+          },
+          {
+            "item": "bracer",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Spectral Prowlers",
+          "winRate": 36.7
+        },
+        {
+          "name": "Trample Claws",
+          "winRate": 35.5
+        },
+        {
+          "name": "Explosive Boots",
+          "winRate": 35.4
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 37.7
+        },
+        {
+          "hero": "marci",
+          "winRate": 36.7
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 34.9
+        }
+      ]
+    },
+    {
+      "key": "techies",
+      "name": "Techies",
+      "kind": "spells",
+      "cogs": 100,
+      "story": false,
+      "games": 13144,
+      "winRate": 40.4,
+      "low": {
+        "games": 882,
+        "winRate": 33.8,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 40,
+            "stage": 8
+          },
+          {
+            "item": "guardian_greaves",
+            "share": 31,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 52,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 26,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 29,
+            "stage": 11
+          },
+          {
+            "item": "dc_trident",
+            "share": 23,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 27
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 24
+          },
+          {
+            "item": "energy_booster",
+            "share": 12
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 8414,
+        "winRate": 41.1,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 30,
+            "stage": 8
+          },
+          {
+            "item": "guardian_greaves",
+            "share": 28,
+            "stage": 8
+          },
+          {
+            "item": "octarine_core",
+            "share": 63,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 42,
+            "stage": 11
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 40,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 21
+          },
+          {
+            "item": "dc_tranquil_boots",
+            "share": 19
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 12
+          },
+          {
+            "item": "void_stone",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_boots_of_bearing"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Keen Beacon",
+          "winRate": 52.6
+        },
+        {
+          "name": "Voodoo Staff",
+          "winRate": 52.1
+        },
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 48.4
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 54.1
+        },
+        {
+          "hero": "marci",
+          "winRate": 48.6
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 47.5
+        }
+      ]
+    },
+    {
+      "key": "shredder",
+      "name": "Timbersaw",
+      "kind": "spells",
+      "cogs": 0,
+      "story": false,
+      "games": 52297,
+      "winRate": 40.2,
+      "low": {
+        "games": 6056,
+        "winRate": 41.6,
+        "items": [
+          {
+            "item": "guardian_greaves",
+            "share": 51,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 48,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 47,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 42,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 30,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 37
+          },
+          {
+            "item": "bracer",
+            "share": 10
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 8
+          },
+          {
+            "item": "ogre_axe",
+            "share": 7
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "assault"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 23562,
+        "winRate": 38.4,
+        "items": [
+          {
+            "item": "guardian_greaves",
+            "share": 48,
+            "stage": 10
+          },
+          {
+            "item": "kaya_and_sange",
+            "share": 52,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 40,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 39,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "wind_waker",
+            "share": 33,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "arcane_boots",
+            "share": 34
+          },
+          {
+            "item": "bracer",
+            "share": 11
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 9
+          },
+          {
+            "item": "shawl",
+            "share": 8
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_arcanists_armor"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Gorgon's Gem",
+          "winRate": 53.6
+        },
+        {
+          "name": "Keen Beacon",
+          "winRate": 48.6
+        },
+        {
+          "name": "Voodoo Staff",
+          "winRate": 48.2
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 50.9
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 47.4
+        },
+        {
+          "hero": "largo",
+          "winRate": 46.5
+        }
+      ]
+    },
+    {
+      "key": "troll_warlord",
+      "name": "Troll Warlord",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 75910,
+      "winRate": 36.1,
+      "low": {
+        "games": 9711,
+        "winRate": 38.7,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 29,
+            "stage": 3
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 54,
+            "stage": 7
+          },
+          {
+            "item": "greater_crit",
+            "share": 44,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 38,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 27,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 24,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 22
+          },
+          {
+            "item": "lifesteal",
+            "share": 21
+          },
+          {
+            "item": "gloves",
+            "share": 12
+          },
+          {
+            "item": "blades_of_attack",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "dc_giants_ring"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 30133,
+        "winRate": 34.6,
+        "items": [
+          {
+            "item": "ultimate_scepter",
+            "share": 57,
+            "stage": 6
+          },
+          {
+            "item": "greater_crit",
+            "share": 49,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 33,
+            "stage": 10
+          },
+          {
+            "item": "treads_of_ermacor",
+            "share": 26,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 24,
+            "stage": 10
+          },
+          {
+            "item": "ristuls_devotion",
+            "share": 22,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 25
+          },
+          {
+            "item": "phase_boots",
+            "share": 21
+          },
+          {
+            "item": "lifesteal",
+            "share": 20
+          },
+          {
+            "item": "wraith_band",
+            "share": 15
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "dc_giants_ring"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Yurnero's Katana",
+          "winRate": 48.6
+        },
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 44.7
+        },
+        {
+          "name": "Nothl Spear",
+          "winRate": 42.3
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 46.3
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 44
+        },
+        {
+          "hero": "mirana",
+          "winRate": 40.4
+        }
+      ]
+    },
+    {
+      "key": "ursa",
+      "name": "Ursa",
+      "kind": "attack",
+      "cogs": 100,
+      "story": true,
+      "games": 22548,
+      "winRate": 36.2,
+      "low": {
+        "games": 2060,
+        "winRate": 34.1,
+        "items": [
+          {
+            "item": "bfury",
+            "share": 37,
+            "stage": 7
+          },
+          {
+            "item": "satanic",
+            "share": 49,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 47,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 29,
+            "stage": 10
+          },
+          {
+            "item": "sange_and_yasha",
+            "share": 27,
+            "stage": 10
+          },
+          {
+            "item": "butterfly",
+            "share": 26,
+            "stage": 10
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 28
+          },
+          {
+            "item": "lifesteal",
+            "share": 27
+          },
+          {
+            "item": "power_treads",
+            "share": 26
+          },
+          {
+            "item": "pers",
+            "share": 16
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "hits",
+            "item": "dc_giants_ring"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "ristuls_devotion"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 12365,
+        "winRate": 36.9,
+        "items": [
+          {
+            "item": "bfury",
+            "share": 27,
+            "stage": 7
+          },
+          {
+            "item": "treads_of_ermacor",
+            "share": 27,
+            "stage": 8
+          },
+          {
+            "item": "greater_crit",
+            "share": 68,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 46,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 29,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 25,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 29
+          },
+          {
+            "item": "lifesteal",
+            "share": 26
+          },
+          {
+            "item": "power_treads",
+            "share": 26
+          },
+          {
+            "item": "wraith_band",
+            "share": 17
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_giants_ring"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "ristuls_devotion"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Snowball from Cobalt",
+          "winRate": 47.3
+        },
+        {
+          "name": "Yurnero's Katana",
+          "winRate": 46.4
+        },
+        {
+          "name": "Flightless Tachi",
+          "winRate": 40.9
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 45.4
+        },
+        {
+          "hero": "marci",
+          "winRate": 44.7
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 43.6
+        }
+      ]
+    },
+    {
+      "key": "venomancer",
+      "name": "Venomancer",
+      "kind": "spells",
+      "cogs": 100,
+      "story": false,
+      "games": 30497,
+      "winRate": 39.2,
+      "low": {
+        "games": 3561,
+        "winRate": 42.7,
+        "items": [
+          {
+            "item": "dc_boots_of_bearing",
+            "share": 28,
+            "stage": 8
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 53,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 48,
+            "stage": 10
+          },
+          {
+            "item": "bloodstone",
+            "share": 22,
+            "stage": 10
+          },
+          {
+            "item": "shivas_guard",
+            "share": 19,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 22,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 22
+          },
+          {
+            "item": "arcane_boots",
+            "share": 20
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 10
+          },
+          {
+            "item": "fluffy_hat",
+            "share": 8
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "dc_vermillion_robe"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "dc_spell_prism"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 14350,
+        "winRate": 39.1,
+        "items": [
+          {
+            "item": "octarine_core",
+            "share": 51,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 48,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 31,
+            "stage": 10
+          },
+          {
+            "item": "dc_boots_of_bearing",
+            "share": 30,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 25,
+            "stage": 11
+          },
+          {
+            "item": "wind_waker",
+            "share": 34,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "dc_tranquil_boots",
+            "share": 21
+          },
+          {
+            "item": "arcane_boots",
+            "share": 16
+          },
+          {
+            "item": "wind_lace",
+            "share": 9
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 9
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "shivas_guard"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "dc_force_boots"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Frostburn Skull",
+          "winRate": 49.8
+        },
+        {
+          "name": "Frogling Bell",
+          "winRate": 49.8
+        },
+        {
+          "name": "King's Pincer",
+          "winRate": 46.9
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 49.8
+        },
+        {
+          "hero": "legion_commander",
+          "winRate": 45.4
+        },
+        {
+          "hero": "marci",
+          "winRate": 44.9
+        }
+      ]
+    },
+    {
+      "key": "void_spirit",
+      "name": "Void Spirit",
+      "kind": "attack",
+      "cogs": 100,
+      "story": false,
+      "games": 25569,
+      "winRate": 38.3,
+      "low": {
+        "games": 2362,
+        "winRate": 42.6,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 32,
+            "stage": 3
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 54,
+            "stage": 10
+          },
+          {
+            "item": "dc_trident",
+            "share": 49,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 46,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 34,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 23,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "phase_boots",
+            "share": 12
+          },
+          {
+            "item": "bracer",
+            "share": 10
+          },
+          {
+            "item": "robe",
+            "share": 8
+          },
+          {
+            "item": "staff_of_wizardry",
+            "share": 8
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "satanic"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 13245,
+        "winRate": 38.3,
+        "items": [
+          {
+            "item": "dc_trident",
+            "share": 69,
+            "stage": 10
+          },
+          {
+            "item": "greater_crit",
+            "share": 55,
+            "stage": 10
+          },
+          {
+            "item": "ultimate_scepter",
+            "share": 46,
+            "stage": 10
+          },
+          {
+            "item": "octarine_core",
+            "share": 40,
+            "stage": 10
+          },
+          {
+            "item": "treads_of_ermacor",
+            "share": 35,
+            "stage": 10
+          },
+          {
+            "item": "dc_spell_prism",
+            "share": 22,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "power_treads",
+            "share": 31
+          },
+          {
+            "item": "bracer",
+            "share": 17
+          },
+          {
+            "item": "phase_boots",
+            "share": 10
+          },
+          {
+            "item": "null_talisman",
+            "share": 10
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "hits",
+            "item": "satanic"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "team",
+            "item": "guardian_greaves"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Xin's Flame",
+          "winRate": 47.3
+        },
+        {
+          "name": "Dimensional Blade",
+          "winRate": 45.7
+        },
+        {
+          "name": "Voodoo Staff",
+          "winRate": 43.9
+        }
+      ],
+      "partners": [
+        {
+          "hero": "oracle",
+          "winRate": 52.2
+        },
+        {
+          "hero": "marci",
+          "winRate": 46.6
+        },
+        {
+          "hero": "arc_warden",
+          "winRate": 46.1
+        }
+      ]
+    },
+    {
+      "key": "windrunner",
+      "name": "Windranger",
+      "kind": "attack",
+      "cogs": 100,
+      "story": true,
+      "games": 40757,
+      "winRate": 41.4,
+      "low": {
+        "games": 4075,
+        "winRate": 46.9,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 55,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 72,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 60,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 46,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 38,
+            "stage": 10
+          },
+          {
+            "item": "watchers_gaze",
+            "share": 24,
+            "stage": 12
+          }
+        ],
+        "first": [
+          {
+            "item": "gloves",
+            "share": 14
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 13
+          },
+          {
+            "item": "lesser_crit",
+            "share": 11
+          },
+          {
+            "item": "blight_stone",
+            "share": 11
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_trickster_cloak"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "high": {
+        "games": 19201,
+        "winRate": 41.4,
+        "items": [
+          {
+            "item": "power_treads",
+            "share": 49,
+            "stage": 5
+          },
+          {
+            "item": "greater_crit",
+            "share": 84,
+            "stage": 10
+          },
+          {
+            "item": "hydras_breath",
+            "share": 59,
+            "stage": 10
+          },
+          {
+            "item": "mjollnir",
+            "share": 41,
+            "stage": 10
+          },
+          {
+            "item": "satanic",
+            "share": 42,
+            "stage": 11
+          },
+          {
+            "item": "dc_ballista",
+            "share": 27,
+            "stage": 11
+          }
+        ],
+        "first": [
+          {
+            "item": "gloves",
+            "share": 14
+          },
+          {
+            "item": "lesser_crit",
+            "share": 13
+          },
+          {
+            "item": "blade_of_alacrity",
+            "share": 13
+          },
+          {
+            "item": "lifesteal",
+            "share": 12
+          }
+        ],
+        "swaps": [
+          {
+            "trouble": "armor",
+            "item": "watchers_gaze"
+          },
+          {
+            "trouble": "magic",
+            "item": "black_king_bar"
+          },
+          {
+            "trouble": "cooldown",
+            "item": "octarine_core"
+          },
+          {
+            "trouble": "team",
+            "item": "dc_trickster_cloak"
+          },
+          {
+            "trouble": "escape",
+            "item": "wind_waker"
+          }
+        ]
+      },
+      "souvenirs": [
+        {
+          "name": "Bladed Fletchettes",
+          "winRate": 50.3
+        },
+        {
+          "name": "Side Gunner",
+          "winRate": 49.3
+        },
+        {
+          "name": "Flightless Tachi",
+          "winRate": 49.2
+        }
+      ],
+      "partners": [
+        {
+          "hero": "legion_commander",
+          "winRate": 50
+        },
+        {
+          "hero": "oracle",
+          "winRate": 49.2
+        },
+        {
+          "hero": "marci",
+          "winRate": 49
+        }
+      ]
+    }
+  ],
+  "items": {
+    "aether_lens": {
+      "name": "Aether Lens",
+      "cost": 2100,
+      "picture": "aether_lens",
+      "parts": [
+        {
+          "key": "energy_booster",
+          "name": "Energy Booster",
+          "cost": 800
+        },
+        {
+          "key": "void_stone",
+          "name": "Void Stone",
+          "cost": 700
+        }
+      ]
+    },
+    "arcane_boots": {
+      "name": "Arcane Boots",
+      "cost": 1500,
+      "picture": "arcane_boots",
+      "parts": [
+        {
+          "key": "boots",
+          "name": "Boots of Speed",
+          "cost": 500
+        },
+        {
+          "key": "ring_of_basilius",
+          "name": "Ring of Basilius",
+          "cost": 425
+        },
+        {
+          "key": "wizard_hat",
+          "name": "Wizard Hat",
+          "cost": 250
+        }
+      ]
+    },
+    "assault": {
+      "name": "Assault Cuirass",
+      "cost": 5125,
+      "picture": "assault",
+      "parts": [
+        {
+          "key": "buckler",
+          "name": "Buckler",
+          "cost": 425
+        },
+        {
+          "key": "hyperstone",
+          "name": "Hyperstone",
+          "cost": 2000
+        },
+        {
+          "key": "platemail",
+          "name": "Platemail",
+          "cost": 1400
+        }
+      ]
+    },
+    "berserkers_sabatons": {
+      "name": "Sabatons of Mordiggian",
+      "cost": 5950,
+      "picture": "berserkers_sabatons",
+      "parts": [
+        {
+          "key": "phase_boots",
+          "name": "Phase Boots",
+          "cost": 1450
+        },
+        {
+          "key": "armlet",
+          "name": "Armlet of Mordiggian",
+          "cost": 2500
+        }
+      ]
+    },
+    "bfury": {
+      "name": "Battle Fury",
+      "cost": 3900,
+      "picture": "bfury",
+      "parts": [
+        {
+          "key": "pers",
+          "name": "Perseverance",
+          "cost": 1400
+        },
+        {
+          "key": "broadsword",
+          "name": "Broadsword",
+          "cost": 1000
+        },
+        {
+          "key": "broadsword",
+          "name": "Broadsword",
+          "cost": 1000
+        },
+        {
+          "key": "quelling_blade",
+          "name": "Quelling Blade",
+          "cost": 100
+        }
+      ]
+    },
+    "black_king_bar": {
+      "name": "Black King Bar",
+      "cost": 4050,
+      "picture": "black_king_bar",
+      "parts": [
+        {
+          "key": "mithril_hammer",
+          "name": "Mithril Hammer",
+          "cost": 1600
+        },
+        {
+          "key": "ogre_axe",
+          "name": "Ogre Axe",
+          "cost": 1000
+        }
+      ]
+    },
+    "blade_of_alacrity": {
+      "name": "Blade of Alacrity",
+      "cost": 1000,
+      "picture": "blade_of_alacrity",
+      "parts": []
+    },
+    "blades_of_attack": {
+      "name": "Blades of Attack",
+      "cost": 450,
+      "picture": "blades_of_attack",
+      "parts": []
+    },
+    "blight_stone": {
+      "name": "Orb of Blight",
+      "cost": 300,
+      "picture": "blight_stone",
+      "parts": []
+    },
+    "bloodstone": {
+      "name": "Bloodstone",
+      "cost": 4700,
+      "picture": "bloodstone",
+      "parts": [
+        {
+          "key": "veil_of_discord",
+          "name": "Veil of Discord",
+          "cost": 1700
+        },
+        {
+          "key": "soul_booster",
+          "name": "Soul Booster",
+          "cost": 3000
+        }
+      ]
+    },
+    "bracer": {
+      "name": "Bracer",
+      "cost": 505,
+      "picture": "bracer",
+      "parts": [
+        {
+          "key": "circlet",
+          "name": "Circlet",
+          "cost": 155
+        },
+        {
+          "key": "gauntlets",
+          "name": "Gauntlets of Strength",
+          "cost": 140
+        }
+      ]
+    },
+    "buckler": {
+      "name": "Buckler",
+      "cost": 425,
+      "picture": "buckler",
+      "parts": []
+    },
+    "butterfly": {
+      "name": "Butterfly",
+      "cost": 5000,
+      "picture": "butterfly",
+      "parts": [
+        {
+          "key": "eagle",
+          "name": "Eaglesong",
+          "cost": 2800
+        },
+        {
+          "key": "talisman_of_evasion",
+          "name": "Talisman of Evasion",
+          "cost": 1300
+        },
+        {
+          "key": "quarterstaff",
+          "name": "Quarterstaff",
+          "cost": 900
+        }
+      ]
+    },
+    "crimson_guard": {
+      "name": "Crimson Guard",
+      "cost": 3725,
+      "picture": "crimson_guard",
+      "parts": [
+        {
+          "key": "vanguard",
+          "name": "Vanguard",
+          "cost": 1700
+        },
+        {
+          "key": "buckler",
+          "name": "Buckler",
+          "cost": 425
+        },
+        {
+          "key": "helm_of_iron_will",
+          "name": "Helm of Iron Will",
+          "cost": 975
+        }
+      ]
+    },
+    "dc_arcanists_armor": {
+      "name": "Arcanist's Armor",
+      "cost": 8250,
+      "picture": "force_field",
+      "event": true,
+      "parts": [
+        {
+          "key": "consecrated_wraps",
+          "name": "Consecrated Wraps",
+          "cost": 2600
+        },
+        {
+          "key": "pipe",
+          "name": "Pipe of Insight",
+          "cost": 3725
+        },
+        {
+          "key": "buckler",
+          "name": "Buckler",
+          "cost": 425
+        }
+      ]
+    },
+    "dc_ballista": {
+      "name": "Ballista",
+      "cost": 6500,
+      "picture": "ballista",
+      "event": true,
+      "parts": [
+        {
+          "key": "dc_enchanted_quiver",
+          "name": "Enchanted Quiver",
+          "cost": 2700
+        },
+        {
+          "key": "dragon_lance",
+          "name": "Dragon Lance",
+          "cost": 2000
+        }
+      ]
+    },
+    "dc_boots_of_bearing": {
+      "name": "Boots of Bearing",
+      "cost": 4225,
+      "picture": "boots_of_bearing",
+      "parts": [
+        {
+          "key": "dc_tranquil_boots",
+          "name": "Tranquil Boots",
+          "cost": 900
+        },
+        {
+          "key": "ancient_janggo",
+          "name": "Drum of Endurance",
+          "cost": 1625
+        },
+        {
+          "key": "ring_of_tarrasque",
+          "name": "Ring of Tarrasque",
+          "cost": 1700
+        }
+      ]
+    },
+    "dc_force_boots": {
+      "name": "Force Boots",
+      "cost": 4800,
+      "picture": "force_boots",
+      "event": true,
+      "parts": [
+        {
+          "key": "boots",
+          "name": "Boots of Speed",
+          "cost": 500
+        },
+        {
+          "key": "force_staff",
+          "name": "Force Staff",
+          "cost": 2200
+        },
+        {
+          "key": "aether_lens",
+          "name": "Aether Lens",
+          "cost": 2100
+        }
+      ]
+    },
+    "dc_giants_ring": {
+      "name": "Giant's Ring",
+      "cost": 5700,
+      "picture": "giants_ring",
+      "event": true,
+      "parts": [
+        {
+          "key": "ring_of_health",
+          "name": "Ring of Health",
+          "cost": 700
+        },
+        {
+          "key": "reaver",
+          "name": "Reaver",
+          "cost": 2800
+        },
+        {
+          "key": "ogre_axe",
+          "name": "Ogre Axe",
+          "cost": 1000
+        }
+      ]
+    },
+    "dc_spell_prism": {
+      "name": "Spell Prism",
+      "cost": 5400,
+      "picture": "spell_prism",
+      "event": true,
+      "parts": [
+        {
+          "key": "dc_quickening_charm",
+          "name": "Quickening Charm",
+          "cost": 2000
+        },
+        {
+          "key": "ultimate_orb",
+          "name": "Ultimate Orb",
+          "cost": 2800
+        }
+      ]
+    },
+    "dc_tranquil_boots": {
+      "name": "Tranquil Boots",
+      "cost": 900,
+      "picture": "tranquil_boots",
+      "parts": [
+        {
+          "key": "boots",
+          "name": "Boots of Speed",
+          "cost": 500
+        },
+        {
+          "key": "wind_lace",
+          "name": "Wind Lace",
+          "cost": 225
+        },
+        {
+          "key": "ring_of_regen",
+          "name": "Ring of Regen",
+          "cost": 175
+        }
+      ]
+    },
+    "dc_trickster_cloak": {
+      "name": "Trickster Cloak",
+      "cost": 5925,
+      "picture": "trickster_cloak",
+      "event": true,
+      "parts": [
+        {
+          "key": "solar_crest",
+          "name": "Solar Crest",
+          "cost": 2575
+        },
+        {
+          "key": "glimmer_cape",
+          "name": "Glimmer Cape",
+          "cost": 2150
+        }
+      ]
+    },
+    "dc_trident": {
+      "name": "Trident",
+      "cost": 7000,
+      "picture": "trident",
+      "event": true,
+      "parts": [
+        {
+          "key": "kaya",
+          "name": "Kaya",
+          "cost": 2000
+        },
+        {
+          "key": "sange",
+          "name": "Sange",
+          "cost": 2000
+        },
+        {
+          "key": "yasha",
+          "name": "Yasha",
+          "cost": 2000
+        }
+      ]
+    },
+    "dc_vermillion_robe": {
+      "name": "Vermillion Robe",
+      "cost": 9425,
+      "picture": null,
+      "event": true,
+      "parts": [
+        {
+          "key": "radiance",
+          "name": "Radiance",
+          "cost": 4700
+        },
+        {
+          "key": "crimson_guard",
+          "name": "Crimson Guard",
+          "cost": 3725
+        }
+      ]
+    },
+    "devastator": {
+      "name": "Parasma",
+      "cost": 5975,
+      "picture": "devastator",
+      "parts": [
+        {
+          "key": "witch_blade",
+          "name": "Witch Blade",
+          "cost": 2775
+        },
+        {
+          "key": "mystic_staff",
+          "name": "Mystic Staff",
+          "cost": 2800
+        }
+      ]
+    },
+    "echo_sabre": {
+      "name": "Echo Sabre",
+      "cost": 2700,
+      "picture": "echo_sabre",
+      "parts": [
+        {
+          "key": "ogre_axe",
+          "name": "Ogre Axe",
+          "cost": 1000
+        },
+        {
+          "key": "broadsword",
+          "name": "Broadsword",
+          "cost": 1000
+        },
+        {
+          "key": "void_stone",
+          "name": "Void Stone",
+          "cost": 700
+        }
+      ]
+    },
+    "energy_booster": {
+      "name": "Energy Booster",
+      "cost": 800,
+      "picture": "energy_booster",
+      "parts": []
+    },
+    "fluffy_hat": {
+      "name": "Fluffy Hat",
+      "cost": 250,
+      "picture": "fluffy_hat",
+      "parts": []
+    },
+    "gloves": {
+      "name": "Gloves of Haste",
+      "cost": 450,
+      "picture": "gloves",
+      "parts": []
+    },
+    "greater_crit": {
+      "name": "Daedalus",
+      "cost": 5200,
+      "picture": "greater_crit",
+      "parts": [
+        {
+          "key": "lesser_crit",
+          "name": "Crystalys",
+          "cost": 2000
+        },
+        {
+          "key": "demon_edge",
+          "name": "Demon Edge",
+          "cost": 2200
+        }
+      ]
+    },
+    "guardian_greaves": {
+      "name": "Guardian Greaves",
+      "cost": 4350,
+      "picture": "guardian_greaves",
+      "parts": [
+        {
+          "key": "arcane_boots",
+          "name": "Arcane Boots",
+          "cost": 1500
+        },
+        {
+          "key": "mekansm",
+          "name": "Mekansm",
+          "cost": 1775
+        }
+      ]
+    },
+    "headdress": {
+      "name": "Headdress",
+      "cost": 425,
+      "picture": "headdress",
+      "parts": []
+    },
+    "hydras_breath": {
+      "name": "Hydra's Breath",
+      "cost": 5900,
+      "picture": "hydras_breath",
+      "parts": [
+        {
+          "key": "specialists_array",
+          "name": "Specialist's Array",
+          "cost": 2550
+        },
+        {
+          "key": "dragon_lance",
+          "name": "Dragon Lance",
+          "cost": 2000
+        },
+        {
+          "key": "orb_of_venom",
+          "name": "Orb of Venom",
+          "cost": 350
+        }
+      ]
+    },
+    "kaya_and_sange": {
+      "name": "Kaya and Sange",
+      "cost": 4000,
+      "picture": "kaya_and_sange",
+      "parts": [
+        {
+          "key": "kaya",
+          "name": "Kaya",
+          "cost": 2000
+        },
+        {
+          "key": "sange",
+          "name": "Sange",
+          "cost": 2000
+        }
+      ]
+    },
+    "lesser_crit": {
+      "name": "Crystalys",
+      "cost": 2000,
+      "picture": "lesser_crit",
+      "parts": [
+        {
+          "key": "claymore",
+          "name": "Claymore",
+          "cost": 1350
+        },
+        {
+          "key": "blades_of_attack",
+          "name": "Blades of Attack",
+          "cost": 450
+        }
+      ]
+    },
+    "lifesteal": {
+      "name": "Morbid Mask",
+      "cost": 900,
+      "picture": "lifesteal",
+      "parts": []
+    },
+    "mithril_hammer": {
+      "name": "Mithril Hammer",
+      "cost": 1600,
+      "picture": "mithril_hammer",
+      "parts": []
+    },
+    "mjollnir": {
+      "name": "Mjollnir",
+      "cost": 5500,
+      "picture": "mjollnir",
+      "parts": [
+        {
+          "key": "maelstrom",
+          "name": "Maelstrom",
+          "cost": 2950
+        },
+        {
+          "key": "hyperstone",
+          "name": "Hyperstone",
+          "cost": 2000
+        }
+      ]
+    },
+    "null_talisman": {
+      "name": "Null Talisman",
+      "cost": 505,
+      "picture": "null_talisman",
+      "parts": [
+        {
+          "key": "circlet",
+          "name": "Circlet",
+          "cost": 155
+        },
+        {
+          "key": "mantle",
+          "name": "Mantle of Intelligence",
+          "cost": 140
+        }
+      ]
+    },
+    "octarine_core": {
+      "name": "Octarine Core",
+      "cost": 5100,
+      "picture": "octarine_core",
+      "parts": [
+        {
+          "key": "soul_booster",
+          "name": "Soul Booster",
+          "cost": 3000
+        },
+        {
+          "key": "tiara_of_selemene",
+          "name": "Tiara of Selemene",
+          "cost": 1700
+        }
+      ]
+    },
+    "ogre_axe": {
+      "name": "Ogre Axe",
+      "cost": 1000,
+      "picture": "ogre_axe",
+      "parts": []
+    },
+    "pers": {
+      "name": "Perseverance",
+      "cost": 1400,
+      "picture": "pers",
+      "parts": [
+        {
+          "key": "ring_of_health",
+          "name": "Ring of Health",
+          "cost": 700
+        },
+        {
+          "key": "void_stone",
+          "name": "Void Stone",
+          "cost": 700
+        }
+      ]
+    },
+    "phase_boots": {
+      "name": "Phase Boots",
+      "cost": 1450,
+      "picture": "phase_boots",
+      "parts": [
+        {
+          "key": "boots",
+          "name": "Boots of Speed",
+          "cost": 500
+        },
+        {
+          "key": "chainmail",
+          "name": "Chainmail",
+          "cost": 500
+        },
+        {
+          "key": "blades_of_attack",
+          "name": "Blades of Attack",
+          "cost": 450
+        }
+      ]
+    },
+    "point_booster": {
+      "name": "Point Booster",
+      "cost": 1200,
+      "picture": "point_booster",
+      "parts": []
+    },
+    "power_treads": {
+      "name": "Power Treads",
+      "cost": 1400,
+      "picture": "power_treads",
+      "parts": [
+        {
+          "key": "boots",
+          "name": "Boots of Speed",
+          "cost": 500
+        },
+        {
+          "key": "gloves",
+          "name": "Gloves of Haste",
+          "cost": 450
+        },
+        {
+          "key": "belt_of_strength",
+          "name": "Belt of Strength",
+          "cost": 450
+        }
+      ]
+    },
+    "ristuls_devotion": {
+      "name": "Ristul's Devotion",
+      "cost": 3800,
+      "picture": "ristuls_devotion",
+      "parts": [
+        {
+          "key": "vladmir",
+          "name": "Vladmir's Offering",
+          "cost": 2200
+        },
+        {
+          "key": "splintmail",
+          "name": "Splintmail",
+          "cost": 950
+        },
+        {
+          "key": "voodoo_mask",
+          "name": "Voodoo Mask",
+          "cost": 650
+        }
+      ]
+    },
+    "robe": {
+      "name": "Robe of the Magi",
+      "cost": 450,
+      "picture": "robe",
+      "parts": []
+    },
+    "sange_and_yasha": {
+      "name": "Sange and Yasha",
+      "cost": 4000,
+      "picture": "sange_and_yasha",
+      "parts": [
+        {
+          "key": "sange",
+          "name": "Sange",
+          "cost": 2000
+        },
+        {
+          "key": "yasha",
+          "name": "Yasha",
+          "cost": 2000
+        }
+      ]
+    },
+    "satanic": {
+      "name": "Satanic",
+      "cost": 5050,
+      "picture": "satanic",
+      "parts": [
+        {
+          "key": "reaver",
+          "name": "Reaver",
+          "cost": 2800
+        },
+        {
+          "key": "claymore",
+          "name": "Claymore",
+          "cost": 1350
+        },
+        {
+          "key": "lifesteal",
+          "name": "Morbid Mask",
+          "cost": 900
+        }
+      ]
+    },
+    "shawl": {
+      "name": "Shawl",
+      "cost": 450,
+      "picture": "shawl",
+      "parts": []
+    },
+    "shivas_guard": {
+      "name": "Shiva's Guard",
+      "cost": 4500,
+      "picture": "shivas_guard",
+      "parts": [
+        {
+          "key": "platemail",
+          "name": "Platemail",
+          "cost": 1400
+        },
+        {
+          "key": "splintmail",
+          "name": "Splintmail",
+          "cost": 950
+        },
+        {
+          "key": "chasm_stone",
+          "name": "Chasm Stone",
+          "cost": 900
+        }
+      ]
+    },
+    "staff_of_wizardry": {
+      "name": "Staff of Wizardry",
+      "cost": 1000,
+      "picture": "staff_of_wizardry",
+      "parts": []
+    },
+    "treads_of_ermacor": {
+      "name": "Treads of Ermacor",
+      "cost": 5400,
+      "picture": "treads_of_ermacor",
+      "event": true,
+      "parts": [
+        {
+          "key": "power_treads",
+          "name": "Power Treads",
+          "cost": 1400
+        },
+        {
+          "key": "dc_vambrace",
+          "name": "Vambrace",
+          "cost": 2000
+        }
+      ]
+    },
+    "ultimate_scepter": {
+      "name": "Aghanim's Scepter",
+      "cost": 4200,
+      "picture": "ultimate_scepter",
+      "parts": [
+        {
+          "key": "point_booster",
+          "name": "Point Booster",
+          "cost": 1200
+        },
+        {
+          "key": "staff_of_wizardry",
+          "name": "Staff of Wizardry",
+          "cost": 1000
+        },
+        {
+          "key": "ogre_axe",
+          "name": "Ogre Axe",
+          "cost": 1000
+        },
+        {
+          "key": "blade_of_alacrity",
+          "name": "Blade of Alacrity",
+          "cost": 1000
+        }
+      ]
+    },
+    "vanguard": {
+      "name": "Vanguard",
+      "cost": 1700,
+      "picture": "vanguard",
+      "parts": [
+        {
+          "key": "vitality_booster",
+          "name": "Vitality Booster",
+          "cost": 1000
+        },
+        {
+          "key": "ring_of_health",
+          "name": "Ring of Health",
+          "cost": 700
+        }
+      ]
+    },
+    "vladmir": {
+      "name": "Vladmir's Offering",
+      "cost": 2200,
+      "picture": "vladmir",
+      "parts": [
+        {
+          "key": "buckler",
+          "name": "Buckler",
+          "cost": 425
+        },
+        {
+          "key": "ring_of_basilius",
+          "name": "Ring of Basilius",
+          "cost": 425
+        },
+        {
+          "key": "lifesteal",
+          "name": "Morbid Mask",
+          "cost": 900
+        },
+        {
+          "key": "blades_of_attack",
+          "name": "Blades of Attack",
+          "cost": 450
+        }
+      ]
+    },
+    "void_stone": {
+      "name": "Void Stone",
+      "cost": 700,
+      "picture": "void_stone",
+      "parts": []
+    },
+    "watchers_gaze": {
+      "name": "Watcher's Gaze",
+      "cost": 5975,
+      "picture": "watchers_gaze",
+      "event": true,
+      "parts": [
+        {
+          "key": "desolator",
+          "name": "Desolator",
+          "cost": 3500
+        },
+        {
+          "key": "helm_of_iron_will",
+          "name": "Helm of Iron Will",
+          "cost": 975
+        }
+      ]
+    },
+    "wind_lace": {
+      "name": "Wind Lace",
+      "cost": 225,
+      "picture": "wind_lace",
+      "parts": []
+    },
+    "wind_waker": {
+      "name": "Wind Waker",
+      "cost": 6800,
+      "picture": "wind_waker",
+      "parts": [
+        {
+          "key": "cyclone",
+          "name": "Eul's Scepter of Divinity",
+          "cost": 2600
+        },
+        {
+          "key": "mystic_staff",
+          "name": "Mystic Staff",
+          "cost": 2800
+        }
+      ]
+    },
+    "wraith_band": {
+      "name": "Wraith Band",
+      "cost": 505,
+      "picture": "wraith_band",
+      "parts": [
+        {
+          "key": "circlet",
+          "name": "Circlet",
+          "cost": 155
+        },
+        {
+          "key": "slippers",
+          "name": "Slippers of Agility",
+          "cost": 140
+        }
+      ]
+    },
+    "yasha_and_kaya": {
+      "name": "Yasha and Kaya",
+      "cost": 4000,
+      "picture": "yasha_and_kaya",
+      "parts": [
+        {
+          "key": "yasha",
+          "name": "Yasha",
+          "cost": 2000
+        },
+        {
+          "key": "kaya",
+          "name": "Kaya",
+          "cost": 2000
+        }
+      ]
+    }
+  }
+}

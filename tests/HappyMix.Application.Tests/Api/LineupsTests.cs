@@ -43,6 +43,55 @@ public sealed class LineupsTests
     }
 
     [Fact]
+    public async Task AVideoGetsMoreLineupsFromAnybody()
+    {
+        await using var fixture = await CreateAsync();
+        var member = await fixture.SignInAsync(Member);
+        var other = await fixture.SignInAsync(Organizer);
+        async Task<HttpStatusCode> AddAsync(LineupInput input) => (await other.PostAsJsonAsync(Path, input, ApiJson.Options)).StatusCode;
+        async Task<HttpStatusCode> RemoveAsync(HttpClient client, Lineup lineup) => (await client.DeleteAsync($"{Path}/{lineup.Id}")).StatusCode;
+        await member.PostAsJsonAsync(Path, Smoke(), ApiJson.Options);
+        var first = (await GetAsync<LineupsPage>(member)).Lineups.Single();
+        LineupInput Flash(Guid with) => new() { With = with, Map = "mirage", Side = UtilitySide.T, Kind = UtilityKind.Flash, Landing = "Window" };
+        Assert.Equal(HttpStatusCode.NoContent, await AddAsync(Flash(first.Id)));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await AddAsync(Flash(first.Id)));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await AddAsync(Flash(Guid.NewGuid())));
+        // The same link does it too.
+        Assert.Equal(HttpStatusCode.NoContent, await AddAsync(Smoke(landing: "Jungle")));
+
+        var lineups = (await GetAsync<LineupsPage>(other)).Lineups;
+        Assert.Equal(3, lineups.Count);
+        Assert.Single(lineups.DistinctBy(lineup => lineup.VideoId));
+        Assert.Equal([(false, false), (true, true), (true, true)], lineups.Select(lineup => (lineup.CanEdit, lineup.CanRemove)));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await RemoveAsync(other, lineups[0]));
+        Assert.Equal(HttpStatusCode.NoContent, await RemoveAsync(other, lineups[1]));
+        Assert.Equal(HttpStatusCode.NoContent, await RemoveAsync(member, lineups[0]));
+        // The last one takes the video with it, so it is up to who added the video.
+        var last = (await GetAsync<LineupsPage>(other)).Lineups.Single();
+        Assert.Equal(("Jungle", true, false), (last.Landing, last.CanEdit, last.CanRemove));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await RemoveAsync(other, last));
+        Assert.Equal(HttpStatusCode.NoContent, await RemoveAsync(member, last));
+        Assert.Empty((await GetAsync<LineupsPage>(member)).Lineups);
+    }
+
+    [Fact]
+    public async Task ALineupKeepsItsPlaceInTheVideoUntilItIsTakenAway()
+    {
+        await using var fixture = await CreateAsync();
+        var member = await fixture.SignInAsync(Member);
+        await member.PostAsJsonAsync(Path, Smoke(), ApiJson.Options);
+        var lineup = (await GetAsync<LineupsPage>(member)).Lineups.Single();
+        Assert.Null(lineup.StartsAt);
+        async Task<(HttpStatusCode, int?)> SaveAsync(object input) =>
+            ((await member.PutAsJsonAsync($"{Path}/{lineup.Id}", input, ApiJson.Options)).StatusCode, (await GetAsync<LineupsPage>(member)).Lineups.Single().StartsAt);
+        Assert.Equal((HttpStatusCode.NoContent, 41), await SaveAsync(new { map = "mirage", side = "t", kind = "smoke", landing = "Window", startsAt = 41 }));
+        // The app of an earlier version doesn't know about it.
+        Assert.Equal((HttpStatusCode.NoContent, 41), await SaveAsync(new { map = "mirage", side = "t", kind = "flash", landing = "Window" }));
+        Assert.Equal((HttpStatusCode.BadRequest, 41), await SaveAsync(new { map = "mirage", side = "t", kind = "flash", landing = "Window", startsAt = -1 }));
+        Assert.Equal((HttpStatusCode.NoContent, null), await SaveAsync(new { map = "mirage", side = "t", kind = "flash", landing = "Window", startsAt = (int?)null }));
+    }
+
+    [Fact]
     public async Task SpotsGetNamesAndShapesAndLineupsFollowANewName()
     {
         await using var fixture = await CreateAsync();
@@ -60,7 +109,14 @@ public sealed class LineupsTests
 
         Assert.Equal(HttpStatusCode.Forbidden, (await member.DeleteAsync(Path + "/maps/mirage/positions?name=Jungle")).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await (await fixture.SignInAsync(Admin)).DeleteAsync(Path + "/maps/mirage/positions?name=Jungle")).StatusCode);
-        Assert.DoesNotContain((await MirageAsync(member)).Positions, position => position.Name == "Jungle");
+        var map = await MirageAsync(member);
+        Assert.DoesNotContain(map.Positions, position => position.Name == "Jungle");
+        Assert.Equal(["Jungle", "Window"], map.Hidden.Select(position => position.Name).Order());
+        // Saving a hidden one by its name brings the ready one back.
+        Assert.Equal(HttpStatusCode.NoContent, await SaveAsync(new PositionInput { Name = "Jungle" }));
+        map = await MirageAsync(member);
+        Assert.NotEmpty(map.Positions.Single(position => position.Name == "Jungle").Shape);
+        Assert.Equal("Window", map.Hidden.Single().Name);
     }
 
     [Fact]

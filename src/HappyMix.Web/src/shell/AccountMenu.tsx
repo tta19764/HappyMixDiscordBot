@@ -25,13 +25,12 @@ export const useSchemeName = () => {
 export function useLanguage() {
   const t = useText();
   const cache = useQueryClient();
-  const { queries } = useServer();
   return useMutation({
     mutationFn: async (language: Language) => {
       await setLanguage({ body: { language }, throwOnError: true });
       await switchTexts(language);
-      // Notices are written by the server.
-      await cache.invalidateQueries({ queryKey: queries.notices.queryKey });
+      // Much of what the server sends is in the reader's language: notices, positions, evidence, parcels.
+      await cache.invalidateQueries();
     },
     onError: (error) => toast.error(error.message || t('Error_Save')),
   });

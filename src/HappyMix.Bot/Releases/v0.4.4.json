@@ -1,0 +1,11 @@
+{
+  "en": [
+    "**v0.4.4 – several lineups in one CS2 video**\nNew\n• **One video can hold several lineups:** each with its own grenade, side, landing and place it is thrown from. While adding or sorting a video, press “Save and add another”.\n• **Videos that are here already** can get more too: “Add another from this video” in the menu of a lineup, or add the same link again, on the site or with `/utility add`.\n• **The video's window** on the site lists everything the video shows.\n• **Hidden map positions** can be shown again: administrators find them under Maps, Edit positions.\nThe Android app has this too: install it again from the button under this post."
+  ],
+  "uk": [
+    "**v0.4.4 – кілька розкидок в одному відео CS2**\nНове\n• **В одному відео може бути кілька розкидок:** у кожної своя граната, сторона, місце, куди вона летить, і місце, звідки її кидають. Коли додаєте чи сортуєте відео, натисніть «Зберегти й додати ще».\n• **До відео, які вже є,** теж можна додати розкидки: «Додати ще одну з цього відео» в меню розкидки або те саме посилання ще раз, на сайті чи командою `/utility add`.\n• **Вікно відео** на сайті показує список усього, що в ньому є.\n• **Приховані позиції на картах** можна показати знову: адміністратори знайдуть їх у «Картах», де «Редагувати позиції».\nУ застосунку для Android це теж є: встановіть його ще раз кнопкою під цим дописом."
+  ],
+  "ru": [
+    "**v0.4.4 – несколько раскидок в одном видео CS2**\nНовое\n• **В одном видео может быть несколько раскидок:** у каждой своя граната, сторона, место, куда она летит, и место, откуда её бросают. Когда добавляете или сортируете видео, нажмите «Сохранить и добавить ещё».\n• **К видео, которые уже есть,** тоже можно добавить раскидки: «Добавить ещё одну из этого видео» в меню раскидки или та же ссылка ещё раз, на сайте или командой `/utility add`.\n• **Окно видео** на сайте показывает список всего, что в нём есть.\n• **Скрытые позиции на картах** можно показать снова: администраторы найдут их в «Картах», где «Редактировать позиции».\nВ приложении для Android это тоже есть: установите его ещё раз кнопкой под этой записью."
+  ]
+}

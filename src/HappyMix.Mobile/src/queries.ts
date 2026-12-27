@@ -213,6 +213,13 @@ export const serverQueries = (guildId: string) => {
         queryFn: async () => (await api.getCalendar({ path, query: { from, to }, throwOnError: true })).data,
         staleTime: 60 * seconds,
       }),
+    /** What comes out from the reader's own lists. Under the groups: it is renewed with their watchlists. */
+    calendarReleases: (from: string, to: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', 'calendar-releases', from, to],
+        queryFn: async () => (await api.getCalendarReleases({ path, query: { from, to }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
     celebrations: queryOptions({
       queryKey: [...key, 'calendar', 'celebrations'],
       queryFn: async () => (await api.getCelebrations({ path, throwOnError: true })).data,
@@ -383,6 +390,13 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
       staleTime: 30 * seconds,
     }),
+    /** Whether the roles can stand in this order without changing anybody's rights. */
+    roleOrder: (before: string[], order: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'roles', 'order', before, order],
+        queryFn: async () => (await api.previewRoleOrder({ path, body: { before, order }, throwOnError: true })).data,
+        retry: false,
+      }),
     /** What giving someone exactly these rights would change. */
     rightsPreview: (memberId: string, rights: string[]) =>
       queryOptions({

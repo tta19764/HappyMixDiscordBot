@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { app, fits, shot, signIn } from './helpers';
+import { expect, type Page, test } from '@playwright/test';
+import { app, fits, server, shot, signIn } from './helpers';
 
 const names = ['Oleh', 'Kateryna'];
 
@@ -90,4 +90,115 @@ test('members add their own vacations and can’t turn celebrations off', async 
   await page.goto(`${app}/calendar/celebrations`);
   await expect(main.getByText('Christmas', { exact: true })).toBeVisible();
   await expect(main.getByRole('checkbox')).toHaveCount(0);
+});
+
+interface Release {
+  id: string;
+  title: string;
+  date: string;
+  first: number | null;
+  lists: { name: string | null }[];
+}
+
+/** What a person's calendar gets from their lists in the weeks around today. */
+async function releasesOf(page: Page): Promise<Release[]> {
+  const day = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+  const address = `/api/v1/servers/${server}/calendar/releases?from=${day(-10)}&to=${day(48)}`;
+  return (await page.request.get(address)).json();
+}
+
+test('releases from one’s own lists are in the calendar until they are turned off', async ({ page }) => {
+  await signIn(page);
+  await expect.poll(async () => (await releasesOf(page)).length, { timeout: 30_000 }).toBeGreaterThan(5);
+  const releases = await releasesOf(page);
+  const dropped = releases.find(({ title }) => title === 'Arcane');
+  const weekly = releases.find(({ title, first }) => title === 'The Last of Us' && first === 2);
+  // Nine episodes of one day are one, and a title on two lists shows once.
+  expect(releases.filter(({ title }) => title === 'Arcane')).toHaveLength(1);
+  expect(weekly?.lists.map(({ name }) => name)).toEqual([null, 'CS Friday stack']);
+
+  await page.clock.setFixedTime(new Date(`${dropped?.date}T09:00:00Z`));
+  await page.goto(`${app}/calendar`);
+  const main = page.getByRole('main');
+  const month = main.getByRole('region', { name: 'Month' });
+  const row = month.getByRole('listitem').filter({ hasText: 'Arcane' });
+  await expect(row.getByText('Season 3, episodes 1–9', { exact: true })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'calendar-releases', true);
+
+  const shown = main.getByLabel('Releases from my watchlists');
+  await shown.uncheck();
+  await expect(row).toHaveCount(0);
+  await page.reload();
+  await expect(main.getByRole('heading', { level: 2 }).first()).toBeVisible();
+  await expect(shown).not.toBeChecked();
+  await expect(row).toHaveCount(0);
+  await shown.check();
+  await row.getByRole('link', { name: 'CS Friday stack' }).click();
+  await expect(page).toHaveURL(/\/groups\/[0-9a-f-]{36}\/watchlist$/);
+
+  await page.clock.setFixedTime(new Date(`${weekly?.date}T09:00:00Z`));
+  await page.goto(`${app}/calendar`);
+  // By its date: just after midnight the server's today is a day later than the sample's.
+  const day = new Date(`${weekly?.date}T12:00:00Z`)
+    .toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+    .replace(',', '');
+  await main.getByRole('button', { name: new RegExp(`^${day}`) }).click();
+  const own = main.getByRole('listitem').filter({ hasText: 'The Last of Us' });
+  await expect(own).toHaveCount(1);
+  // The server's time zone is Kyiv's.
+  await expect(own.getByText(/^Season 3, episode 2 · 2[01]:00$/)).toBeVisible();
+  await own.getByRole('link', { name: 'My watchlist' }).click();
+  await expect(page).toHaveURL(/\/me\/watchlist$/);
+});
+
+test('another member doesn’t see them', async ({ page }) => {
+  await signIn(page, 'anna');
+  const releases = await releasesOf(page);
+  expect(new Set(releases.flatMap(({ lists }) => lists.map(({ name }) => name)))).toEqual(new Set(['CS Friday stack']));
+  // Oleh is in the Anime club, Anna isn't.
+  expect(releases.map(({ title }) => title)).not.toContain('One Piece');
+});
+
+test('a day with many releases stays readable', async ({ page }) => {
+  await signIn(page, 'oleh', 'uk');
+  await page.clock.setFixedTime(new Date('2027-05-10T09:00:00Z'));
+  const kinds = ['series', 'anime', 'film'];
+  const names = [
+    'Одіссея',
+    'Frieren: Beyond Journey’s End',
+    'Severance',
+    'Dune: Part Three',
+    'One Piece',
+    'Slow Horses',
+  ];
+  const many = names.map((title, index) => ({
+    id: `sample-${index}`,
+    source: 'sample',
+    externalId: String(index),
+    kind: kinds[index % 3],
+    title,
+    url: null,
+    imageUrl: null,
+    date: '2027-05-13',
+    at: index % 2 ? `2027-05-13T1${index}:30:00Z` : null,
+    season: index % 3 ? null : 2,
+    first: index % 3 === 2 ? null : index + 1,
+    last: index % 3 === 2 ? null : index + 1,
+    lists: [{ groupId: '00000000-0000-0000-0000-000000000001', name: index % 2 ? 'Anime club' : null }],
+  }));
+  await page.route('**/calendar/releases?*', (route) => route.fulfill({ json: many }));
+  await page.goto(`${app}/calendar`);
+  const main = page.getByRole('main');
+  const more = main.getByRole('button', { name: 'Ще цього дня: 3' });
+  await expect(more).toBeVisible();
+  await expect(main.getByRole('listitem').filter({ hasText: 'Dune' })).toHaveCount(0);
+  await shot(page, 'calendar-many', true);
+  await more.click();
+  await expect(main.getByRole('listitem').filter({ hasText: 'Dune' })).toBeVisible();
+  await expect(main.getByText('Сезон 2, серія 1', { exact: true })).toBeVisible();
+  // One of the films has a time as well.
+  await expect(main.getByText(/^Прем’єра( · 1\d:30)?$/)).toHaveCount(2);
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'calendar-many-day', true);
 });

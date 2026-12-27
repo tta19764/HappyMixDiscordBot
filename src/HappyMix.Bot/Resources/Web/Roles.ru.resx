@@ -26,4 +26,9 @@
   <data name="Roles_LabelOnly" xml:space="preserve"><value>Метки и платные роли только украшают, поэтому у них не может быть прав.</value></data>
   <data name="Roles_NotForSale" xml:space="preserve"><value>Роли групп, новостей игр и оповещений нельзя продавать.</value></data>
   <data name="Roles_NoSet" xml:space="preserve"><value>Сначала выберите набор прав для этой роли.</value></data>
+  <data name="Roles_BlockBotRole" xml:space="preserve"><value>HappyMix не может переместить свою роль. Сделайте это в Discord.</value></data>
+  <data name="Roles_Stale" xml:space="preserve"><value>Тем временем роли в Discord изменились. Посмотрите список и повторите.</value></data>
+  <data name="Roles_OtherOrder" xml:space="preserve"><value>В Discord остался другой порядок. Посмотрите список и попробуйте ещё раз.</value></data>
+  <data name="Roles_OrderRights" xml:space="preserve"><value>«{0}» и «{1}» нельзя поменять местами: кто-то получил бы или потерял бы власть над другими людьми или ролями.</value></data>
+  <data name="Roles_OrderUnsure" xml:space="preserve"><value>Discord не дал полного списка участников, поэтому безопасно перемещать можно только роли ниже «{0}».</value></data>
 </root>

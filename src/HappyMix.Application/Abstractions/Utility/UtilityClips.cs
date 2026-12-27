@@ -14,15 +14,26 @@ public enum UtilitySide { T, CT }
 public enum UtilityKind { Smoke, Flash, Molotov, Grenade, Decoy }
 
 /// <summary>
-/// One CS2 utility video (a lineup) in a server's library. Scanned links start unsorted: only the map (from the channel
-/// name) is known until someone sets the side, the grenade and where it lands. <see cref="VideoKey"/> identifies the
-/// video at its provider (TikTok video id, or "vt:" plus the short code when it couldn't be resolved; Instagram code).
+/// One lineup of a CS2 utility video in a server's library. A video can show several: they share <see cref="VideoId"/>.
+/// Scanned links start unsorted, as one row with the video's own id: only the map (from the channel name) is known until
+/// someone sets the side, the grenade and where it lands. <see cref="VideoKey"/> identifies the video at its provider
+/// (TikTok video id, or "vt:" plus the short code when it couldn't be resolved; Instagram code).
+/// <see cref="AddedBy"/> added the video, <see cref="SortedBy"/> this lineup. <see cref="StartsAt"/>: the second of the
+/// video it begins at, when somebody marked it.
 /// </summary>
 public sealed record UtilityClip(Guid Id, ulong GuildId, ClipProvider Provider, string VideoKey, string Url, string Map,
     UtilitySide? Side, UtilityKind? Kind, string? Landing, string? ThrowFrom, ulong? ChannelId, ulong? MessageId,
     ulong AddedBy, DateTimeOffset AddedAt)
 {
+    public Guid VideoId { get; init; } = Id;
+    public ulong? SortedBy { get; init; }
+    public int? StartsAt { get; init; }
+
     public bool Sorted => Side is not null && Kind is not null && Landing is not null;
+
+    /// <summary>One more lineup of the same video.</summary>
+    public UtilityClip Another(string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, int? startsAt, ulong userId) =>
+        this with { Id = Guid.NewGuid(), Map = map, Side = side, Kind = kind, Landing = landing, ThrowFrom = throwFrom, StartsAt = startsAt, SortedBy = userId };
 
     /// <summary>The provider's own player for the video, or null when the video id isn't known.</summary>
     public string? EmbedUrl => Provider switch
@@ -149,15 +160,20 @@ public sealed record UtilityPosition(string Map, string Name, string? NameUk = n
 /// <summary>A server's utility videos and the position names it added.</summary>
 public interface IUtilityStore
 {
+    /// <summary>Every lineup, and the videos nobody sorted yet; the newest videos first.</summary>
     Task<IReadOnlyList<UtilityClip>> ListAsync(ulong guildId, CancellationToken cancellationToken);
 
-    /// <summary>Adds a video; false when the server already has it (same provider and video).</summary>
+    /// <summary>
+    /// Adds a video with its lineup. When the server has the video already (same provider and video), the lineup joins
+    /// it; false when there is nothing new.
+    /// </summary>
     Task<bool> AddAsync(UtilityClip clip, CancellationToken cancellationToken);
 
-    /// <summary>Sets where a video belongs; false when it isn't in the server.</summary>
-    Task<bool> UpdateAsync(ulong guildId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom,
+    /// <summary>Changes a lineup, or gives an unsorted video its first one; false when it isn't in the server.</summary>
+    Task<bool> UpdateAsync(ulong guildId, Guid id, string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, int? startsAt, ulong userId,
         CancellationToken cancellationToken);
 
+    /// <summary>Removes a lineup or an unsorted video. The video goes with its last lineup.</summary>
     Task<bool> RemoveAsync(ulong guildId, Guid id, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<UtilityPosition>> PositionsAsync(ulong guildId, CancellationToken cancellationToken);
@@ -288,9 +304,22 @@ public static class UtilityMaps
             .OrderBy(position => position.Name, StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
-    /// <summary>The zone of the spots around a shape of the server's own.</summary>
+    /// <summary>
+    /// The map's built-in callouts the server hid, as the game's guide has them. One that only got another name is there
+    /// under it, so it isn't one of them.
+    /// </summary>
+    public static IReadOnlyList<UtilityPosition> HiddenPositions(string map, IEnumerable<UtilityPosition> saved)
+    {
+        var here = saved.Where(position => position.Map == map).ToArray();
+        var hidden = here.Where(position => position.Hidden).Select(position => position.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var shown = here.Where(position => !position.Hidden).Select(position => position.Area?.Shape).OfType<string>().ToHashSet();
+        return (MapGuides.Find(map)?.Spots ?? []).Where(spot => hidden.Contains(spot.Name) && !(spot.Area is { } area && shown.Contains(area.Shape))).ToArray();
+    }
+
+    /// <summary>The zone of a shape of the server's own: of the callout that got another name, or of the spots around it.</summary>
     private static MapZone? ZoneAt(MapGuide? guide, PositionArea? area) => area is null ? null
-        : guide?.Spots.Where(spot => spot.Area?.Contains(area.CenterX, area.CenterY) == true).MinBy(spot => spot.Area!.W * spot.Area.H)?.Zone;
+        : guide?.Spots.FirstOrDefault(spot => spot.Area?.Shape == area.Shape)?.Zone
+            ?? guide?.Spots.Where(spot => spot.Area?.Contains(area.CenterX, area.CenterY) == true).MinBy(spot => spot.Area!.W * spot.Area.H)?.Zone;
 
     /// <summary>
     /// What to save of a position: names and a shape that are the game's own are left out, so a better guide in a later

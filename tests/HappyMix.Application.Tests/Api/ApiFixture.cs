@@ -39,6 +39,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public Roles.FakeServerRoles Roles { get; } = new();
     public FakeJobs Jobs { get; } = new();
     public FakePushes Pushes { get; } = new();
+    public Calendar.FakeDates Dates { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
     public FakeListings Listings { get; } = new();
     public Barotrauma.FakeWorkshop Workshop { get; } = new();
@@ -91,7 +92,8 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>()
             .AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakNotifier>(fixture.StreakNotifier);
-        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>();
+        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeNames, Anime.FakeNames>();
+        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>().AddSingleton<HappyMix.Application.Abstractions.Media.IReleaseDates>(fixture.Dates);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles>(fixture.Roles)
@@ -138,9 +140,9 @@ internal sealed class ApiFixture : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         clients.ForEach(client => client.Dispose());
+        string connection = Persistence.SqliteTestDatabase.ConnectionOf(app.Services);
         await app.DisposeAsync();
-        // Connections stay open for the next question; Windows deletes no file that is open.
-        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        Persistence.SqliteTestDatabase.CloseFiles(connection);
         // Only this fixture's own temporary folder.
         if (Directory.Exists(folder))
             Directory.Delete(folder, recursive: true);
@@ -364,7 +366,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     private sealed class EnglishHost : IApiHost
     {
         public string DefaultTimeZone => "Europe/Kyiv";
-        public string Translate(string messageOrKey, params object[] arguments) => messageOrKey;
+        public string Translate(string messageOrKey, params object[] arguments) => string.Join(' ', [messageOrKey, .. arguments]);
         public IReadOnlyList<CommandGroup> Commands(bool administrator) => [new("general", "Basics", [new("help", "Shows the commands", "", [])])];
         public Task<string?> GamePictureAsync(string appId, CancellationToken cancellationToken) => Task.FromResult(appId == "730" ? "https://shared.akamai.steamstatic.com/730.jpg" : null);
     }
@@ -452,18 +454,21 @@ internal sealed class ApiFixture : IAsyncDisposable
     internal sealed class FakeLibrary(IUtilityStore store) : IUtilityLibrary
     {
         public async Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side, UtilityKind? kind,
-            string? landing, string? throwFrom, CancellationToken ct)
+            string? landing, string? throwFrom, int? startsAt, CancellationToken ct)
         {
             if (ClipLinks.Parse(url) is not { } link)
                 return (AddOutcome.NotAVideo, null);
             if (link.Key == "404404")
                 return (AddOutcome.Dead, null);
-            var clip = new UtilityClip(Guid.NewGuid(), guildId, link.Provider, link.Key, link.Url, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, null, null, userId, DateTimeOffset.UtcNow);
+            var clip = new UtilityClip(Guid.NewGuid(), guildId, link.Provider, link.Key, link.Url, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, null, null, userId, DateTimeOffset.UtcNow) { StartsAt = startsAt };
             return await store.AddAsync(clip, ct) ? (AddOutcome.Added, clip) : (AddOutcome.Duplicate, null);
         }
 
-        public Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct) =>
-            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, ct);
+        public Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct) =>
+            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, startsAt, userId, ct);
+
+        public async Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct) =>
+            await store.AddAsync(clip.Another(UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, startsAt, userId), ct) ? AddOutcome.Added : AddOutcome.Duplicate;
 
         public async Task<IReadOnlyDictionary<ulong, string>> ChannelsAsync(ulong guildId, CancellationToken ct) =>
             (await store.ChannelsAsync(guildId, ct)).ToDictionary(channel => channel.ChannelId, channel => channel.Map);

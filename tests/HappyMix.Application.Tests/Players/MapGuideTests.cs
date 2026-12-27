@@ -16,11 +16,11 @@ public sealed class MapGuideTests
     public void EveryMapHasAPictureAndDrawnSpots()
     {
         Assert.Equal(UtilityMaps.Known.Select(map => map.Id).Order(), MapGuides.List.Select(guide => guide.Id).Order());
-        Assert.All(Faceit.StartPool, map => Assert.All(MapGuides.Find(map.Id)!.Spots, spot => Assert.NotNull(spot.Area)));
         foreach (var guide in MapGuides.List)
         {
             Assert.True(guide.Picture.AsSpan(0, 4).SequenceEqual("RIFF"u8) && guide.Picture.AsSpan(8, 4).SequenceEqual("WEBP"u8), guide.Id);
             Assert.InRange(guide.Spots.Count(spot => spot.Area is not null), 14, 60);
+            Assert.All(guide.Spots, spot => Assert.True(spot.Area is not null, $"{guide.Id}: {spot.Name}"));
             Assert.Equal(guide.Spots.Count, guide.Spots.Select(spot => spot.Name.ToUpperInvariant()).Distinct().Count());
             Assert.Equal(Enum.GetValues<MapZone>().Order(), guide.Spots.Select(spot => spot.Zone!.Value).Distinct().Order());
             Assert.All(guide.Spots, spot => Assert.All([spot.Name, spot.NameUk, spot.NameRu], name => Assert.Equal(name, UtilityMaps.CleanPosition(name))));
@@ -46,6 +46,24 @@ public sealed class MapGuideTests
         foreach (string name in names.Split(", "))
             Assert.True(UtilityMaps.IsBuiltIn(map, UtilityMaps.CurrentName(map, name)), $"{map}: {name}");
     }
+
+    /// <summary>What is chosen by pressing the picture there: the smallest spot around the point.</summary>
+    [Theory]
+    [InlineData("mirage", 0.80, 0.55, "T Ramp")]
+    [InlineData("mirage", 0.69, 0.68, "A Ramp")]
+    [InlineData("mirage", 0.90, 0.50, "Palace Alley")]
+    [InlineData("mirage", 0.89, 0.33, "T Spawn")]
+    [InlineData("mirage", 0.72, 0.80, "Palace")]
+    [InlineData("nuke", 0.49, 0.15, "Control")]
+    [InlineData("nuke", 0.44, 0.21, "Radio")]
+    [InlineData("inferno", 0.49, 0.353, "Car")]
+    [InlineData("inferno", 0.547, 0.383, "Sandbags")]
+    [InlineData("train", 0.36, 0.73, "Lower B")]
+    [InlineData("train", 0.36, 0.955, "Upper B")]
+    [InlineData("ancient", 0.38, 0.59, "Elbow")]
+    [InlineData("dust2", 0.82, 0.07, "Goose")]
+    public void SpotsAreWherePlayersSayTheyAre(string map, double x, double y, string name) =>
+        Assert.Equal(name, MapGuides.Find(map)!.Spots.Where(spot => spot.Area!.Contains(x, y)).MinBy(spot => spot.Area!.W * spot.Area.H)?.Name);
 
     [Fact]
     public void WhatTheServerChangedComesFirst()

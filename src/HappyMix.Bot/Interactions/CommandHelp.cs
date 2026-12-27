@@ -30,7 +30,7 @@ internal static class CommandHelp
         "soundpad" => "Join a voice channel, use /soundpad call to bring the bot in, then /soundpad play or the buttons from /soundpad panel. Sounds cost coins; administrators set prices, limits and who may use it on the dashboard.",
         "games" => "Keep a list of your games and how much you want to play each. Link Steam to import your library, and show your Dota 2 and CS2 stats.",
         "watch" => "See where your group stopped in its series and films, and mark what you have watched. Titles are added on the group's Watchlist tab on the dashboard.",
-        "utility" => "Find CS2 lineup videos by map, side and grenade, or add one from TikTok or Instagram. In a map channel you can leave the map out.",
+        "utility" => "Find CS2 lineup videos by map, side and grenade, or add one from TikTok or Instagram. In a map channel you can leave the map out. Add the same video again to give it another lineup.",
         _ => "Open the dashboard or look up a command. Administrators can also make invite links for guests."
     };
 

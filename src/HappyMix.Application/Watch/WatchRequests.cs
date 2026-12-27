@@ -91,7 +91,8 @@ public static class WatchKinds
         : string.Create(CultureInfo.InvariantCulture, $"{seconds / 60}:{seconds % 60:00}");
 }
 
-internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IClock clock, ISender sender, IAccountLinkStore accountLinks, IAnimeSeasons seasons)
+internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IClock clock, ISender sender, IAccountLinkStore accountLinks, IAnimeSeasons seasons,
+    IReleaseDates dates)
     : IQueryHandler<GetWatchlistQuery, WatchBoard>, ICommandHandler<AddWatchItemCommand, WatchItem>,
       ICommandHandler<UpdateWatchItemCommand, WatchItem>, ICommandHandler<RemoveWatchItemCommand, bool>, ICommandHandler<SetWatchNotifyCommand, WatchNotify>
 {
@@ -149,8 +150,11 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
         string? link = media?.Url ?? (Uri.TryCreate(command.Url, UriKind.Absolute, out var parsed) && parsed.Scheme is "https" or "http" ? parsed.ToString() : null);
         var now = clock.UtcNow;
         ulong addedBy = access.StoreGuild == 0 ? command.Actor.UserId : (await accountLinks.LoadAsync(command.Actor.GuildId)).Member(command.Actor.UserId);
-        return await store.AddAsync(new WatchItem(Guid.NewGuid(), access.StoreGuild, command.GroupId, media?.Kind is "series" or "film" or "anime" ? media.Kind : command.Kind,
+        var added = await store.AddAsync(new WatchItem(Guid.NewGuid(), access.StoreGuild, command.GroupId, media?.Kind is "series" or "film" or "anime" ? media.Kind : command.Kind,
             title, link, media?.ImageUrl, media?.Source, media?.ExternalId, WatchStatus.Planned, 1, 1, null, addedBy, now, now, null));
+        if (added is { Source: { } from, ExternalId: { } id })
+            dates.Learn(new MediaRef(from, id));
+        return added;
     }
 
     /// <summary>An anime from the season pages needs no question: what they show is known.</summary>

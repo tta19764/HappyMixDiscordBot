@@ -23,9 +23,10 @@ public enum RoleShown { Auto, Always, Never }
 /// <param name="Set">The set it follows: the key of a ready one or the id of a saved one.</param>
 /// <param name="Strays">Its rights aren't those of the set any more.</param>
 /// <param name="Above">The role it can be moved right below in Discord, to stand under the administrators; only for labels.</param>
+/// <param name="Lock">Why it can't be put elsewhere in the list; null when it can, and for the role of everybody.</param>
 public sealed record RoleRow(ulong Id, string Name, string? Color, bool Hoisted, bool Mentionable, RoleKind Kind, IReadOnlyList<string> Rights, IReadOnlyList<string> Extra,
     IReadOnlyList<ulong> People, int Channels, IReadOnlyList<RoleUse> Uses, bool Shown, RoleShown Choice, RoleBlock? Block, bool CanGive, ulong? Original,
-    bool Label, string? Look, string? LookChoice, string? Set, bool Strays, ulong? Above);
+    bool Label, string? Look, string? LookChoice, string? Set, bool Strays, ulong? Above, RoleLock? Lock);
 
 /// <param name="Roles">Highest first.</param>
 /// <param name="Badges">The ones profiles show.</param>
@@ -73,6 +74,14 @@ public sealed record ResetRoleCommand(ulong GuildId, ulong AdminId, ulong RoleId
 /// <summary>Moves a label right below the administrators' roles in Discord.</summary>
 public sealed record RaiseLabelCommand(ulong GuildId, ulong AdminId, ulong RoleId) : ICommand;
 
+/// <summary>Whether the roles can be put in this order without changing anybody's rights; nothing is changed yet.</summary>
+/// <param name="Before">The order it was made from: every role but @everyone, highest first.</param>
+public sealed record CheckRoleOrderQuery(ulong GuildId, ulong AdminId, IReadOnlyList<ulong> Before, IReadOnlyList<ulong> Order) : IQuery<RoleOrderCheck>;
+
+/// <summary>Puts the roles in this order in Discord, unless that changes what somebody may do to others.</summary>
+/// <param name="Before">The order it was made from: every role but @everyone, highest first.</param>
+public sealed record SetRoleOrderCommand(ulong GuildId, ulong AdminId, IReadOnlyList<ulong> Before, IReadOnlyList<ulong> Order) : ICommand;
+
 /// <summary>Looks of roles by id, for showing them without the rest.</summary>
 public sealed record GetRoleLooksQuery(ulong GuildId) : IQuery<IReadOnlyDictionary<ulong, string>>;
 
@@ -100,7 +109,8 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
     IQueryHandler<GetRoleBadgesQuery, IReadOnlyDictionary<ulong, IReadOnlyList<RoleBadge>>>, ICommandHandler<SaveRoleCommand, ulong>, ICommandHandler<DeleteRoleCommand>,
     ICommandHandler<MergeRolesCommand>, ICommandHandler<SetRolePeopleCommand>, ICommandHandler<SetPersonRolesCommand>, IQueryHandler<PreviewRightsQuery, RightsPreview>,
     ICommandHandler<SetPersonRightsCommand>, ICommandHandler<DismissRoleAdviceCommand>, ICommandHandler<SaveRolePresetCommand>, ICommandHandler<RemoveRolePresetCommand>,
-    ICommandHandler<ResetRoleCommand>, ICommandHandler<RaiseLabelCommand>, IQueryHandler<GetRoleLooksQuery, IReadOnlyDictionary<ulong, string>>
+    ICommandHandler<ResetRoleCommand>, ICommandHandler<RaiseLabelCommand>, IQueryHandler<CheckRoleOrderQuery, RoleOrderCheck>,
+    ICommandHandler<SetRoleOrderCommand>, IQueryHandler<GetRoleLooksQuery, IReadOnlyDictionary<ulong, string>>
 {
     private const int MaxName = 100, MaxPresets = 20, MaxPresetName = 40;
 
@@ -109,7 +119,8 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
         InUse = new("Roles.InUse", "Roles_InUse"), HasChannels = new("Roles.HasChannels", "Roles_HasChannels"), NotGiven = new("Roles.NotGiven", "Roles_NotGiven"),
         Rented = new("Roles.Rented", "Roles_Rented"), Owner = new("Roles.Owner", "Roles_Owner"), Refused = new("Roles.Refused", "Roles_Refused"),
         Partly = new("Roles.Partly", "Roles_Partly"), PresetInvalid = new("Roles.Preset", "Roles_Preset"),
-        LabelOnly = new("Roles.LabelOnly", "Roles_LabelOnly"), NoSet = new("Roles.NoSet", "Roles_NoSet");
+        LabelOnly = new("Roles.LabelOnly", "Roles_LabelOnly"), NoSet = new("Roles.NoSet", "Roles_NoSet"),
+        Stale = new("Roles.Stale", "Roles_Stale"), OtherOrder = new("Roles.OtherOrder", "Roles_OtherOrder");
 
     public async Task<Result<RolesPage>> Handle(GetRolesPageQuery query, CancellationToken cancellationToken)
     {
@@ -121,7 +132,8 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
             book.Shown(role), notes.Shown.TryGetValue(role.Id, out bool shown) ? shown ? RoleShown.Always : RoleShown.Never : RoleShown.Auto,
             book.Block(role, query.AdminId), book.CanGive(role, query.AdminId), book.Original(role.Id)?.Id, book.Label(role), book.Look(role),
             notes.Looks.GetValueOrDefault(role.Id), book.SetRights(role.Id) is null ? null : notes.Sets[role.Id], book.Strays(role),
-            book.Label(role) && book.Block(role, query.AdminId) is null ? book.Above(role, query.AdminId)?.Id : null)).ToArray();
+            book.Label(role) && book.Block(role, query.AdminId) is null ? book.Above(role, query.AdminId)?.Id : null,
+            role.Id == census.GuildId ? null : book.Lock(role, query.AdminId))).ToArray();
         var people = book.People.OrderBy(person => person.Name, StringComparer.CurrentCultureIgnoreCase).Select(person => new RolePerson(person.Id, person.Id == census.OwnerId,
             census.Roles.Where(role => person.Roles.Contains(role.Id)).Select(role => role.Id).ToArray(), book.Badges(person.Id).Select(badge => badge.Id).ToArray(),
             ServerRights.Keys(book.RightsOf(person.Id)), person.Roles.Where(role => book.Rented(person.Id, role)).ToArray())).ToArray();
@@ -380,6 +392,46 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
             await discord.MoveBelowAsync(command.GuildId, command.AdminId, role.Id, upper.Id, cancellationToken);
             return Result.Success();
         }, Result.Failure);
+    }
+
+    public async Task<Result<RoleOrderCheck>> Handle(CheckRoleOrderQuery query, CancellationToken cancellationToken)
+    {
+        if (await books.OpenAsync(query.GuildId, false, cancellationToken) is not { } book)
+            return Result.Failure<RoleOrderCheck>(Unavailable);
+        return Misplaced(book, query.AdminId, query.Before, query.Order) is { } error ? Result.Failure<RoleOrderCheck>(error) : RoleOrder.Check(book, query.Order);
+    }
+
+    public async Task<Result> Handle(SetRoleOrderCommand command, CancellationToken cancellationToken)
+    {
+        var (guildId, adminId, before, order) = command;
+        if (await books.OpenAsync(guildId, true, cancellationToken) is not { } book)
+            return Result.Failure(Unavailable);
+        if (Misplaced(book, adminId, before, order) is { } error)
+            return Result.Failure(error);
+        if (before.SequenceEqual(order))
+            return Result.Success();
+        var check = RoleOrder.Check(book, order);
+        if (check.Under is { } under)
+            return Result.Failure(new ErrorDescriptor("Roles.OrderUnsure", "Roles_OrderUnsure") { Arguments = [NameOf(under)] });
+        if (!check.Allowed)
+            return Result.Failure(new ErrorDescriptor("Roles.OrderRights", "Roles_OrderRights") { Arguments = [NameOf(check.Clashes[0].Higher), NameOf(check.Clashes[0].Lower)] });
+        return await ChangeAsync(async () => await discord.ReorderAsync(guildId, adminId, before, order, cancellationToken) is not { } now ? Result.Failure(Stale)
+            : now.SequenceEqual(order) ? Result.Success() : Result.Failure(OtherOrder), Result.Failure);
+
+        string NameOf(ulong id) => book.Role(id)?.Name ?? "";
+    }
+
+    /// <summary>What is wrong with an order apart from people's rights: it comes from an old list, or moves a role that must stay.</summary>
+    private static ErrorDescriptor? Misplaced(RoleBook book, ulong adminId, IReadOnlyList<ulong> before, IReadOnlyList<ulong> order)
+    {
+        var roles = book.Census.Roles.Where(role => role.Id != book.Census.GuildId).ToArray();
+        if (!roles.Select(role => role.Id).SequenceEqual(before))
+            return Stale;
+        if (order.Count != roles.Length || !order.ToHashSet().SetEquals(before))
+            return Invalid;
+        // The locked ones are the highest, so each must be exactly where it was.
+        return roles.Where((role, index) => order[index] != role.Id).Select(role => book.Lock(role, adminId)).FirstOrDefault(held => held is not null) is { } reason
+            ? new ErrorDescriptor("Roles." + reason, "Roles_Block" + reason) : null;
     }
 
     public async Task<Result<IReadOnlyDictionary<ulong, string>>> Handle(GetRoleLooksQuery query, CancellationToken cancellationToken) =>

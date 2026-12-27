@@ -37,6 +37,7 @@ const role = (id: string, extra: string[], rest: Partial<RoleRow> = {}): RoleRow
   set: null,
   strays: false,
   above: null,
+  lock: null,
   ...rest,
 });
 const person = (userId: string, roles: string[], rights: string[], owner = false): RolePerson => ({

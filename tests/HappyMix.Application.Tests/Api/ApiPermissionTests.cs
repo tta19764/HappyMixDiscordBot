@@ -25,7 +25,7 @@ public sealed class ApiPermissionTests
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
-        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks", "barotrauma/crew", "barotrauma/mods", "barotrauma/mods/file", "barotrauma/wiki"
+        "calendar?from=2026-12-01&to=2026-12-31", "calendar/releases?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks", "barotrauma/crew", "barotrauma/mods", "barotrauma/mods/file", "barotrauma/wiki"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -84,6 +84,8 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "calendar/celebrations/00000000-0000-0000-0000-000000000001", new { name = "x", month = 1, day = 1 }, false),
         (HttpMethod.Delete, "calendar/celebrations/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Put, "calendar/celebrations/Easter/shown", new { shown = false }, true),
+        (HttpMethod.Post, "roles/order/preview", new { before = new[] { "61", "70", "66", "67", "60", "64" }, order = new[] { "61", "70", "66", "67", "60", "64" } }, true),
+        (HttpMethod.Put, "roles/order", new { before = new[] { "61", "70", "66", "67", "60", "64" }, order = new[] { "61", "70", "66", "67", "60", "64" } }, true),
         (HttpMethod.Post, "roles", new { name = "x", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
         (HttpMethod.Put, "roles/60", new { name = "Captain", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
         (HttpMethod.Put, "roles/60/set", new { set = "display" }, true),

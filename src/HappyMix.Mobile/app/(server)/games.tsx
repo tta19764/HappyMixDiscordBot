@@ -3,12 +3,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { type CardChoice, readCards } from '@/features/battlegrounds';
-import { type FeatureGame, featureGames } from '@/features/games';
+import { type FeatureGame, featureGames, tabsFor } from '@/features/games';
 import { Battlegrounds } from '../../src/features/BattlegroundsTab';
 import { Crew } from '../../src/features/barotrauma/Crew';
 import { Mods } from '../../src/features/barotrauma/Mods';
 import { Wiki } from '../../src/features/barotrauma/Wiki';
 import { DotaMeta } from '../../src/features/DotaMeta';
+import { EventTab } from '../../src/features/dota-event/EventTab';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
 import { LineupChannels } from '../../src/features/lineups/LineupChannels';
@@ -65,7 +66,7 @@ export default function GamesScreen() {
 
 function useTabs() {
   const { server } = useServer();
-  return (game: FeatureGame) => game.tabs.filter((tab) => !tab.admin || server.administrator);
+  return (game: FeatureGame) => tabsFor(game, server.administrator);
 }
 
 function Games() {
@@ -160,6 +161,8 @@ function Game({
         <DotaMeta />
       ) : open === 'combos' ? (
         <HeroCombos />
+      ) : open === 'event' ? (
+        <EventTab />
       ) : open === 'posting' ? (
         <MetaPosting />
       ) : open === 'faceit' ? (

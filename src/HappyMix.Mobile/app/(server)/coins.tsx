@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import {
@@ -38,10 +38,12 @@ import {
   type Tone,
   Txt,
 } from '../../src/ui';
+import Looks from './looks';
 
 const tabs = {
   mine: 'Coin_Tab_mine',
   shop: 'Coin_Tab_shop',
+  looks: 'Looks_Tab',
   bets: 'Coin_Tab_bets',
   board: 'Coin_Tab_board',
   penalties: 'Coin_Tab_penalties',
@@ -55,22 +57,44 @@ export default function Coins() {
   const query = useQuery(queries.coins);
   const { tab: asked } = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>(asked && asked in tabs ? (asked as Tab) : 'mine');
-  return (
-    <Screen onRefresh={query.refetch}>
+  const title = (
+    <>
       <BackButton to="/more" />
       <Txt size="title">{t('Coins_Title')}</Txt>
+    </>
+  );
+  const top = (coins: CoinsPage) => (
+    <>
+      <Purse coins={coins} />
+      <Segments
+        value={tab}
+        onChange={setTab}
+        options={(Object.keys(tabs) as Tab[])
+          .filter((value) => value !== 'penalties' || server.administrator)
+          .map((value) => ({ value, label: t(tabs[value]) }))}
+      />
+    </>
+  );
+  // It has a bar of its own at the bottom for what is being tried on.
+  if (tab === 'looks' && query.data?.enabled)
+    return (
+      <Looks
+        head={
+          <>
+            {title}
+            {top(query.data)}
+          </>
+        }
+      />
+    );
+  return (
+    <Screen onRefresh={query.refetch}>
+      {title}
       <Loaded query={query}>
         {(coins) =>
           coins.enabled ? (
             <>
-              <Purse coins={coins} />
-              <Segments
-                value={tab}
-                onChange={setTab}
-                options={(Object.keys(tabs) as Tab[])
-                  .filter((value) => value !== 'penalties' || server.administrator)
-                  .map((value) => ({ value, label: t(tabs[value]) }))}
-              />
+              {top(coins)}
               {tab === 'mine' && (
                 <>
                   <Earning coins={coins} />
@@ -272,9 +296,6 @@ function Shop({ coins }: { coins: CoinsPage }) {
           </Card>
         );
       })}
-      <Button icon="star" onPress={() => router.push('/looks')}>
-        {t('Looks_Tab')}
-      </Button>
       {stopping && (
         <Confirm
           open

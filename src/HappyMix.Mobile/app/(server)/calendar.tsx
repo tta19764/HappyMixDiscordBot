@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import {
   addCelebration,
   addVacation,
+  type CalendarRelease,
   type CalendarView,
   type CelebrationCard,
   type CelebrationKind,
@@ -14,12 +16,23 @@ import {
   showCelebration,
   type VacationCard,
 } from '@/api/generated';
-import { calendarParts, type Entry, entriesIn, entriesOn, pickedDate, weeksOf } from '@/calendar/days';
+import {
+  calendarParts,
+  dotsOf,
+  type Entry,
+  entriesIn,
+  entriesOn,
+  foldReleases,
+  pickedDate,
+  weeksOf,
+} from '@/calendar/days';
+import { inLanguage, releaseKinds, whatOf } from '@/calendar/releases';
 import type { IconName } from '@/components/icons';
 import { useChange } from '../../src/changes';
 import { noon } from '../../src/format';
 import { DateField, MonthGrid } from '../../src/MonthGrid';
 import { useServer, useText } from '../../src/server';
+import { setReleases, useSettings } from '../../src/session';
 import type { T, TextKey } from '../../src/text';
 import { useColors } from '../../src/theme';
 import {
@@ -67,7 +80,11 @@ const lookOf = (entry: Entry): [label: TextKey, tone: Tone, icon: IconName] =>
     ? kinds[entry.celebration.kind]
     : entry.type === 'birthday'
       ? ['Calendar_Birthday', 'bad', 'cake']
-      : ['Calendar_Vacation', 'plain', 'sun'];
+      : entry.type === 'release'
+        ? [releaseKinds[entry.release.kind] ?? 'Watch_Film', 'plain', 'clips']
+        : ['Calendar_Vacation', 'plain', 'sun'];
+
+const nothing: CalendarRelease[] = [];
 
 export default function Calendar() {
   const t = useText();
@@ -76,14 +93,22 @@ export default function Calendar() {
   const today = format.dateOf(new Date());
   const [month, setMonth] = useState(today.slice(0, 7));
   const weeks = weeksOf(month);
-  const days = useQuery({
-    ...queries.calendar(weeks[0]?.[0] ?? month, weeks.at(-1)?.at(-1) ?? month),
-    enabled: view === 'month',
+  const [from = month, to = month] = [weeks[0]?.[0], weeks.at(-1)?.at(-1)];
+  const days = useQuery({ ...queries.calendar(from, to), enabled: view === 'month' });
+  const { releases: withReleases, language } = useSettings();
+  const releases = useQuery({
+    ...queries.calendarReleases(from, to),
+    enabled: view === 'month' && withReleases,
   });
   const celebrations = useQuery({ ...queries.celebrations, enabled: view === 'celebrations' });
   const vacations = useQuery({ ...queries.vacations, enabled: view === 'vacations' });
+  const again = {
+    month: () => Promise.all([days.refetch(), withReleases && releases.refetch()]),
+    celebrations: celebrations.refetch,
+    vacations: vacations.refetch,
+  };
   return (
-    <Screen onRefresh={{ month: days, celebrations, vacations }[view].refetch}>
+    <Screen onRefresh={again[view]}>
       <BackButton to="/more" />
       <Txt size="title">{t('Calendar_Title')}</Txt>
       <Segments
@@ -91,7 +116,24 @@ export default function Calendar() {
         onChange={setView}
         options={(Object.keys(views) as Shown[]).map((value) => ({ value, label: t(views[value]) }))}
       />
-      {view === 'month' && <Month data={days.data} query={days} month={month} setMonth={setMonth} />}
+      {view === 'month' && (
+        <>
+          <Toggle
+            label={t('Calendar_Releases')}
+            hint={t('Calendar_ReleasesHint')}
+            value={withReleases}
+            onChange={setReleases}
+          />
+          {withReleases && releases.isError && <Loaded query={releases}>{() => null}</Loaded>}
+          <Month
+            data={days.data}
+            query={days}
+            releases={withReleases && releases.data ? inLanguage(releases.data, language) : nothing}
+            month={month}
+            setMonth={setMonth}
+          />
+        </>
+      )}
       {view === 'celebrations' && <Loaded query={celebrations}>{(list) => <Celebrations list={list} />}</Loaded>}
       {view === 'vacations' && (
         <Loaded query={vacations}>{(list) => <Vacations today={list.today} vacations={list.vacations} />}</Loaded>
@@ -103,11 +145,13 @@ export default function Calendar() {
 function Month({
   data,
   query,
+  releases,
   month,
   setMonth,
 }: {
   data: CalendarView | undefined;
   query: Parameters<typeof Loaded<CalendarView>>[0]['query'];
+  releases: CalendarRelease[];
   month: string;
   setMonth: (month: string) => void;
 }) {
@@ -127,7 +171,7 @@ function Month({
           value={day}
           onPick={(date) => setDay(date === day ? undefined : date)}
           label={(date) => {
-            const count = data ? entriesOn(data, date).length : 0;
+            const count = data ? entriesOn(data, date, releases).length : 0;
             const full = format.fullDay(noon(date));
             return count ? t('Calendar_OnDay', full, count) : full;
           }}
@@ -135,19 +179,20 @@ function Month({
           {(date) => (
             <View style={{ flexDirection: 'row', gap: 3, height: 6 }}>
               {data &&
-                entriesOn(data, date)
-                  .slice(0, 4)
-                  .map((entry) => (
-                    <View
-                      key={entry.key}
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: 3,
-                        backgroundColor: toneColor(colors, lookOf(entry)[1]),
-                      }}
-                    />
-                  ))}
+                dotsOf(entriesOn(data, date, releases)).map((entry) => (
+                  <View
+                    key={entry.key}
+                    style={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: 3,
+                      // What comes out is the reader's own: a ring instead of a dot.
+                      ...(entry.type === 'release'
+                        ? { borderWidth: 1, borderColor: colors.text }
+                        : { backgroundColor: toneColor(colors, lookOf(entry)[1]) }),
+                    }}
+                  />
+                ))}
             </View>
           )}
         </MonthGrid>
@@ -162,14 +207,20 @@ function Month({
       )}
       <Loaded query={query}>
         {(view) => {
-          const entries = day ? entriesOn(view, day) : entriesIn(view, month);
+          const entries = day ? entriesOn(view, day, releases) : foldReleases(entriesIn(view, month, releases));
           return entries.length === 0 ? (
             <Empty title={t(day ? 'Calendar_NothingDay' : 'Calendar_NothingMonth')} />
           ) : (
             <Rows>
-              {entries.map((entry) => (
-                <EntryRow key={entry.key} entry={entry} dated={!day} />
-              ))}
+              {entries.map((entry) =>
+                entry.type === 'more' ? (
+                  <View key={entry.key} style={{ padding: 14 }}>
+                    <Button onPress={() => setDay(entry.date)}>{t('Calendar_MoreReleases', entry.count)}</Button>
+                  </View>
+                ) : (
+                  <EntryRow key={entry.key} entry={entry} dated={!day} />
+                ),
+              )}
             </Rows>
           );
         }}
@@ -183,16 +234,21 @@ function EntryRow({ entry, dated }: { entry: Entry; dated: boolean }) {
   const colors = useColors();
   const { person, format } = useServer();
   const [label, tone, icon] = lookOf(entry);
+  const url = entry.type === 'release' ? entry.release.url : null;
   const title =
     entry.type === 'celebration'
       ? nameOf(t, entry.celebration)
-      : person(entry.type === 'birthday' ? entry.userId : entry.vacation.userId).name;
+      : entry.type === 'release'
+        ? entry.release.title
+        : person(entry.type === 'birthday' ? entry.userId : entry.vacation.userId).name;
   const note =
     entry.type === 'celebration'
       ? aboutOf(t, entry.celebration)
       : entry.type === 'vacation'
         ? [format.range(entry.vacation.from, entry.vacation.to), entry.vacation.note].filter(Boolean).join(' · ')
-        : null;
+        : entry.type === 'release'
+          ? [whatOf(t, entry.release), entry.release.at && format.time(entry.release.at)].filter(Boolean).join(' · ')
+          : null;
   return (
     <View style={{ flexDirection: 'row', gap: 12, padding: 14 }}>
       {dated && (
@@ -205,16 +261,66 @@ function EntryRow({ entry, dated }: { entry: Entry; dated: boolean }) {
           </Txt>
         </View>
       )}
-      <Icon name={icon} color={toneColor(colors, tone)} />
+      {entry.type === 'release' ? (
+        <View
+          style={{
+            borderWidth: 1,
+            borderColor: colors.borderStrong,
+            borderRadius: 6,
+            padding: 3,
+            // The frame is wider than a bare icon; the titles stay in one line.
+            marginHorizontal: -2,
+            alignSelf: 'flex-start',
+          }}
+        >
+          <Icon name={icon} size={16} color={colors.text} />
+        </View>
+      ) : (
+        <Icon name={icon} color={toneColor(colors, tone)} />
+      )}
       <View style={{ flex: 1, gap: 4 }}>
-        <Txt bold>{title}</Txt>
+        {url ? (
+          <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(url)}>
+            <Txt bold>{title}</Txt>
+          </Pressable>
+        ) : (
+          <Txt bold>{title}</Txt>
+        )}
         <Badge tone={tone}>{t(label)}</Badge>
         {note ? (
           <Txt size="small" tone="muted">
             {note}
           </Txt>
         ) : null}
+        {entry.type === 'release' && <Lists release={entry.release} />}
       </View>
+    </View>
+  );
+}
+
+/** The lists a title is on; each one opens. */
+function Lists({ release }: { release: CalendarRelease }) {
+  const t = useText();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+      {release.lists.map(({ groupId, name }) => (
+        <Pressable
+          key={groupId}
+          accessibilityRole="link"
+          hitSlop={8}
+          onPress={() =>
+            router.push(
+              name === null
+                ? { pathname: '/me', params: { tab: 'watchlist' } }
+                : { pathname: '/group/[id]', params: { id: groupId, tab: 'watchlist' } },
+            )
+          }
+        >
+          <Txt size="small" tone="subtle" style={{ textDecorationLine: 'underline' }}>
+            {name ?? t('Prof_Watchlist')}
+          </Txt>
+        </Pressable>
+      ))}
     </View>
   );
 }

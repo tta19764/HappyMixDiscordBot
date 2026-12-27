@@ -66,6 +66,12 @@ test('the next season goes by date and says when a date isn’t known', async ({
   await page.goto(`${app}/anime/next`);
   const main = page.getByRole('main');
   const sections = main.getByRole('region');
+  // The one that has started is Chinese; those show only when asked for, and the browser remembers it.
+  await expect(sections.last()).toHaveAccessibleName('No date yet');
+  await expect(main.getByText('Huo Wang')).toHaveCount(0);
+  await main.getByRole('checkbox', { name: 'Show Chinese and Korean titles' }).check();
+  await expect(main.getByText('Huo Wang')).toBeVisible();
+  await page.reload();
   await expect(sections.first()).toHaveAccessibleName('Already started');
   await expect(sections.last()).toHaveAccessibleName('No date yet');
   await expect(sections.last()).toContainText('Golden Kamuy');
@@ -136,4 +142,28 @@ test('an anime goes on one’s own list and on a group’s', async ({ page, isMo
     }
   }
   expect(removed).toBe(2);
+});
+
+test('titles and genres are in the viewer’s language', async ({ page }) => {
+  await signIn(page, 'oleh', 'uk');
+  await page.goto(`${app}/anime`);
+  const main = page.getByRole('main');
+  const card = main.getByRole('listitem').filter({ hasText: 'Блакитна скринька' });
+  await expect(card).toContainText('Романтика');
+  await expect(main.getByText('Blue Box')).toHaveCount(0);
+  await shot(page, 'anime-uk', true);
+  // The other titles are there too, and find it.
+  await main.getByRole('searchbox').fill('ao no hako');
+  await expect(main.getByRole('listitem')).toHaveCount(1);
+  await main.getByRole('button', { name: /Блакитна скринька/ }).click();
+  await expect(page.getByRole('dialog')).toContainText('Blue Box Season 2 / Ao no Hako Season 2');
+  await page.keyboard.press('Escape');
+
+  await signIn(page, 'oleh', 'ru');
+  await page.goto(`${app}/anime/announced`);
+  await expect(main.getByText('Одинокий рокер! 2')).toBeVisible();
+  // Nobody has translated this one.
+  await expect(main.getByText('Aware! Meisaku-kun')).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await signIn(page);
 });

@@ -23,6 +23,7 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
         Decoy
     }
 
+    /// <summary>A video that is here already gets one more lineup.</summary>
     [SlashCommand("add", "Add a lineup video (TikTok or Instagram link).")]
     public async Task AddAsync([Summary(description: "The TikTok or Instagram link.")] string link,
         [Summary(description: "The side the lineup is for.")] Side side,
@@ -39,12 +40,12 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
             return;
         }
         var (outcome, clip) = await library.AddAsync(Context.Guild.Id, Context.User.Id, link, map, (UtilitySide)side, (UtilityKind)grenade, landing,
-            throwFrom, CancellationToken.None);
+            throwFrom, null, CancellationToken.None);
         string reply = outcome switch
         {
             AddOutcome.Added => $"Added: **{UtilityMaps.NameOf(clip!.Map)}** · {side} · {Label(clip.Kind)} → **{Format.Sanitize(clip.Landing!)}**"
                 + (clip.ThrowFrom is { } from ? $" (from {Format.Sanitize(from)})" : ""),
-            AddOutcome.Duplicate => "This video is already in the library.",
+            AddOutcome.Duplicate => "This video already has that lineup.",
             AddOutcome.Dead => "That video isn't available anymore, so it wasn't added.",
             AddOutcome.NotAVideo => "That isn't a TikTok or Instagram video link.",
             _ => "Fill in the map, side, grenade and landing position."
@@ -72,7 +73,8 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
             .OrderBy(clip => clip.Landing, StringComparer.OrdinalIgnoreCase).Take(15).ToArray();
         string reply = found.Length == 0 ? "No lineups found."
             : string.Join("\n", found.Select(clip => $"{clip.Side} · {Label(clip.Kind)} → **{Format.Sanitize(clip.Landing!)}**"
-                + (clip.ThrowFrom is { } from ? $" (from {Format.Sanitize(from)})" : "") + $" · <{clip.Url}>"));
+                + (clip.ThrowFrom is { } from ? $" (from {Format.Sanitize(from)})" : "")
+                + (clip.StartsAt is { } start ? $" · at {start / 60}:{start % 60:00}" : "") + $" · <{clip.Url}>"));
         await FollowupAsync(reply, allowedMentions: AllowedMentions.None, ephemeral: true);
     }
 
