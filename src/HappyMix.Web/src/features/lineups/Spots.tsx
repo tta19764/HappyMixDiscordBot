@@ -18,7 +18,7 @@ import { zoneLooks } from '../names';
 import { refresh } from './Library';
 import { AllShapes, MapBoard, MapShape, ZoneDot } from './MapBoard';
 import { MapLook } from './MapLook';
-import { byZone, called, mostPoints, polygon, rectangle, spotAt } from './shapes';
+import { byZone, called, mostPoints, nameFields, polygon, rectangle, spotAt } from './shapes';
 
 interface Draft {
   original: string | null;
@@ -156,13 +156,7 @@ function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
                 save.mutate(draft);
               }}
             >
-              {(
-                [
-                  ['name', 'English'],
-                  ['nameUk', 'Українська'],
-                  ['nameRu', 'Русский'],
-                ] as const
-              ).map(([key, language]) => (
+              {nameFields.map(([key, language]) => (
                 <Field key={key} label={language} hint={key !== 'name' && t('Ln_Optional')}>
                   <input
                     value={draft[key]}

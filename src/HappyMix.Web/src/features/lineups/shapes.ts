@@ -130,6 +130,13 @@ export function placeNames<T extends Named>(
   return placed;
 }
 
+/** A place has a name in each language of the site. */
+export const nameFields = [
+  ['name', 'English'],
+  ['nameUk', 'Українська'],
+  ['nameRu', 'Русский'],
+] as const;
+
 export const zones: MapZone[] = ['a', 'mid', 'b', 't', 'ct'];
 
 /** The spots by the part of the map they are in; the ones nobody placed come last. */

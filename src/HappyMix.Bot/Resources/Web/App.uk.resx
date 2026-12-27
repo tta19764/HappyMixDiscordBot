@@ -3071,6 +3071,9 @@
   <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>Інші розкидки з цього відео залишаться.</value></data>
   <data name="App_Ln_Hidden" xml:space="preserve"><value>Приховані позиції</value></data>
   <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Показати знову</value></data>
+  <data name="App_Ln_Rename" xml:space="preserve"><value>Перейменувати</value></data>
+  <data name="App_Ln_RenameTitle" xml:space="preserve"><value>Перейменувати {0}</value></data>
+  <data name="App_Ln_RenameBody" xml:space="preserve"><value>Нові назви побачать усі на цьому сервері, і розкидки теж їх отримають.</value></data>
   <data name="App_Ln_Removed" xml:space="preserve"><value>Розкидку видалено</value></data>
   <data name="App_Ln_Saved" xml:space="preserve"><value>Розкидку збережено</value></data>
   <data name="App_Ln_Added" xml:space="preserve"><value>Розкидку додано</value></data>

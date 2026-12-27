@@ -1,53 +1,18 @@
 // Collects the facts of the Barotrauma wiki from an installed game:
 //   node tools/baro-wiki.mjs "<folder of the game>"
-// Only facts (numbers, recipes, who treats what) and the official English and Russian names are taken; no texts and no
-// pictures. The Ukrainian names and all the sentences are ours, in src/HappyMix.Application/Barotrauma/wiki.words.json.
+// Only facts (numbers, recipes, who treats what) and the official English and Russian names are taken; no texts. The
+// pictures of the items come from baro-items.mjs. The Ukrainian names and all the sentences are ours, in
+// src/HappyMix.Application/Barotrauma/wiki.words.json.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { all, dlc, files, game, kid, kids, parse, plain, prefabs, read, sources } from './baro-game.mjs';
 
-const game = process.argv[2];
-if (!game) throw new Error('Where is the game? node tools/baro-wiki.mjs "<folder>"');
 const out = new URL('../src/HappyMix.Application/Barotrauma/wiki.json', import.meta.url);
-const dlc = join(game, 'DLC', 'Home & Harbor');
 
-// ---- a small reader of XML: { tag, at: { attribute: value }, in: [children] }
-const plain = (text) =>
-  text.replace(/&(lt|gt|quot|apos|amp|#\d+);/g, (_, name) =>
-    name[0] === '#' ? String.fromCodePoint(+name.slice(1)) : { lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' }[name],
-  );
-function parse(text) {
-  const root = { tag: '', at: {}, in: [], text: '' };
-  const open = [root];
-  const parts = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<(\/?)([\w.:-]+)((?:\s+[\w.:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+)/g;
-  for (const [, close, tag, attributes, single, words] of text.matchAll(parts)) {
-    const last = open.at(-1);
-    if (words) last.text += words;
-    else if (close) open.pop();
-    else if (tag) {
-      const node = { tag: tag.toLowerCase(), at: {}, in: [], text: '' };
-      for (const [, name, one, two] of attributes.matchAll(/([\w.:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g))
-        node.at[name.toLowerCase()] = plain(one ?? two);
-      last.in.push(node);
-      if (!single) open.push(node);
-    }
-  }
-  return root.in[0];
-}
-const read = (file) => parse(readFileSync(file, 'utf8'));
-const kids = (node, ...tags) => (node ? node.in.filter(({ tag }) => tags.includes(tag)) : []);
-const kid = (node, tag) => kids(node, tag)[0];
-const all = (node, tag) => node.in.flatMap((one) => [...(one.tag === tag ? [one] : []), ...all(one, tag)]);
 const list = (value) => (value ? value.split(',').map((one) => one.trim().toLowerCase()).filter(Boolean) : []);
 const number = (value, otherwise = 0) => (value === undefined || Number.isNaN(+value) ? otherwise : +value);
 const round = (value) => Math.round(value * 100) / 100;
-
-// ---- what the game loads, by its own lists
-function files(folder, kind) {
-  const content = existsSync(join(folder, 'filelist.xml')) ? join(folder, 'filelist.xml') : join(folder, 'Content/ContentPackages/Vanilla.xml');
-  return all(read(content), kind).map(({ at }) => join(folder, at.file.replace('%ModDir%/', '').replace(/^Mods\/[^/]+\//, '')));
-}
-const sources = [[game, false], [dlc, true]].filter(([folder]) => existsSync(folder));
 
 function texts(language) {
   const found = new Map();
@@ -61,22 +26,6 @@ const name = (...keys) => {
   for (const key of keys) if (key && english.get(key.toLowerCase())) return { en: english.get(key.toLowerCase()), ru: russian.get(key.toLowerCase()) };
 };
 
-/** Everything with an identifier, the newest one wins, as in the game. */
-function prefabs(kind) {
-  const found = new Map();
-  for (const [folder, extra] of sources)
-    for (const file of files(folder, kind)) {
-      const root = read(file);
-      const override = (node) => (node.tag === 'override' ? node.in : [node]);
-      const nodes = root.at.identifier && root.tag !== 'items' ? [root] : root.in.flatMap(override);
-      for (const node of nodes)
-        if (node.at.identifier) {
-          const id = node.at.identifier.toLowerCase();
-          found.set(id, { ...node, id, extra: found.get(id)?.extra ?? extra });
-        }
-    }
-  return found;
-}
 /** A variant has what its base has, unless it says otherwise. */
 function whole(node, from, depth = 0) {
   const base = node.at.variantof && depth < 5 && from.get(node.at.variantof.toLowerCase());

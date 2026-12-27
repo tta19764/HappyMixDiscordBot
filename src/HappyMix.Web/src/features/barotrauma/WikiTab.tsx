@@ -11,6 +11,7 @@ import { Effect } from '@/looks/Dressed';
 import { Check, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { sceneOf } from './crew';
+import items from './items.webp?url';
 import {
   countOf,
   type EntryKind,
@@ -28,7 +29,16 @@ import {
   type Wiki,
   type WikiFilter,
 } from './wiki';
-import { iconCredits, partIcons, pathOf, pictureOf, type WikiIcon, type WikiTone } from './wikiIcons';
+import {
+  iconCredits,
+  itemSheet,
+  partIcons,
+  pathOf,
+  pictureOf,
+  type WikiIcon,
+  type WikiPicture,
+  type WikiTone,
+} from './wikiIcons';
 
 const nothing: WikiFilter = { find: '', kind: 'all', dlc: false };
 
@@ -70,18 +80,37 @@ const Drawing = ({ icon, className }: { icon: WikiIcon; className?: string }) =>
   </svg>
 );
 
+/** An item as it is in the game, anything else drawn in its color. */
+function Picture({ of: { icon, tone, cell }, className }: { of: WikiPicture; className?: string }) {
+  if (!cell) return <Drawing icon={icon} className={cn(inks[tone], className)} />;
+  const { columns, rows } = itemSheet;
+  return (
+    <span
+      aria-hidden="true"
+      data-item-picture
+      className={cn('block shrink-0', className)}
+      style={{
+        backgroundImage: `url("${items}")`,
+        backgroundSize: `${columns * 100}% ${rows * 100}%`,
+        backgroundPosition: `${(cell.column / (columns - 1)) * 100}% ${(cell.row / (rows - 1)) * 100}%`,
+      }}
+    />
+  );
+}
+
 /** The large picture on the page of one thing. */
-function Banner({ of: { icon, tone } }: { of: ReturnType<typeof pictureOf> }) {
+function Banner({ of }: { of: WikiPicture }) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        'relative flex h-36 items-center justify-center overflow-hidden rounded-card bg-current/10',
-        inks[tone],
+        'relative flex h-36 items-center justify-center overflow-hidden rounded-card',
+        of.cell ? 'bg-current/25' : 'bg-current/10',
+        inks[of.tone],
       )}
     >
-      <Drawing icon={icon} className="absolute -right-10 -bottom-20 size-64 -rotate-12 opacity-10" />
-      <Drawing icon={icon} className="size-24" />
+      <Drawing icon={of.icon} className="absolute -right-10 -bottom-20 size-64 -rotate-12 opacity-10" />
+      <Picture of={of} className={of.cell ? 'size-28' : 'size-24'} />
     </div>
   );
 }
@@ -195,13 +224,13 @@ const tile =
 
 function Tile({
   onClick,
-  picture: { icon, tone },
+  picture,
   title,
   dlc,
   children,
 }: {
   onClick: () => void;
-  picture: ReturnType<typeof pictureOf>;
+  picture: WikiPicture;
   title: string;
   dlc?: boolean;
   children?: ReactNode;
@@ -211,8 +240,14 @@ function Tile({
     <li className="min-w-0">
       <button type="button" onClick={onClick} className={tile}>
         <span className="flex w-full items-center gap-2.5">
-          <span className={cn('grid size-10 shrink-0 place-items-center rounded-control bg-current/10', inks[tone])}>
-            <Drawing icon={icon} className="size-7" />
+          <span
+            className={cn(
+              'grid size-10 shrink-0 place-items-center rounded-control',
+              picture.cell ? 'bg-current/25' : 'bg-current/10',
+              inks[picture.tone],
+            )}
+          >
+            <Picture of={picture} className={picture.cell ? 'size-9' : 'size-7'} />
           </span>
           <span className="min-w-0 flex-1 font-semibold wrap-anywhere">{title}</span>
           {dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
@@ -443,7 +478,7 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
     <ul className="flex flex-wrap gap-2">
       {shown.map((id) => {
         const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
-        const { icon, tone } = pictureOf(wiki, kind, id);
+        const picture = pictureOf(wiki, kind, id);
         return (
           name && (
             <li key={id}>
@@ -452,7 +487,7 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
                 onClick={() => show(keyOf(kind, id))}
                 className="flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1 text-left text-small hover:border-border-hover hover:bg-hover max-md:min-h-11"
               >
-                <Drawing icon={icon} className={cn('size-5', inks[tone])} />
+                <Picture of={picture} className={picture.cell ? 'size-6' : 'size-5'} />
                 {say(name)}
               </button>
             </li>

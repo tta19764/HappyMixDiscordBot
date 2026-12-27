@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WikiData } from '@/api/generated';
+import sheet from './items.json';
 import { type EntryKind, openWiki } from './wiki';
-import { chosen, iconCredits, partIcons, pathOf, pictureOf } from './wikiIcons';
+import { chosen, iconCredits, itemSheet, partIcons, pathOf, pictureOf } from './wikiIcons';
 import drawn from './wikiIcons.json';
 
 const data = JSON.parse(readFileSync('../HappyMix.Application/Barotrauma/wiki.json', 'utf8')) as WikiData;
@@ -28,6 +29,19 @@ it('has a picture for everything in the wiki, and none that nothing uses', () =>
       .flatMap((icons) => Object.keys(icons))
       .toSorted(),
   ).toEqual([...used].toSorted());
+});
+
+it("has the game's own picture of every item, each in its place on the sheet", () => {
+  expect(sheet.ids.toSorted()).toEqual(data.items.map(({ id }) => id).toSorted());
+  const places = data.items.map(({ id }) => pictureOf(wiki, 'item', id).cell);
+  expect(new Set(places.map((cell) => `${cell?.column} ${cell?.row}`)).size).toBe(data.items.length);
+  // The size of a picture is in the head of the file, less one.
+  const file = readFileSync('src/features/barotrauma/items.webp');
+  expect(file.toString('latin1', 12, 16)).toBe('VP8X');
+  expect([file.readUIntLE(24, 3) + 1, file.readUIntLE(27, 3) + 1]).toEqual([
+    itemSheet.columns * 64,
+    itemSheet.rows * 64,
+  ]);
 });
 
 it('names only things that are in the wiki', () => {

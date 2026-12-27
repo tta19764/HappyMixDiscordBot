@@ -7,6 +7,7 @@ import { useText } from '../../server';
 import { useColors } from '../../theme';
 import { Button, Card, Empty, Input, ScrollTo, Segments, Toggle, Txt } from '../../ui';
 import { AllShapes, MapBoard, MapShape, ZoneDot } from './MapBoard';
+import { RenameSheet } from './RenameSheet';
 
 const same = (one: string | null, other: string) => one?.toLocaleLowerCase() === other.toLocaleLowerCase();
 
@@ -27,6 +28,7 @@ export function MapLook({
   const [names, setNames] = useState(true);
   const [text, setText] = useState('');
   const [chosen, setChosen] = useState<string>();
+  const [renaming, setRenaming] = useState(false);
   const board = useRef<ComponentRef<typeof View>>(null);
   const spot = map.positions.find(({ name }) => name === chosen);
   const here = (name: string) => lineups.filter((lineup) => lineup.map === map.id && same(lineup.landing, name)).length;
@@ -95,6 +97,9 @@ export function MapLook({
                   {t('Ln_LandsHere', here(spot.name))}
                 </Txt>
               )}
+              <Button icon="pencil" onPress={() => setRenaming(true)}>
+                {t('Ln_Rename')}
+              </Button>
               {here(spot.name) + from(spot.name) > 0 && (
                 <Button icon="lineup" onPress={() => onLineups(spot.name)}>
                   {t('Ln_SeeLineups')}
@@ -146,6 +151,16 @@ export function MapLook({
           </View>
         </View>
       ))}
+      {renaming && spot && (
+        <RenameSheet
+          map={map.id}
+          position={spot}
+          close={(name) => {
+            setRenaming(false);
+            if (name) setChosen(name);
+          }}
+        />
+      )}
     </>
   );
 }

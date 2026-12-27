@@ -3071,6 +3071,9 @@
   <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>The video's other lineups stay.</value></data>
   <data name="App_Ln_Hidden" xml:space="preserve"><value>Hidden positions</value></data>
   <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Show again</value></data>
+  <data name="App_Ln_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="App_Ln_RenameTitle" xml:space="preserve"><value>Rename {0}</value></data>
+  <data name="App_Ln_RenameBody" xml:space="preserve"><value>Everyone on this server sees the new names, and lineups follow them.</value></data>
   <data name="App_Ln_Removed" xml:space="preserve"><value>Lineup removed</value></data>
   <data name="App_Ln_Saved" xml:space="preserve"><value>Lineup saved</value></data>
   <data name="App_Ln_Added" xml:space="preserve"><value>Lineup added</value></data>
