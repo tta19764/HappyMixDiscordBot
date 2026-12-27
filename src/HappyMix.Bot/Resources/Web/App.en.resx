@@ -4566,6 +4566,7 @@
   <data name="App_De_ShareYours" xml:space="preserve"><value>In about {0}% of winning builds with your souvenirs, usually by {1}</value></data>
   <data name="App_De_By" xml:space="preserve"><value>Usually by {0}</value></data>
   <data name="App_De_Raises" xml:space="preserve"><value>Winners with it more often have: {0}</value></data>
+  <data name="App_De_Lowers" xml:space="preserve"><value>Winners with it less often have: {0}</value></data>
   <data name="App_De_NoChange" xml:space="preserve"><value>The build stays the usual one: too few winners had it, or it changes little.</value></data>
   <data name="App_De_Owners" xml:space="preserve"><value>{0}% of its owners</value></data>
   <data name="App_De_GrowsOften" xml:space="preserve"><value>how often it works</value></data>

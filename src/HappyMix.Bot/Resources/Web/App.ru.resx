@@ -4566,6 +4566,7 @@
   <data name="App_De_ShareYours" xml:space="preserve"><value>Примерно в {0}% победных сборок с вашими сувенирами, чаще всего к: {1}</value></data>
   <data name="App_De_By" xml:space="preserve"><value>Чаще всего к: {0}</value></data>
   <data name="App_De_Raises" xml:space="preserve"><value>С ним у победителей чаще есть: {0}</value></data>
+  <data name="App_De_Lowers" xml:space="preserve"><value>С ним у победителей реже есть: {0}</value></data>
   <data name="App_De_NoChange" xml:space="preserve"><value>Сборка остаётся обычной: победителей с ним слишком мало или он мало что меняет.</value></data>
   <data name="App_De_Owners" xml:space="preserve"><value>{0}% его владельцев</value></data>
   <data name="App_De_GrowsOften" xml:space="preserve"><value>как часто срабатывает</value></data>

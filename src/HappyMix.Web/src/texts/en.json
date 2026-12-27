@@ -1442,6 +1442,7 @@
   "De_LevelsLead": "How often teams won, out of {0} runs.",
   "De_Lives": "Lives",
   "De_LivesText": "You start with {0} returns to life. One more costs {1} gold, and {2} more with each level, up to {3}. Keep that gold for the finale.",
+  "De_Lowers": "Winners with it less often have: {0}",
   "De_Magic": "{0}% magic resistance",
   "De_MarkDone": "Stage passed",
   "De_Mine": "My hero",

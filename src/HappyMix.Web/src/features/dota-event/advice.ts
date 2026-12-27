@@ -97,7 +97,7 @@ export function whyMore({ share, usual, by = [], mixed }: Changed & { share: num
 
 /**
  * What a souvenir does to the build, told where it is chosen: on a phone the items are far above. Null when it only
- * made something else leave the build.
+ * brings what is there anyway.
  */
 export function effectOf(
   hero: Hero,
@@ -106,10 +106,14 @@ export function effectOf(
   t: Text,
   language: keyof Words,
 ) {
+  const names = (list: readonly { item: string }[]) => list.map((one) => say(item(one.item).name, language)).join(', ');
   const now = buildWith(hero, run).items;
   const raised = now.filter(({ by }) => by?.includes(souvenir));
-  if (raised.length > 0) return t('De_Raises', raised.map((one) => say(item(one.item).name, language)).join(', '));
+  if (raised.length > 0) return t('De_Raises', names(raised));
   const without = buildWith(hero, { ...run, souvenirs: run.souvenirs.filter((key) => key !== souvenir) }).items;
+  const shares = hero[run.level].with[souvenir]?.items;
+  const lowered = without.filter((one) => (one.usual ?? one.share) - (shares?.[one.item] ?? 100) >= least);
+  if (lowered.length > 0) return t('De_Lowers', names(lowered));
   return now.every((one) => without.some((other) => other.item === one.item)) ? t('De_NoChange') : null;
 }
 

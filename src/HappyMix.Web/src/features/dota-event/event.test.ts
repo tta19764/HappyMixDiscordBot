@@ -257,6 +257,10 @@ test('a souvenir nobody counted leaves the build alone and says so', () => {
   expect(itemsWith(played([unknown]))).toEqual(sniper.high.items);
   expect(itemsWith(played([unknown, 'training_scope']))).toEqual(itemsWith(played(['training_scope'])));
   expect(effectOf(sniper, played([unknown]), unknown, t, 'en')).toBe('De_NoChange');
+  // Its winners seldom have the scepter that Training Scope brings.
+  expect(effectOf(sniper, played(['side_gunner', 'training_scope']), 'side_gunner', t, 'en')).toBe(
+    "De_Lowers|Aghanim's Scepter",
+  );
   // This one brings Moon Shard, but next to Training Scope that is not among the six.
   expect(effectOf(sniper, played(['old_pebble']), 'old_pebble', t, 'en')).toBe('De_Raises|Moon Shard');
   expect(effectOf(sniper, played(['old_pebble', 'training_scope']), 'old_pebble', t, 'en')).toBe('De_NoChange');

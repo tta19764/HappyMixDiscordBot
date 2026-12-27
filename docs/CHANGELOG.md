@@ -4,6 +4,13 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.9 The build follows the souvenirs in the Dota 2 event guide
+
+- "My hero" changes items and augments with the chosen souvenirs, for each difficulty by its own numbers, and says why ("46% of winners with Training Scope, usually 16%"). Augments of the souvenirs themselves are in the list. Each chosen souvenir says what winners with it have more or less often, or that the build stays the usual one.
+- The numbers are counted from 315,560 winners by `tools/dota-event-souvenirs.py`; its result, `tools/dota-event-souvenirs.json`, is read by `tools/dota-event.mjs`. On winners the count had not seen, it names 2.57 of 6 items right instead of 2.50, and 4.51 of 8 augments instead of 4.31. It tells what winners had, not what made them win.
+- Upgrades are now one field for the number of bonus points and the best bonuses for the hero under it: the layout nearest to what most players of the hero have. Steps are no longer ticked one by one; ticked ones of a saved run become their sum.
+- No migrations, no new settings. The app was not tried on a real phone.
+
 ## v0.4.8 One page for your hero in the Dota 2 event guide, and FACEIT without a rank
 
 - The guide of the Dota 2 event has one part "My hero" instead of Cogs, Builds and the calculator, on the site and in the app. Marking what one has changes which items, souvenirs, skills, augments and upgrades it says to look for next (`advice.ts`): an item that a bought one goes into comes first with the rest of its price, and no second big boots or seventh item. The data doesn't show how items win together, so the order is that of the build.
