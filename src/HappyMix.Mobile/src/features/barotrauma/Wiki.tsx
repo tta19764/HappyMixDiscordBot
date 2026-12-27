@@ -25,10 +25,10 @@ import {
 } from '@/features/barotrauma/wiki';
 import {
   iconCredits,
-  itemSheet,
   partIcons,
   pathOf,
   pictureOf,
+  sheets,
   type WikiCell,
   type WikiIcon,
   type WikiPicture,
@@ -60,7 +60,14 @@ const useWords = () => {
   };
 };
 
-const items = require('../../../../HappyMix.Web/src/features/barotrauma/items.webp');
+const files = {
+  item: require('../../../../HappyMix.Web/src/features/barotrauma/items.webp'),
+  creature: require('../../../../HappyMix.Web/src/features/barotrauma/creatures.webp'),
+  submarine: require('../../../../HappyMix.Web/src/features/barotrauma/submarines.webp'),
+};
+/** Many creatures are dark, so they swim in lighter water, in both looks. */
+const water = '#4b7888';
+const isWide = ({ cell }: WikiPicture) => cell !== undefined && cell.sheet !== 'item';
 
 /** Only decoration: the name is always next to it. */
 const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; color: string; size: number }) {
@@ -71,25 +78,46 @@ const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; c
   );
 });
 
-/** An item as it is in the game: a window onto the sheet with all of them. */
-const Item = memo(function Item({ cell: { column, row }, size }: { cell: WikiCell; size: number }) {
+/** Something as it is in the game: a window onto the sheet with all of its kind. */
+const Shown = memo(function Shown({ cell: { sheet, column, row }, width }: { cell: WikiCell; width: number }) {
+  const { columns, rows, ratio } = sheets[sheet];
+  const height = width / ratio;
   return (
-    <View style={{ width: size, height: size, overflow: 'hidden' }}>
+    <View style={{ width, height, overflow: 'hidden' }}>
       <Image
-        source={items}
+        source={files[sheet]}
         // Every size shares the same picture in memory.
         allowDownscaling={false}
         style={{
           position: 'absolute',
-          left: -column * size,
-          top: -row * size,
-          width: itemSheet.columns * size,
-          height: itemSheet.rows * size,
+          left: -column * width,
+          top: -row * height,
+          width: columns * width,
+          height: rows * height,
         }}
       />
     </View>
   );
 });
+
+/** A creature or a submarine, as wide as there is room. */
+function Wide({ cell }: { cell: WikiCell }) {
+  const [width, setWidth] = useState(0);
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
+      style={{ aspectRatio: sheets[cell.sheet].ratio, borderRadius: 8, overflow: 'hidden', backgroundColor: water }}
+    >
+      {width > 0 && <Shown cell={cell} width={width} />}
+    </View>
+  );
+}
+
+/** The large picture on the page of one thing. */
+const Banner = ({ of }: { of: WikiPicture }) =>
+  of.cell && isWide(of) ? <Wide cell={of.cell} /> : <Framed of={of} size={96} large />;
 
 /** A picture on a pale field of its own color. */
 function Framed({ of: { icon, tone, cell }, size, large }: { of: WikiPicture; size: number; large?: boolean }) {
@@ -126,7 +154,7 @@ function Framed({ of: { icon, tone, cell }, size, large }: { of: WikiPicture; si
           <Drawing icon={icon} color={color} size={size * 2.6} />
         </View>
       )}
-      {cell ? <Item cell={cell} size={size * 1.25} /> : <Drawing icon={icon} color={color} size={size} />}
+      {cell ? <Shown cell={cell} width={size * 1.25} /> : <Drawing icon={icon} color={color} size={size} />}
     </View>
   );
 }
@@ -234,8 +262,9 @@ function Tile({
         opacity: pressed ? 0.7 : 1,
       })}
     >
+      {picture.cell && isWide(picture) && <Wide cell={picture.cell} />}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Framed of={picture} size={28} />
+        {!isWide(picture) && <Framed of={picture} size={28} />}
         <Txt bold style={{ flex: 1 }}>
           {title}
         </Txt>
@@ -580,14 +609,17 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
     <View style={{ flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {shown.map((id) => {
         const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
-        const { icon, tone, cell } = pictureOf(wiki, kind, id);
+        const picture = pictureOf(wiki, kind, id);
+        const { icon, tone, cell } = picture;
         return (
           name && (
             <Button
               key={id}
               icon={
                 cell ? (
-                  <Item cell={cell} size={26} />
+                  <View style={isWide(picture) && { borderRadius: 6, overflow: 'hidden', backgroundColor: water }}>
+                    <Shown cell={cell} width={isWide(picture) ? 52 : 26} />
+                  </View>
                 ) : (
                   <Drawing icon={icon} color={named(colors, tone) ?? colors.text} size={20} />
                 )
@@ -632,7 +664,7 @@ function Entry({ wiki, path, setPath }: { wiki: WikiPages; path: Key[]; setPath:
       {kind && id && one && (
         <View key={key} style={{ gap: 18 }}>
           {path.length > 1 && <Button onPress={() => setPath(path.slice(0, -1))}>{t('Plan_Back')}</Button>}
-          <Framed of={pictureOf(wiki, kind, id)} size={96} large />
+          <Banner of={pictureOf(wiki, kind, id)} />
           {'dlc' in one && one.dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
           <About kind={kind} id={id} wiki={wiki} show={(next) => setPath([...path, next])} />
         </View>

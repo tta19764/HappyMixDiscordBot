@@ -158,7 +158,7 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await main.getByRole('button', { name: /^Calyxanide/ }).click();
   await expect(sheet.getByRole('heading', { name: 'Calyxanide' })).toBeVisible();
   await expect(sheet.getByText('Made of · Medical fabricator')).toBeVisible();
-  await expect(sheet.locator('[data-item-picture]').first()).toBeVisible();
+  await expect(sheet.locator('[data-game-picture=item]').first()).toBeVisible();
   await shot(page, 'wiki-item');
   await sheet.getByRole('button', { name: 'Husk infection' }).click();
   await sheet.getByRole('button', { name: 'Husk Chimera' }).click();
@@ -199,6 +199,7 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
     .first()
     .click();
   await expect(sheet.getByRole('heading', { name: 'At the guns' })).toBeVisible();
+  await expect(sheet.locator('[data-game-picture=creature]')).toBeVisible();
   await expect(sheet.getByRole('heading', { name: 'Works best against it' })).toBeVisible();
   await expect(sheet.getByRole('button', { name: 'Railgun Shell', exact: true })).toBeVisible();
   expect(await fits(page)).toBe(true);
@@ -207,6 +208,7 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await main.getByRole('button', { name: /^Submarines/ }).click();
   await main.getByRole('button', { name: /^Orca 2/ }).click();
   await expect(sheet.getByRole('heading', { name: 'Do this first' })).toBeVisible();
+  await expect(sheet.locator('[data-game-picture=submarine]')).toBeVisible();
   expect(await fits(page)).toBe(true);
   await shot(page, 'wiki-submarine');
   await page.keyboard.press('Escape');
@@ -220,7 +222,7 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   // Every card has a picture, and those who drew them are named.
   const cards = main.locator('li > button');
   expect(await cards.count()).toBeGreaterThan(40);
-  await expect(cards.filter({ hasNot: page.locator('svg path, [data-item-picture]') })).toHaveCount(0);
+  await expect(cards.filter({ hasNot: page.locator('svg path, [data-game-picture]') })).toHaveCount(0);
   await expect(main.getByText('Other icons made by Andy Meneely')).toBeVisible();
   await expect(main.getByRole('link', { name: 'https://game-icons.net' })).toBeVisible();
 });

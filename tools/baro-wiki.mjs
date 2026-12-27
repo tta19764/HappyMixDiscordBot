@@ -1,7 +1,7 @@
 // Collects the facts of the Barotrauma wiki from an installed game:
 //   node tools/baro-wiki.mjs "<folder of the game>"
 // Only facts (numbers, recipes, who treats what) and the official English and Russian names are taken; no texts. The
-// pictures of the items come from baro-items.mjs. The Ukrainian names and all the sentences are ours, in
+// pictures come from baro-items.mjs and baro-creatures.mjs. The Ukrainian names and all the sentences are ours, in
 // src/HappyMix.Application/Barotrauma/wiki.words.json.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

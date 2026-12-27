@@ -249,7 +249,7 @@
   <data name="App_Baro_WMore" xml:space="preserve"><value>Показать ещё ({0})</value></data>
   <data name="App_Baro_WFound" xml:space="preserve"><value>Найдено: {0}</value></data>
   <data name="App_Baro_WSource" xml:space="preserve"><value>Данные из игры {0} и Home &amp; Harbor {1}</value></data>
-  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma принадлежит FakeFish, Undertow Games и Daedalic. Тексты наши. Изображения предметов взяты из игры с разрешения разработчиков.</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma принадлежит FakeFish, Undertow Games и Daedalic. Тексты наши. Изображения предметов, существ и лодок взяты из игры с разрешения разработчиков.</value></data>
   <data name="App_Baro_WIcons" xml:space="preserve"><value>Другие иконки: {0}; мы изменили цвета и немного упростили. Доступны на</value></data>
   <data name="App_Baro_WApart" xml:space="preserve"><value>Можно получить, разобрав</value></data>
   <data name="App_Baro_WPart_ruins" xml:space="preserve"><value>Инопланетные руины</value></data>

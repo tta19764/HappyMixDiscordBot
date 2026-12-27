@@ -10,8 +10,10 @@ import { useText } from '@/lib/useText';
 import { Effect } from '@/looks/Dressed';
 import { Check, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import creatures from './creatures.webp?url';
 import { sceneOf } from './crew';
 import items from './items.webp?url';
+import submarines from './submarines.webp?url';
 import { planParts, planSize, type VaultPlan, vaults } from './vaults';
 import {
   countOf,
@@ -33,10 +35,10 @@ import {
 } from './wiki';
 import {
   iconCredits,
-  itemSheet,
   partIcons,
   pathOf,
   pictureOf,
+  sheets,
   type WikiIcon,
   type WikiPicture,
   type WikiTone,
@@ -82,17 +84,24 @@ const Drawing = ({ icon, className }: { icon: WikiIcon; className?: string }) =>
   </svg>
 );
 
-/** An item as it is in the game, anything else drawn in its color. */
+/** Loaded when the first picture of theirs is shown. */
+const files = { item: items, creature: creatures, submarine: submarines };
+/** Many creatures are dark, so they swim in lighter water, in both looks. */
+const water = 'bg-linear-to-b from-[#6b98a6] to-[#2f5a6b]';
+const isWide = ({ cell }: WikiPicture) => cell !== undefined && cell.sheet !== 'item';
+
+/** Items, creatures and submarines as they are in the game, anything else drawn in its color. */
 function Picture({ of: { icon, tone, cell }, className }: { of: WikiPicture; className?: string }) {
   if (!cell) return <Drawing icon={icon} className={cn(inks[tone], className)} />;
-  const { columns, rows } = itemSheet;
+  const { columns, rows, ratio } = sheets[cell.sheet];
   return (
     <span
       aria-hidden="true"
-      data-item-picture
+      data-game-picture={cell.sheet}
       className={cn('block shrink-0', className)}
       style={{
-        backgroundImage: `url("${items}")`,
+        aspectRatio: ratio,
+        backgroundImage: `url("${files[cell.sheet]}")`,
         backgroundSize: `${columns * 100}% ${rows * 100}%`,
         backgroundPosition: `${(cell.column / (columns - 1)) * 100}% ${(cell.row / (rows - 1)) * 100}%`,
       }}
@@ -102,6 +111,12 @@ function Picture({ of: { icon, tone, cell }, className }: { of: WikiPicture; cla
 
 /** The large picture on the page of one thing. */
 function Banner({ of }: { of: WikiPicture }) {
+  if (isWide(of))
+    return (
+      <div className={cn('overflow-hidden rounded-card', water)}>
+        <Picture of={of} className="w-full" />
+      </div>
+    );
   return (
     <div
       aria-hidden="true"
@@ -240,19 +255,27 @@ function Tile({
   children?: ReactNode;
 }) {
   const t = useText();
+  const wide = isWide(picture);
   return (
     <li className="min-w-0">
       <button type="button" onClick={onClick} className={tile}>
-        <span className="flex w-full items-center gap-2.5">
-          <span
-            className={cn(
-              'grid size-10 shrink-0 place-items-center rounded-control',
-              picture.cell ? 'bg-current/25' : 'bg-current/10',
-              inks[picture.tone],
-            )}
-          >
-            <Picture of={picture} className={picture.cell ? 'size-9' : 'size-7'} />
+        {wide && (
+          <span className={cn('mb-1 block w-full overflow-hidden rounded-control', water)}>
+            <Picture of={picture} className="w-full" />
           </span>
+        )}
+        <span className="flex w-full items-center gap-2.5">
+          {!wide && (
+            <span
+              className={cn(
+                'grid size-10 shrink-0 place-items-center rounded-control',
+                picture.cell ? 'bg-current/25' : 'bg-current/10',
+                inks[picture.tone],
+              )}
+            >
+              <Picture of={picture} className={picture.cell ? 'size-9' : 'size-7'} />
+            </span>
+          )}
           <span className="min-w-0 flex-1 font-semibold wrap-anywhere">{title}</span>
           {dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
         </span>
@@ -571,7 +594,13 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
                 onClick={() => show(keyOf(kind, id))}
                 className="flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1 text-left text-small hover:border-border-hover hover:bg-hover max-md:min-h-11"
               >
-                <Picture of={picture} className={picture.cell ? 'size-6' : 'size-5'} />
+                {isWide(picture) ? (
+                  <span className={cn('-ml-1 overflow-hidden rounded-control', water)}>
+                    <Picture of={picture} className="h-7" />
+                  </span>
+                ) : (
+                  <Picture of={picture} className={picture.cell ? 'size-6' : 'size-5'} />
+                )}
                 {say(name)}
               </button>
             </li>

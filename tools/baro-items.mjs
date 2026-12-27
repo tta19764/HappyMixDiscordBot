@@ -1,6 +1,6 @@
 // Puts the game's own pictures of items on one sheet for the Barotrauma wiki (features/barotrauma/items.webp):
 //   node tools/baro-items.mjs "<folder of the game>"
-// The developers allowed HappyMix to use the pictures of items, and only those: nothing else is taken from the game.
+// The developers allowed HappyMix to use the pictures of items, creatures and submarines (baro-creatures.mjs), and only those.
 // Run it after baro-wiki.mjs. Needs "npm ci" in src/HappyMix.Web and Chrome.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

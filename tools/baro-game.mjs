@@ -1,4 +1,4 @@
-// Reads the files of an installed Barotrauma, for baro-wiki.mjs and baro-items.mjs.
+// Reads the files of an installed Barotrauma, for the other baro-*.mjs.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
