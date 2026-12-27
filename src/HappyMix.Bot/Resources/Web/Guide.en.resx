@@ -190,7 +190,7 @@
 <data name="HelpV034_140" xml:space="preserve"><value>Play a sound in the bot's voice channel.</value></data>
 <data name="HelpV034_141" xml:space="preserve"><value>The bot has to be in a voice channel first. The sound's price is taken from your coins.</value></data>
 <data name="HelpV034_142" xml:space="preserve"><value>The sound</value></data>
-<data name="HelpV034_143" xml:space="preserve"><value>Find CS2 lineup videos by map, side and grenade, or add one from TikTok or Instagram. In a map channel you can leave the map out.</value></data>
+<data name="HelpV034_143" xml:space="preserve"><value>Find CS2 lineup videos by map, side and grenade, or add one from TikTok or Instagram. In a map channel you can leave the map out. Add the same video again to give it another lineup.</value></data>
 <data name="HelpV034_144" xml:space="preserve"><value>Add a lineup video (TikTok or Instagram link).</value></data>
 <data name="HelpV034_145" xml:space="preserve"><value>Pick where it lands from the suggestions or type a new name. A video can be added only once.</value></data>
 <data name="HelpV034_146" xml:space="preserve"><value>The TikTok or Instagram link.</value></data>

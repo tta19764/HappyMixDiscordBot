@@ -4,6 +4,15 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.4 Several lineups in one CS2 video
+
+- A lineup video (`UtilityClips`) holds any number of lineups (`UtilityLineups`), each with its own map, side, grenade, landing and throwing spot. `GET …/games/cs2/lineups` still gives one row per lineup, now with `videoId`, so the Android app of v0.4.3 keeps working. `POST` takes `with`, a lineup whose video gets another one; the same link does it too, also in `/utility add`. The same lineup isn't saved twice.
+- Site and app: "Save and add another" in the panel, "Add another from this video" in the menu of a lineup, and how many lineups the video has. The video's window on the site lists them.
+- Whoever added a lineup can change it, besides who added the video and administrators. The last lineup takes the video with it, so only who added the video and administrators remove that one.
+- Administrators see the positions their server hid under Edit positions and can show them again; before, only typing the English name as a new position did it.
+- Migration `20270120000100_AddUtilityLineups` moves the lineup each video had; a video without one still waits to be sorted. No new settings.
+- The app shows its version as 0.4.4; it was not tried on a real phone, and `/utility add` with a known link not in Discord itself.
+
 ## v0.4.3 CS2 positions put right and Looks in the app
 
 - Positions of all ten maps (`Cs2/maps.json`) were compared with the game's own zones and with lists of positions. Mirage's T Ramp was named "Palace Alley"; Car and Sandbags (Inferno) and Upper B and Lower B (Train) were swapped; Control and Radio (Nuke), Elbow (Ancient), Goose, A Cross and A Ramp (Dust II), Cubby (Cache), Truck and Short (Overpass) and others stood in a wrong place. Every position has a shape now, and missing common ones were added. `MapGuideTests` presses points of the maps and expects the right name.

@@ -872,11 +872,14 @@ export function Sheet({
   open,
   close,
   title,
+  step,
   children,
 }: {
   open: boolean;
   close: () => void;
   title: string;
+  /** Another one starts at the top again. */
+  step?: number;
   children: ReactNode;
 }) {
   const colors = useColors();
@@ -899,6 +902,7 @@ export function Sheet({
           }}
         >
           <ScrollView
+            key={step}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 20, gap: 14 }}
           >

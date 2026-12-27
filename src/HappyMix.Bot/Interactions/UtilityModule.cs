@@ -23,6 +23,7 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
         Decoy
     }
 
+    /// <summary>A video that is here already gets one more lineup.</summary>
     [SlashCommand("add", "Add a lineup video (TikTok or Instagram link).")]
     public async Task AddAsync([Summary(description: "The TikTok or Instagram link.")] string link,
         [Summary(description: "The side the lineup is for.")] Side side,
@@ -44,7 +45,7 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
         {
             AddOutcome.Added => $"Added: **{UtilityMaps.NameOf(clip!.Map)}** · {side} · {Label(clip.Kind)} → **{Format.Sanitize(clip.Landing!)}**"
                 + (clip.ThrowFrom is { } from ? $" (from {Format.Sanitize(from)})" : ""),
-            AddOutcome.Duplicate => "This video is already in the library.",
+            AddOutcome.Duplicate => "This video already has that lineup.",
             AddOutcome.Dead => "That video isn't available anymore, so it wasn't added.",
             AddOutcome.NotAVideo => "That isn't a TikTok or Instagram video link.",
             _ => "Fill in the map, side, grenade and landing position."

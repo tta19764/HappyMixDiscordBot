@@ -419,6 +419,60 @@ test('a position is drawn on the map and removed', async ({ page, isMobile }) =>
   await expect(main.getByRole('button', { name, exact: true })).toHaveCount(0);
 });
 
+test('one video gets several lineups', async ({ page, isMobile }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/lineups?map=${isMobile ? 'train' : 'cache'}`);
+  const main = page.getByRole('main');
+  await main.getByRole('button', { name: 'Add a lineup' }).click();
+  const sheet = page.getByRole('dialog');
+  await sheet
+    .getByRole('textbox', { name: 'Video link' })
+    .fill(`https://www.tiktok.com/@someone/video/8${isMobile ? 1 : 2}00000000`);
+  await sheet.getByRole('button', { name: 'T', exact: true }).click();
+  await sheet.getByRole('button', { name: 'Smoke' }).click();
+  await sheet.getByRole('combobox', { name: 'Lands at' }).fill('A Site');
+  await sheet.getByRole('button', { name: 'Save and add another' }).click();
+  await expect(sheet.getByText('In this video: 1')).toBeVisible();
+  await expect(sheet.getByRole('combobox', { name: 'Lands at' })).toHaveValue('');
+  await sheet.getByRole('button', { name: 'Flash' }).click();
+  await sheet.getByRole('combobox', { name: 'Lands at' }).fill('B Site');
+  await sheet.getByRole('button', { name: 'Add a lineup' }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(main.getByText('In this video: 2')).toHaveCount(2);
+  expect(await fits(page)).toBe(true);
+  await main.getByRole('button', { name: 'Watch: A Site' }).click();
+  await expect(sheet.getByRole('listitem')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  // One more from the menu, then all of them go.
+  await main.getByRole('button', { name: 'More: B Site' }).click();
+  await page.getByRole('menuitem', { name: 'Add another from this video' }).click();
+  await sheet.getByRole('button', { name: 'Decoy' }).click();
+  await sheet.getByRole('combobox', { name: 'Lands at' }).fill('T Spawn');
+  await sheet.getByRole('button', { name: 'Add a lineup' }).click();
+  await expect(main.getByText('In this video: 3')).toHaveCount(3);
+  for (const spot of ['A Site', 'B Site', 'T Spawn']) {
+    await main.getByRole('button', { name: `More: ${spot}` }).click();
+    await page.getByRole('menuitem', { name: 'Remove' }).click();
+    await page.getByRole('alertdialog').or(sheet).getByRole('button', { name: 'Remove' }).click();
+    await expect(main.getByRole('button', { name: `Watch: ${spot}` })).toHaveCount(0);
+  }
+});
+
+test('a hidden position can be shown again', async ({ page, isMobile }) => {
+  const name = isMobile ? 'Triple' : 'Ninja';
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/positions?map=mirage`);
+  const main = page.getByRole('main');
+  await main.getByRole('switch', { name: 'Edit positions' }).click();
+  await main.getByRole('button', { name, exact: true }).click();
+  await main.getByRole('button', { name: 'Hide', exact: true }).click();
+  await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: 'Hide' }).click();
+  await expect(main.getByRole('heading', { name: 'Hidden positions' })).toBeVisible();
+  await main.getByRole('button', { name: `Show again: ${name}` }).click();
+  await expect(main.getByRole('button', { name: `Show again: ${name}` })).toHaveCount(0);
+  await expect(main.getByRole('button', { name, exact: true })).toBeVisible();
+});
+
 test('map channels are guessed until they are saved', async ({ page }) => {
   await signIn(page, 'oleh');
   await page.goto(`${app}/games/cs2/channels`);

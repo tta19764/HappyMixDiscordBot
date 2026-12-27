@@ -1,4 +1,4 @@
-import type { LineupPosition, MapZone, ShapePoint } from '@/api/generated';
+import type { Lineup, LineupMap, LineupPosition, MapZone, ShapePoint } from '@/api/generated';
 
 /** As the server allows. */
 export const mostPoints = 64;
@@ -155,6 +155,16 @@ export const called = (position: LineupPosition, text: string) =>
 export const spotNamed = (positions: LineupPosition[], text: string) =>
   positions.find(({ label }) => plain(label) === plain(text)) ??
   positions.find(({ name }) => plain(name) === plain(text));
+
+/** A spot of any map in the reader's language, as lineups of one video can be on different maps. */
+export const labelOn = (maps: LineupMap[], map: string, name: string | null) => {
+  const positions = maps.find(({ id }) => id === map)?.positions ?? [];
+  return positions.find((position) => plain(position.name) === plain(name ?? ''))?.label ?? name ?? '';
+};
+
+/** The sorted lineups the same video shows, this one too. */
+export const inVideo = (lineups: Lineup[], { videoId }: Lineup) =>
+  lineups.filter((lineup) => lineup.videoId === videoId && lineup.side);
 
 export const rectangle = (from: ShapePoint, to: ShapePoint): ShapePoint[] => [
   from,

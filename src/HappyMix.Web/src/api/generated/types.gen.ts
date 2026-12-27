@@ -1848,6 +1848,7 @@ export type LeaderboardWeek = {
 
 export type Lineup = {
     id: string;
+    videoId: string;
     map: string;
     side: null | UtilitySide;
     kind: null | UtilityKind;
@@ -1876,6 +1877,7 @@ export type LineupChannelsPage = {
 
 export type LineupInput = {
     url?: null | string;
+    with?: null | string;
     map: string;
     side: null | UtilitySide;
     kind: null | UtilityKind;
@@ -1889,6 +1891,7 @@ export type LineupMap = {
     inPool: boolean;
     imageUrl: null | string;
     positions: Array<LineupPosition>;
+    hidden: Array<LineupPosition>;
 };
 
 export type LineupPosition = {

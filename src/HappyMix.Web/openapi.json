@@ -31242,6 +31242,7 @@
       "Lineup": {
         "required": [
           "id",
+          "videoId",
           "map",
           "side",
           "kind",
@@ -31259,6 +31260,10 @@
         "type": "object",
         "properties": {
           "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "videoId": {
             "type": "string",
             "format": "uuid"
           },
@@ -31399,6 +31404,13 @@
               "string"
             ]
           },
+          "with": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
           "map": {
             "maxLength": 40,
             "minLength": 0,
@@ -31445,7 +31457,8 @@
           "name",
           "inPool",
           "imageUrl",
-          "positions"
+          "positions",
+          "hidden"
         ],
         "type": "object",
         "properties": {
@@ -31465,6 +31478,12 @@
             ]
           },
           "positions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineupPosition"
+            }
+          },
+          "hidden": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LineupPosition"

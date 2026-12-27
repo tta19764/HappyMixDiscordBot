@@ -16,9 +16,10 @@ import { useText } from '@/lib/useText';
 import { Empty, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { kindLooks, utilityKinds } from '../names';
+import { InVideoList } from './InVideoList';
 import { LineupSheet } from './LineupSheet';
 import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
-import { spotAt } from './shapes';
+import { inVideo, spotAt } from './shapes';
 
 export const refresh = [['lineups']];
 
@@ -34,7 +35,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
   const [playing, setPlaying] = useState<Lineup>();
-  const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
+  const [editing, setEditing] = useState<{ lineup?: Lineup; from?: Lineup; landing?: string }>();
   const [removing, setRemoving] = useState<Lineup>();
   const remove = useChange<Lineup>({
     refresh,
@@ -64,7 +65,12 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   const loose = map.imageUrl ? landings.filter((item) => item.shape.length === 0) : landings;
   const toggle = (name: string) => setSpot(same(name, spot) ? undefined : name);
   const actions = (lineup: Lineup): Action[] => [
-    ...(lineup.canEdit ? [{ label: t('Ln_Edit'), icon: 'pencil' as const, onSelect: () => setEditing(lineup) }] : []),
+    ...(lineup.canEdit
+      ? [{ label: t('Ln_Edit'), icon: 'pencil' as const, onSelect: () => setEditing({ lineup }) }]
+      : []),
+    ...(lineup.side
+      ? [{ label: t('Ln_Another'), icon: 'plus' as const, onSelect: () => setEditing({ from: lineup }) }]
+      : []),
     {
       label: t('Ln_OpenSite'),
       icon: 'external' as const,
@@ -112,9 +118,12 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
               <p className="truncate text-small text-text-muted">
                 {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
               </p>
-              <p className="mt-1.5 flex gap-1.5">
+              <p className="mt-1.5 flex flex-wrap gap-1.5">
                 {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
                 <Badge>{lineup.side?.toUpperCase()}</Badge>
+                {inVideo(page.lineups, lineup).length > 1 && (
+                  <Badge>{t('Ln_InVideo', inVideo(page.lineups, lineup).length)}</Badge>
+                )}
               </p>
             </div>
             <Menu lineup={lineup} name={label(lineup.landing)} actions={actions(lineup)} />
@@ -145,7 +154,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
           ]}
           onChange={setKind}
         />
-        <Button variant="primary" className="sm:ml-auto max-sm:w-full" onClick={() => setEditing('new')}>
+        <Button variant="primary" className="sm:ml-auto max-sm:w-full" onClick={() => setEditing({})}>
           <Icon name="plus" />
           {t('Ln_Add')}
         </Button>
@@ -220,7 +229,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
             <>
               <Empty title={t('Ln_None')} body={t('Ln_NoneBody')} />
               {spot && (
-                <Button className="w-full" onClick={() => setEditing('here')}>
+                <Button className="w-full" onClick={() => setEditing({ landing: spot })}>
                   <Icon name="plus" />
                   {t('Ln_AddTo', label(spot) ?? '')}
                 </Button>
@@ -249,7 +258,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
               <Waiting
                 key={lineup.id}
                 lineup={lineup}
-                sort={() => setEditing(lineup)}
+                sort={() => setEditing({ lineup })}
                 watch={() => setPlaying(lineup)}
                 actions={actions(lineup).slice(1)}
               />
@@ -259,16 +268,18 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
       )}
       <Video
         lineup={playing}
+        page={page}
         title={playing?.landing ? (label(playing.landing) ?? map.name) : map.name}
         close={() => setPlaying(undefined)}
       />
       {editing && (
         <LineupSheet
-          key={typeof editing === 'string' ? editing : editing.id}
           maps={page.maps}
+          lineups={page.lineups}
           map={map.id}
-          landing={editing === 'here' ? spot : undefined}
-          lineup={typeof editing === 'string' ? undefined : editing}
+          landing={editing.landing}
+          lineup={editing.lineup}
+          from={editing.from}
           close={() => setEditing(undefined)}
         />
       )}
@@ -281,6 +292,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
         onConfirm={() => removing && remove.mutate(removing)}
       >
         <p>{t('Ln_RemoveBody')}</p>
+        {removing && inVideo(page.lineups, removing).length > 1 && <p>{t('Ln_RemoveOthers')}</p>}
       </Confirm>
     </>
   );
@@ -349,8 +361,19 @@ function Waiting({
 }
 
 /** The video in its site's own player. */
-function Video({ lineup, title, close }: { lineup: Lineup | undefined; title: string; close: () => void }) {
+function Video({
+  lineup,
+  page,
+  title,
+  close,
+}: {
+  lineup: Lineup | undefined;
+  page: LineupsPage;
+  title: string;
+  close: () => void;
+}) {
   const t = useText();
+  const all = lineup ? inVideo(page.lineups, lineup) : [];
   return (
     <Dialog.Root open={lineup !== undefined} onOpenChange={(open) => !open && close()}>
       <Dialog.Portal>
@@ -372,6 +395,11 @@ function Video({ lineup, title, close }: { lineup: Lineup | undefined; title: st
             />
           ) : (
             <p className="flex-1 p-4 text-text-muted">{t('Ln_NoPlayer')}</p>
+          )}
+          {all.length > 1 && (
+            <div className="max-h-1/3 shrink-0 overflow-y-auto px-3 pt-3">
+              <InVideoList maps={page.maps} lineups={all} />
+            </div>
           )}
           {lineup && (
             <a

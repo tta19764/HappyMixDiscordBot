@@ -8,7 +8,7 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
-import { spotAt } from '@/features/lineups/shapes';
+import { inVideo, spotAt } from '@/features/lineups/shapes';
 import { kindLooks, utilityKinds } from '@/features/names';
 import { useChange } from '../../changes';
 import { visit } from '../../pictures';
@@ -36,7 +36,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
   const [most, setMost] = useState(atOnce);
-  const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
+  const [editing, setEditing] = useState<{ lineup?: Lineup; from?: Lineup; landing?: string }>();
   const [removing, setRemoving] = useState<Lineup>();
   const remove = useChange<Lineup>({
     parts,
@@ -70,7 +70,10 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   };
   const actions = (lineup: Lineup): Action[] => [
     ...(lineup.canEdit && lineup.side
-      ? [{ label: t('Ln_Edit'), icon: 'pencil' as const, onPress: () => setEditing(lineup) }]
+      ? [{ label: t('Ln_Edit'), icon: 'pencil' as const, onPress: () => setEditing({ lineup }) }]
+      : []),
+    ...(lineup.side
+      ? [{ label: t('Ln_Another'), icon: 'plus' as const, onPress: () => setEditing({ from: lineup }) }]
       : []),
     { label: t('Ln_OpenSite'), icon: 'external', onPress: () => visit(lineup.url) },
     ...(lineup.canRemove
@@ -102,9 +105,12 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
         <Txt size="small" tone="muted" lines={1}>
           {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
         </Txt>
-        <View style={{ flexDirection: 'row', gap: 6 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
           <Badge>{lineup.side?.toUpperCase()}</Badge>
+          {inVideo(page.lineups, lineup).length > 1 && (
+            <Badge>{t('Ln_InVideo', inVideo(page.lineups, lineup).length)}</Badge>
+          )}
         </View>
       </Pressable>
       <Menu label={`${t('Ln_More')}: ${label(lineup.landing)}`} actions={actions(lineup)} />
@@ -129,7 +135,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
         ]}
         onChange={setKind}
       />
-      <Button icon="plus" kind="primary" onPress={() => setEditing('new')}>
+      <Button icon="plus" kind="primary" onPress={() => setEditing({})}>
         {t('Ln_Add')}
       </Button>
       {map.imageUrl ? (
@@ -214,7 +220,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
       {spot && <Button onPress={() => toggle(spot)}>{t('Ln_ShowAll')}</Button>}
       {shown.length === 0 && <Empty title={t('Ln_None')} body={t('Ln_NoneBody')} />}
       {shown.length === 0 && spot && (
-        <Button icon="plus" onPress={() => setEditing('here')}>
+        <Button icon="plus" onPress={() => setEditing({ landing: spot })}>
           {t('Ln_AddTo', label(spot) ?? '')}
         </Button>
       )}
@@ -245,7 +251,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
                 <Button style={{ flex: 1 }} icon="play" onPress={() => watch(lineup)}>
                   {t('Ln_Watch')}
                 </Button>
-                <Button style={{ flex: 1 }} kind="primary" onPress={() => setEditing(lineup)}>
+                <Button style={{ flex: 1 }} kind="primary" onPress={() => setEditing({ lineup })}>
                   {t('Ln_Sort')}
                 </Button>
               </View>
@@ -260,11 +266,12 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
       )}
       {editing && (
         <LineupSheet
-          key={typeof editing === 'string' ? editing : editing.id}
           maps={page.maps}
+          lineups={page.lineups}
           map={map.id}
-          landing={editing === 'here' ? spot : undefined}
-          lineup={typeof editing === 'string' ? undefined : editing}
+          landing={editing.landing}
+          lineup={editing.lineup}
+          from={editing.from}
           close={() => setEditing(undefined)}
         />
       )}
@@ -272,7 +279,9 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
         open={removing !== undefined}
         close={() => setRemoving(undefined)}
         title={t('Ln_RemoveTitle')}
-        body={t('Ln_RemoveBody')}
+        body={[t('Ln_RemoveBody'), removing && inVideo(page.lineups, removing).length > 1 && t('Ln_RemoveOthers')]
+          .filter(Boolean)
+          .join(' ')}
         action={t('Ln_Remove')}
         busy={remove.isPending}
         onConfirm={() => removing && remove.mutate(removing)}
