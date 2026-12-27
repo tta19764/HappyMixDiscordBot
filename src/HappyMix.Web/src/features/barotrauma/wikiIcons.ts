@@ -1,4 +1,6 @@
-import sheet from './items.json';
+import creatures from './creatures.json';
+import items from './items.json';
+import submarines from './submarines.json';
 import type { EntryKind, Part, Wiki } from './wiki';
 import drawn from './wikiIcons.json';
 
@@ -163,45 +165,12 @@ const afflictions: Entries = {
   'arm-sling': 'amputationtrauma',
 };
 
-const creatures: Entries = {
-  'sea-serpent': 'charybdis',
-  'fish-scales': 'coelanth',
-  'alien-bug': 'crawler crawlerhusk crawlerbroodmother crawler_large',
-  'delivery-drone': 'defensebot guardianrepairbot',
-  'worm-mouth': 'endworm doomworm cyborgworm',
-  cubeforce: 'fractalguardian fractalguardian_emp',
-  'fish-monster': 'hammerhead hammerheadgold hammerheadmatriarch',
-  'school-of-fish': 'hammerheadspawn',
-  'shambling-zombie': 'husk husk_prowler humanhusk husk_chimera',
-  'robot-golem': 'husk_exosuit',
-  'giant-squid': 'latcher',
-  velociraptor: 'mudraptor mudraptor_unarmored mudraptor_pet mudraptor_veteran mudraptor_cyborg',
-  'praying-mantis': 'mantis',
-  jellyfish: 'moloch molochblack molochbaby',
-  'grasping-slug': 'peanut',
-  frog: 'psilotoad',
-  orange: 'orangeboy',
-  'shark-jaws': 'tigerthresher',
-  fishbone: 'bonethresher',
-  parmecia: 'leucocyte terminalcell',
-  eyestalk: 'watcher',
-  porcupinefish: 'spineling spineling_giant spineling_morbusine',
-  'sea-star': 'pentalith',
-  'leeching-worm': 'scurrywag',
-  'tropical-fish': 'tatterfish',
-  squid: 'illusoroid charyb',
-  crab: 'ashacle',
-  trilobite: 'ferrulus',
-  'cyborg-face': 'cyborg_butcher cyborg_cooker cyborg_mincer',
-};
-
 const byId = (lists: Entries) =>
   new Map(Object.entries(lists).flatMap(([icon, ids]) => ids.split(' ').map((id) => [id, icon as WikiIcon] as const)));
 /** Exported for the test only. */
 export const chosen = {
   talent: byId(talents),
   affliction: byId(afflictions),
-  creature: byId(creatures),
 };
 
 export const partIcons: Record<Part, WikiIcon> = {
@@ -209,6 +178,7 @@ export const partIcons: Record<Part, WikiIcon> = {
   items: 'toolbox',
   afflictions: 'virus',
   creatures: 'fish-monster',
+  ruins: 'glowing-artifact',
   submarines: 'submarine',
 };
 
@@ -236,34 +206,40 @@ const kindTones: Record<string, WikiTone> = {
   misc: 'slate',
 };
 
-const subIcons: Record<string, WikiIcon> = {
-  scout: 'periscope',
-  attack: 'submarine-missile',
-  transport: 'submarine',
-  shuttle: 'mini-submarine',
+/**
+ * Items, creatures and submarines have the game's own pictures, each kind on a sheet of its own (items.webp and so on,
+ * by tools/baro-items.mjs and tools/baro-creatures.mjs). `ratio` is the width of a cell to its height.
+ */
+const sheetOf = ({ columns, ids }: { columns: number; ids: string[] }, ratio: number) => ({
+  columns,
+  rows: Math.ceil(ids.length / columns),
+  ratio,
+  cells: new Map(ids.map((id, index) => [id, index])),
+});
+export const sheets = {
+  item: sheetOf(items, 1),
+  creature: sheetOf(creatures, 2),
+  submarine: sheetOf(submarines, 2),
 };
-
-/** Items have the game's own pictures, all on one sheet (items.webp, by tools/baro-items.mjs). */
-const cells = new Map(sheet.ids.map((id, index) => [id, index]));
-const rows = Math.ceil(sheet.ids.length / sheet.columns);
-export type WikiCell = { column: number; row: number };
-export const itemSheet = { columns: sheet.columns, rows };
-const cellOf = (id: string): WikiCell | undefined => {
+export type WikiSheet = keyof typeof sheets;
+export type WikiCell = { sheet: WikiSheet; column: number; row: number };
+const cellOf = (sheet: WikiSheet, id: string): WikiCell | undefined => {
+  const { cells, columns } = sheets[sheet];
   const at = cells.get(id);
-  return at === undefined ? undefined : { column: at % sheet.columns, row: Math.floor(at / sheet.columns) };
+  return at === undefined ? undefined : { sheet, column: at % columns, row: Math.floor(at / columns) };
 };
 
 export type WikiPicture = { icon: WikiIcon; tone: WikiTone; cell?: WikiCell };
 
 /** The picture of one entry and its color; everything has one, also what a later update of the game brings. */
-export function pictureOf(wiki: Pick<Wiki, 'item' | 'submarine'>, kind: EntryKind, id: string): WikiPicture {
-  if (kind === 'submarine') return { icon: subIcons[wiki.submarine(id)?.kind ?? ''] ?? 'submarine', tone: 'sky' };
+export function pictureOf(wiki: Pick<Wiki, 'item'>, kind: EntryKind, id: string): WikiPicture {
+  if (kind === 'submarine') return { icon: partIcons.submarines, tone: 'sky', cell: cellOf('submarine', id) };
   if (kind === 'item') {
     const of = wiki.item(id)?.kind ?? '';
-    return { icon: kindIcons[of] ?? 'cargo-crate', tone: kindTones[of] ?? 'slate', cell: cellOf(id) };
+    return { icon: kindIcons[of] ?? 'cargo-crate', tone: kindTones[of] ?? 'slate', cell: cellOf('item', id) };
   }
+  if (kind === 'creature') return { icon: partIcons.creatures, tone: 'violet', cell: cellOf('creature', id) };
   const icon = chosen[kind].get(id);
   if (kind === 'talent') return { icon: icon ?? partIcons.jobs, tone: 'amber' };
-  if (kind === 'affliction') return { icon: icon ?? partIcons.afflictions, tone: 'coral' };
-  return { icon: icon ?? partIcons.creatures, tone: 'violet' };
+  return { icon: icon ?? partIcons.afflictions, tone: 'coral' };
 }

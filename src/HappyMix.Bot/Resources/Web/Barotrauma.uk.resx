@@ -249,7 +249,69 @@
   <data name="App_Baro_WMore" xml:space="preserve"><value>Показати ще ({0})</value></data>
   <data name="App_Baro_WFound" xml:space="preserve"><value>Знайдено: {0}</value></data>
   <data name="App_Baro_WSource" xml:space="preserve"><value>Дані з гри {0} і Home &amp; Harbor {1}</value></data>
-  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma належить FakeFish, Undertow Games і Daedalic. Тексти наші. Зображення предметів узято з гри з дозволу розробників. Українські назви неофіційні: у грі немає української.</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma належить FakeFish, Undertow Games і Daedalic. Тексти наші. Зображення предметів, істот і човнів узято з гри з дозволу розробників. Українські назви неофіційні: у грі немає української.</value></data>
   <data name="App_Baro_WIcons" xml:space="preserve"><value>Інші іконки: {0}; ми змінили кольори й трохи спростили. Доступні на</value></data>
   <data name="App_Baro_WApart" xml:space="preserve"><value>Можна отримати, розібравши</value></data>
+  <data name="App_Baro_WPart_ruins" xml:space="preserve"><value>Інопланетні руїни</value></data>
+  <data name="App_Baro_WWhere" xml:space="preserve"><value>Де взяти</value></data>
+  <data name="App_Baro_WShops" xml:space="preserve"><value>Магазини</value></data>
+  <data name="App_Baro_WStore_any" xml:space="preserve"><value>усі види аванпостів і колонії</value></data>
+  <data name="App_Baro_WStore_outpost" xml:space="preserve"><value>житлові аванпости</value></data>
+  <data name="App_Baro_WStore_city" xml:space="preserve"><value>колонії</value></data>
+  <data name="App_Baro_WStore_research" xml:space="preserve"><value>дослідницькі аванпости</value></data>
+  <data name="App_Baro_WStore_military" xml:space="preserve"><value>військові аванпости</value></data>
+  <data name="App_Baro_WStore_mine" xml:space="preserve"><value>шахтарські аванпости</value></data>
+  <data name="App_Baro_WStore_medical" xml:space="preserve"><value>медична крамниця</value></data>
+  <data name="App_Baro_WStore_engineering" xml:space="preserve"><value>інженерна крамниця</value></data>
+  <data name="App_Baro_WStore_armory" xml:space="preserve"><value>арсенал</value></data>
+  <data name="App_Baro_WStore_nightclub" xml:space="preserve"><value>нічний клуб</value></data>
+  <data name="App_Baro_WStore_clown" xml:space="preserve"><value>крамниця клоунів</value></data>
+  <data name="App_Baro_WStore_husk" xml:space="preserve"><value>крамниця культу хасків</value></data>
+  <data name="App_Baro_WStore_newiapetus" xml:space="preserve"><value>Новий Япет</value></data>
+  <data name="App_Baro_WStore_uusiturcu" xml:space="preserve"><value>Уусі-Турку</value></data>
+  <data name="App_Baro_WStore_descendants" xml:space="preserve"><value>Нащадки</value></data>
+  <data name="App_Baro_WStore_playeroutpost" xml:space="preserve"><value>ваш власний аванпост</value></data>
+  <data name="App_Baro_WLevel" xml:space="preserve"><value>де складність від {0}%</value></data>
+  <data name="App_Baro_WTrust" xml:space="preserve"><value>потрібна добра репутація</value></data>
+  <data name="App_Baro_WOre" xml:space="preserve"><value>Руда за бортом</value></data>
+  <data name="App_Baro_WWild" xml:space="preserve"><value>Росте за бортом</value></data>
+  <data name="App_Baro_WBiome_all" xml:space="preserve"><value>Усюди</value></data>
+  <data name="App_Baro_WBiome_coldcaverns" xml:space="preserve"><value>Холодні печери</value></data>
+  <data name="App_Baro_WBiome_europanridge" xml:space="preserve"><value>Європейський хребет</value></data>
+  <data name="App_Baro_WBiome_theaphoticplateau" xml:space="preserve"><value>Темне плато</value></data>
+  <data name="App_Baro_WBiome_thegreatsea" xml:space="preserve"><value>Велике море</value></data>
+  <data name="App_Baro_WBiome_hydrothermalwastes" xml:space="preserve"><value>Гідротермальні пустки</value></data>
+  <data name="App_Baro_WPlace_wall" xml:space="preserve"><value>стіни тунелів</value></data>
+  <data name="App_Baro_WPlace_cave" xml:space="preserve"><value>печери</value></data>
+  <data name="App_Baro_WPlace_abyss" xml:space="preserve"><value>безодня</value></data>
+  <data name="App_Baro_WChests" xml:space="preserve"><value>Скрині та шафи</value></data>
+  <data name="App_Baro_WLoot_wreck" xml:space="preserve"><value>затонулі кораблі</value></data>
+  <data name="App_Baro_WLoot_ruins" xml:space="preserve"><value>інопланетні руїни</value></data>
+  <data name="App_Baro_WLoot_beacon" xml:space="preserve"><value>станції-маяки</value></data>
+  <data name="App_Baro_WLoot_abandoned" xml:space="preserve"><value>покинуті аванпости</value></data>
+  <data name="App_Baro_WLoot_pirate" xml:space="preserve"><value>піратські субмарини</value></data>
+  <data name="App_Baro_WLoot_outpost" xml:space="preserve"><value>заселені аванпости (це крадіжка)</value></data>
+  <data name="App_Baro_WGrown" xml:space="preserve"><value>Виростає з</value></data>
+  <data name="App_Baro_WGarden" xml:space="preserve"><value>Садівництво</value></data>
+  <data name="App_Baro_WAgain" xml:space="preserve"><value>можна вирощувати на борту</value></data>
+  <data name="App_Baro_WTake" xml:space="preserve"><value>Знадобиться</value></data>
+  <data name="App_Baro_WPlan_button" xml:space="preserve"><value>кнопка</value></data>
+  <data name="App_Baro_WPlan_terminal" xml:space="preserve"><value>термінал</value></data>
+  <data name="App_Baro_WPlan_door" xml:space="preserve"><value>двері</value></data>
+  <data name="App_Baro_WPlan_entrance" xml:space="preserve"><value>вхід</value></data>
+  <data name="App_Baro_WPlan_artifact" xml:space="preserve"><value>артефакт</value></data>
+  <data name="App_Baro_WBest" xml:space="preserve"><value>Найкраще діє</value></data>
+  <data name="App_Baro_WAdvice_meet" xml:space="preserve"><value>Коли й чим небезпечна зустріч</value></data>
+  <data name="App_Baro_WAdvice_guns" xml:space="preserve"><value>За гарматами</value></data>
+  <data name="App_Baro_WAdvice_inside" xml:space="preserve"><value>Усередині човна</value></data>
+  <data name="App_Baro_WAdvice_diver" xml:space="preserve"><value>Назовні, у воді</value></data>
+  <data name="App_Baro_WAdvice_hurt" xml:space="preserve"><value>Якщо вас поранено</value></data>
+  <data name="App_Baro_WAdvice_avoid" xml:space="preserve"><value>Памʼятайте</value></data>
+  <data name="App_Baro_WAdvice_care" xml:space="preserve"><value>Як доглядати</value></data>
+  <data name="App_Baro_WAdvice_who" xml:space="preserve"><value>Для кого</value></data>
+  <data name="App_Baro_WAdvice_good" xml:space="preserve"><value>Сильні сторони</value></data>
+  <data name="App_Baro_WAdvice_bad" xml:space="preserve"><value>Слабкі сторони</value></data>
+  <data name="App_Baro_WAdvice_first" xml:space="preserve"><value>Що зробити спершу</value></data>
+  <data name="App_Baro_WAdvice_tips" xml:space="preserve"><value>Керування й оборона</value></data>
+  <data name="App_Baro_WAdvice_versus" xml:space="preserve"><value>Порівняно з іншими</value></data>
 </root>

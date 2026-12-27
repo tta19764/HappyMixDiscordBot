@@ -249,7 +249,69 @@
   <data name="App_Baro_WMore" xml:space="preserve"><value>Show more ({0})</value></data>
   <data name="App_Baro_WFound" xml:space="preserve"><value>Found: {0}</value></data>
   <data name="App_Baro_WSource" xml:space="preserve"><value>Facts from the game {0} and Home &amp; Harbor {1}</value></data>
-  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma belongs to FakeFish, Undertow Games and Daedalic. The texts are HappyMix's own. The pictures of items are the game's, used with its developers' permission.</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma belongs to FakeFish, Undertow Games and Daedalic. The texts are HappyMix's own. The pictures of items, creatures and submarines are the game's, used with its developers' permission.</value></data>
   <data name="App_Baro_WIcons" xml:space="preserve"><value>Other icons made by {0}; recolored and slightly simplified. Available on</value></data>
   <data name="App_Baro_WApart" xml:space="preserve"><value>Got by taking apart</value></data>
+  <data name="App_Baro_WPart_ruins" xml:space="preserve"><value>Alien ruins</value></data>
+  <data name="App_Baro_WWhere" xml:space="preserve"><value>Where to get it</value></data>
+  <data name="App_Baro_WShops" xml:space="preserve"><value>Shops</value></data>
+  <data name="App_Baro_WStore_any" xml:space="preserve"><value>outposts of every kind and colonies</value></data>
+  <data name="App_Baro_WStore_outpost" xml:space="preserve"><value>habitation outposts</value></data>
+  <data name="App_Baro_WStore_city" xml:space="preserve"><value>colonies</value></data>
+  <data name="App_Baro_WStore_research" xml:space="preserve"><value>research outposts</value></data>
+  <data name="App_Baro_WStore_military" xml:space="preserve"><value>military outposts</value></data>
+  <data name="App_Baro_WStore_mine" xml:space="preserve"><value>mining outposts</value></data>
+  <data name="App_Baro_WStore_medical" xml:space="preserve"><value>medical shop</value></data>
+  <data name="App_Baro_WStore_engineering" xml:space="preserve"><value>engineering shop</value></data>
+  <data name="App_Baro_WStore_armory" xml:space="preserve"><value>armory</value></data>
+  <data name="App_Baro_WStore_nightclub" xml:space="preserve"><value>nightclub</value></data>
+  <data name="App_Baro_WStore_clown" xml:space="preserve"><value>clown shop</value></data>
+  <data name="App_Baro_WStore_husk" xml:space="preserve"><value>husk cult shop</value></data>
+  <data name="App_Baro_WStore_newiapetus" xml:space="preserve"><value>New Iapetus</value></data>
+  <data name="App_Baro_WStore_uusiturcu" xml:space="preserve"><value>Uusi-Turcu</value></data>
+  <data name="App_Baro_WStore_descendants" xml:space="preserve"><value>the Descendants</value></data>
+  <data name="App_Baro_WStore_playeroutpost" xml:space="preserve"><value>your own outpost</value></data>
+  <data name="App_Baro_WLevel" xml:space="preserve"><value>where the difficulty is at least {0}%</value></data>
+  <data name="App_Baro_WTrust" xml:space="preserve"><value>needs a good reputation</value></data>
+  <data name="App_Baro_WOre" xml:space="preserve"><value>Ore outside</value></data>
+  <data name="App_Baro_WWild" xml:space="preserve"><value>Grows outside</value></data>
+  <data name="App_Baro_WBiome_all" xml:space="preserve"><value>Everywhere</value></data>
+  <data name="App_Baro_WBiome_coldcaverns" xml:space="preserve"><value>Cold Caverns</value></data>
+  <data name="App_Baro_WBiome_europanridge" xml:space="preserve"><value>Europan Ridge</value></data>
+  <data name="App_Baro_WBiome_theaphoticplateau" xml:space="preserve"><value>The Aphotic Plateau</value></data>
+  <data name="App_Baro_WBiome_thegreatsea" xml:space="preserve"><value>The Great Sea</value></data>
+  <data name="App_Baro_WBiome_hydrothermalwastes" xml:space="preserve"><value>Hydrothermal Wastes</value></data>
+  <data name="App_Baro_WPlace_wall" xml:space="preserve"><value>tunnel walls</value></data>
+  <data name="App_Baro_WPlace_cave" xml:space="preserve"><value>caves</value></data>
+  <data name="App_Baro_WPlace_abyss" xml:space="preserve"><value>the abyss</value></data>
+  <data name="App_Baro_WChests" xml:space="preserve"><value>Chests and cabinets</value></data>
+  <data name="App_Baro_WLoot_wreck" xml:space="preserve"><value>wrecks</value></data>
+  <data name="App_Baro_WLoot_ruins" xml:space="preserve"><value>alien ruins</value></data>
+  <data name="App_Baro_WLoot_beacon" xml:space="preserve"><value>beacon stations</value></data>
+  <data name="App_Baro_WLoot_abandoned" xml:space="preserve"><value>abandoned outposts</value></data>
+  <data name="App_Baro_WLoot_pirate" xml:space="preserve"><value>pirate submarines</value></data>
+  <data name="App_Baro_WLoot_outpost" xml:space="preserve"><value>inhabited outposts (that is stealing)</value></data>
+  <data name="App_Baro_WGrown" xml:space="preserve"><value>Grown from</value></data>
+  <data name="App_Baro_WGarden" xml:space="preserve"><value>Gardening</value></data>
+  <data name="App_Baro_WAgain" xml:space="preserve"><value>can be grown on board</value></data>
+  <data name="App_Baro_WTake" xml:space="preserve"><value>You will need</value></data>
+  <data name="App_Baro_WPlan_button" xml:space="preserve"><value>button</value></data>
+  <data name="App_Baro_WPlan_terminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="App_Baro_WPlan_door" xml:space="preserve"><value>door</value></data>
+  <data name="App_Baro_WPlan_entrance" xml:space="preserve"><value>way in</value></data>
+  <data name="App_Baro_WPlan_artifact" xml:space="preserve"><value>artifact</value></data>
+  <data name="App_Baro_WBest" xml:space="preserve"><value>Works best against it</value></data>
+  <data name="App_Baro_WAdvice_meet" xml:space="preserve"><value>When you meet it</value></data>
+  <data name="App_Baro_WAdvice_guns" xml:space="preserve"><value>At the guns</value></data>
+  <data name="App_Baro_WAdvice_inside" xml:space="preserve"><value>Inside the submarine</value></data>
+  <data name="App_Baro_WAdvice_diver" xml:space="preserve"><value>Out in the water</value></data>
+  <data name="App_Baro_WAdvice_hurt" xml:space="preserve"><value>If it hurt you</value></data>
+  <data name="App_Baro_WAdvice_avoid" xml:space="preserve"><value>Mind this</value></data>
+  <data name="App_Baro_WAdvice_care" xml:space="preserve"><value>How to keep it</value></data>
+  <data name="App_Baro_WAdvice_who" xml:space="preserve"><value>Who it's for</value></data>
+  <data name="App_Baro_WAdvice_good" xml:space="preserve"><value>Good at</value></data>
+  <data name="App_Baro_WAdvice_bad" xml:space="preserve"><value>Weak at</value></data>
+  <data name="App_Baro_WAdvice_first" xml:space="preserve"><value>Do this first</value></data>
+  <data name="App_Baro_WAdvice_tips" xml:space="preserve"><value>Handling and defence</value></data>
+  <data name="App_Baro_WAdvice_versus" xml:space="preserve"><value>Compared with others</value></data>
 </root>

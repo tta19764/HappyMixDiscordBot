@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useMemo, useState } from 'react';
-import type { WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import type { WikiAdvice, WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card } from '@/components/ui';
@@ -10,8 +10,11 @@ import { useText } from '@/lib/useText';
 import { Effect } from '@/looks/Dressed';
 import { Check, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import creatures from './creatures.webp?url';
 import { sceneOf } from './crew';
 import items from './items.webp?url';
+import submarines from './submarines.webp?url';
+import { planParts, planSize, type VaultPlan, vaults } from './vaults';
 import {
   countOf,
   type EntryKind,
@@ -26,15 +29,16 @@ import {
   parts,
   partWith,
   search,
+  sourcesOf,
   type Wiki,
   type WikiFilter,
 } from './wiki';
 import {
   iconCredits,
-  itemSheet,
   partIcons,
   pathOf,
   pictureOf,
+  sheets,
   type WikiIcon,
   type WikiPicture,
   type WikiTone,
@@ -80,17 +84,24 @@ const Drawing = ({ icon, className }: { icon: WikiIcon; className?: string }) =>
   </svg>
 );
 
-/** An item as it is in the game, anything else drawn in its color. */
+/** Loaded when the first picture of theirs is shown. */
+const files = { item: items, creature: creatures, submarine: submarines };
+/** Many creatures are dark, so they swim in lighter water, in both looks. */
+const water = 'bg-linear-to-b from-[#6b98a6] to-[#2f5a6b]';
+const isWide = ({ cell }: WikiPicture) => cell !== undefined && cell.sheet !== 'item';
+
+/** Items, creatures and submarines as they are in the game, anything else drawn in its color. */
 function Picture({ of: { icon, tone, cell }, className }: { of: WikiPicture; className?: string }) {
   if (!cell) return <Drawing icon={icon} className={cn(inks[tone], className)} />;
-  const { columns, rows } = itemSheet;
+  const { columns, rows, ratio } = sheets[cell.sheet];
   return (
     <span
       aria-hidden="true"
-      data-item-picture
+      data-game-picture={cell.sheet}
       className={cn('block shrink-0', className)}
       style={{
-        backgroundImage: `url("${items}")`,
+        aspectRatio: ratio,
+        backgroundImage: `url("${files[cell.sheet]}")`,
         backgroundSize: `${columns * 100}% ${rows * 100}%`,
         backgroundPosition: `${(cell.column / (columns - 1)) * 100}% ${(cell.row / (rows - 1)) * 100}%`,
       }}
@@ -100,6 +111,12 @@ function Picture({ of: { icon, tone, cell }, className }: { of: WikiPicture; cla
 
 /** The large picture on the page of one thing. */
 function Banner({ of }: { of: WikiPicture }) {
+  if (isWide(of))
+    return (
+      <div className={cn('overflow-hidden rounded-card', water)}>
+        <Picture of={of} className="w-full" />
+      </div>
+    );
   return (
     <div
       aria-hidden="true"
@@ -194,6 +211,8 @@ function Pages({ data }: { data: WikiData }) {
         ) : (
           <Jobs wiki={wiki} show={show} />
         )
+      ) : part === 'ruins' ? (
+        <Ruins found={found} wiki={wiki} show={show} />
       ) : (
         <List key={part + filter.kind + filter.dlc + filter.find} part={part} found={found} wiki={wiki} show={show} />
       )}
@@ -236,19 +255,27 @@ function Tile({
   children?: ReactNode;
 }) {
   const t = useText();
+  const wide = isWide(picture);
   return (
     <li className="min-w-0">
       <button type="button" onClick={onClick} className={tile}>
-        <span className="flex w-full items-center gap-2.5">
-          <span
-            className={cn(
-              'grid size-10 shrink-0 place-items-center rounded-control',
-              picture.cell ? 'bg-current/25' : 'bg-current/10',
-              inks[picture.tone],
-            )}
-          >
-            <Picture of={picture} className={picture.cell ? 'size-9' : 'size-7'} />
+        {wide && (
+          <span className={cn('mb-1 block w-full overflow-hidden rounded-control', water)}>
+            <Picture of={picture} className="w-full" />
           </span>
+        )}
+        <span className="flex w-full items-center gap-2.5">
+          {!wide && (
+            <span
+              className={cn(
+                'grid size-10 shrink-0 place-items-center rounded-control',
+                picture.cell ? 'bg-current/25' : 'bg-current/10',
+                inks[picture.tone],
+              )}
+            >
+              <Picture of={picture} className={picture.cell ? 'size-9' : 'size-7'} />
+            </span>
+          )}
           <span className="min-w-0 flex-1 font-semibold wrap-anywhere">{title}</span>
           {dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
         </span>
@@ -266,7 +293,7 @@ function List({
   wiki,
   show,
 }: {
-  part: Exclude<Part, 'jobs'>;
+  part: Exclude<Part, 'jobs' | 'ruins'>;
   found: Found;
   wiki: Wiki;
   show: (key: Key) => void;
@@ -334,7 +361,7 @@ function List({
             </Tile>
           ))}
         {part === 'submarines' &&
-          found.submarines.map(({ id, name, dlc, kind, tier, price, crewFrom, crewTo }) => (
+          found.submarines.map(({ id, name, dlc, kind, tier, price, crewFrom, crewTo, advice }) => (
             <Tile
               key={id}
               picture={pictureOf(wiki, 'submarine', id)}
@@ -351,6 +378,7 @@ function List({
                   .filter(Boolean)
                   .join(' · ')}
               </span>
+              {advice[0] && <span className="text-small text-text-muted">{say(advice[0].text)}</span>}
               <span className="text-small">
                 {t('Baro_WCrew')}: <b>{crewFrom === crewTo ? crewTo : `${crewFrom}–${crewTo}`}</b>
               </span>
@@ -366,6 +394,85 @@ function List({
 
 const priceOf = ({ price, sold }: WikiItem, t: ReturnType<typeof useText>, number: (value: number) => string) =>
   sold && price !== null ? t('Baro_WPrice', number(price)) : t('Baro_WNotSold');
+
+/** How to bring back an artifact, step by step. */
+function Ruins({ found, wiki, show }: { found: Found; wiki: Wiki; show: (key: Key) => void }) {
+  const { t, say, word } = useWords();
+  return (
+    <div className="gap-4 lg:columns-2">
+      {found.ruins.map(({ id, name, items, steps }) => {
+        const plan = vaults[id];
+        return (
+          <Card key={id} className="mb-4 break-inside-avoid space-y-4 p-4">
+            <h2 className="text-heading font-semibold">{say(name)}</h2>
+            {plan && (
+              <figure className="space-y-2">
+                <Plan of={plan} />
+                <figcaption className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-caption text-text-muted">
+                  {planParts.map((part) => (
+                    <span key={part} className="flex items-center gap-1.5">
+                      <span aria-hidden="true" className={signs[part]} />
+                      {word(`Plan_${part}`)}
+                    </span>
+                  ))}
+                </figcaption>
+              </figure>
+            )}
+            <ol className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-text-subtle">
+              {steps.map((step) => (
+                <li key={step.en} className="pl-1">
+                  {say(step)}
+                </li>
+              ))}
+            </ol>
+            {items.length > 0 && (
+              <Fact label={t('Baro_WTake')}>
+                <Links kind="item" ids={items} wiki={wiki} show={show} />
+              </Fact>
+            )}
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
+
+const signs: Record<(typeof planParts)[number], string> = {
+  button: 'size-3 rounded-full bg-text',
+  terminal: 'size-3 rounded-xs bg-text',
+  door: 'h-1 w-4 bg-c-amber',
+  entrance: 'h-1 w-4 bg-c-mint',
+  artifact: 'size-3 rounded-xs border-2 border-c-violet bg-c-violet/25',
+};
+
+/** The steps next to it say the same in words. */
+function Plan({ of: { walls, doors, entrances, artifact, marks } }: { of: VaultPlan }) {
+  return (
+    <svg
+      viewBox={`0 0 ${planSize.width} ${planSize.height}`}
+      aria-hidden="true"
+      className="mx-auto w-full max-w-md rounded-control bg-c-sky/10 fill-none"
+    >
+      <path d={walls} strokeWidth={44} className="stroke-text-subtle" />
+      <path d={doors} strokeWidth={26} className="stroke-c-amber" />
+      <path d={entrances} strokeWidth={26} className="stroke-c-mint" />
+      <rect {...artifact} rx={20} strokeWidth={12} className="fill-c-violet/25 stroke-c-violet" />
+      {marks.map(({ x, y, label, terminal }) => {
+        const size = label ? 50 : 26;
+        return (
+          <g key={`${x} ${y}`} className={label ? 'fill-text' : 'fill-text-subtle'}>
+            <rect x={x - size} y={y - size} width={size * 2} height={size * 2} rx={terminal ? 10 : size} />
+            {label && (
+              <text x={x} y={y + 23} textAnchor="middle" fontSize={66} fontWeight={700} className="fill-surface">
+                {label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 function Jobs({ wiki, show }: { wiki: Wiki; show: (key: Key) => void }) {
   const { word } = useWords();
@@ -487,7 +594,13 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
                 onClick={() => show(keyOf(kind, id))}
                 className="flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1 text-left text-small hover:border-border-hover hover:bg-hover max-md:min-h-11"
               >
-                <Picture of={picture} className={picture.cell ? 'size-6' : 'size-5'} />
+                {isWide(picture) ? (
+                  <span className={cn('-ml-1 overflow-hidden rounded-control', water)}>
+                    <Picture of={picture} className="h-7" />
+                  </span>
+                ) : (
+                  <Picture of={picture} className={picture.cell ? 'size-6' : 'size-5'} />
+                )}
                 {say(name)}
               </button>
             </li>
@@ -564,12 +677,34 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
         <Links kind={to} ids={ids} wiki={wiki} show={show} />
       </Fact>
     );
+  const advice = (list: WikiAdvice[]) =>
+    list.map(({ kind: heading, text }) => (
+      <Fact key={heading} label={word(`Advice_${heading}`)}>
+        <p className="max-w-prose">{say(text)}</p>
+      </Fact>
+    ));
   if (kind === 'item') {
     const item = wiki.item(id);
     if (!item) return null;
+    const sources = sourcesOf(item, t);
     return (
       <>
         <p className="text-text-muted">{[word(`Kind_${item.kind}`), priceOf(item, t, format.number)].join(' · ')}</p>
+        {sources.length > 0 && (
+          <Fact label={t('Baro_WWhere')}>
+            <Numbers
+              rows={sources.map(([name, lines]) => [
+                name,
+                lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                )),
+              ])}
+            />
+          </Fact>
+        )}
+        {links(t('Baro_WGrown'), 'item', item.where?.seeds.filter((seed) => seed !== id) ?? [])}
         {item.made
           .filter(({ from }) => from.length > 0)
           .map((recipe, index) => (
@@ -588,6 +723,9 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
               </p>
             </Fact>
           ))}
+        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
+        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
+        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
         {item.into.length > 0 && (
           <Fact label={t('Baro_WInto')}>
             <Ingredients parts={item.into} wiki={wiki} show={show} />
@@ -595,10 +733,7 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
           </Fact>
         )}
         {links(t('Baro_WCures'), 'affliction', wiki.cures(id))}
-        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
         {links(t('Baro_WUsedIn'), 'item', wiki.usedIn(id))}
-        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
-        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
       </>
     );
   }
@@ -630,6 +765,8 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
             [t('Baro_WEnter'), t(one.enters ? 'Baro_WYes' : 'Baro_WNo')],
           ]}
         />
+        {advice(one.advice)}
+        {links(t('Baro_WBest'), 'item', one.best)}
         {links(t('Baro_WGives'), 'affliction', one.gives)}
         {links(t('Baro_WLoot'), 'item', one.loot)}
       </>
@@ -650,17 +787,20 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
   const one = wiki.submarine(id);
   if (!one) return null;
   return (
-    <Numbers
-      rows={[
-        [t('Baro_WKind'), word(`Sub_${one.kind}`)],
-        ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), one.tier] as [string, ReactNode]]),
-        [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
-        [t('Baro_WCrew'), one.crewFrom === one.crewTo ? one.crewTo : `${one.crewFrom}–${one.crewTo}`],
-        [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
-        [t('Baro_WGuns'), one.guns],
-        [t('Baro_WCargo'), one.cargo],
-      ]}
-    />
+    <>
+      <Numbers
+        rows={[
+          [t('Baro_WKind'), word(`Sub_${one.kind}`)],
+          ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), one.tier] as [string, ReactNode]]),
+          [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
+          [t('Baro_WCrew'), one.crewFrom === one.crewTo ? one.crewTo : `${one.crewFrom}–${one.crewTo}`],
+          [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
+          [t('Baro_WGuns'), one.guns],
+          [t('Baro_WCargo'), one.cargo],
+        ]}
+      />
+      {advice(one.advice)}
+    </>
   );
 }
 
