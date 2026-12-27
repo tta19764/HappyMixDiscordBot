@@ -224,7 +224,7 @@
   <data name="App_Baro_WTreat" xml:space="preserve"><value>Лікується</value></data>
   <data name="App_Baro_WNoCure" xml:space="preserve"><value>Ліки не допоможуть</value></data>
   <data name="App_Baro_WFrom" xml:space="preserve"><value>Спричиняють</value></data>
-  <data name="App_Baro_WHealth" xml:space="preserve"><value>Здоровʼя</value></data>
+  <data name="App_Baro_WHealth" xml:space="preserve"><value>Здоров’я</value></data>
   <data name="App_Baro_WHull" xml:space="preserve"><value>Удар по корпусу</value></data>
   <data name="App_Baro_WEnter" xml:space="preserve"><value>Залазить усередину</value></data>
   <data name="App_Baro_WYes" xml:space="preserve"><value>Так</value></data>
@@ -306,7 +306,7 @@
   <data name="App_Baro_WAdvice_inside" xml:space="preserve"><value>Усередині човна</value></data>
   <data name="App_Baro_WAdvice_diver" xml:space="preserve"><value>Назовні, у воді</value></data>
   <data name="App_Baro_WAdvice_hurt" xml:space="preserve"><value>Якщо вас поранено</value></data>
-  <data name="App_Baro_WAdvice_avoid" xml:space="preserve"><value>Памʼятайте</value></data>
+  <data name="App_Baro_WAdvice_avoid" xml:space="preserve"><value>Пам’ятайте</value></data>
   <data name="App_Baro_WAdvice_care" xml:space="preserve"><value>Як доглядати</value></data>
   <data name="App_Baro_WAdvice_who" xml:space="preserve"><value>Для кого</value></data>
   <data name="App_Baro_WAdvice_good" xml:space="preserve"><value>Сильні сторони</value></data>

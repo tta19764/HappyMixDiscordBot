@@ -28,14 +28,13 @@ import {
   say,
   stages,
 } from '@/features/dota-event/event';
+import { cogTips } from '@/features/dota-event/upgrades';
 import { daysLeft, eventDates, eventState } from '@/features/dota-event/when';
 import { useServer, useText } from '../../server';
 import { storage } from '../../storage';
 import { useColors } from '../../theme';
 import { Badge, Bar, Button, Card, Icon, Rows, Txt } from '../../ui';
 import { Fold, SourceLink } from '../parts';
-import { Builds } from './Builds';
-import { Cogs } from './Cogs';
 import { Mine } from './Mine';
 import type { Props } from './parts';
 import { Souvenirs } from './Souvenirs';
@@ -45,11 +44,9 @@ import { Team } from './Team';
 const pages: Record<Part, ComponentType<Props>> = {
   about: About,
   team: Team,
-  cogs: Cogs,
-  builds: Builds,
+  mine: Mine,
   souvenirs: Souvenirs,
   stages: Stages,
-  mine: Mine,
 };
 const tones = { soon: 'info', running: 'good', unsure: 'warn', over: 'plain', gone: 'plain' } as const;
 
@@ -81,20 +78,21 @@ export function EventTab() {
   const Page = pages[run.part];
   return (
     <>
-      <Head run={run} onChange={setRun} />
       <Parts run={run} onChange={setRun} />
+      {run.part === 'about' && <Head />}
+      <Now run={run} onChange={setRun} />
       <Page run={run} onChange={setRun} />
       <Sources />
     </>
   );
 }
 
-/** All parts at once: seven do not fit in one row of a phone. */
+/** All parts at once, in one row. */
 function Parts({ run, onChange }: Props) {
   const t = useText();
   const colors = useColors();
   return (
-    <View accessibilityRole="tablist" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+    <View accessibilityRole="tablist" style={{ flexDirection: 'row', gap: 4 }}>
       {parts.map(({ key, label, icon }) => {
         const selected = run.part === key;
         return (
@@ -104,8 +102,8 @@ function Parts({ run, onChange }: Props) {
             accessibilityState={{ selected }}
             onPress={() => onChange({ ...run, part: key })}
             style={{
-              flexBasis: '22%',
               flexGrow: 1,
+              paddingHorizontal: 4,
               minHeight: 58,
               alignItems: 'center',
               justifyContent: 'center',
@@ -127,12 +125,13 @@ function Parts({ run, onChange }: Props) {
   );
 }
 
-function Head({ run, onChange }: Props) {
+/** What the event is and how long it lasts. */
+function Head() {
   const t = useText();
   const { format } = useServer();
   const state = eventState();
   const left = daysLeft();
-  const { starts, ends, checked } = eventDates;
+  const { starts, ends } = eventDates;
   return (
     <Card style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
@@ -151,26 +150,34 @@ function Head({ run, onChange }: Props) {
         {state === 'running' && left !== null ? ` · ${t.count('De_DaysLeft', left)}` : ''}
       </Txt>
       <Txt tone="muted">{lead[t.language]}</Txt>
+    </Card>
+  );
+}
+
+/** What matters in every part: whether the facts still hold, and the run one plays. */
+function Now({ run, onChange }: Props) {
+  const t = useText();
+  const { format } = useServer();
+  const state = eventState();
+  return (
+    <>
       {(state === 'unsure' || state === 'over') && (
-        <Txt tone="warn">{state === 'over' ? t('De_OverNote') : t('De_Unsure', format.date(checked))}</Txt>
+        <Txt tone="warn">{state === 'over' ? t('De_OverNote') : t('De_Unsure', format.date(eventDates.checked))}</Txt>
       )}
       {isStarted(run) && (
-        <View style={{ gap: 8 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <View style={{ flex: 1, gap: 8 }}>
             <Txt size="small" bold>
-              {t('De_Run')}
-            </Txt>
-            <Txt size="small" tone="muted">
               {t('De_RunOf', run.done.length, stages.length)}
             </Txt>
+            <Bar good value={run.done.length / stages.length} />
           </View>
-          <Bar good value={run.done.length / stages.length} />
           <Button icon="refresh" onPress={() => onChange(newRun(run))}>
             {t('De_NewRun')}
           </Button>
-        </View>
+        </Card>
       )}
-    </Card>
+    </>
   );
 }
 
@@ -234,6 +241,7 @@ function About() {
           </View>
         ))}
       </Rows>
+      <CogsTips />
       <View style={{ gap: 4 }}>
         <Txt size="heading">{t('De_People')}</Txt>
         <Txt size="small" tone="muted">
@@ -266,6 +274,45 @@ function About() {
             <Txt tone="muted" style={{ flex: 1 }}>
               {reward[t.language]}
             </Txt>
+          </View>
+        ))}
+      </Card>
+    </>
+  );
+}
+
+/** Where Cogs come from and what to spend them on. */
+function CogsTips() {
+  const t = useText();
+  const [form, , first] = rules.cogs;
+  const earned = [
+    ['De_CogsForm', `+${form}`],
+    ['De_CogsStar', '+1'],
+    ['De_CogsFirst', `+${first}`],
+    ['De_CogsLevel', `+${rules.cogsMore[0]}%`],
+    ['De_CogsParty', `+${rules.cogsMore[1]}%`],
+  ] as const;
+  return (
+    <>
+      <Txt size="heading">{t('De_CogsTips')}</Txt>
+      <Card style={{ gap: 10 }}>
+        {cogTips.map((tip, index) => (
+          <View key={tip.en} style={{ flexDirection: 'row', gap: 10 }}>
+            <Txt bold tone="mint">
+              {String(index + 1)}
+            </Txt>
+            <Txt style={{ flex: 1 }}>{tip[t.language]}</Txt>
+          </View>
+        ))}
+      </Card>
+      <Card style={{ gap: 10 }}>
+        <Txt bold>{t('De_Cogs')}</Txt>
+        {earned.map(([key, value]) => (
+          <View key={key} style={{ flexDirection: 'row', gap: 12 }}>
+            <Txt tone="muted" style={{ flex: 1 }}>
+              {t(key)}
+            </Txt>
+            <Txt bold>{value}</Txt>
           </View>
         ))}
       </Card>

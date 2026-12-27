@@ -45,7 +45,8 @@ public static partial class Faceit
     {
         // Another account's Elo says nothing about this one.
         var points = (previous?.FaceitId == fresh.FaceitId ? previous.EloHistory : [])
-            .Where(point => point.Day > today.AddDays(-HistoryDays) && point.Day < today).ToList();
+            // Days without a rank were once saved as 0.
+            .Where(point => point.Elo > 0 && point.Day > today.AddDays(-HistoryDays) && point.Day < today).ToList();
         if (fresh.Elo is { } elo)
             points.Add(new EloPoint(today, elo));
         return fresh with { EloHistory = points.OrderBy(point => point.Day).ToArray() };

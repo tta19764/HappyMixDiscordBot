@@ -149,6 +149,12 @@ test('Counter-Strike 2 stats are split by season', async ({ page }) => {
   await expect(page).toHaveURL(/season=all$/);
   await expect(main.getByText('(all time)').first()).toBeVisible();
   await expect(main.getByText(/^Against season/)).toHaveCount(0);
+
+  // All time has the games and wins of everyone too.
+  await main.getByRole('link', { name: 'Faceit', exact: true }).click();
+  await main.getByRole('button', { name: 'Elo', exact: true }).click();
+  await expect(main.getByText(/^[\d,]+ games · \d+% wins · K\/D/).first()).toBeVisible();
+  expect(await fits(page)).toBe(true);
 });
 
 test('Faceit: maps for a team, Elo by day and the opponents', async ({ page }) => {

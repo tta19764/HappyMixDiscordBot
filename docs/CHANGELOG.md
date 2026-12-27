@@ -4,6 +4,14 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.8 One page for your hero in the Dota 2 event guide, and FACEIT without a rank
+
+- The guide of the Dota 2 event has one part "My hero" instead of Cogs, Builds and the calculator, on the site and in the app. Marking what one has changes which items, souvenirs, skills, augments and upgrades it says to look for next (`advice.ts`): an item that a bought one goes into comes first with the rest of its price, and no second big boots or seventh item. The data doesn't show how items win together, so the order is that of the build.
+- Heroes, souvenirs and items are chosen from lists with pictures and a search. Points have an icon. Hero level, stats and the count of grown souvenirs are gone, and nothing asks for Cogs. Tips about Cogs are under "How to play", and own heroes under "Team". Runs saved in the old parts open "My hero".
+- FACEIT says 0 Elo and level 0 while someone has no rank yet. It is now "No rank yet" and no longer counts in averages, groups, profiles and posts; saved days with 0 are left out.
+- The Elo list on the Faceit page shows games, wins, K/D and ADR for all time too, not only for a season.
+- No migrations, no new settings. The app was not tried on a real phone.
+
 ## v0.4.7 Counter-Strike 2 stats by season, a fuller Dota 2 event guide and advice in the Barotrauma wiki
 
 - The Counter-Strike 2 page, one's own stats and the stats of groups have a choice of FACEIT season, kept in the address, with the change since the season before. This season opens by itself once it has 10 saved matches. The dates are in `FaceitSeasons.cs`; `docs/FACEIT_SEASONS.md` says where they are from and how to add one. Premier has other seasons and Valve gives out no matches of it, so it isn't included.

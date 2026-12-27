@@ -397,7 +397,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
                 if (teams.TryGetProperty(name, out var team) && team.ValueKind == JsonValueKind.Object)
                     sides.Add(new FaceitSide(Text(team, "name") ?? "", team.TryGetProperty("roster", out var roster) && roster.ValueKind == JsonValueKind.Array
                         ? roster.EnumerateArray().Where(player => Text(player, "player_id") is { Length: > 0 }).Take(10)
-                            .Select(player => new FaceitRosterPlayer(Text(player, "player_id")!, Text(player, "nickname") ?? "", Int(player, "game_skill_level"))).ToArray()
+                            .Select(player => new FaceitRosterPlayer(Text(player, "player_id")!, Text(player, "nickname") ?? "", Rank(player, "game_skill_level"))).ToArray()
                         : []));
         string? map = null;
         var pool = new List<string>();
@@ -1241,7 +1241,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         string? recent = hasLife && lifetime.TryGetProperty("Recent Results", out var results) && results.ValueKind == JsonValueKind.Array
             ? RecentResults(results, Int(lifetime, "Matches"), Int(lifetime, "Wins")) : null;
         return new Cs2Profile(Text(player, "player_id") ?? "", Text(player, "nickname") ?? "",
-            hasGame ? Int(cs2, "skill_level") : null, hasGame ? Int(cs2, "faceit_elo") : null,
+            hasGame ? Rank(cs2, "skill_level") : null, hasGame ? Rank(cs2, "faceit_elo") : null,
             lifetime.ValueKind == JsonValueKind.Object && Number(lifetime, "Matches") is { } total ? (int)total : 0,
             lifetime.ValueKind == JsonValueKind.Object ? Number(lifetime, "Win Rate %") : null,
             lifetime.ValueKind == JsonValueKind.Object ? Number(lifetime, "Average K/D Ratio") : null,
@@ -1297,6 +1297,9 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         : value.ValueKind == JsonValueKind.Number ? value.GetDouble()
         : value.ValueKind == JsonValueKind.String && double.TryParse(value.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed) ? parsed
         : null;
+
+    /// <summary>FACEIT says 0 while someone has no rank yet.</summary>
+    private static int? Rank(JsonElement element, string name) => Int(element, name) is > 0 and var value ? value : null;
 
     private static int? Int(JsonElement element, string name) => Number(element, name) is { } value ? (int)Math.Round(value) : null;
 

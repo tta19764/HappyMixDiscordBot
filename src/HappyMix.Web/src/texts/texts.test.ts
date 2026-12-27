@@ -12,6 +12,10 @@ test('every language has every text', () => {
   expect(plain(ru)).toEqual(plain(en));
 });
 
+test('Ukrainian words have the apostrophe that the font of the site has', () => {
+  expect(Object.entries(uk).filter(([, text]) => /[\u02bc'`]/.test(text))).toEqual([]);
+});
+
 test('translations keep the values of the English text', () => {
   const english: Record<string, string> = en;
   for (const texts of [uk, ru] as Record<string, string>[])

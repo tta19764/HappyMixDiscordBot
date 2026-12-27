@@ -21,6 +21,7 @@ import {
   roomStatus,
   signed,
   sparkline,
+  standing,
   withPlayer,
 } from '@/features/faceit';
 import { chosenSeason, type Season, seasonFacts } from '@/features/seasons';
@@ -155,11 +156,7 @@ function Team({ page, team, onChange }: { page: FaceitPage; team: string[]; onCh
                   {name}
                 </Txt>
                 <Txt size="caption" tone="subtle">
-                  {player.elo !== null
-                    ? t('Yours_Elo', format.number(player.elo))
-                    : season === 'all'
-                      ? t('Yours_FaceitNone')
-                      : t.count('Stat_Games', player.matches)}
+                  {standing(t, player, format.number, season !== 'all' && season !== page.season?.current)}
                 </Txt>
               </View>
               <Level level={player.level} />
@@ -319,7 +316,13 @@ function EloRow({
   return (
     <View style={row}>
       <PersonRow id={player.userId} note={player.nickname}>
-        <Txt size="heading">{elo === null ? '—' : format.number(elo)}</Txt>
+        {elo === null && !over ? (
+          <Txt size="small" tone="muted">
+            {t('Fc_NoRank')}
+          </Txt>
+        ) : (
+          <Txt size="heading">{elo === null ? '—' : format.number(elo)}</Txt>
+        )}
         <Level level={level} size={34} />
       </PersonRow>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 2 }}>
@@ -331,12 +334,10 @@ function EloRow({
           </Txt>
         )}
       </View>
-      {season && (
-        <Txt size="small" tone={player.matches === 0 ? 'subtle' : 'text'}>
-          {player.matches === 0 ? t('Season_None') : seasonFacts(t, format, player).join(' · ')}
-        </Txt>
-      )}
-      {season && player.before && <SeasonChanges now={player} before={player.before} />}
+      <Txt size="small" tone={player.matches === 0 ? 'subtle' : 'text'}>
+        {player.matches === 0 && season ? t('Season_None') : seasonFacts(t, format, player).join(' · ')}
+      </Txt>
+      {player.before && <SeasonChanges now={player} before={player.before} />}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
@@ -510,7 +511,9 @@ function Side({ title, team }: { title: string; team: FaceitRoomTeam }) {
               )}
             </View>
             <View style={{ alignItems: 'flex-end' }}>
-              <Txt size="small">{player.elo === null ? '—' : t('Yours_Elo', format.number(player.elo))}</Txt>
+              <Txt size="small">
+                {player.elo !== null ? t('Yours_Elo', format.number(player.elo)) : player.known ? t('Fc_NoRank') : '—'}
+              </Txt>
               <Txt size="caption" tone="subtle">
                 {player.known
                   ? [

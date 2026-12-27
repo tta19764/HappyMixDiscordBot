@@ -1,5 +1,5 @@
 import type { FaceitPlayer, TeamMap } from '@/api/generated';
-import type { TextKey } from '@/lib/textKey';
+import type { Text, TextKey } from '@/lib/textKey';
 
 /** Someone joins or leaves the team; a full team stays as it is. */
 export const withPlayer = (team: string[], id: string, size: number) =>
@@ -8,6 +8,14 @@ export const withPlayer = (team: string[], id: string, size: number) =>
 /** A change with its sign: "+25", "−12" or "0". */
 export const signed = (value: number, number: (value: number) => string) =>
   `${value > 0 ? '+' : value < 0 ? '−' : ''}${number(Math.abs(value))}`;
+
+/** Someone's Elo. Without one: no rank yet, or for a season that is over, how much they played. */
+export const standing = (
+  t: Text & { count: (key: TextKey, count: number) => string },
+  { elo, matches }: Pick<FaceitPlayer, 'elo' | 'matches'>,
+  number: (value: number) => string,
+  over: boolean,
+) => (elo !== null ? t('Yours_Elo', number(elo)) : over ? t.count('Stat_Games', matches) : t('Fc_NoRank'));
 
 export type EloOrder = 'elo' | 'week';
 

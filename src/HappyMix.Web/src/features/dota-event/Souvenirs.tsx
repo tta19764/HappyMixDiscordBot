@@ -1,12 +1,23 @@
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card, IconButton } from '@/components/ui';
+import { Pick } from '@/groups/MatchRow';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { Check, Empty, inputClass } from '@/plan/parts';
+import { Check, Empty } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { anySouvenir, heroes, heroOf, type Run, type Souvenir, say, souvenirsFor, withSouvenir } from './event';
-import { Search, SouvenirPicture } from './parts';
+import {
+  anySouvenir,
+  heroes,
+  heroOf,
+  heroPicture,
+  type Run,
+  type Souvenir,
+  say,
+  souvenirsFor,
+  withSouvenir,
+} from './event';
+import { Chooser, Options, Search, SouvenirPicture } from './parts';
 
 const atOnce = 24;
 
@@ -16,6 +27,11 @@ export function Souvenirs({ run, onChange }: { run: Run; onChange: (run: Run) =>
   const [filter, setFilter] = useState({ ...anySouvenir, whose: run.hero });
   const [shown, setShown] = useState(atOnce);
   const found = souvenirsFor(filter);
+  const hero = heroes.find(({ key }) => key === filter.whose);
+  const groups = [
+    { key: 'all', name: t('De_WhoseAll') },
+    { key: 'shared', name: t('De_WhoseShared') },
+  ];
   const change = (next: Partial<typeof filter>) => {
     setFilter({ ...filter, ...next });
     setShown(atOnce);
@@ -25,20 +41,35 @@ export function Souvenirs({ run, onChange }: { run: Run; onChange: (run: Run) =>
       <p className="max-w-prose text-text-muted">{t('De_SouvenirFacts')}</p>
       <div className="grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_16rem_auto]">
         <Search label={t('De_FindSouvenir')} value={filter.search} onChange={(search) => change({ search })} />
-        <select
-          aria-label={t('De_Whose')}
-          value={filter.whose}
-          onChange={(event) => change({ whose: event.target.value })}
-          className={inputClass}
+        <Chooser
+          title={t('De_Whose')}
+          find={t('De_FindName')}
+          className="justify-start"
+          button={
+            <>
+              {hero ? <Pick name={hero.name} url={heroPicture(hero.key)} /> : <Icon name="search" />}
+              <span className="truncate">{hero?.name ?? groups.find(({ key }) => key === filter.whose)?.name}</span>
+            </>
+          }
         >
-          <option value="all">{t('De_WhoseAll')}</option>
-          <option value="shared">{t('De_WhoseShared')}</option>
-          {heroes.map(({ key, name }) => (
-            <option key={key} value={key}>
-              {name}
-            </option>
-          ))}
-        </select>
+          {(search, close) => (
+            <Options
+              chosen={filter.whose}
+              options={[
+                ...groups,
+                ...heroes.map(({ key, name }) => ({
+                  key,
+                  name,
+                  picture: <Pick name={name} url={heroPicture(key)} className="h-8 w-14" />,
+                })),
+              ].filter(({ name }) => name.toLowerCase().includes(search.trim().toLowerCase()))}
+              onChoose={(whose) => {
+                change({ whose });
+                close();
+              }}
+            />
+          )}
+        </Chooser>
         <Check
           label={t('De_OnlyGood')}
           checked={filter.good}

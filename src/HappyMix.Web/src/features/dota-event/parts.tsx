@@ -1,19 +1,35 @@
+import { type ReactNode, useState } from 'react';
 import { Icon } from '@/components/Icon';
+import { Sheet } from '@/components/Sheet';
+import { Button, IconButton } from '@/components/ui';
 import { Pick } from '@/groups/MatchRow';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { inputClass } from '@/plan/parts';
+import { Check, Empty, inputClass, Segments } from '@/plan/parts';
+import { useServer } from '@/shell/ServerContext';
 import {
   abilities,
   abilityPicture,
+  firstFilter,
+  type Hero,
+  heroesFor,
   heroOf,
   heroPicture,
   item,
   itemPicture,
+  type Kind,
+  kinds,
+  type Run,
   type Souvenir,
   say,
   souvenirPicture,
 } from './event';
+
+export interface HeroProps {
+  hero: Hero;
+  run: Run;
+  onChange: (run: Run) => void;
+}
 
 export const Search = ({
   label,
@@ -106,3 +122,198 @@ export const HeroButton = ({
     </button>
   );
 };
+
+/** Marks something as already there. */
+export function Have({ name, onClick }: { name: string; onClick: () => void }) {
+  const t = useText();
+  return (
+    <IconButton label={`${t('De_Have')}: ${name}`} onClick={onClick} className="shrink-0 rounded-full">
+      <Icon name="check" />
+    </IconButton>
+  );
+}
+
+export function Drop({ name, onClick }: { name: string; onClick: () => void }) {
+  const t = useText();
+  return (
+    <IconButton label={t('De_TeamRemove', name)} onClick={onClick} className="shrink-0 border-transparent">
+      <Icon name="close" />
+    </IconButton>
+  );
+}
+
+/** A price in the event's gold. */
+export function Gold({ value, was }: { value: number; was?: boolean }) {
+  const { format } = useServer();
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 align-bottom font-semibold whitespace-nowrap tabular-nums',
+        was && 'text-small font-normal text-text-subtle line-through',
+      )}
+    >
+      {!was && <Icon name="coin" className="size-4 text-c-amber" />}
+      {format.number(value)}
+    </span>
+  );
+}
+
+/** Points for upgrades. */
+export function Points({ value }: { value: number }) {
+  const t = useText();
+  return (
+    <span className="inline-flex items-center gap-1 align-bottom font-semibold whitespace-nowrap tabular-nums">
+      <Icon name="points" className="size-4 text-c-violet" />
+      {t.count('De_Points', value)}
+    </span>
+  );
+}
+
+/** A button that opens a list with a search in it. */
+export function Chooser({
+  title,
+  find,
+  button,
+  className,
+  children,
+}: {
+  title: string;
+  /** What the search is for. */
+  find: string;
+  button?: ReactNode;
+  className?: string;
+  children: (search: string, close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const change = (next: boolean) => {
+    setOpen(next);
+    setSearch('');
+  };
+  return (
+    <>
+      <Button className={className} onClick={() => change(true)}>
+        {button ?? (
+          <>
+            <Icon name="plus" />
+            {title}
+          </>
+        )}
+      </Button>
+      <Sheet open={open} onOpenChange={change} title={title}>
+        <div className="sticky top-0 z-10 bg-surface pb-3">
+          <Search label={find} value={search} onChange={setSearch} />
+        </div>
+        {children(search, () => change(false))}
+      </Sheet>
+    </>
+  );
+}
+
+export interface Option {
+  key: string;
+  name: string;
+  picture?: ReactNode;
+  text?: string;
+  aside?: ReactNode;
+}
+
+/** The lines of a chooser: a picture, a name and what it does. */
+export function Options({
+  options,
+  chosen,
+  onChoose,
+}: {
+  options: Option[];
+  chosen?: string | readonly string[];
+  onChoose: (key: string) => void;
+}) {
+  const t = useText();
+  if (options.length === 0) return <Empty title={t('De_NoArena')} body={t('De_NoArenaBody')} />;
+  return (
+    <ul className="space-y-1.5">
+      {options.map(({ key, name, picture, text, aside }) => (
+        <li key={key}>
+          <button
+            type="button"
+            aria-pressed={typeof chosen === 'string' ? key === chosen : Boolean(chosen?.includes(key))}
+            aria-label={name}
+            onClick={() => onChoose(key)}
+            className="flex min-h-14 w-full items-center gap-3 rounded-control border border-border px-3 py-2 text-left transition-colors duration-120 hover:border-border-hover hover:bg-hover aria-pressed:border-brand"
+          >
+            {picture}
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{name}</span>
+              {text && <span className="line-clamp-3 text-small text-text-muted">{text}</span>}
+            </span>
+            {aside}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Portraits of the heroes, found by name, by an item of the build, by kind or by price. */
+export function HeroChooser({ run, onChoose }: { run: Run; onChoose: (hero: string) => void }) {
+  const t = useText();
+  const { format } = useServer();
+  const [filter, setFilter] = useState(firstFilter);
+  return (
+    <Chooser
+      title={t('De_OtherHero')}
+      find={t('De_FindHero')}
+      button={
+        <>
+          <Icon name="search" />
+          {t('De_OtherHero')}
+        </>
+      }
+    >
+      {(search, close) => {
+        const found = heroesFor({ ...filter, search }, run.level);
+        return (
+          <div className="space-y-3">
+            <Segments
+              fill
+              label={t('De_Kind')}
+              value={filter.kind}
+              options={[
+                { value: 'all' as const, label: t('De_KindAll') },
+                ...(Object.keys(kinds) as Kind[]).map((kind) => ({ value: kind, label: t(kinds[kind]) })),
+              ]}
+              onChange={(kind) => setFilter({ ...filter, kind })}
+            />
+            <Check
+              label={t('De_Free')}
+              checked={filter.free}
+              onChange={(event) => setFilter({ ...filter, free: event.target.checked })}
+            />
+            {found.length > 0 ? (
+              <>
+                <p className="text-caption text-text-subtle">{t('De_HeroesHint')}</p>
+                <ul className="grid grid-cols-3 gap-2">
+                  {found.map(({ key, winRate }) => (
+                    <li key={key}>
+                      <HeroButton
+                        hero={key}
+                        chosen={run.hero === key}
+                        note={`${format.number(winRate)}%`}
+                        onClick={() => {
+                          onChoose(key);
+                          close();
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <Empty title={t('De_NoHero')} body={t('De_NoHeroBody')} />
+            )}
+          </div>
+        );
+      }}
+    </Chooser>
+  );
+}

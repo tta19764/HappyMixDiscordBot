@@ -28,6 +28,9 @@ public sealed class FaceitTests
         Assert.Equal(card.EloHistory, saved.EloHistory);
         Assert.Equal(2, Faceit.WithEloHistory(Player("a", 1600, 50), saved, Today.AddDays(Faceit.HistoryDays - 5)).EloHistory.Count);
         Assert.Single(Faceit.WithEloHistory(Player("b", 1600, 50), saved, Today).EloHistory);
+        // Days without a rank, once saved as 0, say nothing about how the Elo changed.
+        var before = Player("a", 1500, 50) with { EloHistory = [new EloPoint(Today.AddDays(-3), 0)] };
+        Assert.Equal([1600], Faceit.WithEloHistory(Player("a", 1600, 50), before, Today).EloHistory.Select(point => point.Elo));
     }
 
     [Fact]
