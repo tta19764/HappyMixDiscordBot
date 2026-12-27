@@ -69,6 +69,8 @@ export function readLink(link: string): Target {
   const search = new URLSearchParams(rest);
   const date = search.get('date');
   const all = Object.fromEntries(search.entries());
+  const asked = search.get('season');
+  const season = asked && { season: asked };
   const parts = address.split('/').filter(Boolean);
   const [area, serverId, id] =
     parts[0] === 'app' && parts[1] === 'servers' ? [parts[3], parts[2], parts[4]] : [parts[0], parts[1], parts[2]];
@@ -99,7 +101,7 @@ export function readLink(link: string): Target {
   if (area === 'groups' && id) {
     if (tab === 'settings') return { serverId, screen: { pathname: '/group-settings', params: { id } } };
     const part = tab === 'notifications' ? 'messages' : groupTabs.includes(tab) ? tab : undefined;
-    return { serverId, screen: { pathname: '/group/[id]', params: part ? { id, tab: part } : { id } } };
+    return { serverId, screen: { pathname: '/group/[id]', params: { id, ...(part && { tab: part }), ...season } } };
   }
   // Someone approves a link between accounts in the other account's browser.
   if (parts.includes('approve')) return { serverId, screen: null };
@@ -119,6 +121,7 @@ export function readLink(link: string): Target {
   if (area === 'people' && id && /^\d+$/.test(id))
     return { serverId, screen: { pathname: '/person/[id]', params: { id } } };
   const screen = areas[area] ?? null;
-  if (screen && tabs[area]?.includes(tab)) return { serverId, screen: { pathname: screen, params: { tab } } as Href };
+  if (screen && tabs[area]?.includes(tab))
+    return { serverId, screen: { pathname: screen, params: { tab, ...(area === 'my-games' && season) } } as Href };
   return { serverId, screen };
 }

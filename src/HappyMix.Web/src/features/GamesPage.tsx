@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { PageHead, Tabs } from '@/admin/parts';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
@@ -20,6 +20,7 @@ import { Mastery } from './Mastery';
 import { MetaPosting } from './MetaPosting';
 import { Phasmophobia, PhasmoTabs } from './Phasmophobia';
 import { ServerStats } from './ServerStats';
+import type { Season } from './seasons';
 
 // The wiki brings its pictures along, so only those who open it load it.
 const WikiTab = lazy(() => import('./barotrauma/WikiTab'));
@@ -33,6 +34,7 @@ export function GamesPage({
   map,
   part,
   spot,
+  season,
   cards,
 }: {
   game: string | undefined;
@@ -42,12 +44,14 @@ export function GamesPage({
   /** Which version of a Phasmophobia map. */
   part: string | undefined;
   spot: string | undefined;
+  /** The FACEIT season of the Counter-Strike 2 stats. */
+  season: Season | undefined;
   /** What is looked for among the Battlegrounds cards. */
   cards: CardChoice;
 }) {
   const game = featureGames.find((item) => item.key === key);
   return game ? (
-    <Game key={game.key} game={game} tab={tab} map={map} part={part} spot={spot} cards={cards} />
+    <Game key={game.key} game={game} tab={tab} map={map} part={part} spot={spot} season={season} cards={cards} />
   ) : (
     <Games />
   );
@@ -102,6 +106,7 @@ function Game({
   map,
   part,
   spot,
+  season,
   cards,
 }: {
   game: FeatureGame;
@@ -109,12 +114,17 @@ function Game({
   map: string | undefined;
   part: string | undefined;
   spot: string | undefined;
+  season: Season | undefined;
   cards: CardChoice;
 }) {
   const t = useText();
   const { server } = useServer();
   const tabs = useTabs()(game);
   const open = tabs.find((item) => item.key === tab)?.key;
+  // The lineups change the address without it, and the way back to the stats still leads to the same season.
+  const [kept, setKept] = useState(season);
+  if (season && season !== kept) setKept(season);
+  const search = Object.entries({ map, season: game.key === 'cs2' ? kept : undefined }).filter(([, value]) => value);
   return (
     <>
       <PageHead
@@ -134,7 +144,7 @@ function Game({
           label={game.name}
           page={`games/${game.key}`}
           open={open}
-          search={map ? `?map=${map}` : ''}
+          search={search.length > 0 ? `?${search.map((pair) => pair.join('=')).join('&')}` : ''}
           items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
         />
       )}
@@ -163,7 +173,7 @@ function Game({
       ) : open === 'posting' ? (
         <MetaPosting />
       ) : open === 'faceit' ? (
-        <FaceitTab />
+        <FaceitTab season={season} />
       ) : open === 'lineups' || open === 'positions' ? (
         <Lineups map={map} spot={spot} view={open} />
       ) : open === 'channels' ? (
@@ -171,7 +181,7 @@ function Game({
       ) : open === 'mastery' ? (
         <Mastery />
       ) : (
-        game.stats && <ServerStats game={game.stats} />
+        game.stats && <ServerStats game={game.stats} season={season} />
       )}
     </>
   );

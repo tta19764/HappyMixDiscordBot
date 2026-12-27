@@ -206,6 +206,7 @@ public static class DependencyInjection
             Repeat<WatchReleasesJob>("watch-releases", 3);
             Repeat<SendBirthdayAlertsJob>("send-birthday-alerts", 3);
             Repeat<RefreshMatchesJob>("refresh-matches", 4);
+            Repeat<ReadFaceitMatchesJob>("read-faceit-matches", 5);
             Repeat<CoinsJob>("coins", 5);
             Repeat<PostWeeklyDigestsJob>("post-weekly-digests", 6);
             Repeat<PostEsportsWeeksJob>("post-esports-weeks", 7);

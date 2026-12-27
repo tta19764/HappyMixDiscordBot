@@ -1,13 +1,16 @@
-import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import {
+  abilities,
+  abilityPicture,
   firstFilter,
   goesInto,
   goldOfRun,
+  grows,
   type Hero,
   heroes,
   heroesFor,
+  heroOf,
   heroPicture,
   item,
   itemPicture,
@@ -16,23 +19,21 @@ import {
   type Level,
   leftOf,
   levels,
-  type Run,
   reasons,
   type Step,
+  say,
+  souvenirs,
   stages,
   stepsOf,
   totalOf,
   troubles,
   withBought,
 } from '@/features/dota-event/event';
+import { partnersOf } from '@/features/dota-event/picks';
 import { useServer, useText } from '../../server';
 import { useColors } from '../../theme';
-import { Badge, Bar, Card, Empty, Icon, Input, Rows, Segments, Toggle, Txt } from '../../ui';
-
-interface Props {
-  run: Run;
-  onChange: (run: Run) => void;
-}
+import { Badge, Bar, Button, Card, Empty, Icon, Input, Rows, Segments, Toggle, Txt } from '../../ui';
+import { HeroRow, Picture, type Props, SouvenirPicture } from './parts';
 
 /** What to buy with every hero, taken from the runs that won. */
 export function Builds({ run, onChange }: Props) {
@@ -47,8 +48,6 @@ export function Builds({ run, onChange }: Props) {
 
 function Heroes({ run, onChange }: Props) {
   const t = useText();
-  const colors = useColors();
-  const { format } = useServer();
   const [filter, setFilter] = useState(firstFilter);
   const found = heroesFor(filter, run.level);
   return (
@@ -73,46 +72,11 @@ function Heroes({ run, onChange }: Props) {
         </Txt>
       )}
       {found.length > 0 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }}>
-          <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16 }}>
-            {found.map((hero) => {
-              const open = hero.key === run.hero;
-              return (
-                <Pressable
-                  key={hero.key}
-                  accessibilityRole="button"
-                  accessibilityLabel={hero.name}
-                  accessibilityState={{ selected: open }}
-                  onPress={() => onChange({ ...run, hero: hero.key })}
-                  style={({ pressed }) => ({
-                    width: 104,
-                    borderRadius: 8,
-                    borderWidth: 2,
-                    borderColor: open ? colors.brand : colors.border,
-                    backgroundColor: colors.surface2,
-                    overflow: 'hidden',
-                    opacity: pressed ? 0.7 : 1,
-                  })}
-                >
-                  <Image
-                    source={{ uri: heroPicture(hero.key) }}
-                    contentFit="cover"
-                    accessible={false}
-                    style={{ width: '100%', aspectRatio: 16 / 9 }}
-                  />
-                  <View style={{ paddingHorizontal: 8, paddingVertical: 5 }}>
-                    <Txt size="caption" bold lines={1}>
-                      {hero.name}
-                    </Txt>
-                    <Txt size="caption" tone="muted">
-                      {format.number(hero.winRate)}%
-                    </Txt>
-                  </View>
-                </Pressable>
-              );
-            })}
-          </View>
-        </ScrollView>
+        <HeroRow
+          keys={found.map(({ key }) => key)}
+          chosen={[run.hero]}
+          onPress={(hero) => onChange({ ...run, hero })}
+        />
       ) : (
         <Empty title={t('De_NoHero')} body={t('De_NoHeroBody')} />
       )}
@@ -137,7 +101,9 @@ function Build({ hero, run, onChange }: Props & { hero: Hero }) {
             <Txt size="heading">{hero.name}</Txt>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               <Badge>{t(kinds[hero.kind])}</Badge>
-              <Badge tone={hero.cogs ? 'plain' : 'good'}>{hero.cogs ? t('De_Price', hero.cogs) : t('De_IsFree')}</Badge>
+              <Badge tone={hero.cogs ? 'plain' : 'good'}>
+                {hero.cogs ? t.count('De_Price', hero.cogs) : t('De_IsFree')}
+              </Badge>
               {hero.story && <Badge tone="warn">{t('De_Story')}</Badge>}
             </View>
           </View>
@@ -147,7 +113,10 @@ function Build({ hero, run, onChange }: Props & { hero: Hero }) {
         </Txt>
         <Segments
           value={run.level}
-          options={(['low', 'high'] satisfies Level[]).map((level) => ({ value: level, label: levels[level] }))}
+          options={(['low', 'high'] satisfies Level[]).map((level) => ({
+            value: level,
+            label: say(levels[level], t.language),
+          }))}
           onChange={(level) => onChange({ ...run, level })}
         />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
@@ -185,7 +154,7 @@ function Build({ hero, run, onChange }: Props & { hero: Hero }) {
             <Small key={key} item={key}>
               {into && (
                 <Txt size="caption" tone="mint">
-                  {t('De_Into', item(into).name)}
+                  {t('De_Into', say(item(into).name, t.language))}
                 </Txt>
               )}
             </Small>
@@ -200,73 +169,109 @@ function Build({ hero, run, onChange }: Props & { hero: Hero }) {
       </Card>
       <Card style={{ gap: 4 }}>
         <Txt bold>{t('De_Partners')}</Txt>
-        {hero.partners.map(({ hero: key, winRate }) => {
-          const partner = heroes.find((one) => one.key === key);
-          return (
-            partner && (
-              <Pressable
-                key={key}
-                accessibilityRole="button"
-                onPress={() => onChange({ ...run, hero: key })}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}
-              >
-                <Picture url={heroPicture(key)} name={partner.name} width={48} height={27} />
-                <Txt bold style={{ flex: 1 }}>
-                  {partner.name}
-                </Txt>
-                <Txt size="small" tone="muted">
-                  {t('De_Won', format.number(winRate))}
-                </Txt>
-              </Pressable>
-            )
-          );
-        })}
-      </Card>
-      <Card style={{ gap: 10 }}>
-        <Txt bold>{t('De_Souvenirs')}</Txt>
-        {hero.souvenirs.map(({ name, winRate }) => (
-          <View key={name} style={{ flexDirection: 'row', gap: 12 }}>
-            <Txt style={{ flex: 1 }}>{name}</Txt>
+        {partnersOf(hero.key, run.level).map(({ hero: key, winRate }) => (
+          <Pressable
+            key={key}
+            accessibilityRole="button"
+            onPress={() => onChange({ ...run, hero: key })}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}
+          >
+            <Picture url={heroPicture(key)} name={heroOf(key).name} width={48} height={27} />
+            <Txt bold style={{ flex: 1 }}>
+              {heroOf(key).name}
+            </Txt>
             <Txt size="small" tone="muted">
               {t('De_Won', format.number(winRate))}
             </Txt>
-          </View>
+          </Pressable>
         ))}
       </Card>
+      <First hero={hero} onAll={() => onChange({ ...run, part: 'souvenirs' })} />
+      <Learn hero={hero} />
     </>
   );
 }
 
-/** A picture of the game, or the first letter where the game's site has none. */
-function Picture({ url, name, width, height }: { url: string | null; name: string; width: number; height: number }) {
-  const colors = useColors();
-  const [broken, setBroken] = useState(false);
+/** The souvenirs to take at the start of a run. */
+function First({ hero, onAll }: { hero: Hero; onAll: () => void }) {
+  const t = useText();
+  const { format } = useServer();
   return (
-    <View
-      style={{
-        width,
-        height,
-        borderRadius: 4,
-        overflow: 'hidden',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: colors.surface2,
-      }}
-    >
-      {url && !broken ? (
-        <Image
-          source={{ uri: url }}
-          contentFit="cover"
-          accessible={false}
-          onError={() => setBroken(true)}
-          style={{ width: '100%', height: '100%' }}
-        />
-      ) : (
-        <Txt size="caption" tone="subtle">
-          {name[0]}
+    <Card style={{ gap: 14 }}>
+      <View style={{ gap: 2 }}>
+        <Txt bold>{t('De_Souvenirs')}</Txt>
+        <Txt size="small" tone="muted">
+          {t('De_SouvenirsLead')}
         </Txt>
-      )}
-    </View>
+      </View>
+      {hero.souvenirs.slice(0, 5).map(({ key, winRate }) => {
+        const found = souvenirs.find((one) => one.key === key);
+        return (
+          found && (
+            <View key={key} style={{ flexDirection: 'row', gap: 12 }}>
+              <SouvenirPicture souvenir={found} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Txt bold>{say(found.name, t.language)}</Txt>
+                <Txt size="small" tone="mint">
+                  {t('De_Won', format.number(winRate))}
+                </Txt>
+                <Txt size="small" tone="muted">
+                  {found.text[t.language]}
+                </Txt>
+              </View>
+            </View>
+          )
+        );
+      })}
+      <Button onPress={onAll}>{t('De_AllSouvenirs')}</Button>
+    </Card>
+  );
+}
+
+/** Which skills to learn, and what to make stronger. */
+function Learn({ hero }: { hero: Hero }) {
+  const t = useText();
+  const nameOf = (key: string) => say(abilities[key]?.name ?? key, t.language);
+  return (
+    <>
+      <Card style={{ gap: 12 }}>
+        <View style={{ gap: 2 }}>
+          <Txt bold>{t('De_Skills')}</Txt>
+          <Txt size="small" tone="muted">
+            {t('De_SkillsLead')}
+          </Txt>
+        </View>
+        {[...new Set(hero.skills)].map((key) => (
+          <View key={key} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Picture url={abilityPicture(key)} name={nameOf(key)} width={40} height={40} />
+            <Txt bold style={{ flex: 1 }}>
+              {nameOf(key)}
+            </Txt>
+            <Txt tone="muted">{hero.skills.flatMap((one, index) => (one === key ? [index + 1] : [])).join(', ')}</Txt>
+          </View>
+        ))}
+      </Card>
+      <Card style={{ gap: 12 }}>
+        <View style={{ gap: 2 }}>
+          <Txt bold>{t('De_Augments')}</Txt>
+          <Txt size="small" tone="muted">
+            {t('De_AugmentsLead')}
+          </Txt>
+        </View>
+        {hero.augments.map(({ skill, what, share }) => (
+          <View key={skill + what} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Picture url={abilityPicture(skill)} name={nameOf(skill)} width={40} height={40} />
+            <View style={{ flex: 1 }}>
+              <Txt bold>{nameOf(skill)}</Txt>
+              <Txt size="small" tone="muted">
+                {t(grows[what])}
+              </Txt>
+            </View>
+            <Txt tone="muted">{share}%</Txt>
+          </View>
+        ))}
+      </Card>
+    </>
   );
 }
 
@@ -290,7 +295,8 @@ function Gold({ label, value, was }: { label?: string; value: number; was?: numb
 function Row({ step, place, bought, onToggle }: { step: Step; place: number; bought: boolean; onToggle: () => void }) {
   const t = useText();
   const colors = useColors();
-  const { name, event, parts } = item(step.key);
+  const { name: called, event, parts } = item(step.key);
+  const name = say(called, t.language);
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -326,12 +332,14 @@ function Row({ step, place, bought, onToggle }: { step: Step; place: number; bou
         </View>
         <Txt>{reasons[step.key]?.[t.language]}</Txt>
         <Txt size="small" tone="muted">
-          {t('De_Share', step.share, stages[step.stage - 1]?.name ?? '')}
-          {step.from.length > 0 ? `. ${t('De_Saved', step.from.map((key) => item(key).name).join(', '))}` : ''}
+          {t('De_Share', step.share, say(stages[step.stage - 1]?.name ?? '', t.language))}
+          {step.from.length > 0
+            ? `. ${t('De_Saved', step.from.map((key) => say(item(key).name, t.language)).join(', '))}`
+            : ''}
         </Txt>
         {parts.length > 0 && (
           <Txt size="caption" tone="subtle">
-            {parts.map((part) => part.name).join(' + ')}
+            {parts.map((part) => say(part.name, t.language)).join(' + ')}
           </Txt>
         )}
       </View>
@@ -341,7 +349,8 @@ function Row({ step, place, bought, onToggle }: { step: Step; place: number; bou
 
 function Small({ item: key, title, children }: { item: string; title?: string; children?: ReactNode }) {
   const t = useText();
-  const { name, cost } = item(key);
+  const { cost } = item(key);
+  const name = say(item(key).name, t.language);
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
       <Picture url={itemPicture(key)} name={name} width={44} height={32} />

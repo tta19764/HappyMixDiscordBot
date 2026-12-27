@@ -71,6 +71,9 @@ test('games together are added up', () => {
   expect(total).toMatchObject({ won: 2, lost: 1, streak: 2, seconds: 120, members: 2 });
   expect(total.pairs[0]).toEqual({ first: '1', second: '2', games: 2, wins: 2 });
   expect(total.picks[0]).toMatchObject({ name: 'Axe', games: 3, mostBy: '1' });
+  // Matches of older seasons come without their length.
+  const timed = match(4, true, [['1', 'Axe']]);
+  expect(together([timed, { ...timed, seconds: 0 }]).seconds).toBe(240);
   expect(together([])).toMatchObject({ won: 0, streak: 0, seconds: 0, picks: [], pairs: [] });
 });
 

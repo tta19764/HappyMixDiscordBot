@@ -1,7 +1,8 @@
 import type { CrewJob, WikiData, WikiItem, WikiText } from '@/api/generated';
+import type { TextKey } from '@/lib/textKey';
 
-export type Part = 'jobs' | 'items' | 'afflictions' | 'creatures' | 'submarines';
-export const parts: Part[] = ['jobs', 'items', 'afflictions', 'creatures', 'submarines'];
+export type Part = 'jobs' | 'items' | 'afflictions' | 'creatures' | 'ruins' | 'submarines';
+export const parts: Part[] = ['jobs', 'items', 'afflictions', 'creatures', 'ruins', 'submarines'];
 export type EntryKind = 'talent' | 'item' | 'affliction' | 'creature' | 'submarine';
 
 /** What is open, like "item:steel". */
@@ -55,6 +56,41 @@ export function openWiki(data: WikiData) {
 }
 export type Wiki = ReturnType<typeof openWiki>;
 
+const general = ['outpost', 'city', 'research', 'military', 'mine'];
+
+/** Where an item comes from, as rows of a name and lines; what it is grown from is left to links. */
+export function sourcesOf({ id, where }: WikiItem, t: (key: TextKey, ...values: (string | number)[]) => string) {
+  if (!where) return [];
+  const { stores, level, trust, plant, ores, loot, seeds } = where;
+  const words = (start: string, ids: string[]) => ids.map((one) => t(`Baro_W${start}_${one}` as TextKey)).join(', ');
+  const rows: [string, string[]][] = [];
+  if (stores.length > 0) {
+    const everywhere = general.every((shop) => stores.includes(shop));
+    const shops = everywhere ? ['any', ...stores.filter((shop) => !general.includes(shop))] : stores;
+    const lines = [words('Store', shops)];
+    if (level !== null) lines.push(t('Baro_WLevel', level));
+    if (trust) lines.push(t('Baro_WTrust'));
+    rows.push([t('Baro_WShops'), lines]);
+  }
+  if (ores.length > 0) {
+    // Biomes with the same places share a line.
+    const lines = new Map<string, string[]>();
+    for (const { biome, places } of ores) {
+      const at = words('Place', places);
+      lines.set(at, [...(lines.get(at) ?? []), biome]);
+    }
+    rows.push([
+      t(plant ? 'Baro_WWild' : 'Baro_WOre'),
+      [...lines].map(([at, biomes]) => `${words('Biome', biomes.length === 5 ? ['all'] : biomes)}: ${at}`),
+    ]);
+  }
+  if (loot.length > 0) rows.push([t('Baro_WChests'), [words('Loot', loot)]]);
+  if (seeds.includes(id)) rows.push([t('Baro_WGarden'), [t('Baro_WAgain')]]);
+  return rows.map(
+    ([name, lines]) => [name, lines.map((line) => line.charAt(0).toUpperCase() + line.slice(1))] as const,
+  );
+}
+
 /** Apostrophes and ё are typed in many ways. */
 const plain = (text: string) =>
   text
@@ -71,6 +107,9 @@ function three(text: WikiText) {
   }
   return known;
 }
+
+/** Submarines are called the same in every language. */
+const nameOf = ({ name }: { name: string }): WikiText => ({ en: name, uk: name, ru: name });
 
 /** What fits the search in every part: names in any language, and what is written about them. */
 export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
@@ -93,11 +132,16 @@ export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
     talents: dlc ? [] : sorted(wiki.talents.filter(({ name, text }) => fits(name, text))),
     items: sorted(wiki.items.filter((one) => fresh(one) && (kind === 'all' || one.kind === kind) && fits(one.name))),
     afflictions: sorted(wiki.afflictions.filter((one) => fresh(one) && fits(one.name, one.text))),
-    creatures: sorted(wiki.creatures.filter((one) => fresh(one) && fits(one.name, one.text))),
+    creatures: sorted(
+      wiki.creatures.filter((one) => fresh(one) && fits(one.name, one.text, ...one.advice.map(({ text }) => text))),
+    ),
+    // The guide to alien ruins stays in its own order.
+    ruins: dlc ? [] : wiki.ruins.filter(({ name, steps }) => fits(name, ...steps)),
     submarines: wiki.submarines
-      .filter((one) => fresh(one) && fits({ en: one.name, uk: '', ru: '' }))
+      .filter((one) => fresh(one) && fits(nameOf(one), ...one.advice.map(({ text }) => text)))
       .toSorted(
         (one, other) =>
+          (first ? rank(nameOf(one)) - rank(nameOf(other)) : 0) ||
           Number(one.kind === 'shuttle') - Number(other.kind === 'shuttle') ||
           one.tier - other.tier ||
           one.price - other.price,

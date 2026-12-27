@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { type ComponentType, useEffect, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import type { IconName } from '@/components/icons';
 import {
   basics,
@@ -11,9 +11,13 @@ import {
   eventSources,
   isStarted,
   lead,
+  levels,
   mode,
   newRun,
   type Part,
+  parts,
+  people,
+  peopleWords,
   type Run,
   read,
   readRun,
@@ -21,19 +25,32 @@ import {
   rules,
   runKept,
   runs,
+  say,
   stages,
 } from '@/features/dota-event/event';
 import { daysLeft, eventDates, eventState } from '@/features/dota-event/when';
 import { useServer, useText } from '../../server';
 import { storage } from '../../storage';
 import { useColors } from '../../theme';
-import { Badge, Bar, Button, Card, Icon, Rows, Segments, Txt } from '../../ui';
+import { Badge, Bar, Button, Card, Icon, Rows, Txt } from '../../ui';
 import { Fold, SourceLink } from '../parts';
 import { Builds } from './Builds';
+import { Cogs } from './Cogs';
+import { Mine } from './Mine';
+import type { Props } from './parts';
+import { Souvenirs } from './Souvenirs';
 import { Stages } from './Stages';
+import { Team } from './Team';
 
-const parts = ['about', 'stages', 'builds'] as const satisfies readonly Part[];
-const partNames = { about: 'De_About', stages: 'De_Stages', builds: 'De_Builds' } as const;
+const pages: Record<Part, ComponentType<Props>> = {
+  about: About,
+  team: Team,
+  cogs: Cogs,
+  builds: Builds,
+  souvenirs: Souvenirs,
+  stages: Stages,
+  mine: Mine,
+};
 const tones = { soon: 'info', running: 'good', unsure: 'warn', over: 'plain', gone: 'plain' } as const;
 
 /** The run lives on this phone, so it is still there after the app was closed. */
@@ -59,30 +76,58 @@ function useRun() {
 
 /** The guide of the Dota 2 event that runs now. */
 export function EventTab() {
-  const t = useText();
   const [run, setRun] = useRun();
   if (!run) return null;
+  const Page = pages[run.part];
   return (
     <>
       <Head run={run} onChange={setRun} />
-      <Segments
-        value={run.part}
-        options={parts.map((part) => ({ value: part, label: t(partNames[part]) }))}
-        onChange={(part) => setRun({ ...run, part })}
-      />
-      {run.part === 'stages' ? (
-        <Stages run={run} onChange={setRun} />
-      ) : run.part === 'builds' ? (
-        <Builds run={run} onChange={setRun} />
-      ) : (
-        <About />
-      )}
+      <Parts run={run} onChange={setRun} />
+      <Page run={run} onChange={setRun} />
       <Sources />
     </>
   );
 }
 
-function Head({ run, onChange }: { run: Run; onChange: (run: Run) => void }) {
+/** All parts at once: seven do not fit in one row of a phone. */
+function Parts({ run, onChange }: Props) {
+  const t = useText();
+  const colors = useColors();
+  return (
+    <View accessibilityRole="tablist" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+      {parts.map(({ key, label, icon }) => {
+        const selected = run.part === key;
+        return (
+          <Pressable
+            key={key}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
+            onPress={() => onChange({ ...run, part: key })}
+            style={{
+              flexBasis: '22%',
+              flexGrow: 1,
+              minHeight: 58,
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 3,
+              borderRadius: 8,
+              borderWidth: 1,
+              borderColor: selected ? colors.borderStrong : colors.border,
+              backgroundColor: selected ? colors.surface2 : 'transparent',
+            }}
+          >
+            <Icon name={icon} size={20} color={selected ? colors.text : colors.muted} />
+            <Txt size="caption" tone={selected ? 'text' : 'muted'} bold={selected} lines={1}>
+              {t(label)}
+            </Txt>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function Head({ run, onChange }: Props) {
   const t = useText();
   const { format } = useServer();
   const state = eventState();
@@ -133,15 +178,7 @@ function About() {
   const t = useText();
   const colors = useColors();
   const { format } = useServer();
-  const [form, , first] = rules.cogs;
   const [life, lifeMore, lifeMost] = rules.life;
-  const cogs = [
-    ['De_CogsForm', `+${form}`],
-    ['De_CogsStar', '+1'],
-    ['De_CogsFirst', `+${first}`],
-    ['De_CogsLevel', `+${rules.cogsMore[0]}%`],
-    ['De_CogsParty', `+${rules.cogsMore[1]}%`],
-  ] as const;
   return (
     <>
       <Txt size="heading">{t('De_HowToWin')}</Txt>
@@ -185,15 +222,39 @@ function About() {
       </View>
       <Rows>
         {difficulties.map((level, index) => (
-          <View key={level.name} style={{ padding: 14, gap: 7 }}>
+          <View key={say(level.name, 'en')} style={{ padding: 14, gap: 7 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-              <Txt bold>{level.name}</Txt>
+              <Txt bold>{say(level.name, t.language)}</Txt>
               <Txt size="small">{t('De_Won', format.number(level.winRate))}</Txt>
             </View>
             <Bar good value={level.winRate / 100} />
             <Txt size="small" tone="muted">
               {difficultyWords[index]?.[t.language]}
             </Txt>
+          </View>
+        ))}
+      </Rows>
+      <View style={{ gap: 4 }}>
+        <Txt size="heading">{t('De_People')}</Txt>
+        <Txt size="small" tone="muted">
+          {t('De_PeopleLead', say(levels.high, t.language))}
+        </Txt>
+      </View>
+      <Rows>
+        {people.map(({ key, name, choices }) => (
+          <View key={key} style={{ padding: 14, gap: 6 }}>
+            <Txt bold>{say(name, t.language)}</Txt>
+            <Txt size="small" tone="muted">
+              {peopleWords[key]?.[t.language]}
+            </Txt>
+            {choices.map((choice) => (
+              <View key={say(choice.name, 'en')}>
+                <Txt size="small">{say(choice.name, t.language)}</Txt>
+                <Txt size="caption" tone="muted">
+                  {t('De_Won', format.number(choice.winRate))} · {t('De_Chosen', choice.share)}
+                </Txt>
+              </View>
+            ))}
           </View>
         ))}
       </Rows>
@@ -205,17 +266,6 @@ function About() {
             <Txt tone="muted" style={{ flex: 1 }}>
               {reward[t.language]}
             </Txt>
-          </View>
-        ))}
-      </Card>
-      <Card style={{ gap: 10 }}>
-        <Txt bold>{t('De_Cogs')}</Txt>
-        {cogs.map(([key, value]) => (
-          <View key={key} style={{ flexDirection: 'row', gap: 12 }}>
-            <Txt tone="muted" style={{ flex: 1 }}>
-              {t(key)}
-            </Txt>
-            <Txt bold>{value}</Txt>
           </View>
         ))}
       </Card>

@@ -4,6 +4,15 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.7 Counter-Strike 2 stats by season, a fuller Dota 2 event guide and advice in the Barotrauma wiki
+
+- The Counter-Strike 2 page, one's own stats and the stats of groups have a choice of FACEIT season, kept in the address, with the change since the season before. This season opens by itself once it has 10 saved matches. The dates are in `FaceitSeasons.cs`; `docs/FACEIT_SEASONS.md` says where they are from and how to add one. Premier has other seasons and Valve gives out no matches of it, so it isn't included.
+- The job `read-faceit-matches` reads older FACEIT matches little by little, at most 20 calls every 10 minutes, and none twice. It was never run against FACEIT itself before the release. Saved matches go when someone stops sharing, or hides or unlinks the account. FACEIT gives only today's Elo, so older seasons have none.
+- The guide of the Dota 2 event has a team picker, a planner for Cogs, 184 souvenirs and a hero calculator; builds have skills, augments and first souvenirs, and stages, arenas and enemies the game's Ukrainian and Russian names. Pictures of souvenirs load from a fan project on GitHub; without them a letter shows.
+- The Barotrauma wiki has advice and the game's own pictures for all 53 creatures and 24 submarines, says where to get each item, and has the guide "Alien ruins". `tools/baro-creatures.mjs` puts creatures together from their parts, so some poses are a guess. Some of the advice is our own reading of the game's files.
+- The app plays TikToks with lineups itself (`react-native-webview`): a press on a lineup goes to its moment, and "Set times" works there too. What the player is told is in `player.ts`, which the site and the app share.
+- Migration `20270122000100_AddFaceitMatches`. No new settings. The app's player was tried on an Android emulator, the rest of the app only in a browser.
+
 ## v0.4.6 A guide of the Dota 2 event and times of lineups in a video
 
 - Dota 2 has the tab "Event guide" for Dark Carnival: Cosmic Chaos, on the site and in the app: how to win, levels and rewards, 15 stages with their arenas and enemies, and item builds of 31 heroes with order, reasons, prices, swaps and partners. The run is kept in the browser or on the phone. It needs no server; `docs/DOTA_EVENT.md` says how to renew it and where the data comes from.

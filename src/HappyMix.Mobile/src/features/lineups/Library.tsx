@@ -8,6 +8,7 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
+import { jumps } from '@/features/lineups/player';
 import { clock, inVideo, spotAt } from '@/features/lineups/shapes';
 import { kindLooks, utilityKinds } from '@/features/names';
 import { useChange } from '../../changes';
@@ -18,13 +19,11 @@ import { type Action, Badge, Button, Card, Confirm, Empty, IconButton, Menu, Sec
 import { LineupSheet } from './LineupSheet';
 import { parts } from './Lineups';
 import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
+import { Video } from './Video';
 
 const same = (one: string | null, other: string | null | undefined) =>
   one !== null && other != null && one.toLocaleLowerCase() === other.toLocaleLowerCase();
 const atOnce = 20;
-
-/** The video in its site's own player. */
-const watch = (lineup: Lineup) => visit(lineup.embedUrl ?? lineup.url);
 
 /** Press a spot on the map to see what is thrown there. */
 export function Library({ page, map, start }: { page: LineupsPage; map: LineupMap; start?: string | undefined }) {
@@ -35,9 +34,12 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
   const [kind, setKind] = useState<UtilityKind | 'any'>('any');
   const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
+  const [playing, setPlaying] = useState<Lineup>();
   const [most, setMost] = useState(atOnce);
   const [editing, setEditing] = useState<{ lineup?: Lineup; from?: Lineup; landing?: string }>();
   const [removing, setRemoving] = useState<Lineup>();
+  /** In the app when the player can be told what to do; otherwise in the browser. */
+  const watch = (lineup: Lineup) => (jumps(lineup) ? setPlaying(lineup) : visit(lineup.embedUrl ?? lineup.url));
   const remove = useChange<Lineup>({
     parts,
     send: ({ id }) => removeLineup({ path: { guildId: server.id, id }, throwOnError: true }),
@@ -264,6 +266,14 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
             </View>
           ))}
         </Section>
+      )}
+      {playing && (
+        <Video
+          lineup={playing}
+          page={page}
+          title={label(playing.landing) ?? map.name}
+          close={() => setPlaying(undefined)}
+        />
       )}
       {editing && (
         <LineupSheet

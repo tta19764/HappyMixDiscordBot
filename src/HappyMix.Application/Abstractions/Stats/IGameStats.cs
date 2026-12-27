@@ -93,6 +93,22 @@ public sealed record Cs2Profile(string FaceitId, string Nickname, int? Level, in
 
 public sealed record EloPoint(DateOnly Day, int Elo);
 
+/// <summary>One map of a FACEIT match as one account played it, kept for the seasons.</summary>
+/// <param name="Round">1, or which map of a longer match.</param>
+/// <param name="Adr">Damage per round; FACEIT has it only since June 2024.</param>
+public sealed record FaceitMatch(ulong UserId, string SteamId, string MatchId, int Round, DateTimeOffset FinishedAt, bool Won, string? Map, int Kills, int Deaths, int Assists,
+    double? KillDeath, double? Adr, double? Headshots, int? Rounds, int? OurScore, int? TheirScore);
+
+/// <summary>A part of someone's FACEIT matches, newest first.</summary>
+/// <param name="Full">There may be older ones.</param>
+/// <param name="NewestAt">Also counts matches that aren't kept, like 2v2.</param>
+public sealed record FaceitMatchPage(IReadOnlyList<FaceitMatch> Matches, bool Full, DateTimeOffset? NewestAt, DateTimeOffset? OldestAt);
+
+/// <summary>How far one account's FACEIT matches were read. Nothing is missing between the newest and the oldest.</summary>
+/// <param name="Total">FACEIT's own count when it was read last.</param>
+/// <param name="Whole">There is nothing older to read.</param>
+public sealed record FaceitReading(ulong UserId, string SteamId, string FaceitId, DateTimeOffset CheckedAt, int Total, DateTimeOffset? NewestAt, DateTimeOffset? OldestAt, bool Whole);
+
 /// <summary>A FACEIT match with its two teams, also before it starts.</summary>
 /// <param name="Status">FACEIT's own word, like VOTING, READY, ONGOING or FINISHED.</param>
 /// <param name="Map">The chosen map; null while it isn't.</param>
@@ -191,7 +207,7 @@ public interface IGameStatsStore
     Task<IReadOnlyList<CachedStats>> ListCachedAsync(IReadOnlyCollection<ulong> userIds);
     Task SaveCachedAsync(CachedStats stats);
     Task RemoveCachedAsync(ulong userId);
-    /// <summary>Removes the cards of one Steam account, when it is hidden or unlinked.</summary>
+    /// <summary>Removes the cards and FACEIT matches of one Steam account, when it is hidden or unlinked.</summary>
     Task RemoveCachedAsync(ulong userId, string steamId);
 
     /// <summary>Adds matches; a match already saved for that person and game is left as it is.</summary>
@@ -202,6 +218,15 @@ public interface IGameStatsStore
     Task RemoveMatchesAsync(ulong userId);
     /// <summary>Removes matches (and their details) that started before <paramref name="before"/>.</summary>
     Task PruneMatchesAsync(DateTimeOffset before);
+
+    /// <summary>Saves FACEIT matches for the seasons. Accounts without a saved card, like ones hidden meanwhile, are left out.</summary>
+    Task SaveFaceitMatchesAsync(IReadOnlyCollection<FaceitMatch> matches);
+    Task<IReadOnlyList<FaceitMatch>> ListFaceitMatchesAsync(IReadOnlyCollection<ulong> userIds, DateTimeOffset from, DateTimeOffset until);
+    /// <summary>How many matches these people have in each span, in the same order.</summary>
+    Task<IReadOnlyList<int>> CountFaceitMatchesAsync(IReadOnlyCollection<ulong> userIds, IReadOnlyList<(DateTimeOffset From, DateTimeOffset Until)> spans);
+    Task<IReadOnlyList<FaceitReading>> ListFaceitReadingsAsync(IReadOnlyCollection<ulong> userIds);
+    Task SaveFaceitReadingAsync(FaceitReading reading);
+    Task RemoveFaceitMatchesAsync(ulong userId, string steamId);
 
     /// <summary>Saved details of matches, by game and match id; matches without details are left out.</summary>
     Task<IReadOnlyDictionary<(StatsGame Game, string MatchId), MatchDetail>> ListMatchDetailsAsync(IReadOnlyCollection<(StatsGame Game, string MatchId)> matches);
@@ -255,6 +280,12 @@ public interface IGameStatsDirectory
     /// <summary>A FACEIT match with its teams, also one that hasn't started.</summary>
     Task<StatsFetch<FaceitRoom>> GetFaceitRoomAsync(string matchId, CancellationToken cancellationToken) =>
         Task.FromResult(new StatsFetch<FaceitRoom>(StatsStatus.NoAccount, null, "FACEIT matches aren't available."));
+
+    /// <summary>Up to a hundred of a FACEIT account's matches with their numbers, newest first. One call.</summary>
+    /// <param name="from">Not older than this.</param>
+    /// <param name="until">Not newer than this.</param>
+    Task<StatsFetch<FaceitMatchPage>> GetFaceitMatchesAsync(ulong userId, string steamId64, string faceitId, DateTimeOffset? from, DateTimeOffset? until, CancellationToken cancellationToken) =>
+        Task.FromResult(new StatsFetch<FaceitMatchPage>(StatsStatus.NoAccount, null, "FACEIT matches aren't available."));
 
     /// <summary>The CS2 card of a FACEIT player who may not be linked here. Kept for half an hour.</summary>
     Task<StatsFetch<Cs2Profile>> GetFaceitPlayerAsync(string faceitId, CancellationToken cancellationToken) =>

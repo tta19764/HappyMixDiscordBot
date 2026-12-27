@@ -8,7 +8,7 @@ namespace HappyMix.Bot.Preview;
 
 /// <summary>
 /// FACEIT's Data API for the preview (<c>open.faceit.com</c>): a few seeded Steam accounts have a made-up CS2 account
-/// with level, Elo, lifetime stats and maps; everyone else has none, and match history is empty. One match room
+/// with level, Elo, lifetime stats and maps, and matches over several seasons; everyone else has none. One match room
 /// (<see cref="Room"/>) is in its map vote. Every other request passes through.
 /// </summary>
 internal sealed class PreviewFaceit : DelegatingHandler
@@ -59,6 +59,52 @@ internal sealed class PreviewFaceit : DelegatingHandler
         return card with { EloHistory = points };
     }
 
+    private static readonly string[] MapNames = ["de_mirage", "de_inferno", "de_dust2", "de_nuke", "de_anubis", "de_ancient"];
+    private static readonly TimeSpan Slot = TimeSpan.FromHours(11);
+
+    /// <summary>
+    /// The person's matches, newest first: one time in <see cref="Slot"/> hours is a match of whoever plays it, all on one
+    /// side, so members have games together. The same every time, however late it is asked.
+    /// </summary>
+    public static IEnumerable<FaceitMatch> Matches(int person, ulong userId, DateTimeOffset now)
+    {
+        var card = Players[person];
+        int left = card.Matches;
+        long newest = (now - DateTimeOffset.UnixEpoch).Ticks / Slot.Ticks;
+        for (long slot = newest; left > 0; slot--)
+        {
+            long mixed = Mix(slot);
+            if (person switch { 7 => mixed % 5 == 4, 1 => mixed % 2 == 1, _ => mixed % 3 != 0 })
+                continue;
+            left--;
+            bool won = mixed % 100 < 40 + slot / 90 % 4 * 6;
+            int rounds = 16 + (int)(mixed % 8), lost = rounds - 13;
+            int deaths = 11 + (int)((mixed + person) % 9), kills = (int)Math.Round(deaths * (card.KillDeath ?? 1) * (0.7 + (mixed + person * 31) % 60 / 100.0));
+            var finished = DateTimeOffset.UnixEpoch + Slot * slot;
+            yield return new FaceitMatch(userId, SteamId(person), $"1-preview-{slot}", 1, finished, won, MapNames[(slot + mixed) % MapNames.Length], kills, deaths, 3 + (int)(mixed % 6),
+                Math.Round((double)kills / deaths, 2), finished.Year < 2024 ? null : Math.Round((card.Adr ?? 75) * (0.75 + (mixed + person * 17) % 50 / 100.0), 1),
+                35 + (mixed + person * 5) % 30, rounds, won ? 13 : lost, won ? lost : 13);
+        }
+    }
+
+    /// <summary>Always the same number from 0 to 1008 for a slot, without a pattern from one slot to the next.</summary>
+    private static long Mix(long slot)
+    {
+        ulong mixed = unchecked((ulong)slot * 0x9E3779B97F4A7C15);
+        mixed = unchecked((mixed ^ mixed >> 32) * 0xD6E8FEB86659FD93);
+        return (long)((mixed ^ mixed >> 32) % 1009);
+    }
+
+    private static JsonObject Match(FaceitMatch match) => new()
+    {
+        ["stats"] = new JsonObject
+        {
+            ["Match Id"] = match.MatchId, ["Match Round"] = "1", ["Game Mode"] = "5v5", ["Match Finished At"] = match.FinishedAt.ToUnixTimeMilliseconds(), ["Result"] = match.Won ? "1" : "0",
+            ["Map"] = match.Map, ["Score"] = $"{match.OurScore} / {match.TheirScore}", ["Rounds"] = Text(match.Rounds), ["Kills"] = Text(match.Kills), ["Deaths"] = Text(match.Deaths),
+            ["Assists"] = Text(match.Assists), ["K/D Ratio"] = Text(match.KillDeath), ["ADR"] = Text(match.Adr), ["Headshots %"] = Text(match.Headshots)
+        }
+    };
+
     private static JsonObject Player(Cs2Profile found) => new()
     {
         ["player_id"] = found.FaceitId, ["nickname"] = found.Nickname,
@@ -104,6 +150,16 @@ internal sealed class PreviewFaceit : DelegatingHandler
                     }
                 }
             }));
+        if (path.EndsWith("/games/cs2/stats", StringComparison.Ordinal) && Players.FirstOrDefault(item => path.Split('/').Contains(item.Value.FaceitId)) is { Value: not null } player)
+        {
+            long from = long.TryParse(query["from"], NumberStyles.None, CultureInfo.InvariantCulture, out long first) ? first : 0;
+            long to = long.TryParse(query["to"], NumberStyles.None, CultureInfo.InvariantCulture, out long last) ? last : long.MaxValue;
+            return Task.FromResult(Json(new JsonObject
+            {
+                ["items"] = new JsonArray(Matches(player.Key, 0, DateTimeOffset.UtcNow).Where(match => match.FinishedAt.ToUnixTimeMilliseconds() is var at && at >= from && at <= to)
+                    .Take(100).Select(match => (JsonNode)Match(match)).ToArray())
+            }));
+        }
         if (path.EndsWith("/stats/cs2", StringComparison.Ordinal) && ById(path) is { } stats)
             return Task.FromResult(Json(new JsonObject
             {

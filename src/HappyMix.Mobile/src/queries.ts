@@ -1,6 +1,7 @@
 import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
 import * as api from '@/api/generated';
 import type { ComboFilter } from '@/features/combos';
+import type { Season } from '@/features/seasons';
 import type { ItemChoice } from '@/inventory/filter';
 
 const seconds = 1000;
@@ -332,16 +333,27 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'my-games', 'accounts'],
       queryFn: async () => (await api.getMyGameAccounts({ path, throwOnError: true })).data,
     }),
-    myStats: queryOptions({
-      queryKey: [...key, 'my-games', 'stats'],
-      queryFn: async () => (await api.getMyStats({ path, throwOnError: true })).data,
-      staleTime: 60 * seconds,
-    }),
-    groupStats: (groupId: string) =>
+    myStats: (season?: Season) =>
       queryOptions({
-        queryKey: [...key, 'groups', groupId, 'stats'],
-        queryFn: async () => (await api.getGroupStats({ path: { ...path, groupId }, throwOnError: true })).data,
+        queryKey: [...key, 'my-games', 'stats', season ?? null],
+        queryFn: async () =>
+          (await api.getMyStats({ path, query: { season: season?.toString() }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    groupStats: (groupId: string, season?: Season) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'stats', season ?? null],
+        queryFn: async () =>
+          (
+            await api.getGroupStats({
+              path: { ...path, groupId },
+              query: { season: season?.toString() },
+              throwOnError: true,
+            })
+          ).data,
         staleTime: 300 * seconds,
+        placeholderData: keepPreviousData,
       }),
     myAccounts: queryOptions({
       queryKey: [...key, 'my-accounts', 'list'],
@@ -489,11 +501,19 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'roles', 'for-sale'],
       queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
     }),
-    serverStats: (game: api.StatsGame) =>
+    serverStats: (game: api.StatsGame, season?: Season) =>
       queryOptions({
-        queryKey: [...key, 'game-stats', game],
-        queryFn: async () => (await api.getServerStats({ path: { ...path, game }, throwOnError: true })).data,
+        queryKey: [...key, 'game-stats', game, season ?? null],
+        queryFn: async () =>
+          (
+            await api.getServerStats({
+              path: { ...path, game },
+              query: { season: season?.toString() },
+              throwOnError: true,
+            })
+          ).data,
         staleTime: 60 * seconds,
+        placeholderData: keepPreviousData,
       }),
     dotaMeta: (query: { position?: number; rank?: api.MetaRank; patch?: api.MetaPatch }) =>
       queryOptions({
@@ -509,15 +529,19 @@ export const serverQueries = (guildId: string) => {
         staleTime: 600 * seconds,
         placeholderData: keepPreviousData,
       }),
-    faceit: queryOptions({
-      queryKey: [...key, 'faceit', 'players'],
-      queryFn: async () => (await api.getFaceit({ path, throwOnError: true })).data,
-      staleTime: 300 * seconds,
-    }),
-    faceitMaps: (members: string[]) =>
+    faceit: (season?: Season) =>
       queryOptions({
-        queryKey: [...key, 'faceit', 'maps', members.toSorted()],
-        queryFn: async () => (await api.getFaceitMaps({ path, query: { members }, throwOnError: true })).data,
+        queryKey: [...key, 'faceit', 'players', season ?? null],
+        queryFn: async () =>
+          (await api.getFaceit({ path, query: { season: season?.toString() }, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    faceitMaps: (members: string[], season: Season) =>
+      queryOptions({
+        queryKey: [...key, 'faceit', 'maps', members.toSorted(), season],
+        queryFn: async () =>
+          (await api.getFaceitMaps({ path, query: { members, season: String(season) }, throwOnError: true })).data,
         enabled: members.length > 0,
         staleTime: 300 * seconds,
         placeholderData: keepPreviousData,

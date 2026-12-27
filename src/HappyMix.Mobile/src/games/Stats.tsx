@@ -12,6 +12,7 @@ import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Bar, Card, Empty, Facts, PersonName, Picture, Section, Segments, Txt } from '../ui';
 import { RankPicture } from './Rank';
+import { SeasonChanges } from './Season';
 
 /** Which game's numbers show. */
 export function GameChoice({
@@ -84,6 +85,7 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
   const { name, avatarUrl } = person(card.userId);
   const rank = rankOf(t, format, game, card);
   const winRate = card.winRate ?? (card.wins === null ? null : rate(card.wins, card.games));
+  const numberOf = (kind: StatNumber) => card.numbers.find((item) => item.kind === kind)?.value ?? null;
   const partner = (pair: { first: string; second: string }) =>
     person(pair.first === card.userId ? pair.second : pair.first).name.split(' ')[0];
   const extra = [
@@ -148,6 +150,12 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
           ))}
         </View>
       )}
+      {card.before && (
+        <SeasonChanges
+          before={card.before}
+          now={{ winRate: card.winRate, killDeath: numberOf('killDeath'), damagePerRound: numberOf('damagePerRound') }}
+        />
+      )}
       {card.top.length > 0 && (
         <View style={{ gap: 8 }}>
           <Txt size="small" bold tone="muted">
@@ -210,7 +218,11 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
 }
 
 /** Everyone's numbers as cards, or one number compared. */
-export function Players({ page: { game, cards } }: { page: Pick<GroupStatsPage, 'game' | 'cards'> }) {
+export function Players({
+  page: { game, cards, season },
+}: {
+  page: Pick<GroupStatsPage, 'game' | 'cards' | 'season'>;
+}) {
   const t = useText();
   const { person } = useServer();
   const [view, setView] = useState<'cards' | 'table'>('cards');
@@ -224,7 +236,10 @@ export function Players({ page: { game, cards } }: { page: Pick<GroupStatsPage, 
     <>
       <Txt size="heading">{t('Stat_Players')}</Txt>
       {ready.length === 0 ? (
-        <Empty title={t('Stat_NobodyTitle')} body={t('Stat_NobodyBody')} />
+        <Empty
+          title={t(season?.chosen ? 'Season_None' : 'Stat_NobodyTitle')}
+          body={t(season?.chosen ? 'Season_NoneBody' : 'Stat_NobodyBody')}
+        />
       ) : (
         <Segments
           value={view}
@@ -264,7 +279,7 @@ function Compared({ game, cards }: { game: StatsGame; cards: GroupStatsCard[] })
       label: t('Stat_Rank'),
       of: (card) => {
         const { order, name } = rankOf(t, format, game, card);
-        return [order, name];
+        return [order, name || '–'];
       },
     },
     games: { label: t('Stat_GamesColumn'), of: (card) => [card.games, format.number(card.games)] },
@@ -344,7 +359,7 @@ export function Summary({ matches }: { matches: GroupStatsPage['matches'] }) {
           [t('Stat_Together'), `${format.number(matches.length)} · ${t('Stat_WonLost', won, lost)}`],
           [t('Stat_WinRate'), format.percent(rate(won, won + lost))],
           [t('Stat_BestStreak'), `${format.number(streak)} ${t('Stat_WinsInRow')}`],
-          [t('Stat_AverageGame'), t('Minutes', Math.round(seconds / 60))],
+          [t('Stat_AverageGame'), seconds > 0 && t('Minutes', Math.round(seconds / 60))],
           [t('Stat_Squad'), `${format.number(members, 1)} ${t('Stat_SquadHint')}`],
         ]}
       />

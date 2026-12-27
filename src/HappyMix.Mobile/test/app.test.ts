@@ -110,6 +110,15 @@ describe('where a notification leads', () => {
     ['/games/100', '/my-games'],
     ['/app/servers/100/my-games/accounts', '/accounts'],
     ['/app/servers/100/my-games/stats', { pathname: '/my-games', params: { tab: 'stats' } }],
+    ['/app/servers/100/my-games/stats?season=9', { pathname: '/my-games', params: { tab: 'stats', season: '9' } }],
+    [
+      '/app/servers/100/groups/5/stats?season=all',
+      { pathname: '/group/[id]', params: { id: '5', tab: 'stats', season: 'all' } },
+    ],
+    [
+      '/app/servers/100/games/cs2/faceit?season=9',
+      { pathname: '/games', params: { game: 'cs2', tab: 'faceit', season: '9' } },
+    ],
     ['/app/servers/100/me/accounts', { pathname: '/accounts', params: { tab: 'discord' } }],
     ['/app/servers/100/groups/5/stats', { pathname: '/group/[id]', params: { id: '5', tab: 'stats' } }],
     ['/app/servers/100/groups/5/notifications', { pathname: '/group/[id]', params: { id: '5', tab: 'messages' } }],

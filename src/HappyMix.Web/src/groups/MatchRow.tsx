@@ -84,9 +84,13 @@ export function MatchRow({
           <span className="block text-small text-text-subtle">
             {[
               ...rest,
-              `${format.day(match.startedAt)}, ${format.time(match.startedAt)}`,
-              t('Minutes', Math.round(match.seconds / 60)),
-            ].join(' · ')}
+              format.daysAway(match.startedAt) < -300
+                ? format.date(match.startedAt)
+                : `${format.day(match.startedAt)}, ${format.time(match.startedAt)}`,
+              match.seconds > 0 && t('Minutes', Math.round(match.seconds / 60)),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </span>
         </span>
         <span className="flex max-w-full items-center gap-2 text-small max-md:order-last max-md:w-full max-md:pl-5">

@@ -37,6 +37,8 @@ internal sealed class SqlitePlayerGameStore(IDbContextFactory<HappyMixDbContext>
         await using var transaction = await db.Database.BeginTransactionAsync();
         string user = Id(userId);
         await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM SteamAccounts WHERE UserId = {user} AND SteamId = {steamId}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitMatches WHERE UserId = {user} AND SteamId = {steamId}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitReadings WHERE UserId = {user} AND SteamId = {steamId}");
         await db.Database.ExecuteSqlInterpolatedAsync($"""
             UPDATE SteamAccounts SET IsMain = 1 WHERE UserId = {user} AND NOT EXISTS (SELECT 1 FROM SteamAccounts WHERE UserId = {user} AND IsMain = 1)
                 AND SteamId = (SELECT SteamId FROM SteamAccounts WHERE UserId = {user} ORDER BY LinkedUtc, SteamId LIMIT 1)
@@ -86,6 +88,8 @@ internal sealed class SqlitePlayerGameStore(IDbContextFactory<HappyMixDbContext>
         string user = Id(userId);
         await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM PlayerGames WHERE UserId = {user} AND FromSteam = 1");
         await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM SteamAccounts WHERE UserId = {user}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitMatches WHERE UserId = {user}");
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM FaceitReadings WHERE UserId = {user}");
         await transaction.CommitAsync();
     }
 

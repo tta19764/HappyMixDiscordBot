@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { memo, type ReactNode, useDeferredValue, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import type { WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import { Pressable, View, type ViewStyle } from 'react-native';
+import Svg, { Path, Rect, Text as SvgText } from 'react-native-svg';
+import type { WikiAdvice, WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
 import { sceneOf } from '@/features/barotrauma/crew';
+import { planParts, planSize, type VaultPlan, vaults } from '@/features/barotrauma/vaults';
 import {
   countOf,
   type EntryKind,
@@ -19,14 +20,15 @@ import {
   parts,
   partWith,
   search,
+  sourcesOf,
   type Wiki as WikiPages,
 } from '@/features/barotrauma/wiki';
 import {
   iconCredits,
-  itemSheet,
   partIcons,
   pathOf,
   pictureOf,
+  sheets,
   type WikiCell,
   type WikiIcon,
   type WikiPicture,
@@ -58,7 +60,14 @@ const useWords = () => {
   };
 };
 
-const items = require('../../../../HappyMix.Web/src/features/barotrauma/items.webp');
+const files = {
+  item: require('../../../../HappyMix.Web/src/features/barotrauma/items.webp'),
+  creature: require('../../../../HappyMix.Web/src/features/barotrauma/creatures.webp'),
+  submarine: require('../../../../HappyMix.Web/src/features/barotrauma/submarines.webp'),
+};
+/** Many creatures are dark, so they swim in lighter water, in both looks. */
+const water = '#4b7888';
+const isWide = ({ cell }: WikiPicture) => cell !== undefined && cell.sheet !== 'item';
 
 /** Only decoration: the name is always next to it. */
 const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; color: string; size: number }) {
@@ -69,25 +78,46 @@ const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; c
   );
 });
 
-/** An item as it is in the game: a window onto the sheet with all of them. */
-const Item = memo(function Item({ cell: { column, row }, size }: { cell: WikiCell; size: number }) {
+/** Something as it is in the game: a window onto the sheet with all of its kind. */
+const Shown = memo(function Shown({ cell: { sheet, column, row }, width }: { cell: WikiCell; width: number }) {
+  const { columns, rows, ratio } = sheets[sheet];
+  const height = width / ratio;
   return (
-    <View style={{ width: size, height: size, overflow: 'hidden' }}>
+    <View style={{ width, height, overflow: 'hidden' }}>
       <Image
-        source={items}
+        source={files[sheet]}
         // Every size shares the same picture in memory.
         allowDownscaling={false}
         style={{
           position: 'absolute',
-          left: -column * size,
-          top: -row * size,
-          width: itemSheet.columns * size,
-          height: itemSheet.rows * size,
+          left: -column * width,
+          top: -row * height,
+          width: columns * width,
+          height: rows * height,
         }}
       />
     </View>
   );
 });
+
+/** A creature or a submarine, as wide as there is room. */
+function Wide({ cell }: { cell: WikiCell }) {
+  const [width, setWidth] = useState(0);
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
+      style={{ aspectRatio: sheets[cell.sheet].ratio, borderRadius: 8, overflow: 'hidden', backgroundColor: water }}
+    >
+      {width > 0 && <Shown cell={cell} width={width} />}
+    </View>
+  );
+}
+
+/** The large picture on the page of one thing. */
+const Banner = ({ of }: { of: WikiPicture }) =>
+  of.cell && isWide(of) ? <Wide cell={of.cell} /> : <Framed of={of} size={96} large />;
 
 /** A picture on a pale field of its own color. */
 function Framed({ of: { icon, tone, cell }, size, large }: { of: WikiPicture; size: number; large?: boolean }) {
@@ -124,7 +154,7 @@ function Framed({ of: { icon, tone, cell }, size, large }: { of: WikiPicture; si
           <Drawing icon={icon} color={color} size={size * 2.6} />
         </View>
       )}
-      {cell ? <Item cell={cell} size={size * 1.25} /> : <Drawing icon={icon} color={color} size={size} />}
+      {cell ? <Shown cell={cell} width={size * 1.25} /> : <Drawing icon={icon} color={color} size={size} />}
     </View>
   );
 }
@@ -178,6 +208,8 @@ function Pages({ data }: { data: WikiData }) {
         <Empty title={t('Baro_WNone')} />
       ) : part === 'jobs' && !text.trim() ? (
         <Jobs wiki={wiki} show={show} />
+      ) : part === 'ruins' ? (
+        <Ruins found={found} wiki={wiki} show={show} />
       ) : (
         <List key={part + kind + dlc + text} part={part} found={found} wiki={wiki} show={show} />
       )}
@@ -230,8 +262,9 @@ function Tile({
         opacity: pressed ? 0.7 : 1,
       })}
     >
+      {picture.cell && isWide(picture) && <Wide cell={picture.cell} />}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Framed of={picture} size={28} />
+        {!isWide(picture) && <Framed of={picture} size={28} />}
         <Txt bold style={{ flex: 1 }}>
           {title}
         </Txt>
@@ -310,7 +343,7 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
           </Tile>
         ))}
       {part === 'submarines' &&
-        found.submarines.map(({ id, name, dlc, kind, tier, price: cost, crewFrom, crewTo }) => (
+        found.submarines.map(({ id, name, dlc, kind, tier, price: cost, crewFrom, crewTo, advice }) => (
           <Tile
             key={id}
             picture={pictureOf(wiki, 'submarine', id)}
@@ -323,6 +356,11 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
                 .filter(Boolean)
                 .join(' · ')}
             </Txt>
+            {advice[0] && (
+              <Txt size="small" tone="muted">
+                {say(advice[0].text)}
+              </Txt>
+            )}
             <Txt size="small">{`${t('Baro_WCrew')}: ${range(crewFrom, crewTo)}`}</Txt>
           </Tile>
         ))}
@@ -340,6 +378,116 @@ function usePrice() {
   const { format } = useServer();
   return ({ price, sold }: WikiItem) =>
     sold && price !== null ? t('Baro_WPrice', format.number(price)) : t('Baro_WNotSold');
+}
+
+/** How to bring back an artifact, step by step. */
+function Ruins({ found, wiki, show }: { found: Found; wiki: WikiPages; show: Show }) {
+  const { t, say, word } = useWords();
+  const colors = useColors();
+  const violet = named(colors, 'violet') ?? colors.text;
+  const signs: Record<(typeof planParts)[number], ViewStyle> = {
+    button: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.text },
+    terminal: { width: 12, height: 12, borderRadius: 2, backgroundColor: colors.text },
+    door: { width: 16, height: 4, backgroundColor: named(colors, 'amber') },
+    entrance: { width: 16, height: 4, backgroundColor: named(colors, 'mint') },
+    artifact: { width: 12, height: 12, borderRadius: 2, borderWidth: 2, borderColor: violet },
+  };
+  return (
+    <View style={{ gap: 14 }}>
+      {found.ruins.map(({ id, name, items: tools, steps }) => {
+        const plan = vaults[id];
+        return (
+          <Card key={id} style={{ gap: 14 }}>
+            <Txt size="heading">{say(name)}</Txt>
+            {plan && (
+              <View style={{ gap: 8 }}>
+                <Plan of={plan} />
+                <View
+                  style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16, rowGap: 4 }}
+                >
+                  {planParts.map((part) => (
+                    <View key={part} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      <View style={signs[part]} />
+                      <Txt size="caption" tone="muted">
+                        {word(`Plan_${part}`)}
+                      </Txt>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            )}
+            <View style={{ gap: 10 }}>
+              {steps.map((step, index) => (
+                <View key={step.en} style={{ flexDirection: 'row', gap: 10 }}>
+                  <Txt bold tone="subtle" style={{ minWidth: 20 }}>
+                    {`${index + 1}.`}
+                  </Txt>
+                  <Txt style={{ flex: 1 }}>{say(step)}</Txt>
+                </View>
+              ))}
+            </View>
+            {tools.length > 0 && (
+              <Fact label={t('Baro_WTake')}>
+                <Links kind="item" ids={tools} wiki={wiki} show={show} />
+              </Fact>
+            )}
+          </Card>
+        );
+      })}
+    </View>
+  );
+}
+
+/** The steps under it say the same in words. */
+function Plan({ of: { walls, doors, entrances, artifact, marks } }: { of: VaultPlan }) {
+  const colors = useColors();
+  const violet = named(colors, 'violet') ?? colors.text;
+  const sky = named(colors, 'sky') ?? colors.text;
+  return (
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Svg
+        viewBox={`0 0 ${planSize.width} ${planSize.height}`}
+        style={{ width: '100%', aspectRatio: planSize.width / planSize.height }}
+      >
+        <Rect width={planSize.width} height={planSize.height} rx={36} fill={sky} fillOpacity={0.1} />
+        <Path d={walls} fill="none" stroke={colors.subtle} strokeWidth={44} />
+        <Path d={doors} fill="none" stroke={named(colors, 'amber') ?? colors.text} strokeWidth={26} />
+        <Path d={entrances} fill="none" stroke={named(colors, 'mint') ?? colors.text} strokeWidth={26} />
+        <Rect {...artifact} rx={20} fill={violet} fillOpacity={0.25} stroke={violet} strokeWidth={12} />
+        {marks.map(({ x, y, label, terminal }) => {
+          const size = label ? 50 : 26;
+          return (
+            <Rect
+              key={`${x} ${y}`}
+              x={x - size}
+              y={y - size}
+              width={size * 2}
+              height={size * 2}
+              rx={terminal ? 10 : size}
+              fill={label ? colors.text : colors.subtle}
+            />
+          );
+        })}
+        {marks.map(
+          ({ x, y, label }) =>
+            label && (
+              <SvgText
+                key={label}
+                x={x}
+                y={y + 23}
+                textAnchor="middle"
+                fontFamily="sans-serif"
+                fontSize={66}
+                fontWeight="700"
+                fill={colors.surface}
+              >
+                {label}
+              </SvgText>
+            ),
+        )}
+      </Svg>
+    </View>
+  );
 }
 
 function Jobs({ wiki, show }: { wiki: WikiPages; show: Show }) {
@@ -461,18 +609,22 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
     <View style={{ flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {shown.map((id) => {
         const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
-        const { icon, tone, cell } = pictureOf(wiki, kind, id);
+        const picture = pictureOf(wiki, kind, id);
+        const { icon, tone, cell } = picture;
         return (
           name && (
             <Button
               key={id}
               icon={
                 cell ? (
-                  <Item cell={cell} size={26} />
+                  <View style={isWide(picture) && { borderRadius: 6, overflow: 'hidden', backgroundColor: water }}>
+                    <Shown cell={cell} width={isWide(picture) ? 52 : 26} />
+                  </View>
                 ) : (
                   <Drawing icon={icon} color={named(colors, tone) ?? colors.text} size={20} />
                 )
               }
+              style={{ maxWidth: '100%' }}
               onPress={() => show(keyOf(kind, id))}
             >
               {say(name)}
@@ -512,7 +664,7 @@ function Entry({ wiki, path, setPath }: { wiki: WikiPages; path: Key[]; setPath:
       {kind && id && one && (
         <View key={key} style={{ gap: 18 }}>
           {path.length > 1 && <Button onPress={() => setPath(path.slice(0, -1))}>{t('Plan_Back')}</Button>}
-          <Framed of={pictureOf(wiki, kind, id)} size={96} large />
+          <Banner of={pictureOf(wiki, kind, id)} />
           {'dlc' in one && one.dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
           <About kind={kind} id={id} wiki={wiki} show={(next) => setPath([...path, next])} />
         </View>
@@ -531,12 +683,36 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
         <Links kind={to} ids={ids} wiki={wiki} show={show} />
       </Fact>
     );
+  const advice = (list: WikiAdvice[]) =>
+    list.map(({ kind: heading, text }) => (
+      <Fact key={heading} label={word(`Advice_${heading}`)}>
+        <Txt>{say(text)}</Txt>
+      </Fact>
+    ));
   if (kind === 'item') {
     const item = wiki.item(id);
     if (!item) return null;
+    const sources = sourcesOf(item, t);
     return (
       <>
         <Txt tone="muted">{`${word(`Kind_${item.kind}`)} · ${price(item)}`}</Txt>
+        {sources.length > 0 && (
+          <Fact label={t('Baro_WWhere')}>
+            {sources.map(([name, lines]) => (
+              <View key={name} style={{ gap: 2 }}>
+                <Txt size="small" tone="muted">
+                  {name}
+                </Txt>
+                {lines.map((line) => (
+                  <Txt key={line} size="small">
+                    {line}
+                  </Txt>
+                ))}
+              </View>
+            ))}
+          </Fact>
+        )}
+        {links(t('Baro_WGrown'), 'item', item.where?.seeds.filter((seed) => seed !== id) ?? [])}
         {item.made
           .filter(({ from }) => from.length > 0)
           .map((recipe, index) => (
@@ -555,6 +731,9 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
               </Txt>
             </Fact>
           ))}
+        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
+        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
+        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
         {item.into.length > 0 && (
           <Fact label={t('Baro_WInto')}>
             <Ingredients parts={item.into} wiki={wiki} show={show} />
@@ -566,10 +745,7 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
           </Fact>
         )}
         {links(t('Baro_WCures'), 'affliction', wiki.cures(id))}
-        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
         {links(t('Baro_WUsedIn'), 'item', wiki.usedIn(id))}
-        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
-        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
       </>
     );
   }
@@ -603,6 +779,8 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
             [t('Baro_WEnter'), t(one.enters ? 'Baro_WYes' : 'Baro_WNo')],
           ]}
         />
+        {advice(one.advice)}
+        {links(t('Baro_WBest'), 'item', one.best)}
         {links(t('Baro_WGives'), 'affliction', one.gives)}
         {links(t('Baro_WLoot'), 'item', one.loot)}
       </>
@@ -623,17 +801,20 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
   const one = wiki.submarine(id);
   if (!one) return null;
   return (
-    <Facts
-      facts={[
-        [t('Baro_WKind'), word(`Sub_${one.kind}`)],
-        ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), `${one.tier}`] as [string, string]]),
-        [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
-        [t('Baro_WCrew'), range(one.crewFrom, one.crewTo)],
-        [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
-        [t('Baro_WGuns'), `${one.guns}`],
-        [t('Baro_WCargo'), `${one.cargo}`],
-      ]}
-    />
+    <>
+      <Facts
+        facts={[
+          [t('Baro_WKind'), word(`Sub_${one.kind}`)],
+          ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), `${one.tier}`] as [string, string]]),
+          [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
+          [t('Baro_WCrew'), range(one.crewFrom, one.crewTo)],
+          [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
+          [t('Baro_WGuns'), `${one.guns}`],
+          [t('Baro_WCargo'), `${one.cargo}`],
+        ]}
+      />
+      {advice(one.advice)}
+    </>
   );
 }
 

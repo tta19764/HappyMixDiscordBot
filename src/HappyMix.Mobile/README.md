@@ -3,9 +3,10 @@
 The dashboard as an app, with the same pages: planning, groups, members, coins, esports, the soundpad, clips, news,
 games, inventories, the calendar, parcels, and for administrators activity, newcomers, roles, linked accounts, logs,
 settings and sounds. Expo and React Native. Only the site has: videos as backgrounds, and approving a link between two
-Discord accounts, which belongs in the other account's browser. Clips play in the browser inside the app. Sliders stand
-still, `looks.tsx` draws what `src/looks` does on the site, from the same lists and pictures, and `palettes.ts` has the
-colours of `themes.css`.
+Discord accounts, which belongs in the other account's browser. Clips play in the browser inside the app; TikToks with
+lineups in a player of its own (`react-native-webview`), which can go to a moment. Sliders stand still, `looks.tsx`
+draws what `src/looks` does on the site, from the same lists and pictures, and `palettes.ts` has the colours of
+`themes.css`.
 
 - `app/` has the screens (Expo Router), `src/` everything they share.
 - `@/…` is the site's source (`../HappyMix.Web/src`): the generated API client, the texts, the icons and a few rules

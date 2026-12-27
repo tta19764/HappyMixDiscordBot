@@ -6563,6 +6563,14 @@
               "pattern": "^[0-9]+$",
               "type": "string"
             }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6637,6 +6645,14 @@
                 "pattern": "^[0-9]+$",
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
             }
           }
         ],
@@ -6884,6 +6900,14 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/StatsGame"
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
             }
           }
         ],
@@ -9069,6 +9093,14 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
             }
           }
         ],
@@ -15631,6 +15663,14 @@
             "required": true,
             "schema": {
               "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "maxLength": 10,
               "type": "string"
             }
           }
@@ -26720,6 +26760,12 @@
               "pattern": "^[0-9]+$",
               "type": "string"
             }
+          },
+          "season": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -26728,7 +26774,8 @@
           "enabled",
           "players",
           "teamSize",
-          "historyDays"
+          "historyDays",
+          "season"
         ],
         "type": "object",
         "properties": {
@@ -26748,6 +26795,16 @@
           "historyDays": {
             "type": "integer",
             "format": "int32"
+          },
+          "season": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SeasonChoice"
+              }
+            ]
           }
         }
       },
@@ -26764,10 +26821,12 @@
           "matches",
           "winRate",
           "killDeath",
+          "damagePerRound",
           "week",
           "month",
           "history",
-          "updatedAt"
+          "updatedAt",
+          "before"
         ],
         "type": "object",
         "properties": {
@@ -26830,6 +26889,13 @@
             ],
             "format": "double"
           },
+          "damagePerRound": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
           "week": {
             "type": [
               "null",
@@ -26853,6 +26919,16 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "before": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SeasonBefore"
+              }
+            ]
           }
         }
       },
@@ -28596,6 +28672,16 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "before": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SeasonBefore"
+              }
+            ]
           }
         }
       },
@@ -28660,6 +28746,16 @@
             "items": {
               "$ref": "#/components/schemas/GroupMatch"
             }
+          },
+          "season": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SeasonChoice"
+              }
+            ]
           }
         }
       },
@@ -34844,6 +34940,16 @@
             "items": {
               "$ref": "#/components/schemas/GroupMatch"
             }
+          },
+          "season": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SeasonChoice"
+              }
+            ]
           }
         }
       },
@@ -38779,6 +38885,94 @@
           "keepAlternate"
         ]
       },
+      "SeasonBefore": {
+        "required": [
+          "season",
+          "games",
+          "winRate",
+          "killDeath",
+          "damagePerRound",
+          "elo"
+        ],
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "winRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "killDeath": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "damagePerRound": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "elo": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "SeasonChoice": {
+        "required": [
+          "seasons",
+          "current",
+          "chosen",
+          "reading",
+          "readFrom"
+        ],
+        "type": "object",
+        "properties": {
+          "seasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeasonOption"
+            }
+          },
+          "current": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "chosen": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "reading": {
+            "type": "boolean"
+          },
+          "readFrom": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "SeasonName": {
         "enum": [
           "winter",
@@ -38786,6 +38980,36 @@
           "summer",
           "autumn"
         ]
+      },
+      "SeasonOption": {
+        "required": [
+          "number",
+          "startsAt",
+          "endsAt",
+          "matches"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "matches": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "SeriesBets": {
         "required": [
@@ -40077,7 +40301,8 @@
           "private",
           "waiting",
           "failed",
-          "turnedOff"
+          "turnedOff",
+          "noMatches"
         ]
       },
       "StatLink": {
@@ -42172,6 +42397,21 @@
           }
         }
       },
+      "WikiAdvice": {
+        "required": [
+          "kind",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "text": {
+            "$ref": "#/components/schemas/WikiText"
+          }
+        }
+      },
       "WikiAffliction": {
         "required": [
           "id",
@@ -42209,6 +42449,35 @@
           }
         }
       },
+      "WikiChapter": {
+        "required": [
+          "id",
+          "name",
+          "items",
+          "steps"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiText"
+            }
+          }
+        }
+      },
       "WikiCreature": {
         "required": [
           "id",
@@ -42219,7 +42488,9 @@
           "hull",
           "enters",
           "gives",
-          "loot"
+          "loot",
+          "advice",
+          "best"
         ],
         "type": "object",
         "properties": {
@@ -42257,6 +42528,18 @@
             "items": {
               "type": "string"
             }
+          },
+          "advice": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiAdvice"
+            }
+          },
+          "best": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -42269,7 +42552,8 @@
           "items",
           "afflictions",
           "creatures",
-          "submarines"
+          "submarines",
+          "ruins"
         ],
         "type": "object",
         "properties": {
@@ -42314,6 +42598,12 @@
             "items": {
               "$ref": "#/components/schemas/WikiSubmarine"
             }
+          },
+          "ruins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiChapter"
+            }
           }
         }
       },
@@ -42327,7 +42617,8 @@
           "sold",
           "made",
           "into",
-          "lottery"
+          "lottery",
+          "where"
         ],
         "type": "object",
         "properties": {
@@ -42367,6 +42658,16 @@
           },
           "lottery": {
             "type": "boolean"
+          },
+          "where": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WikiWhere"
+              }
+            ]
           }
         }
       },
@@ -42415,6 +42716,24 @@
           "level": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "WikiOre": {
+        "required": [
+          "biome",
+          "places"
+        ],
+        "type": "object",
+        "properties": {
+          "biome": {
+            "type": "string"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -42533,7 +42852,8 @@
           "cargo",
           "length",
           "height",
-          "guns"
+          "guns",
+          "advice"
         ],
         "type": "object",
         "properties": {
@@ -42580,6 +42900,12 @@
           "guns": {
             "type": "integer",
             "format": "int32"
+          },
+          "advice": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiAdvice"
+            }
           }
         }
       },
@@ -42653,6 +42979,57 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WikiStep"
+            }
+          }
+        }
+      },
+      "WikiWhere": {
+        "required": [
+          "stores",
+          "level",
+          "trust",
+          "plant",
+          "ores",
+          "loot",
+          "seeds"
+        ],
+        "type": "object",
+        "properties": {
+          "stores": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "level": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "trust": {
+            "type": "boolean"
+          },
+          "plant": {
+            "type": "boolean"
+          },
+          "ores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiOre"
+            }
+          },
+          "loot": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }

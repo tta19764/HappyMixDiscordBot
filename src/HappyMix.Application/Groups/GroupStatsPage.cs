@@ -17,7 +17,8 @@ public enum StatNumber { Kda, KillDeath, DamagePerRound, Headshots, Mvps, GoldPe
 public sealed record StatValue(StatNumber Kind, double Value);
 
 /// <summary>Why a card has no numbers, or <see cref="Ready"/>.</summary>
-public enum StatCardState { Ready, NotShared, NoAccount, Private, Waiting, Failed, TurnedOff }
+/// <remarks><see cref="NoMatches"/>: none in the chosen season.</remarks>
+public enum StatCardState { Ready, NotShared, NoAccount, Private, Waiting, Failed, TurnedOff, NoMatches }
 
 /// <summary>A hero, champion or map with its games.</summary>
 public sealed record StatPick(string Name, string? ImageUrl, int Games, double? WinRate, ulong? MostBy = null);
@@ -32,9 +33,11 @@ public sealed record StatLink(string Name, string Url);
 /// <param name="Form">Newest first: W or L.</param>
 /// <param name="Streak">Positive: wins in a row; negative: losses in a row.</param>
 /// <param name="AramGames">League of Legends: ARAM among the last ten games.</param>
+/// <param name="Before">CS2: the FACEIT season before the chosen one, to compare with.</param>
 public sealed record GroupStatsCard(ulong UserId, string? Label, StatCardState State, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol, string? Role, bool AllTime,
     int Games, int? Wins, double? WinRate, string Form, int Streak, IReadOnlyList<StatValue> Numbers, IReadOnlyList<StatPick> Top, int WithGroupGames, int WithGroupWins,
-    IReadOnlyList<StatPair> BestWith, int RankedGames, int PartyGames, int AramGames, IReadOnlyList<StatLink> Links, DateTimeOffset? UpdatedAt);
+    IReadOnlyList<StatPair> BestWith, int RankedGames, int PartyGames, int AramGames, IReadOnlyList<StatLink> Links, DateTimeOffset? UpdatedAt,
+    SeasonBefore? Before = null);
 
 /// <param name="UserId">Set for the group's members.</param>
 /// <param name="Name">The game name of someone else, when it isn't private.</param>
@@ -50,15 +53,17 @@ public sealed record GroupMatchPlayer(ulong? UserId, string? Name, bool Ours, st
 public sealed record GroupMatch(string Id, bool? Won, string? Map, string? Mode, string? Kind, DateTimeOffset StartedAt, int Seconds, int? OurScore, int? TheirScore,
     bool Whole, IReadOnlyList<GroupMatchPlayer> Players);
 
-/// <summary>One game's page: totals of the games together over the last 30 days, cards, picks, pairs and matches.</summary>
+/// <summary>One game's page: totals of the games together over the last 30 days or the chosen season, cards, picks, pairs and matches.</summary>
+/// <param name="Season">CS2: which FACEIT season this is; null without a FACEIT card.</param>
 public sealed record GroupStatsPage(StatsGame Game, int Won, int Lost, int BestStreak, int AverageSeconds, double AverageMembers, IReadOnlyList<GroupStatsCard> Cards,
-    IReadOnlyList<StatPick> Picks, IReadOnlyList<StatPair> Pairs, IReadOnlyList<GroupMatch> Matches);
+    IReadOnlyList<StatPick> Picks, IReadOnlyList<StatPair> Pairs, IReadOnlyList<GroupMatch> Matches, SeasonChoice? Season = null);
 
 /// <param name="RiotLinked">The reader has linked a Riot account; same for Steam.</param>
 public sealed record GroupStatsPages(IReadOnlyList<GroupStatsPage> Games, bool YouShare, bool IsMember, bool SteamLinked, bool RiotLinked);
 
 /// <param name="Matches">The latest ones, newest first.</param>
-public sealed record MyStatsPage(StatsGame Game, IReadOnlyList<GroupStatsCard> Cards, IReadOnlyList<GroupMatch> Matches);
+/// <param name="Season">CS2: which FACEIT season this is; null without a FACEIT card.</param>
+public sealed record MyStatsPage(StatsGame Game, IReadOnlyList<GroupStatsCard> Cards, IReadOnlyList<GroupMatch> Matches, SeasonChoice? Season = null);
 
 /// <param name="Id">A Steam or Riot account.</param>
 /// <param name="Shown">Its stats are shown while the person shares stats.</param>
@@ -68,14 +73,16 @@ public sealed record MyStatsAccount(string Id, bool OnSteam, string Name, bool I
 public sealed record MyStatsPages(bool Shares, IReadOnlyList<MyStatsAccount> Accounts, IReadOnlyList<MyStatsPage> Games);
 
 /// <summary>One's own cards and latest matches, drawn like those on a group's Stats tab.</summary>
-public sealed record GetMyStatsPagesQuery(ulong UserId) : IQuery<MyStatsPages>;
+/// <param name="Season">For CS2: a FACEIT season's number or <see cref="SeasonStats.AllTime"/>; null for the usual one.</param>
+public sealed record GetMyStatsPagesQuery(ulong UserId, string? Season = null) : IQuery<MyStatsPages>;
 
-public sealed record GetGroupStatsPagesQuery(GroupActor Actor, Guid GroupId) : IQuery<GroupStatsPages>;
+/// <param name="Season">For CS2, like in <see cref="GetMyStatsPagesQuery"/>.</param>
+public sealed record GetGroupStatsPagesQuery(GroupActor Actor, Guid GroupId, string? Season = null) : IQuery<GroupStatsPages>;
 
 internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsStore store, ISteamDirectory steam, IClock clock)
     : IQueryHandler<GetGroupStatsPagesQuery, GroupStatsPages>, IQueryHandler<GetMyStatsPagesQuery, MyStatsPages>
 {
-    private const int TopPicks = 3, Partners = 2, OwnMatches = 20;
+    private const int TopPicks = 3, Partners = 2, OwnMatches = 20, SeasonMatches = 300;
 
     public async Task<Result<GroupStatsPages>> Handle(GetGroupStatsPagesQuery query, CancellationToken cancellationToken)
     {
@@ -83,7 +90,27 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
         if (found.IsFailure)
             return Result.Failure<GroupStatsPages>(found.Error);
         var stats = found.Value;
-        return new GroupStatsPages(stats.Games.Select(game => Page(stats, game)).ToArray(), stats.YouShare, stats.IsMember, stats.SteamLinked, stats.RiotLinked);
+        var pages = new List<GroupStatsPage>();
+        foreach (var game in stats.Games)
+        {
+            var season = game == StatsGame.Cs2 ? await SeasonStats.ViewAsync(store, stats.Cards, query.Season, stats.Now) : null;
+            pages.Add(Page(season?.Season is null ? stats : await SeasonAsync(stats, query.GroupId, season), game) with { Season = season?.Choice });
+        }
+        return new GroupStatsPages(pages, stats.YouShare, stats.IsMember, stats.SteamLinked, stats.RiotLinked);
+    }
+
+    /// <summary>The same members with their numbers and games together of one FACEIT season.</summary>
+    private async Task<GroupStats> SeasonAsync(GroupStats stats, Guid groupId, SeasonView season)
+    {
+        var together = MatchRecaps.Find(groupId, season.Cards.Where(card => card.Shares).Select(card => card.UserId).Distinct().ToArray(), season.Matches, [StatsGame.Cs2]);
+        return stats with { Cards = season.Cards, WithGroup = GameStats.WithGroup(together), Recaps = await DetailedAsync(together.Take(SeasonMatches)) };
+    }
+
+    private async Task<IReadOnlyList<GroupRecap>> DetailedAsync(IEnumerable<GroupRecap> recaps)
+    {
+        var shown = recaps.ToArray();
+        return MatchRecaps.WithDetails(shown, shown.Length == 0 ? new Dictionary<(StatsGame, string), MatchDetail>()
+            : await store.ListMatchDetailsAsync(shown.Select(match => (match.Game, match.MatchId)).ToArray()));
     }
 
     public async Task<Result<MyStatsPages>> Handle(GetMyStatsPagesQuery query, CancellationToken cancellationToken)
@@ -107,6 +134,9 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
             LolCards = riot.Select(item => new LolCard(user, true, item.Account, item.Lol)).ToArray(), RiotEnabled = mine.RiotEnabled, RiotLinked = mine.Riot.Count > 0, LolAram = mine.LolAram
         };
         var saved = shown.Length == 0 ? [] : await store.ListMatchesAsync([user], clock.UtcNow.AddDays(-30));
+        var season = await SeasonStats.ViewAsync(store, stats.Cards, query.Season, stats.Now);
+        if (season?.Season is not null)
+            saved = [.. saved.Where(match => match.Game != StatsGame.Cs2), .. season.Matches];
         string? version = stats.LolCards.Select(card => card.Profile?.DataVersion).FirstOrDefault(value => value is not null);
         IEnumerable<GroupMatch> Matches(StatsGame game) => game == StatsGame.Lol
             ? stats.LolCards.SelectMany(card => card.Profile?.Matches ?? []).Where(match => !LolStats.IsRemake(match)).DistinctBy(match => match.MatchId)
@@ -114,8 +144,8 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
             : saved.Where(match => match.Game == game).DistinctBy(match => match.MatchId)
                 .Select(match => FromRecap(new GroupRecap(Guid.Empty, game, match.MatchId, match.StartedAt, match.DurationSeconds, [match])));
         return new MyStatsPages(true, accounts, games.Select(game => new MyStatsPage(game,
-            game == StatsGame.Lol ? stats.LolCards.Select(card => Card(card, stats, [], version)).ToArray() : stats.Cards.Select(card => Card(card, game, stats, [])).ToArray(),
-            Matches(game).OrderByDescending(match => match.StartedAt).Take(OwnMatches).ToArray())).ToArray());
+            game == StatsGame.Lol ? stats.LolCards.Select(card => Card(card, stats, [], version)).ToArray() : (game == StatsGame.Cs2 && season is not null ? season.Cards : stats.Cards).Select(card => Card(card, game, stats, [])).ToArray(),
+            Matches(game).OrderByDescending(match => match.StartedAt).Take(OwnMatches).ToArray(), game == StatsGame.Cs2 ? season?.Choice : null)).ToArray());
     }
 
     private static GroupStatsPage Page(GroupStats stats, StatsGame game)
@@ -128,7 +158,7 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
         var decided = matches.Where(match => match.Won is not null).OrderBy(match => match.StartedAt).ToArray();
         return new GroupStatsPage(game, decided.Count(match => match.Won == true), decided.Count(match => match.Won == false), BestStreak(decided),
             matches.Length == 0 ? 0 : (int)matches.Average(match => match.Seconds), matches.Length == 0 ? 0 : matches.Average(match => match.Players.Count(player => player.UserId is not null)),
-            cards.OrderBy(card => card.State == StatCardState.Ready ? 0 : 1).ThenByDescending(Strength).ThenBy(card => card.UserId).ToArray(), Picks(matches), pairs, matches);
+            cards.OrderBy(card => card.State == StatCardState.Ready ? 0 : 1).ThenByDescending(Strength).ThenByDescending(card => card is { Cs2: not null, AllTime: false } ? card.Games : 0).ThenBy(card => card.UserId).ToArray(), Picks(matches), pairs, matches);
     }
 
     private static int BestStreak(IEnumerable<GroupMatch> oldestFirst)
@@ -219,11 +249,14 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
         StatLink[] shooter = [new("Leetify", $"https://leetify.com/app/profile/{steam}"), profileLink];
         if (card.Cs2Profile is not { } cs2)
             return Empty(card.UserId, label, StateOf(cached), shooter, cached?.ShownAt);
-        return new GroupStatsCard(card.UserId, label, StatCardState.Ready, null, new HomeCs2(cs2.Level, cs2.Elo, cs2.WinRate, cs2.Recent), null, null, true, cs2.Matches, cs2.Wins, cs2.WinRate,
+        bool season = card.SeasonProfile is not null;
+        if (season && cs2.Matches == 0)
+            return Empty(card.UserId, label, StatCardState.NoMatches, shooter, cached?.ShownAt);
+        return new GroupStatsCard(card.UserId, label, StatCardState.Ready, null, new HomeCs2(cs2.Level, cs2.Elo, cs2.WinRate, cs2.Recent), null, null, !season, cs2.Matches, cs2.Wins, cs2.WinRate,
             cs2.Recent ?? "", cs2.CurrentStreak is > 0 and var wins ? wins : -(cs2.Recent ?? "").TakeWhile(result => result == 'L').Count(),
             Known((StatNumber.KillDeath, cs2.KillDeath), (StatNumber.DamagePerRound, cs2.Adr), (StatNumber.Headshots, cs2.Headshots)),
             cs2.Maps.Take(TopPicks).Select(map => new StatPick(Faceit.NameOf(map.Name), null, map.Matches, map.WinRate)).ToArray(), together.Games, together.Wins, BestWith(pairs, card.UserId), 0, 0, 0,
-            cs2.Nickname.Length > 0 ? [new("FACEIT", "https://www.faceit.com/en/players/" + Uri.EscapeDataString(cs2.Nickname)), .. shooter] : shooter, cached?.ShownAt);
+            cs2.Nickname.Length > 0 ? [new("FACEIT", "https://www.faceit.com/en/players/" + Uri.EscapeDataString(cs2.Nickname)), .. shooter] : shooter, cached?.ShownAt, card.Before);
     }
 
     private static GroupStatsCard Card(LolCard card, GroupStats stats, IReadOnlyList<StatPair> pairs, string? version)

@@ -7,6 +7,7 @@ import { colorOf } from '@/components/colorOf';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
+import type { Season } from '@/features/seasons';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
@@ -43,7 +44,16 @@ const available = (group: Group, tab: GroupTab | undefined) =>
       ? group.statsGames.length > 0
       : tab !== 'notifications' || isMine(group) || group.canManage;
 
-export function GroupPage({ groupId, tab }: { groupId: string; tab: string | undefined }) {
+export function GroupPage({
+  groupId,
+  tab,
+  season,
+}: {
+  groupId: string;
+  tab: string | undefined;
+  /** The FACEIT season of the Counter-Strike 2 stats. */
+  season?: Season;
+}) {
   const t = useText();
   const { server, queries } = useServer();
   return (
@@ -54,7 +64,7 @@ export function GroupPage({ groupId, tab }: { groupId: string; tab: string | und
           <>
             <Header group={group} tab={tab} />
             {isMine(group) || group.canSeeMembers ? (
-              <Tabs group={group} tab={tab} />
+              <Tabs group={group} tab={tab} season={season} />
             ) : (
               <Card className="mt-5 space-y-3 p-5">
                 <h2 className="text-heading font-semibold">{t('Members_Title')}</h2>
@@ -172,7 +182,7 @@ function Sharing({ group, open, close }: { group: Group; open: boolean; close: (
   );
 }
 
-function Tabs({ group, tab }: { group: Group; tab: string | undefined }) {
+function Tabs({ group, tab, season }: { group: Group; tab: string | undefined; season: Season | undefined }) {
   const t = useText();
   const { server, queries } = useServer();
   const { data: votes } = useQuery(queries.votes);
@@ -206,6 +216,7 @@ function Tabs({ group, tab }: { group: Group; tab: string | undefined }) {
                 key={label}
                 to="/servers/$serverId/groups/$groupId/{-$tab}"
                 params={{ serverId: server.id, groupId: group.id, tab: key }}
+                search={{ season }}
                 resetScroll={false}
                 aria-current={open === key ? 'page' : undefined}
                 activeOptions={{ exact: true }}
@@ -226,13 +237,13 @@ function Tabs({ group, tab }: { group: Group; tab: string | undefined }) {
           })}
       </nav>
       <div key={open ?? 'overview'} className="page-in">
-        <Tab group={group} tab={open} />
+        <Tab group={group} tab={open} season={season} />
       </div>
     </>
   );
 }
 
-function Tab({ group, tab }: { group: Group; tab: string | undefined }) {
+function Tab({ group, tab, season }: { group: Group; tab: string | undefined; season: Season | undefined }) {
   switch (tab) {
     case 'plan':
       return <PlanTab group={group} />;
@@ -243,7 +254,7 @@ function Tab({ group, tab }: { group: Group; tab: string | undefined }) {
     case 'watchlist':
       return <WatchlistTab group={group} />;
     case 'stats':
-      return <StatsTab group={group} />;
+      return <StatsTab group={group} season={season} />;
     case 'notifications':
       return <NotificationsTab group={group} />;
     case 'settings':

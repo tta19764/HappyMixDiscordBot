@@ -1,0 +1,922 @@
+{
+  "attunement_core": {
+    "en": "<Tempest Double> opens at level 1, has no penalties and lasts {additional_duration} s longer.",
+    "uk": "«<Tempest Double>» доступне з 1 рівня, без штрафів і триває на {additional_duration} с довше.",
+    "ru": "<Tempest Double> доступен с 1 уровня, без штрафов и длится на {additional_duration} с дольше."
+  },
+  "blastfire_wraith": {
+    "en": "Every {num_attacks} attacks send a <Spark Wraith> by themselves.",
+    "uk": "Кожні {num_attacks} атаки самі випускають «<Spark Wraith>».",
+    "ru": "Каждые {num_attacks} атаки сами выпускают <Spark Wraith>."
+  },
+  "double_bubble": {
+    "en": "<Magnetic Field> gets {bonus_charges} charges; fields stack and add {bonus_damage} damage and {bonus_attack_range} range.",
+    "uk": "«<Magnetic Field>» має {bonus_charges} заряди; поля складаються й дають {bonus_damage} шкоди та {bonus_attack_range} дальності.",
+    "ru": "<Magnetic Field> получает {bonus_charges} заряда; поля складываются и дают {bonus_damage} урона и {bonus_attack_range} дальности."
+  },
+  "flux_repulsor": {
+    "en": "<Flux> hits everyone around the target {push_damage_multiplier} times as hard and pushes wider.",
+    "uk": "«<Flux>» б’є всіх довкола цілі у {push_damage_multiplier} рази сильніше й відкидає ширше.",
+    "ru": "<Flux> бьёт всех вокруг цели в {push_damage_multiplier} раза сильнее и отбрасывает шире."
+  },
+  "bloody_stew": {
+    "en": "<Battle Hunger> also heals allies within {ally_heal_radius}, at {ally_heal_pct}% strength.",
+    "uk": "«<Battle Hunger>» лікує й союзників у радіусі {ally_heal_radius}, на {ally_heal_pct}% сили.",
+    "ru": "<Battle Hunger> лечит и союзников в радиусе {ally_heal_radius}, на {ally_heal_pct}% силы."
+  },
+  "executioners_whetstone": {
+    "en": "Creeps killed by <Culling Blade> add {damage_per_creep} pure damage each to the next hit on a captain or boss.",
+    "uk": "Кожен кріп, убитий «<Culling Blade>», додає {damage_per_creep} чистої шкоди наступному удару по капітану чи босу.",
+    "ru": "Каждый крип, убитый <Culling Blade>, добавляет {damage_per_creep} чистого урона следующему удару по капитану или боссу."
+  },
+  "raging_rotor": {
+    "en": "<Counter Helix> can be pressed; {trigger_casts} presses in {trigger_window} s start {frenzy_duration} s of nonstop spinning.",
+    "uk": "«<Counter Helix>» можна натискати; {trigger_casts} натискань за {trigger_window} с дають {frenzy_duration} с безперервного обертання.",
+    "ru": "<Counter Helix> можно нажимать; {trigger_casts} нажатий за {trigger_window} с дают {frenzy_duration} с непрерывного вращения."
+  },
+  "red_mist_war_drum": {
+    "en": "<Berserker's Call> stays on for {active_duration} s and gives {armor_per_taunt} armor for every taunted enemy.",
+    "uk": "«<Berserker's Call>» діє {active_duration} с і дає {armor_per_taunt} броні за кожного спровокованого ворога.",
+    "ru": "<Berserker's Call> действует {active_duration} с и даёт {armor_per_taunt} брони за каждого спровоцированного врага."
+  },
+  "bloated_bilesac": {
+    "en": "<Cosmic Horrors> explode when they die, hurt and slow everyone near.",
+    "uk": "«<Cosmic Horrors>» вибухають після смерті, ранять і сповільнюють усіх поруч.",
+    "ru": "<Cosmic Horrors> взрываются после смерти, ранят и замедляют всех рядом."
+  },
+  "curse_whistle": {
+    "en": "<Shriek of Shuggoth> heals the allies it hits and gives them lifesteal.",
+    "uk": "«<Shriek of Shuggoth>» лікує союзників, яких зачепить, і дає їм вампіризм.",
+    "ru": "<Shriek of Shuggoth> лечит задетых союзников и даёт им вампиризм."
+  },
+  "engorgers_orb": {
+    "en": "<The Howling Mass> opens at level 1; kills make it wider and longer.",
+    "uk": "«<The Howling Mass>» доступне з 1 рівня; убивства роблять його ширшим і довшим.",
+    "ru": "<The Howling Mass> доступен с 1 уровня; убийства делают его шире и дольше."
+  },
+  "fertile_wraps": {
+    "en": "Enemies that die in <Eldritch Grasp> may turn into <Cosmic Horrors>.",
+    "uk": "Вороги, що гинуть під «<Eldritch Grasp>», можуть стати «<Cosmic Horrors>».",
+    "ru": "Враги, погибшие под <Eldritch Grasp>, могут стать <Cosmic Horrors>."
+  },
+  "arctic_coat": {
+    "en": "<Freezing Field> opens at level 1, is cast from {cast_range} away and moves where you click.",
+    "uk": "«<Freezing Field>» доступне з 1 рівня, ставиться за {cast_range} від вас і рухається за кліком.",
+    "ru": "<Freezing Field> доступен с 1 уровня, ставится за {cast_range} от вас и движется за кликом."
+  },
+  "chilling_cane": {
+    "en": "A switch: spells cost {bonus_manacost_pct}% more mana and deal {bonus_damage_pct}% more damage.",
+    "uk": "Перемикач: уміння коштують на {bonus_manacost_pct}% більше мани й завдають на {bonus_damage_pct}% більше шкоди.",
+    "ru": "Переключатель: умения стоят на {bonus_manacost_pct}% больше маны и наносят на {bonus_damage_pct}% больше урона."
+  },
+  "frosty_locket": {
+    "en": "<Crystal Nova> reaches the whole map and gives allies in it a barrier.",
+    "uk": "«<Crystal Nova>» дістає через усю мапу й дає союзникам у ній бар’єр.",
+    "ru": "<Crystal Nova> достаёт через всю карту и даёт союзникам в ней барьер."
+  },
+  "miniature_igloo": {
+    "en": "<Frostbite> lasts {bonus_duration} s longer and can heal an ally; whoever hits that ally freezes.",
+    "uk": "«<Frostbite>» триває на {bonus_duration} с довше й може лікувати союзника; хто б’є його, той замерзає.",
+    "ru": "<Frostbite> длится на {bonus_duration} с дольше и может лечить союзника; кто бьёт его, тот замерзает."
+  },
+  "damathryx_belt": {
+    "en": "<Surge> heals {heal_amount} health for every {heal_distance} units run.",
+    "uk": "«<Surge>» лікує {heal_amount} здоров’я за кожні {heal_distance} одиниць бігу.",
+    "ru": "<Surge> лечит {heal_amount} здоровья за каждые {heal_distance} единиц бега."
+  },
+  "ishkafels_kaleidoscope": {
+    "en": "<Ion Shell> can stand on the ground and slows enemies inside by {movement_slow_pct}%.",
+    "uk": "«<Ion Shell>» можна ставити на землю; ворогів усередині сповільнює на {movement_slow_pct}%.",
+    "ru": "<Ion Shell> можно ставить на землю; врагов внутри замедляет на {movement_slow_pct}%."
+  },
+  "pocket_mirror": {
+    "en": "<Wall of Replica> opens at level 1; every spell makes a copy of you for {illusion_duration} s.",
+    "uk": "«<Wall of Replica>» доступне з 1 рівня; кожне вміння створює вашу копію на {illusion_duration} с.",
+    "ru": "<Wall of Replica> доступен с 1 уровня; каждое умение создаёт вашу копию на {illusion_duration} с."
+  },
+  "quantum_knuckles": {
+    "en": "Each enemy pulled by <Vacuum> gives {int_per_enemy} Intelligence for {buff_duration} s, and your attacks cleave.",
+    "uk": "Кожен ворог, утягнутий «<Vacuum>», дає {int_per_enemy} інтелекту на {buff_duration} с, а атаки б’ють по площі.",
+    "ru": "Каждый враг, утянутый <Vacuum>, даёт {int_per_enemy} интеллекта на {buff_duration} с, а атаки бьют по площади."
+  },
+  "gleaming_hammer": {
+    "en": "<Solar Guardian> opens at level 1; the thrown hammer lies there, hurts enemies and heals allies.",
+    "uk": "«<Solar Guardian>» доступне з 1 рівня; кинутий молот лежить, ранить ворогів і лікує союзників.",
+    "ru": "<Solar Guardian> доступен с 1 уровня; брошенный молот лежит, ранит врагов и лечит союзников."
+  },
+  "pulsar_explosion": {
+    "en": "<Solar Guardian> opens at level 1, and its landing throws hammers in all directions.",
+    "uk": "«<Solar Guardian>» доступне з 1 рівня, а приземлення розкидає молоти навсібіч.",
+    "ru": "<Solar Guardian> доступен с 1 уровня, а приземление разбрасывает молоты во все стороны."
+  },
+  "solar_battery": {
+    "en": "<Luminosity> can be pressed: for a while every attack is a charged one, and faster.",
+    "uk": "«<Luminosity>» можна натиснути: певний час кожна атака посилена й швидша.",
+    "ru": "<Luminosity> можно нажать: какое-то время каждая атака усилена и быстрее."
+  },
+  "sunward_armor": {
+    "en": "When you are hit, you may answer with a <Starbreaker> swing.",
+    "uk": "Коли вас б’ють, ви можете відповісти ударом «<Starbreaker>».",
+    "ru": "Когда вас бьют, вы можете ответить ударом <Starbreaker>."
+  },
+  "dezun_charm": {
+    "en": "<Shadow Wave> also gives allies a barrier: {barrier_per_weave_stack} for each Weave stack.",
+    "uk": "«<Shadow Wave>» дає союзникам ще й бар’єр: {barrier_per_weave_stack} за кожен заряд Weave.",
+    "ru": "<Shadow Wave> даёт союзникам ещё и барьер: {barrier_per_weave_stack} за каждый заряд Weave."
+  },
+  "gravediggers_cloak": {
+    "en": "Under <Shallow Grave> every kill heals {max_health_heal_pct}% of max health.",
+    "uk": "Під «<Shallow Grave>» кожне вбивство лікує {max_health_heal_pct}% максимального здоров’я.",
+    "ru": "Под <Shallow Grave> каждое убийство лечит {max_health_heal_pct}% максимального здоровья."
+  },
+  "hexbloom_orchid": {
+    "en": "Hits on poisoned enemies have a {trigger_chance}% chance of {bonus_damage} damage and spread the poison.",
+    "uk": "Удари по отруєних мають {trigger_chance}% шансу на {bonus_damage} шкоди й поширюють отруту.",
+    "ru": "Удары по отравленным имеют {trigger_chance}% шанса на {bonus_damage} урона и разносят яд."
+  },
+  "nothl_sigil": {
+    "en": "<Nothl Projection> opens at level 1; the soul attacks {soul_attack_speed} faster and heals the body.",
+    "uk": "«<Nothl Projection>» доступне з 1 рівня; душа б’є на {soul_attack_speed} швидше й лікує тіло.",
+    "ru": "<Nothl Projection> доступен с 1 уровня; душа бьёт на {soul_attack_speed} быстрее и лечит тело."
+  },
+  "aviators_radio": {
+    "en": "<Call Down> opens at level 1; every <Homing Missile> brings one more strike at {call_down_power_pct}%.",
+    "uk": "«<Call Down>» доступне з 1 рівня; кожна «<Homing Missile>» викликає ще один удар на {call_down_power_pct}%.",
+    "ru": "<Call Down> доступен с 1 уровня; каждая <Homing Missile> вызывает ещё один удар на {call_down_power_pct}%."
+  },
+  "napalm_array": {
+    "en": "The first volley of <Flak Cannon> leaves fire for {trail_duration} s.",
+    "uk": "Перший залп «<Flak Cannon>» лишає вогонь на {trail_duration} с.",
+    "ru": "Первый залп <Flak Cannon> оставляет огонь на {trail_duration} с."
+  },
+  "rocket_rig": {
+    "en": "<Rocket Barrage> lasts {bonus_duration} s longer; give it to an ally or place it as a turret.",
+    "uk": "«<Rocket Barrage>» триває на {bonus_duration} с довше; дайте його союзнику або поставте як турель.",
+    "ru": "<Rocket Barrage> длится на {bonus_duration} с дольше; дайте его союзнику или поставьте как турель."
+  },
+  "wingmans_badge": {
+    "en": "<Call Down> opens at level 1 and calls {wingman_count} wingmen with <Rocket Barrage>.",
+    "uk": "«<Call Down>» доступне з 1 рівня й кличе {wingman_count} напарників із «<Rocket Barrage>».",
+    "ru": "<Call Down> доступен с 1 уровня и зовёт {wingman_count} ведомых с <Rocket Barrage>."
+  },
+  "bandits_net": {
+    "en": "<Bushwhack> grows a tree, and every tree you plant explodes each {pulse_interval} s.",
+    "uk": "«<Bushwhack>» вирощує дерево, і кожне ваше дерево вибухає раз на {pulse_interval} с.",
+    "ru": "<Bushwhack> выращивает дерево, и каждое ваше дерево взрывается раз в {pulse_interval} с."
+  },
+  "conifer_caltrops": {
+    "en": "While you run with <Scurry>, you plant trees that fire <Acorn Shot>.",
+    "uk": "Поки біжите зі «<Scurry>», садите дерева, що стріляють «<Acorn Shot>».",
+    "ru": "Пока бежите со <Scurry>, сажаете деревья, которые стреляют <Acorn Shot>."
+  },
+  "seed_repeater": {
+    "en": "Attacks have a {acorn_shot_chance_pct}% chance to fire <Acorn Shot>.",
+    "uk": "Атаки мають {acorn_shot_chance_pct}% шансу випустити «<Acorn Shot>».",
+    "ru": "Атаки имеют {acorn_shot_chance_pct}% шанса выпустить <Acorn Shot>."
+  },
+  "squirrel_scope": {
+    "en": "<Sharpshooter> opens at level 1; killing a captain with it refreshes it and adds {spell_amp_per_captain}% spell damage for good.",
+    "uk": "«<Sharpshooter>» доступне з 1 рівня; убитий ним капітан оновлює його й назавжди додає {spell_amp_per_captain}% шкоди вмінь.",
+    "ru": "<Sharpshooter> доступен с 1 уровня; убитый им капитан обновляет его и навсегда добавляет {spell_amp_per_captain}% урона умений."
+  },
+  "emberfall_gauntlets": {
+    "en": "<Alacrity> lasts longer and turns attacks into fireballs that fly on for {fireball_distance}.",
+    "uk": "«<Alacrity>» триває довше й робить атаки вогняними кулями, що летять далі на {fireball_distance}.",
+    "ru": "<Alacrity> длится дольше и делает атаки огненными шарами, которые летят дальше на {fireball_distance}."
+  },
+  "frostbound_compass": {
+    "en": "<Cold Snap> throws icicles, and jumps to the next enemy when its target dies.",
+    "uk": "«<Cold Snap>» розкидає бурульки й переходить на наступного ворога, коли ціль гине.",
+    "ru": "<Cold Snap> разбрасывает сосульки и переходит на следующего врага, когда цель гибнет."
+  },
+  "meteoric_lodestone": {
+    "en": "<Chaos Meteor> brings {bonus_meteors} more meteors.",
+    "uk": "«<Chaos Meteor>» кличе ще {bonus_meteors} метеори.",
+    "ru": "<Chaos Meteor> зовёт ещё {bonus_meteors} метеора."
+  },
+  "resounding_gong": {
+    "en": "<Deafening Blast> flies in all directions, and enemies start to hit each other.",
+    "uk": "«<Deafening Blast>» летить навсібіч, і вороги починають бити одне одного.",
+    "ru": "<Deafening Blast> летит во все стороны, и враги начинают бить друг друга."
+  },
+  "solar_mirror": {
+    "en": "<Sun Strike> gets charges, is wider and also strikes where you stand.",
+    "uk": "«<Sun Strike>» має заряди, ширший і б’є ще й там, де ви стоїте.",
+    "ru": "<Sun Strike> получает заряды, шире и бьёт ещё и там, где вы стоите."
+  },
+  "celestial_saddle": {
+    "en": "<Illuminate> puts <Solar Bind> on enemies and speeds allies up by {move_speed_pct}%.",
+    "uk": "«<Illuminate>» накладає «<Solar Bind>» на ворогів і пришвидшує союзників на {move_speed_pct}%.",
+    "ru": "<Illuminate> накладывает <Solar Bind> на врагов и ускоряет союзников на {move_speed_pct}%."
+  },
+  "prayer_beads": {
+    "en": "<Chakra Magic> reaches {additional_heroes} more hero.",
+    "uk": "«<Chakra Magic>» діє ще на {additional_heroes} героя.",
+    "ru": "<Chakra Magic> действует ещё на {additional_heroes} героя."
+  },
+  "sanctified_shroud": {
+    "en": "<Blinding Light> gives allies in it a barrier of {barrier_pct}% of its damage.",
+    "uk": "«<Blinding Light>» дає союзникам у ньому бар’єр на {barrier_pct}% своєї шкоди.",
+    "ru": "<Blinding Light> даёт союзникам в нём барьер на {barrier_pct}% своего урона."
+  },
+  "wizards_staff": {
+    "en": "<Spirit Form> opens at level 1 and burns everyone near you, harder after every spell.",
+    "uk": "«<Spirit Form>» доступне з 1 рівня й палить усіх поруч, сильніше після кожного вміння.",
+    "ru": "<Spirit Form> доступен с 1 уровня и жжёт всех рядом, сильнее после каждого умения."
+  },
+  "adepts_talon": {
+    "en": "<Shodo Sai> stops any kind of damage; the answer heals {lifesteal_pct}% of what it deals.",
+    "uk": "«<Shodo Sai>» відбиває будь-яку шкоду; удар у відповідь лікує {lifesteal_pct}% завданого.",
+    "ru": "<Shodo Sai> отражает любой урон; ответный удар лечит {lifesteal_pct}% нанесённого."
+  },
+  "kraws_old_faithful": {
+    "en": "<Raptor Dance> opens at level 1; <Grappling Claw> leaves copies that strike with it.",
+    "uk": "«<Raptor Dance>» доступне з 1 рівня; «<Grappling Claw>» лишає копії, що б’ють ним.",
+    "ru": "<Raptor Dance> доступен с 1 уровня; <Grappling Claw> оставляет копии, которые бьют им."
+  },
+  "resonant_uchigatana": {
+    "en": "<Echo Slash> is wider and also strikes backwards.",
+    "uk": "«<Echo Slash>» ширший і б’є ще й назад.",
+    "ru": "<Echo Slash> шире и бьёт ещё и назад."
+  },
+  "shadowhawks_charm": {
+    "en": "<Raven's Veil> opens at level 1 and helps allies too; marks cut a cooldown by {cooldown_reduction} s.",
+    "uk": "«<Raven's Veil>» доступне з 1 рівня й діє на союзників; мітки скорочують зарядку на {cooldown_reduction} с.",
+    "ru": "<Raven's Veil> доступен с 1 уровня и действует на союзников; метки сокращают перезарядку на {cooldown_reduction} с."
+  },
+  "captains_wheel": {
+    "en": "<Ghostship> opens at level 1; where it crashes, <Torrent>s erupt for {torrent_storm_duration} s.",
+    "uk": "«<Ghostship>» доступне з 1 рівня; там, де він розбився, {torrent_storm_duration} с б’ють «<Torrent>».",
+    "ru": "<Ghostship> доступен с 1 уровня; там, где он разбился, {torrent_storm_duration} с бьют <Torrent>."
+  },
+  "claddish_cutlass": {
+    "en": "<Tidebringer> gets {tidebringer_charges} charges; each enemy hit adds {bonus_pct_per_stack}% speed and damage, up to {max_stacks} times.",
+    "uk": "«<Tidebringer>» має {tidebringer_charges} заряди; кожен зачеплений ворог додає {bonus_pct_per_stack}% швидкості й шкоди, до {max_stacks} разів.",
+    "ru": "<Tidebringer> получает {tidebringer_charges} заряда; каждый задетый враг добавляет {bonus_pct_per_stack}% скорости и урона, до {max_stacks} раз."
+  },
+  "sea_legs": {
+    "en": "Under <X Marks the Spot> you leave a <Torrent> every {torrent_distance} units.",
+    "uk": "Під «<X Marks the Spot>» ви лишаєте «<Torrent>» кожні {torrent_distance} одиниць.",
+    "ru": "Под <X Marks the Spot> вы оставляете <Torrent> каждые {torrent_distance} единиц."
+  },
+  "tiny_boat": {
+    "en": "<Ghostship> opens at level 1; <Torrent> also sends a small ship at {boat_factor_pct}%.",
+    "uk": "«<Ghostship>» доступне з 1 рівня; «<Torrent>» посилає ще й малий корабель на {boat_factor_pct}%.",
+    "ru": "<Ghostship> доступен с 1 уровня; <Torrent> посылает ещё и малый корабль на {boat_factor_pct}%."
+  },
+  "bottomless_gullet": {
+    "en": "Every kill with <Catchy Lick> adds {strength_per_kill} Strength for good, {captain_strength_multiplier} times that for captains.",
+    "uk": "Кожне вбивство «<Catchy Lick>» назавжди додає {strength_per_kill} сили, за капітана — у {captain_strength_multiplier} рази більше.",
+    "ru": "Каждое убийство <Catchy Lick> навсегда добавляет {strength_per_kill} силы, за капитана — в {captain_strength_multiplier} раза больше."
+  },
+  "frogling_flippers": {
+    "en": "<Frogstomp> deals {damage_pct_per_strength_step}% more for every {strength_step} Strength.",
+    "uk": "«<Frogstomp>» завдає на {damage_pct_per_strength_step}% більше за кожні {strength_step} сили.",
+    "ru": "<Frogstomp> наносит на {damage_pct_per_strength_step}% больше за каждые {strength_step} силы."
+  },
+  "stomping_metronome": {
+    "en": "<Amphibian Rhapsody> opens at level 1; every beat you hit sends a <Frogstomp>.",
+    "uk": "«<Amphibian Rhapsody>» доступне з 1 рівня; кожне влучання в ритм пускає «<Frogstomp>».",
+    "ru": "<Amphibian Rhapsody> доступен с 1 уровня; каждое попадание в ритм пускает <Frogstomp>."
+  },
+  "swan_song_score": {
+    "en": "Enemies that die under <Croak of Genius> explode for {explosion_pct}% of the damage left.",
+    "uk": "Вороги, що гинуть під «<Croak of Genius>», вибухають на {explosion_pct}% решти шкоди.",
+    "ru": "Враги, погибшие под <Croak of Genius>, взрываются на {explosion_pct}% оставшегося урона."
+  },
+  "bronze_legion_emblem": {
+    "en": "A small <Overwhelming Odds> strikes an enemy near you every {AbilityCooldown} s.",
+    "uk": "Мале «<Overwhelming Odds>» б’є ворога поруч раз на {AbilityCooldown} с.",
+    "ru": "Малый <Overwhelming Odds> бьёт врага рядом раз в {AbilityCooldown} с."
+  },
+  "commanders_warhorn": {
+    "en": "<Gladiators, Unite!> opens at level 1 and calls {trooper_count} soldiers that cannot be hurt.",
+    "uk": "«<Gladiators, Unite!>» доступне з 1 рівня й кличе {trooper_count} солдатів, яких не поранити.",
+    "ru": "<Gladiators, Unite!> доступен с 1 уровня и зовёт {trooper_count} солдат, которых не ранить."
+  },
+  "pyrebrand": {
+    "en": "<Press the Attack> heals {max_health_regen_pct}% of max health a second and burns enemies near.",
+    "uk": "«<Press the Attack>» лікує {max_health_regen_pct}% максимального здоров’я за секунду й палить ворогів поруч.",
+    "ru": "<Press the Attack> лечит {max_health_regen_pct}% максимального здоровья в секунду и жжёт врагов рядом."
+  },
+  "stonehall_gauntlet": {
+    "en": "Attacks have a {courage_chance_pct}% chance of <Moment of Courage>; allies get half of that.",
+    "uk": "Атаки мають {courage_chance_pct}% шансу на «<Moment of Courage>»; союзники — удвічі менше.",
+    "ru": "Атаки имеют {courage_chance_pct}% шанса на <Moment of Courage>; союзники — вдвое меньше."
+  },
+  "brightest_core": {
+    "en": "<Light Strike Array> shoots {projectile_count} fireballs at the nearest enemies.",
+    "uk": "«<Light Strike Array>» пускає {projectile_count} вогняних куль у найближчих ворогів.",
+    "ru": "<Light Strike Array> пускает {projectile_count} огненных шаров в ближайших врагов."
+  },
+  "dancing_dragon": {
+    "en": "<Dragon Slave> flies {bonus_cast_range} farther and drops <Light Strike Array> on its way.",
+    "uk": "«<Dragon Slave>» летить на {bonus_cast_range} далі й дорогою кидає «<Light Strike Array>».",
+    "ru": "<Dragon Slave> летит на {bonus_cast_range} дальше и по пути бросает <Light Strike Array>."
+  },
+  "smoldering_soul": {
+    "en": "Attacks set enemies on fire: {burn_power_pct_per_stack}% for every <Fiery Soul> stack.",
+    "uk": "Атаки підпалюють ворогів: {burn_power_pct_per_stack}% за кожен заряд «<Fiery Soul>».",
+    "ru": "Атаки поджигают врагов: {burn_power_pct_per_stack}% за каждый заряд <Fiery Soul>."
+  },
+  "splintered_bolt": {
+    "en": "<Laguna Blade> opens at level 1, deals {bonus_damage} more and fires {additional_targets} extra bolts.",
+    "uk": "«<Laguna Blade>» доступне з 1 рівня, завдає на {bonus_damage} більше й пускає ще {additional_targets} блискавки.",
+    "ru": "<Laguna Blade> доступен с 1 уровня, наносит на {bonus_damage} больше и пускает ещё {additional_targets} молнии."
+  },
+  "porters_gauntlets": {
+    "en": "<Dispose> grabs everyone within {grab_radius} and throws them all where you want.",
+    "uk": "«<Dispose>» хапає всіх у радіусі {grab_radius} і кидає їх туди, куди скажете.",
+    "ru": "<Dispose> хватает всех в радиусе {grab_radius} и бросает их туда, куда скажете."
+  },
+  "royal_escort_sash": {
+    "en": "<Bodyguard> covers all allies within {radius} at once, with a shared barrier.",
+    "uk": "«<Bodyguard>» прикриває одразу всіх союзників у радіусі {radius}, бар’єр спільний.",
+    "ru": "<Bodyguard> прикрывает сразу всех союзников в радиусе {radius}, барьер общий."
+  },
+  "springstep_boots": {
+    "en": "<Unleash> opens at level 1; <Rebound> ends with a full combo.",
+    "uk": "«<Unleash>» доступне з 1 рівня; «<Rebound>» закінчується повною серією ударів.",
+    "ru": "<Unleash> доступен с 1 уровня; <Rebound> заканчивается полной серией ударов."
+  },
+  "tempest_wraps": {
+    "en": "<Unleash> opens at level 1; combos speed you up, and pulses cut cooldowns by {pulse_cooldown_reduction} s.",
+    "uk": "«<Unleash>» доступне з 1 рівня; серії пришвидшують вас, а хвилі скорочують зарядки на {pulse_cooldown_reduction} с.",
+    "ru": "<Unleash> доступен с 1 уровня; серии ускоряют вас, а волны сокращают перезарядки на {pulse_cooldown_reduction} с."
+  },
+  "boomstick": {
+    "en": "<Spear of Mars> explodes where it stops and throws enemies away.",
+    "uk": "«<Spear of Mars>» вибухає там, де спиняється, і розкидає ворогів.",
+    "ru": "<Spear of Mars> взрывается там, где останавливается, и разбрасывает врагов."
+  },
+  "colosseum": {
+    "en": "<Arena of Blood> has {ring_count} walls, and their bonuses add up.",
+    "uk": "«<Arena of Blood>» має {ring_count} стіни, і їхні бонуси складаються.",
+    "ru": "<Arena of Blood> имеет {ring_count} стены, и их бонусы складываются."
+  },
+  "legion_standard": {
+    "en": "With <Bulwark> on, {soldier_count} soldiers walk with you and hit everyone in front.",
+    "uk": "З «<Bulwark>» поруч ідуть {soldier_count} солдатів і б’ють усіх перед собою.",
+    "ru": "С <Bulwark> рядом идут {soldier_count} солдат и бьют всех перед собой."
+  },
+  "total_rebuke": {
+    "en": "<God's Rebuke> first jumps to the place, then hits in front and behind.",
+    "uk": "«<God's Rebuke>» спершу переносить на місце, а тоді б’є спереду й ззаду.",
+    "ru": "<God's Rebuke> сначала переносит на место, а потом бьёт спереди и сзади."
+  },
+  "moonlit_fletching": {
+    "en": "A captain or boss killed with <Sacred Arrow> adds {damage_per_kill_pct}% to its damage for good.",
+    "uk": "Капітан чи бос, убитий «<Sacred Arrow>», назавжди додає їй {damage_per_kill_pct}% шкоди.",
+    "ru": "Капитан или босс, убитый <Sacred Arrow>, навсегда добавляет ей {damage_per_kill_pct}% урона."
+  },
+  "moonstrider_saddle": {
+    "en": "Nothing hurts you during <Leap>; allies near the landing get its bonuses and turn invisible.",
+    "uk": "Під час «<Leap>» вас не поранити; союзники біля приземлення дістають її бонуси й невидимість.",
+    "ru": "Во время <Leap> вас не ранить; союзники у приземления получают её бонусы и невидимость."
+  },
+  "starcallers_sight": {
+    "en": "<Starstorm> is held up to {max_channel_time} s and drops a meteor every {starstorm_interval} s.",
+    "uk": "«<Starstorm>» тримається до {max_channel_time} с і кидає метеор кожні {starstorm_interval} с.",
+    "ru": "<Starstorm> держится до {max_channel_time} с и бросает метеор каждые {starstorm_interval} с."
+  },
+  "sunburst_quiver": {
+    "en": "<Solar Flare> opens at level 1 and gives allies {quiver_bonus_pct}% of your quiver's magic damage.",
+    "uk": "«<Solar Flare>» доступне з 1 рівня й дає союзникам {quiver_bonus_pct}% магічної шкоди вашого сагайдака.",
+    "ru": "<Solar Flare> доступен с 1 уровня и даёт союзникам {quiver_bonus_pct}% магического урона вашего колчана."
+  },
+  "deadeye_flintlocks": {
+    "en": "When <Gunslinger> fires twice, the enemies hit also shoot a <Dead Shot> at {bounce_strength_pct}%.",
+    "uk": "Коли спрацьовує «<Gunslinger>», зачеплені вороги випускають «<Dead Shot>» на {bounce_strength_pct}%.",
+    "ru": "Когда срабатывает <Gunslinger>, задетые враги выпускают <Dead Shot> на {bounce_strength_pct}%."
+  },
+  "restless_round": {
+    "en": "<Dead Shot> leaves a ghost that circles for {revenant_duration} s, hurts and silences.",
+    "uk": "«<Dead Shot>» лишає привида, що {revenant_duration} с кружляє, ранить і накладає німоту.",
+    "ru": "<Dead Shot> оставляет призрака, который {revenant_duration} с кружит, ранит и накладывает немоту."
+  },
+  "revenant_charm": {
+    "en": "The ghosts of <The Calling> hunt enemies by themselves, one hit every {base_attack_time} s.",
+    "uk": "Привиди «<The Calling>» самі полюють на ворогів, удар раз на {base_attack_time} с.",
+    "ru": "Призраки <The Calling> сами охотятся на врагов, удар раз в {base_attack_time} с."
+  },
+  "veilwalkers_shroud": {
+    "en": "<Pierce the Veil> opens at level 1; you fly, run {bonus_movespeed_pct}% faster, and kills make it longer.",
+    "uk": "«<Pierce the Veil>» доступне з 1 рівня; ви летите, рухаєтеся на {bonus_movespeed_pct}% швидше, а вбивства подовжують його.",
+    "ru": "<Pierce the Veil> доступен с 1 уровня; вы летите, движетесь на {bonus_movespeed_pct}% быстрее, а убийства продлевают его."
+  },
+  "false_prophets_manuscripts": {
+    "en": "<False Promise> opens at level 1; after it a hero is {bonus_movespeed_pct}% faster and hits {bonus_damage_amp_pct}% harder until the stage ends.",
+    "uk": "«<False Promise>» доступне з 1 рівня; після нього герой до кінця етапу на {bonus_movespeed_pct}% швидший і на {bonus_damage_amp_pct}% сильніший.",
+    "ru": "<False Promise> доступен с 1 уровня; после него герой до конца этапа на {bonus_movespeed_pct}% быстрее и на {bonus_damage_amp_pct}% сильнее."
+  },
+  "fatespinners_threads": {
+    "en": "Damage stopped by <Fate's Edict> comes back to enemies at {reflect_damage_pct}%.",
+    "uk": "Шкода, яку спинив «<Fate's Edict>», повертається ворогам на {reflect_damage_pct}%.",
+    "ru": "Урон, который остановил <Fate's Edict>, возвращается врагам на {reflect_damage_pct}%."
+  },
+  "pyromancers_flint": {
+    "en": "Every other spell also casts <Purifying Flames> at {efficacy_pct}%.",
+    "uk": "Кожне інше вміння застосовує ще й «<Purifying Flames>» на {efficacy_pct}%.",
+    "ru": "Каждое другое умение применяет ещё и <Purifying Flames> на {efficacy_pct}%."
+  },
+  "wheel_of_fortune": {
+    "en": "<Fortune's End> has a {crit_chance}% chance to deal {crit_multiplier}% damage.",
+    "uk": "«<Fortune's End>» має {crit_chance}% шансу завдати {crit_multiplier}% шкоди.",
+    "ru": "<Fortune's End> имеет {crit_chance}% шанса нанести {crit_multiplier}% урона."
+  },
+  "barbed_plate": {
+    "en": "<Chakram> opens at level 1; every {stacks_per_chakram} stacks of <Reactive Armor> add a small saw around you.",
+    "uk": "«<Chakram>» доступне з 1 рівня; кожні {stacks_per_chakram} зарядів «<Reactive Armor>» додають малу пилу довкола вас.",
+    "ru": "<Chakram> доступен с 1 уровня; каждые {stacks_per_chakram} зарядов <Reactive Armor> добавляют малую пилу вокруг вас."
+  },
+  "lifeline_chain": {
+    "en": "<Timber Chain> gives a barrier for {barrier_duration} s and can pull you to an ally, who gets it too.",
+    "uk": "«<Timber Chain>» дає бар’єр на {barrier_duration} с і може притягти до союзника, який теж його дістане.",
+    "ru": "<Timber Chain> даёт барьер на {barrier_duration} с и может притянуть к союзнику, который тоже его получит."
+  },
+  "warped_saw": {
+    "en": "<Chakram> opens at level 1, and you get a second one that flies in a curve.",
+    "uk": "«<Chakram>» доступне з 1 рівня, і ви маєте другу, що летить дугою.",
+    "ru": "<Chakram> доступен с 1 уровня, и у вас есть вторая, которая летит дугой."
+  },
+  "whirlwind_rig": {
+    "en": "<Timber Chain> makes <Whirling Death> at {whirling_death_pct}% twice: at the hook and where you land.",
+    "uk": "«<Timber Chain>» двічі робить «<Whirling Death>» на {whirling_death_pct}%: біля гака й там, де ви спинилися.",
+    "ru": "<Timber Chain> дважды делает <Whirling Death> на {whirling_death_pct}%: у крюка и там, где вы остановились."
+  },
+  "autocannon": {
+    "en": "<Mortimer Kisses> opens at level 1; during it <Scatterblast> fires by itself every {AbilityCooldown} s.",
+    "uk": "«<Mortimer Kisses>» доступне з 1 рівня; під час нього «<Scatterblast>» стріляє сам раз на {AbilityCooldown} с.",
+    "ru": "<Mortimer Kisses> доступен с 1 уровня; во время него <Scatterblast> стреляет сам раз в {AbilityCooldown} с."
+  },
+  "dragon_shells": {
+    "en": "<Mortimer Kisses> opens at level 1; <Scatterblast> gets {bonus_charges} charges, pushes away and burns.",
+    "uk": "«<Mortimer Kisses>» доступне з 1 рівня; «<Scatterblast>» має {bonus_charges} заряди, відкидає й палить.",
+    "ru": "<Mortimer Kisses> доступен с 1 уровня; <Scatterblast> получает {bonus_charges} заряда, отбрасывает и жжёт."
+  },
+  "spread_shooter": {
+    "en": "<Lil' Shredder> hits {extra_targets} more enemies at once.",
+    "uk": "«<Lil' Shredder>» б’є ще {extra_targets} ворогів одразу.",
+    "ru": "<Lil' Shredder> бьёт ещё {extra_targets} врагов сразу."
+  },
+  "sugarsnaps": {
+    "en": "<Firesnap Cookie> grows with your Strength, heals the one who ate it and speeds them up by {bonus_movement_speed}%.",
+    "uk": "«<Firesnap Cookie>» зростає від вашої сили, лікує того, хто з’їв, і пришвидшує на {bonus_movement_speed}%.",
+    "ru": "<Firesnap Cookie> растёт от вашей силы, лечит того, кто съел, и ускоряет на {bonus_movement_speed}%."
+  },
+  "drum_magazine": {
+    "en": "During <Take Aim> every shot adds {attack_speed_per_attack} attack speed until it ends.",
+    "uk": "Під час «<Take Aim>» кожен постріл додає {attack_speed_per_attack} швидкості атаки до кінця дії.",
+    "ru": "Во время <Take Aim> каждый выстрел добавляет {attack_speed_per_attack} скорости атаки до конца действия."
+  },
+  "flak_bombs": {
+    "en": "Enemies that die in <Shrapnel> explode and stun others for {stun_duration} s.",
+    "uk": "Вороги, що гинуть у «<Shrapnel>», вибухають і приголомшують інших на {stun_duration} с.",
+    "ru": "Враги, погибшие в <Shrapnel>, взрываются и оглушают других на {stun_duration} с."
+  },
+  "sawed_off_barrel": {
+    "en": "<Headshot> can be pressed: a shot at everyone in a cone of {distance}, every {cooldown} s.",
+    "uk": "«<Headshot>» можна натиснути: постріл по всіх у конусі {distance}, раз на {cooldown} с.",
+    "ru": "<Headshot> можно нажать: выстрел по всем в конусе {distance}, раз в {cooldown} с."
+  },
+  "training_scope": {
+    "en": "<Assassinate> opens at level 1 and goes through; every captain it kills adds {captain_agility_gain} Agility for good.",
+    "uk": "«<Assassinate>» доступне з 1 рівня й пробиває наскрізь; кожен убитий ним капітан назавжди додає {captain_agility_gain} спритності.",
+    "ru": "<Assassinate> доступен с 1 уровня и пробивает насквозь; каждый убитый им капитан навсегда добавляет {captain_agility_gain} ловкости."
+  },
+  "frenzied_whistle": {
+    "en": "<Charge of Darkness> goes on to the next enemy by itself, up to {max_charges} more times.",
+    "uk": "«<Charge of Darkness>» сам біжить до наступного ворога, ще до {max_charges} разів.",
+    "ru": "<Charge of Darkness> сам бежит к следующему врагу, ещё до {max_charges} раз."
+  },
+  "heavy_dice": {
+    "en": "<Greater Bash> heals you for {bash_lifesteal_pct}% of its damage and may strike again at once.",
+    "uk": "«<Greater Bash>» лікує вас на {bash_lifesteal_pct}% своєї шкоди й може вдарити ще раз.",
+    "ru": "<Greater Bash> лечит вас на {bash_lifesteal_pct}% своего урона и может ударить ещё раз."
+  },
+  "imperators_regalia": {
+    "en": "Running with <Bulldoze>, you leave copies that bash the first enemy to come near.",
+    "uk": "Біжучи з «<Bulldoze>», ви лишаєте копії, що б’ють першого, хто наблизиться.",
+    "ru": "На бегу с <Bulldoze> вы оставляете копии, которые бьют первого, кто подойдёт."
+  },
+  "planeshifting_gauntlets": {
+    "en": "<Nether Strike> opens at level 1; after it nothing physical hurts you for {ethereal_duration} s, and you hit faster.",
+    "uk": "«<Nether Strike>» доступне з 1 рівня; після нього фізична шкода не діє {ethereal_duration} с, і ви б’єте швидше.",
+    "ru": "<Nether Strike> доступен с 1 уровня; после него физический урон не действует {ethereal_duration} с, и вы бьёте быстрее."
+  },
+  "bombastic_ordnance": {
+    "en": "<Proximity Mines> open at level 1; step on your own mine to fly {launch_distance} forward.",
+    "uk": "«<Proximity Mines>» доступні з 1 рівня; ступіть на свою міну, щоб полетіти на {launch_distance} вперед.",
+    "ru": "<Proximity Mines> доступны с 1 уровня; наступите на свою мину, чтобы полететь на {launch_distance} вперёд."
+  },
+  "cluster_charge": {
+    "en": "<Sticky Bomb> bursts into {extra_bombs} more, each {damage_falloff_pct}% weaker.",
+    "uk": "«<Sticky Bomb>» розпадається ще на {extra_bombs}, кожна на {damage_falloff_pct}% слабша.",
+    "ru": "<Sticky Bomb> распадается ещё на {extra_bombs}, каждая на {damage_falloff_pct}% слабее."
+  },
+  "medic_spring": {
+    "en": "<Blast Off!> flies {bonus_cast_range} farther, carries allies and heals them for {heal_pct}% of its damage.",
+    "uk": "«<Blast Off!>» летить на {bonus_cast_range} далі, везе союзників і лікує їх на {heal_pct}% своєї шкоди.",
+    "ru": "<Blast Off!> летит на {bonus_cast_range} дальше, везёт союзников и лечит их на {heal_pct}% своего урона."
+  },
+  "spare_coil": {
+    "en": "<Reactive Tazer> shocks everyone near and can stand on the ground as a tower.",
+    "uk": "«<Reactive Tazer>» б’є струмом усіх поруч і може стояти на землі як вежа.",
+    "ru": "<Reactive Tazer> бьёт током всех рядом и может стоять на земле как башня."
+  },
+  "berserkers_kit": {
+    "en": "<Whirling Axes> count as attacks at {rage_effect_pct}% damage.",
+    "uk": "Удари «<Whirling Axes>» рахуються за атаки на {rage_effect_pct}% шкоди.",
+    "ru": "<Whirling Axes> считаются атаками на {rage_effect_pct}% урона."
+  },
+  "hypnotic_salts": {
+    "en": "<Battle Trance> opens at level 1, and every kill makes it longer.",
+    "uk": "«<Battle Trance>» доступне з 1 рівня, і кожне вбивство подовжує його.",
+    "ru": "<Battle Trance> доступен с 1 уровня, и каждое убийство продлевает его."
+  },
+  "rage_band": {
+    "en": "<Fervor> keeps {switch_stacks_kept_pct}% when you change targets, and a dead target sends out a shot for each stack.",
+    "uk": "«<Fervor>» зберігає {switch_stacks_kept_pct}% при зміні цілі, а після її смерті за кожен заряд летить постріл.",
+    "ru": "<Fervor> сохраняет {switch_stacks_kept_pct}% при смене цели, а после её смерти за каждый заряд летит выстрел."
+  },
+  "trick_hatchets": {
+    "en": "The first hit after you change form throws <Whirling Axes>, once in {AbilityCooldown} s.",
+    "uk": "Перший удар після зміни форми кидає «<Whirling Axes>», раз на {AbilityCooldown} с.",
+    "ru": "Первый удар после смены формы бросает <Whirling Axes>, раз в {AbilityCooldown} с."
+  },
+  "bear_scouts_sash": {
+    "en": "<Fury Swipes> can be pressed: {cubs} cubs that cannot be hurt fight for {duration} s.",
+    "uk": "«<Fury Swipes>» можна натиснути: {cubs} ведмежат, яких не поранити, б’ються {duration} с.",
+    "ru": "<Fury Swipes> можно нажать: {cubs} медвежат, которых не ранить, дерутся {duration} с."
+  },
+  "dirty_claws": {
+    "en": "<Earthshock> adds a <Fury Swipes> stack, hits harder for every stack and heals you.",
+    "uk": "«<Earthshock>» додає заряд «<Fury Swipes>», б’є сильніше за кожен заряд і лікує вас.",
+    "ru": "<Earthshock> добавляет заряд <Fury Swipes>, бьёт сильнее за каждый заряд и лечит вас."
+  },
+  "rampage_paws": {
+    "en": "<Enrage> opens at level 1 and makes an <Earthshock> every {AbilityCooldown} s.",
+    "uk": "«<Enrage>» доступне з 1 рівня й робить «<Earthshock>» кожні {AbilityCooldown} с.",
+    "ru": "<Enrage> доступен с 1 уровня и делает <Earthshock> каждые {AbilityCooldown} с."
+  },
+  "sharp_shredders": {
+    "en": "Kills during <Overpower> renew it and add {base_stacks} attacks.",
+    "uk": "Убивства під час «<Overpower>» оновлюють його й додають атак: {base_stacks}.",
+    "ru": "Убийства во время <Overpower> обновляют его и добавляют атак: {base_stacks}."
+  },
+  "miasma_fang": {
+    "en": "An enemy that dies under <Venomous Gale> bursts into a poison ring that cuts magic resistance by {magic_resist_reduction}%.",
+    "uk": "Ворог, що гине під «<Venomous Gale>», лишає отруйне кільце, яке знижує опір магії на {magic_resist_reduction}%.",
+    "ru": "Враг, погибший под <Venomous Gale>, оставляет ядовитое кольцо, которое снижает сопротивление магии на {magic_resist_reduction}%."
+  },
+  "nesting_urn": {
+    "en": "A new <Plague Ward> takes in those near and becomes one big one.",
+    "uk": "Новий «<Plague Ward>» поглинає сусідні й стає одним великим.",
+    "ru": "Новый <Plague Ward> поглощает соседние и становится одним большим."
+  },
+  "serpent_locket": {
+    "en": "Allies under <Snakekiss> deal {burst_damage_pct}% of the poison left at once.",
+    "uk": "Союзники під «<Snakekiss>» одразу завдають {burst_damage_pct}% решти отрути.",
+    "ru": "Союзники под <Snakekiss> сразу наносят {burst_damage_pct}% оставшегося яда."
+  },
+  "spiteblood_gland": {
+    "en": "<Noxious Plague> opens at level 1 and goes to whoever hurts you badly.",
+    "uk": "«<Noxious Plague>» доступне з 1 рівня й переходить на того, хто сильно вас ранить.",
+    "ru": "<Noxious Plague> доступен с 1 уровня и переходит на того, кто сильно вас ранит."
+  },
+  "aether_echoes": {
+    "en": "<Astral Step> opens at level 1; each jump leaves an <Aether Remnant> at both ends.",
+    "uk": "«<Astral Step>» доступне з 1 рівня; кожен стрибок лишає «<Aether Remnant>» з обох боків.",
+    "ru": "<Astral Step> доступен с 1 уровня; каждый прыжок оставляет <Aether Remnant> с обеих сторон."
+  },
+  "dimensional_blade": {
+    "en": "<Astral Step> opens at level 1; the next {cleave_attacks} attacks reach {cleave_distance} ahead and mark everyone.",
+    "uk": "«<Astral Step>» доступне з 1 рівня; наступні атаки ({cleave_attacks}) б’ють на {cleave_distance} вперед і мітять усіх.",
+    "ru": "<Astral Step> доступен с 1 уровня; следующие атаки ({cleave_attacks}) бьют на {cleave_distance} вперёд и метят всех."
+  },
+  "reverberating_gloves": {
+    "en": "The barrier of <Resonant Pulse> also gives attack speed, {attack_speed_pct}% of its size.",
+    "uk": "Бар’єр «<Resonant Pulse>» дає ще й швидкість атаки, {attack_speed_pct}% свого розміру.",
+    "ru": "Барьер <Resonant Pulse> даёт ещё и скорость атаки, {attack_speed_pct}% своего размера."
+  },
+  "rift_aid_kit": {
+    "en": "<Dissimilate> lasts {phase_duration} s, takes allies along and heals them.",
+    "uk": "«<Dissimilate>» триває {phase_duration} с, бере союзників із собою й лікує їх.",
+    "ru": "<Dissimilate> длится {phase_duration} с, берёт союзников с собой и лечит их."
+  },
+  "behemoths_sinew": {
+    "en": "Every strong enemy that dies soon after <Powershot> adds {damage_per_marked_kill} to its damage for good.",
+    "uk": "Кожен сильний ворог, що гине невдовзі після «<Powershot>», назавжди додає {damage_per_marked_kill} до її шкоди.",
+    "ru": "Каждый сильный враг, погибший вскоре после <Powershot>, навсегда добавляет {damage_per_marked_kill} к её урону."
+  },
+  "bladed_fletchettes": {
+    "en": "<Windrun> works on all allies, and each dodged attack is answered with an arrow.",
+    "uk": "«<Windrun>» діє на всіх союзників, а на кожну ухилену атаку летить стріла у відповідь.",
+    "ru": "<Windrun> действует на всех союзников, а на каждую уклонённую атаку летит ответная стрела."
+  },
+  "scattering_prism": {
+    "en": "<Focus Fire> on yourself shoots at everyone around.",
+    "uk": "«<Focus Fire>» на себе стріляє по всіх довкола.",
+    "ru": "<Focus Fire> на себя стреляет по всем вокруг."
+  },
+  "sunbreeze_twine": {
+    "en": "Each enemy caught by <Shackleshot> makes you {damage_amp_per_hero}% stronger for {buff_duration} s; creeps count for less.",
+    "uk": "Кожен ворог у «<Shackleshot>» робить вас на {damage_amp_per_hero}% сильнішою на {buff_duration} с; кріпи дають менше.",
+    "ru": "Каждый враг в <Shackleshot> делает вас на {damage_amp_per_hero}% сильнее на {buff_duration} с; крипы дают меньше."
+  },
+  "arcane_bolt": {
+    "en": "A bolt hits the nearest enemy every {AbilityCooldown} s: {base_damage} + {int_damage_pct}% of your Intelligence.",
+    "uk": "Раз на {AbilityCooldown} с у найближчого ворога летить заряд: {base_damage} + {int_damage_pct}% вашого інтелекту.",
+    "ru": "Раз в {AbilityCooldown} с в ближайшего врага летит заряд: {base_damage} + {int_damage_pct}% вашего интеллекта."
+  },
+  "caustic_finale": {
+    "en": "Enemies with your debuff explode when they die: {explosion_damage} + {explosion_pct}% of all your attributes.",
+    "uk": "Вороги з вашим негативним ефектом вибухають після смерті: {explosion_damage} + {explosion_pct}% усіх ваших характеристик.",
+    "ru": "Враги с вашим отрицательным эффектом взрываются после смерти: {explosion_damage} + {explosion_pct}% всех ваших атрибутов."
+  },
+  "chaotic_sacrifice": {
+    "en": "A golem you control comes at the start of a stage and when somebody dies, for {golem_duration} s.",
+    "uk": "На початку етапу й коли хтось гине, з’являється ваш голем на {golem_duration} с.",
+    "ru": "В начале этапа и когда кто-то гибнет, появляется ваш голем на {golem_duration} с."
+  },
+  "clasureme_cloak": {
+    "en": "When hurt, {dodge_chance_pct}% chance to be untouchable and fast for {speed_duration} s.",
+    "uk": "Коли вас ранять, {dodge_chance_pct}% шансу стати невразливим і швидким на {speed_duration} с.",
+    "ru": "Когда вас ранят, {dodge_chance_pct}% шанса стать неуязвимым и быстрым на {speed_duration} с."
+  },
+  "death_ward": {
+    "en": "Your ultimate also puts a ward for {ward_duration} s: {damage} pure damage a hit, jumping between enemies.",
+    "uk": "Ваша надздібність ставить ще й вард на {ward_duration} с: {damage} чистої шкоди за удар, що перескакує між ворогами.",
+    "ru": "Ваша ультимативная способность ставит ещё и вард на {ward_duration} с: {damage} чистого урона за удар, который скачет между врагами."
+  },
+  "deploy_turrets": {
+    "en": "Every {casts_per_drop} spells drop {turret_count} turrets that shoot for {turret_duration} s.",
+    "uk": "Кожні {casts_per_drop} вмінь скидають {turret_count} турелі, що стріляють {turret_duration} с.",
+    "ru": "Каждые {casts_per_drop} умений сбрасывают {turret_count} турели, которые стреляют {turret_duration} с."
+  },
+  "eldwurms_heart": {
+    "en": "After {kill_count} kills you are a dragon for {duration} s: faster, longer range, damage around the target.",
+    "uk": "Після {kill_count} убивств ви дракон на {duration} с: швидший, б’єте здалеку й по площі.",
+    "ru": "После {kill_count} убийств вы дракон на {duration} с: быстрее, бьёте издалека и по площади."
+  },
+  "fatal_bonds": {
+    "en": "Your debuffs tie enemies together for {bond_duration} s; each takes {damage_share_pct}% of what the others get.",
+    "uk": "Ваші негативні ефекти зв’язують ворогів на {bond_duration} с; кожен дістає {damage_share_pct}% шкоди інших.",
+    "ru": "Ваши отрицательные эффекты связывают врагов на {bond_duration} с; каждый получает {damage_share_pct}% урона остальных."
+  },
+  "froglings": {
+    "en": "Spells call a small frog for {frogling_duration} s; its songs hurt enemies, speed allies up or heal.",
+    "uk": "Уміння кличуть жабеня на {frogling_duration} с; його пісні ранять ворогів, пришвидшують союзників або лікують.",
+    "ru": "Умения зовут лягушонка на {frogling_duration} с; его песни ранят врагов, ускоряют союзников или лечат."
+  },
+  "frostbite_skull": {
+    "en": "Magic and pure damage freeze: each stack slows by {slow_pct}% and hurts with your Intelligence.",
+    "uk": "Магічна й чиста шкода морозить: кожен заряд сповільнює на {slow_pct}% і ранить від вашого інтелекту.",
+    "ru": "Магический и чистый урон морозит: каждый заряд замедляет на {slow_pct}% и ранит от вашего интеллекта."
+  },
+  "gatling_core": {
+    "en": "Every attack adds {attack_speed_per_stack} attack speed, up to {max_stacks} times, until you move.",
+    "uk": "Кожна атака додає {attack_speed_per_stack} швидкості атаки, до {max_stacks} разів, поки ви не зрушите.",
+    "ru": "Каждая атака добавляет {attack_speed_per_stack} скорости атаки, до {max_stacks} раз, пока вы не сдвинетесь."
+  },
+  "goblins_greed": {
+    "en": "Kills drop bags of {min_bonus_gold} to {max_bonus_gold} gold.",
+    "uk": "Убивства лишають мішечки з {min_bonus_gold}–{max_bonus_gold} золота.",
+    "ru": "Убийства оставляют мешочки с {min_bonus_gold}–{max_bonus_gold} золота."
+  },
+  "gummy_vitamin": {
+    "en": "Attacks raise a zombie that hits with {zombie_damage} + {zombie_damage_strength_pct}% of your Strength.",
+    "uk": "Атаки піднімають зомбі, що б’є на {zombie_damage} + {zombie_damage_strength_pct}% вашої сили.",
+    "ru": "Атаки поднимают зомби, который бьёт на {zombie_damage} + {zombie_damage_strength_pct}% вашей силы."
+  },
+  "kazurai_katana": {
+    "en": "Attacks make enemies bleed for {katana_bleed_duration} s, {katana_bleed_attack_damage_pct}% of the hit a second, and it stacks.",
+    "uk": "Атаки викликають кровотечу на {katana_bleed_duration} с, {katana_bleed_attack_damage_pct}% удару за секунду, вона складається.",
+    "ru": "Атаки вызывают кровотечение на {katana_bleed_duration} с, {katana_bleed_attack_damage_pct}% удара в секунду, оно складывается."
+  },
+  "mark": {
+    "en": "The healthiest enemy near gets a mark: a hit on it deals {base_crit_pct}% and stuns.",
+    "uk": "Найздоровіший ворог поруч дістає мітку: удар по ньому завдає {base_crit_pct}% і приголомшує.",
+    "ru": "Самый здоровый враг рядом получает метку: удар по нему наносит {base_crit_pct}% и оглушает."
+  },
+  "moon_glaive": {
+    "en": "Attacks jump {bounces} times to enemies near, each time {damage_reduction_percent}% weaker.",
+    "uk": "Атаки {bounces} рази перескакують на ворогів поруч, щоразу на {damage_reduction_percent}% слабші.",
+    "ru": "Атаки {bounces} раза перескакивают на врагов рядом, каждый раз на {damage_reduction_percent}% слабее."
+  },
+  "old_pebble": {
+    "en": "After every fight you gain {bonus_armor} armor, {bonus_damage} damage and {move_speed} speed, but lose {attack_speed_reduction}% attack speed.",
+    "uk": "Після кожного бою ви дістаєте {bonus_armor} броні, {bonus_damage} шкоди й {move_speed} швидкості, але втрачаєте {attack_speed_reduction}% швидкості атаки.",
+    "ru": "После каждого боя вы получаете {bonus_armor} брони, {bonus_damage} урона и {move_speed} скорости, но теряете {attack_speed_reduction}% скорости атаки."
+  },
+  "overload": {
+    "en": "After a spell your next {charges_per_cast} attacks also deal {max_mana_pct_damage}% of your max mana around.",
+    "uk": "Після вміння наступні атаки ({charges_per_cast}) завдають довкола ще {max_mana_pct_damage}% вашої максимальної мани.",
+    "ru": "После умения следующие атаки ({charges_per_cast}) наносят вокруг ещё {max_mana_pct_damage}% вашей максимальной маны."
+  },
+  "proximity_mine": {
+    "en": "You drop a mine every {distance_per_mine} units: {mine_damage} magic damage, and enemies lose magic resistance.",
+    "uk": "Кожні {distance_per_mine} одиниць шляху ви лишаєте міну: {mine_damage} магічної шкоди, а вороги втрачають опір магії.",
+    "ru": "Каждые {distance_per_mine} единиц пути вы оставляете мину: {mine_damage} магического урона, а враги теряют сопротивление магии."
+  },
+  "shopkeepers_favor": {
+    "en": "The first reroll of every stage is free and does not raise the price.",
+    "uk": "Перша заміна в крамниці на кожному етапі безкоштовна й не підвищує ціну.",
+    "ru": "Первая замена в лавке на каждом этапе бесплатна и не поднимает цену."
+  },
+  "side_gunner": {
+    "en": "A gunner rides with you and attacks as you do every {sidegunner_fire_rate} s.",
+    "uk": "З вами їде стрілець і б’є вашою атакою раз на {sidegunner_fire_rate} с.",
+    "ru": "С вами едет стрелок и бьёт вашей атакой раз в {sidegunner_fire_rate} с."
+  },
+  "spectral_prowlers": {
+    "en": "You run {bonus_movement_speed_pct}% faster through everyone; your trail speeds allies up and hurts enemies.",
+    "uk": "Ви рухаєтеся на {bonus_movement_speed_pct}% швидше крізь усіх; ваш слід пришвидшує союзників і ранить ворогів.",
+    "ru": "Вы движетесь на {bonus_movement_speed_pct}% быстрее сквозь всех; ваш след ускоряет союзников и ранит врагов."
+  },
+  "strygwyrs_tooth": {
+    "en": "Kills heal {max_health_on_kill}% of max health; your first spell also paints a blood circle.",
+    "uk": "Убивства лікують {max_health_on_kill}% максимального здоров’я; ваше перше вміння ще й малює криваве коло.",
+    "ru": "Убийства лечат {max_health_on_kill}% максимального здоровья; ваше первое умение ещё и рисует кровавый круг."
+  },
+  "tag_team": {
+    "en": "Enemies within {radius} are slower and take {physical_damage_amp_pct}% more physical damage; attacks may crit.",
+    "uk": "Вороги в радіусі {radius} повільніші й дістають на {physical_damage_amp_pct}% більше фізичної шкоди; атаки можуть бути критичними.",
+    "ru": "Враги в радиусе {radius} медленнее и получают на {physical_damage_amp_pct}% больше физического урона; атаки могут быть критическими."
+  },
+  "tailwind": {
+    "en": "Every attack adds {movespeed_bonus}% speed and {evasion_per_stack}% evasion for {duration} s.",
+    "uk": "Кожна атака додає {movespeed_bonus}% швидкості й {evasion_per_stack}% ухилення на {duration} с.",
+    "ru": "Каждая атака добавляет {movespeed_bonus}% скорости и {evasion_per_stack}% уклонения на {duration} с."
+  },
+  "tether": {
+    "en": "Ties you to {max_tethers} allies near: both run {movespeed}% faster, and your healing goes to them too.",
+    "uk": "Зв’язує вас із союзниками поруч ({max_tethers}): обоє швидші на {movespeed}%, а ваше лікування діє й на них.",
+    "ru": "Связывает вас с союзниками рядом ({max_tethers}): оба быстрее на {movespeed}%, а ваше лечение действует и на них."
+  },
+  "veil_of_avernus": {
+    "en": "{health_to_barrier_pct}% of max health becomes a barrier that comes back every {AbilityCooldown} s, cleans you and explodes.",
+    "uk": "{health_to_barrier_pct}% максимального здоров’я стає бар’єром, що вертається раз на {AbilityCooldown} с, очищує вас і вибухає.",
+    "ru": "{health_to_barrier_pct}% максимального здоровья становится барьером, который возвращается раз в {AbilityCooldown} с, очищает вас и взрывается."
+  },
+  "wisp_spirits": {
+    "en": "Up to {spirit_count} spirits fly around you and explode on captains.",
+    "uk": "До {spirit_count} духів літають довкола вас і вибухають об капітанів.",
+    "ru": "До {spirit_count} духов летают вокруг вас и взрываются о капитанов."
+  },
+  "admirals_cutlass": {
+    "en": "Every {AbilityCooldown} s an attack deals {damage_bonus} + {str_damage_pct}% of your Strength more and cleaves.",
+    "uk": "Раз на {AbilityCooldown} с атака завдає на {damage_bonus} + {str_damage_pct}% вашої сили більше й б’є по площі.",
+    "ru": "Раз в {AbilityCooldown} с атака наносит на {damage_bonus} + {str_damage_pct}% вашей силы больше и бьёт по площади."
+  },
+  "aggrons_lucky_tibia": {
+    "en": "A spell you cast has a {refresh_pct}% chance to be ready again.",
+    "uk": "Застосоване вміння має {refresh_pct}% шансу одразу бути готовим знову.",
+    "ru": "Применённое умение имеет {refresh_pct}% шанса сразу быть готовым снова."
+  },
+  "berserkers_blood": {
+    "en": "No mana: spells cost health. You heal by your Strength, and attacks burn.",
+    "uk": "Мани немає: уміння коштують здоров’я. Ви лікуєтеся від сили, а атаки палять.",
+    "ru": "Маны нет: умения стоят здоровья. Вы лечитесь от силы, а атаки жгут."
+  },
+  "bristleback": {
+    "en": "{back_damage_reduction}% less damage from behind, {side_damage_reduction}% from the sides, and quills fly every {AbilityCooldown} s.",
+    "uk": "На {back_damage_reduction}% менше шкоди ззаду, на {side_damage_reduction}% з боків, і раз на {AbilityCooldown} с летять голки.",
+    "ru": "На {back_damage_reduction}% меньше урона сзади, на {side_damage_reduction}% с боков, и раз в {AbilityCooldown} с летят иглы."
+  },
+  "dark_rift_scythe": {
+    "en": "Kills give cleave that grows by {distance_per_kill} each time and hits for {cleave_damage_pct}%.",
+    "uk": "Убивства дають удар по площі, що щоразу зростає на {distance_per_kill} і б’є на {cleave_damage_pct}%.",
+    "ru": "Убийства дают удар по площади, который каждый раз растёт на {distance_per_kill} и бьёт на {cleave_damage_pct}%."
+  },
+  "healing_ward": {
+    "en": "Stand still for {still_duration} s and you heal everyone within {aura_radius} by {heal_pct}% a second.",
+    "uk": "Постійте {still_duration} с — і лікуватимете всіх у радіусі {aura_radius} на {heal_pct}% за секунду.",
+    "ru": "Постойте {still_duration} с — и будете лечить всех в радиусе {aura_radius} на {heal_pct}% в секунду."
+  },
+  "jaw_of_the_vile": {
+    "en": "{lifesteal_pct}% lifesteal, and {health_per_captain_kill} max health for good for every captain you kill.",
+    "uk": "{lifesteal_pct}% вампіризму й назавжди {health_per_captain_kill} максимального здоров’я за кожного вбитого капітана.",
+    "ru": "{lifesteal_pct}% вампиризма и навсегда {health_per_captain_kill} максимального здоровья за каждого убитого капитана."
+  },
+  "juxtapose": {
+    "en": "Attacks have a {proc_chance_pct}% chance to make a copy of you, up to {max_illusions} at once.",
+    "uk": "Атаки мають {proc_chance_pct}% шансу створити вашу копію, до {max_illusions} водночас.",
+    "ru": "Атаки имеют {proc_chance_pct}% шанса создать вашу копию, до {max_illusions} одновременно."
+  },
+  "kraken_shell": {
+    "en": "Blocks {damage_block} of every attack; captains drop fish that add {fish_attack_range} range and {fish_damage_block} block for good.",
+    "uk": "Гасить {damage_block} шкоди кожної атаки; з капітанів падає риба, що назавжди додає {fish_attack_range} дальності й {fish_damage_block} захисту.",
+    "ru": "Гасит {damage_block} урона каждой атаки; с капитанов падает рыба, которая навсегда добавляет {fish_attack_range} дальности и {fish_damage_block} защиты."
+  },
+  "nishai_totem": {
+    "en": "Every spell stuns those within {aftershock_range} for {stun_duration} s and deals {aftershock_damage} damage.",
+    "uk": "Кожне вміння приголомшує всіх у радіусі {aftershock_range} на {stun_duration} с і завдає {aftershock_damage} шкоди.",
+    "ru": "Каждое умение оглушает всех в радиусе {aftershock_range} на {stun_duration} с и наносит {aftershock_damage} урона."
+  },
+  "oyo_malt_draught": {
+    "en": "{status_resist}% resistance to effects and healing at low health, but your speed jumps up and down.",
+    "uk": "{status_resist}% опору ефектам і лікування, коли здоров’я мало, але швидкість стрибає вгору й униз.",
+    "ru": "{status_resist}% сопротивления эффектам и лечение при низком здоровье, но скорость скачет вверх и вниз."
+  },
+  "purification": {
+    "en": "When you heal somebody, enemies within {radius} take {heal_to_damage_pct}% of it as magic damage.",
+    "uk": "Коли ви когось лікуєте, вороги в радіусі {radius} дістають {heal_to_damage_pct}% цього як магічну шкоду.",
+    "ru": "Когда вы кого-то лечите, враги в радиусе {radius} получают {heal_to_damage_pct}% этого как магический урон."
+  },
+  "shadow_wave": {
+    "en": "A hit of over {trigger_damage} on you or an ally sends a wave: {damage} healing for friends, {damage} damage to enemies.",
+    "uk": "Удар понад {trigger_damage} по вас чи союзнику пускає хвилю: {damage} лікування своїм, {damage} шкоди ворогам.",
+    "ru": "Удар свыше {trigger_damage} по вам или союзнику пускает волну: {damage} лечения своим, {damage} урона врагам."
+  },
+  "supernova": {
+    "en": "Once a stage, instead of dying you are a sun for {egg_duration} s, then come back with full health.",
+    "uk": "Раз на етап замість смерті ви стаєте сонцем на {egg_duration} с, а тоді вертаєтеся з повним здоров’ям.",
+    "ru": "Раз за этап вместо смерти вы становитесь солнцем на {egg_duration} с, а потом возвращаетесь с полным здоровьем."
+  },
+  "trample_hooves": {
+    "en": "Every {step_distance} units you walk hit those near for {attack_reduction}% of your attack.",
+    "uk": "Кожні {step_distance} одиниць шляху б’ють усіх поруч на {attack_reduction}% вашої атаки.",
+    "ru": "Каждые {step_distance} единиц пути бьют всех рядом на {attack_reduction}% вашей атаки."
+  },
+  "unicycle": {
+    "en": "Ride a unicycle: very fast, {damage} magic damage to everyone you run over.",
+    "uk": "Їдьте на моноциклі: дуже швидко, {damage} магічної шкоди кожному, кого переїдете.",
+    "ru": "Езжайте на одноколёсном: очень быстро, {damage} магического урона каждому, кого переедете."
+  },
+  "whirling_death": {
+    "en": "Every spell spins blades: {whirling_damage} + {damage_per_armor} times your armor as pure damage.",
+    "uk": "Кожне вміння крутить леза: {whirling_damage} + {damage_per_armor} вашої броні чистою шкодою.",
+    "ru": "Каждое умение крутит лезвия: {whirling_damage} + {damage_per_armor} вашей брони чистым уроном."
+  },
+  "wild_raptors": {
+    "en": "{hawk_count} birds dive at enemies for {dive_damage} + {dive_damage_strength_pct}% of your Strength and hold them.",
+    "uk": "{hawk_count} птахи пікірують на ворогів на {dive_damage} + {dive_damage_strength_pct}% вашої сили й тримають їх.",
+    "ru": "{hawk_count} птицы пикируют на врагов на {dive_damage} + {dive_damage_strength_pct}% вашей силы и держат их."
+  },
+  "bone_guard": {
+    "en": "Every kill raises a skeleton for {skeleton_duration} s, up to {max_skeletons}; they fight by themselves.",
+    "uk": "Кожне вбивство піднімає скелета на {skeleton_duration} с, до {max_skeletons}; вони б’ються самі.",
+    "ru": "Каждое убийство поднимает скелета на {skeleton_duration} с, до {max_skeletons}; они дерутся сами."
+  },
+  "gorgons_gem": {
+    "en": "{str_to_int}% of your base Strength becomes Intelligence, and mana is your barrier; spells give it back.",
+    "uk": "{str_to_int}% базової сили стає інтелектом, а мана — бар’єром; уміння її повертають.",
+    "ru": "{str_to_int}% базовой силы становится интеллектом, а мана — барьером; умения её возвращают."
+  },
+  "holy_persuasion": {
+    "en": "A killed enemy has a {chance}% chance to fight for you for {duration} s.",
+    "uk": "Убитий ворог має {chance}% шансу битися за вас {duration} с.",
+    "ru": "Убитый враг имеет {chance}% шанса драться за вас {duration} с."
+  },
+  "runic_infusion": {
+    "en": "A random power rune at the start of a stage and every {AbilityCooldown} s.",
+    "uk": "Випадкова руна сили на початку етапу й кожні {AbilityCooldown} с.",
+    "ru": "Случайная руна силы в начале этапа и каждые {AbilityCooldown} с."
+  },
+  "stormcrafters_armor": {
+    "en": "A hit of over {health_pct_threshold}% of max health throws enemies back and makes you untouchable for {invulnerability_duration} s.",
+    "uk": "Удар понад {health_pct_threshold}% максимального здоров’я відкидає ворогів і робить вас невразливим на {invulnerability_duration} с.",
+    "ru": "Удар свыше {health_pct_threshold}% максимального здоровья отбрасывает врагов и делает вас неуязвимым на {invulnerability_duration} с."
+  },
+  "curiosity": {
+    "en": "Spells cast near you add attack damage, longer effects and wider areas; a captain killed with a spell adds them for good.",
+    "uk": "Уміння поруч додають шкоди атаки, довших ефектів і ширшої площі; капітан, убитий умінням, — назавжди.",
+    "ru": "Умения рядом добавляют урона атаки, более долгих эффектов и более широкой площади; капитан, убитый умением, — навсегда."
+  },
+  "lightning_hands": {
+    "en": "Attacks have a {proc_chance_pct}% chance of lightning that jumps to {jump_count} enemies.",
+    "uk": "Атаки мають {proc_chance_pct}% шансу на блискавку, що перескакує на {jump_count} ворогів.",
+    "ru": "Атаки имеют {proc_chance_pct}% шанса на молнию, которая перескакивает на {jump_count} врагов."
+  },
+  "shukuchi": {
+    "en": "A key makes you invisible and as fast as possible for {duration} s; those you touch take {damage}.",
+    "uk": "Клавіша робить вас невидимим і найшвидшим на {duration} с; хто торкнеться — дістане {damage}.",
+    "ru": "Клавиша делает вас невидимым и самым быстрым на {duration} с; кого заденете — получит {damage}."
+  },
+  "sun_beam": {
+    "en": "A spell cast on somebody lets out a beam for {beam_duration} s: it hurts enemies and heals allies.",
+    "uk": "Уміння на когось випускає промінь на {beam_duration} с: він ранить ворогів і лікує союзників.",
+    "ru": "Умение на кого-то выпускает луч на {beam_duration} с: он ранит врагов и лечит союзников."
+  },
+  "counter_helix": {
+    "en": "Every {trigger_attacks} attacks given or taken you spin for {damage_pct}% of your attack as pure damage.",
+    "uk": "Кожні {trigger_attacks} атак, ваших чи по вас, ви крутитеся на {damage_pct}% атаки чистою шкодою.",
+    "ru": "Каждые {trigger_attacks} атак, ваших или по вам, вы крутитесь на {damage_pct}% атаки чистым уроном."
+  },
+  "fire_remnant": {
+    "en": "Enemies near you burn by {immolation_primary_pct}% of your main attribute; teleports leave a copy to dash back to.",
+    "uk": "Вороги поруч горять на {immolation_primary_pct}% вашої основної характеристики; телепорт лишає копію, до якої можна стрибнути.",
+    "ru": "Враги рядом горят на {immolation_primary_pct}% вашего основного атрибута; телепорт оставляет копию, к которой можно прыгнуть."
+  },
+  "healing_hammer": {
+    "en": "{bonus_pure_damage_pct}% more pure damage; attack an ally to heal them for {heal_percent}% of your attack.",
+    "uk": "На {bonus_pure_damage_pct}% більше чистої шкоди; ударте союзника, щоб вилікувати його на {heal_percent}% вашої атаки.",
+    "ru": "На {bonus_pure_damage_pct}% больше чистого урона; ударьте союзника, чтобы вылечить его на {heal_percent}% вашей атаки."
+  },
+  "blade_dance": {
+    "en": "A {crit_chance}% chance to crit by your Agility, and now and then a burst of fast crits.",
+    "uk": "{crit_chance}% шансу критичного удару від спритності, а часом — серія швидких критичних ударів.",
+    "ru": "{crit_chance}% шанса критического удара от ловкости, а иногда — серия быстрых критических ударов."
+  }
+}

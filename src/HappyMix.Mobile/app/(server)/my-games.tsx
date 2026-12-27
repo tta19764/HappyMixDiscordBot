@@ -16,6 +16,7 @@ import {
   restoreMyGame,
   saveMyPlay,
 } from '@/api/generated';
+import { readSeason } from '@/features/seasons';
 import { marks, pick, places, type Sort, sorts } from '@/games/list';
 import { gameEntry } from '@/groups/steam';
 import { useChange } from '../../src/changes';
@@ -54,11 +55,12 @@ const playParts = [...parts, ['leaderboard'], ['cards']];
 export default function MyGames() {
   const t = useText();
   const { queries } = useServer();
-  const { tab: asked } = useLocalSearchParams<{ tab?: string }>();
+  const { tab: asked, season: from } = useLocalSearchParams<{ tab?: string; season?: string }>();
   const [tab, setTab] = useState<'list' | 'play' | 'stats'>(asked === 'play' || asked === 'stats' ? asked : 'list');
+  const [season, setSeason] = useState(readSeason(from));
   const games = useQuery(queries.myGames);
   const play = useQuery({ ...queries.myPlay, enabled: tab === 'play' });
-  const stats = useQuery({ ...queries.myStats, enabled: tab === 'stats' });
+  const stats = useQuery({ ...queries.myStats(season), enabled: tab === 'stats' });
   return (
     <Screen onRefresh={{ play, stats, list: games }[tab].refetch}>
       <BackButton to="/more" />
@@ -73,7 +75,7 @@ export default function MyGames() {
         ]}
       />
       {tab === 'stats' ? (
-        <MyStats />
+        <MyStats season={season} onSeason={setSeason} />
       ) : tab === 'play' ? (
         <Loaded query={play}>
           {(data) => (

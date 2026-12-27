@@ -35,21 +35,23 @@ import {
   sparkline,
   withPlayer,
 } from './faceit';
+import { SeasonChanges, SeasonNotes, SeasonPicker } from './SeasonPicker';
+import { chosenSeason, type Season, seasonFacts } from './seasons';
 
 const views = { team: 'Fc_Team', elo: 'Yours_EloName', room: 'Fc_Room' } as const;
 type View = keyof typeof views;
 
 /** FACEIT for the server: maps for a team, everyone's Elo by day, and the opponents of a match. */
-export function FaceitTab() {
+export function FaceitTab({ season }: { season: Season | undefined }) {
   const { queries } = useServer();
   return (
-    <Loaded query={useQuery(queries.faceit)} skeleton="h-120">
-      {(page) => <Open page={page} />}
+    <Loaded query={useQuery(queries.faceit(season))} skeleton="h-120">
+      {(page) => <Open page={page} season={season} />}
     </Loaded>
   );
 }
 
-function Open({ page }: { page: FaceitPage }) {
+function Open({ page, season }: { page: FaceitPage; season: Season | undefined }) {
   const t = useText();
   const { server, session } = useServer();
   const [view, setView] = useState<View>('team');
@@ -64,6 +66,12 @@ function Open({ page }: { page: FaceitPage }) {
         onChange={setView}
         options={(Object.keys(views) as View[]).map((value) => ({ value, label: t(views[value]) }))}
       />
+      {page.season && view !== 'room' && (
+        <div className="space-y-3">
+          <SeasonPicker choice={page.season} asked={season} />
+          {page.season.chosen !== null && <SeasonNotes choice={page.season} />}
+        </div>
+      )}
       {!mine && view !== 'room' && (
         <Card className="flex flex-wrap items-center gap-3 px-4 py-3">
           <p className="min-w-0 flex-1 basis-60 text-text-muted">{t('Fc_NotHere')}</p>
@@ -98,7 +106,8 @@ const Level = ({ level, className }: { level: number | null; className?: string 
 function Team({ page, team, onChange }: { page: FaceitPage; team: string[]; onChange: (team: string[]) => void }) {
   const t = useText();
   const { person, format, queries, server } = useServer();
-  const maps = useQuery(queries.faceitMaps(team));
+  const season = chosenSeason(page.season);
+  const maps = useQuery(queries.faceitMaps(team, season));
   const [posting, setPosting] = useState(false);
   return (
     <>
@@ -123,7 +132,11 @@ function Team({ page, team, onChange }: { page: FaceitPage; team: string[]; onCh
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{name}</span>
                     <span className="block text-caption text-text-subtle">
-                      {player.elo === null ? t('Yours_FaceitNone') : t('Yours_Elo', format.number(player.elo))}
+                      {player.elo !== null
+                        ? t('Yours_Elo', format.number(player.elo))
+                        : season === 'all'
+                          ? t('Yours_FaceitNone')
+                          : t.count('Stat_Games', player.matches)}
                     </span>
                   </span>
                   <Level level={player.level} />
@@ -172,7 +185,11 @@ function Team({ page, team, onChange }: { page: FaceitPage; team: string[]; onCh
           title={t('Cb_Post')}
           lead={t('Fc_PostLead')}
           send={(channelId) =>
-            postFaceitMaps({ path: { guildId: server.id }, body: { channelId, members: team }, throwOnError: true })
+            postFaceitMaps({
+              path: { guildId: server.id },
+              body: { channelId, members: team, season: String(season) },
+              throwOnError: true,
+            })
           }
           close={() => setPosting(false)}
         />
@@ -180,7 +197,7 @@ function Team({ page, team, onChange }: { page: FaceitPage; team: string[]; onCh
       <Fold title={t('Fc_ExplainTitle')}>
         <div className="max-w-prose space-y-3 text-text-muted">
           <p>{t('Fc_Explain1')}</p>
-          <p>{t('Fc_Explain2')}</p>
+          <p>{season === 'all' ? t('Fc_Explain2') : t('Season_Explain', season)}</p>
         </div>
       </Fold>
     </>
@@ -238,38 +255,55 @@ function MapRow({ map, mark, players }: { map: TeamMap; mark: MapMark; players: 
 function Elo({ page }: { page: FaceitPage }) {
   const t = useText();
   const [order, setOrder] = useState<EloOrder>('elo');
+  const chosen = page.season?.chosen ?? null;
+  const over = chosen !== null && chosen !== page.season?.current;
   return (
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3">
         <h2 className="min-w-0 flex-1 text-heading font-semibold">{t('Yours_EloName')}</h2>
-        <Segments
-          label={t('Fc_SortBy')}
-          value={order}
-          onChange={setOrder}
-          options={[
-            { value: 'elo', label: t('Yours_EloName') },
-            { value: 'week', label: t('Fc_SortWeek') },
-          ]}
-        />
+        {!over && (
+          <Segments
+            label={t('Fc_SortBy')}
+            value={order}
+            onChange={setOrder}
+            options={[
+              { value: 'elo', label: t('Yours_EloName') },
+              { value: 'week', label: t('Fc_SortWeek') },
+            ]}
+          />
+        )}
       </div>
       <ol>
-        {inOrder(page.players, order).map((player, index) => (
-          <EloRow key={player.userId} player={player} place={index + 1} />
+        {inOrder(page.players, over ? 'elo' : order).map((player, index) => (
+          <EloRow key={player.userId} player={player} place={index + 1} season={chosen !== null} over={over} />
         ))}
       </ol>
       <p className="border-t border-border px-4 py-3 text-small text-text-subtle">
-        {t('Fc_HistoryNote', page.historyDays)}
+        {chosen === null ? t('Fc_HistoryNote', page.historyDays) : t('Season_EloDays')}
       </p>
     </Card>
   );
 }
 
-function EloRow({ player, place }: { player: FaceitPlayer; place: number }) {
+function EloRow({
+  player,
+  place,
+  season,
+  over,
+}: {
+  player: FaceitPlayer;
+  place: number;
+  /** The numbers are of one season, */
+  season: boolean;
+  /** which has ended. */
+  over: boolean;
+}) {
   const t = useText();
   const { person, format } = useServer();
   const { name, avatarUrl } = person(player.userId);
   const [open, setOpen] = useState(false);
   const { elo, level, levelTo, week, month, history } = player;
+  const beside = season && history.length < 2;
   const next =
     elo !== null && levelTo !== null && level !== null && t('Fc_ToNext', format.number(levelTo - elo), level + 1);
   const change = (value: number | null, text: 'Fc_InWeek' | 'Fc_InMonth') =>
@@ -307,7 +341,7 @@ function EloRow({ player, place }: { player: FaceitPlayer; place: number }) {
           </span>
           <Level level={level} className="size-9" />
         </div>
-        <p className="flex flex-col text-small max-md:col-span-2 max-md:col-start-3 max-md:flex-row max-md:flex-wrap max-md:gap-x-4">
+        <p className="flex flex-col text-small max-md:col-span-2 max-md:col-start-3 max-md:empty:hidden max-md:flex-row max-md:flex-wrap max-md:gap-x-4">
           {change(week, 'Fc_InWeek')}
           {change(month, 'Fc_InMonth')}
           {next && <span className="text-text-subtle md:hidden">{next}</span>}
@@ -317,7 +351,13 @@ function EloRow({ player, place }: { player: FaceitPlayer; place: number }) {
           aria-expanded={open}
           aria-label={t('Fc_HistoryOf', name)}
           onClick={() => setOpen(!open)}
-          className="flex h-10 items-center gap-2 rounded-control px-2 text-text-subtle transition-colors duration-120 hover:bg-hover hover:text-text max-md:col-span-2 max-md:col-start-3"
+          className={cn(
+            'flex h-10 items-center gap-2 rounded-control px-2 text-text-subtle transition-colors duration-120 hover:bg-hover hover:text-text',
+            // Without a line to draw, the arrow stands next to the season's numbers.
+            beside
+              ? 'max-md:order-last max-md:col-start-4 max-md:justify-self-end'
+              : 'max-md:col-span-2 max-md:col-start-3',
+          )}
         >
           {history.length > 1 && (
             <svg
@@ -338,6 +378,17 @@ function EloRow({ player, place }: { player: FaceitPlayer; place: number }) {
           )}
           <Icon name={open ? 'up' : 'chevron'} className="ml-auto" />
         </button>
+        {season && (
+          <div
+            className={cn(
+              'col-start-3 space-y-1 text-small md:order-last md:col-end-7',
+              beside ? 'col-end-4' : 'col-end-5',
+            )}
+          >
+            <SeasonLine player={player} />
+            {player.before && <SeasonChanges now={player} before={player.before} />}
+          </div>
+        )}
       </div>
       {open && (
         <div className="page-in px-4 pb-4 md:pl-13">
@@ -348,11 +399,22 @@ function EloRow({ player, place }: { player: FaceitPlayer; place: number }) {
               text={(value) => format.number(value)}
             />
           ) : (
-            <p className="text-text-muted">{t('Fc_HistoryEmpty')}</p>
+            <p className="text-text-muted">{t(over ? 'Season_NoElo' : 'Fc_HistoryEmpty')}</p>
           )}
         </div>
       )}
     </li>
+  );
+}
+
+/** Matches, wins, K/D and damage of the season in one line. */
+function SeasonLine({ player }: { player: FaceitPlayer }) {
+  const t = useText();
+  const { format } = useServer();
+  return (
+    <p className={cn(player.matches === 0 && 'text-text-subtle')}>
+      {player.matches === 0 ? t('Season_None') : seasonFacts(t, format, player).join(' · ')}
+    </p>
   );
 }
 
@@ -393,6 +455,7 @@ function Room() {
             {t('Fc_Check')}
           </Button>
         </form>
+        <p className="mt-3 text-small text-text-subtle">{t('Season_Room')}</p>
       </Card>
       {room && (
         <Match
