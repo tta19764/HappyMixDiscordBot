@@ -3068,6 +3068,11 @@
   <data name="App_Ln_AnotherTitle" xml:space="preserve"><value>Ещё одна раскидка из этого видео</value></data>
   <data name="App_Ln_SaveMore" xml:space="preserve"><value>Сохранить и добавить ещё</value></data>
   <data name="App_Ln_InVideo" xml:space="preserve"><value>В этом видео: {0}</value></data>
+  <data name="App_Ln_StartsAt" xml:space="preserve"><value>Начало в видео</value></data>
+  <data name="App_Ln_StartsHint" xml:space="preserve"><value>Минуты и секунды, например 0:41</value></data>
+  <data name="App_Ln_SetTimes" xml:space="preserve"><value>Отметить время</value></data>
+  <data name="App_Ln_SetTimesDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="App_Ln_SetTimesHint" xml:space="preserve"><value>Смотрите видео и нажмите раскидку, когда она начинается.</value></data>
   <data name="App_Ln_RemoveOthers" xml:space="preserve"><value>Другие раскидки из этого видео останутся.</value></data>
   <data name="App_Ln_Hidden" xml:space="preserve"><value>Скрытые позиции</value></data>
   <data name="App_Ln_ShowAgain" xml:space="preserve"><value>Показать снова</value></data>
@@ -3189,7 +3194,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Спросите, во что играть, что купить или посмотреть. Ответить можно и в Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Задайте обычную неделю и меняйте отдельные дни. Отметьте часы, когда вас не беспокоить.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>Люди, с которыми вы играете или смотрите: общее свободное время, игры, список просмотра, статистика, голосования и события. Уведомления каждая группа настраивает сама.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Инструменты для Dota 2, CS2, League of Legends и Phasmophobia: ранги, матчи, сильные герои и комбинации, раскидки гранат и поиск призрака.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Инструменты для Dota 2, CS2, League of Legends и Phasmophobia: ранги, матчи, сильные герои и комбинации, гайд текущего события Dota 2, раскидки гранат и поиск призрака.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Матчи, форма, плей-офф и групповые таблицы команд, за которыми следит сервер.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Новости Steam о выбранных играх. Подпишитесь на игру, чтобы вас упоминали, когда есть новости.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Все клипы, опубликованные на сервере, в одном месте. Сохраняйте любимые и публикуйте снова в другом канале.</value></data>
@@ -4459,4 +4464,97 @@
   <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Спорт</value></data>
   <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Сверхъестественное</value></data>
   <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Триллер</value></data>
+  <data name="App_De_Tab" xml:space="preserve"><value>Гайд события</value></data>
+  <data name="App_De_Parts" xml:space="preserve"><value>Части гайда</value></data>
+  <data name="App_De_About" xml:space="preserve"><value>Как всё устроено</value></data>
+  <data name="App_De_Stages" xml:space="preserve"><value>Этапы</value></data>
+  <data name="App_De_Builds" xml:space="preserve"><value>Сборки предметов</value></data>
+  <data name="App_De_State_soon" xml:space="preserve"><value>Скоро начнётся</value></data>
+  <data name="App_De_State_running" xml:space="preserve"><value>Идёт</value></data>
+  <data name="App_De_State_unsure" xml:space="preserve"><value>Возможно, закончилось</value></data>
+  <data name="App_De_State_over" xml:space="preserve"><value>Закончилось</value></data>
+  <data name="App_De_Since" xml:space="preserve"><value>С {0}</value></data>
+  <data name="App_De_Until" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="App_De_NoEnd" xml:space="preserve"><value>Valve не назвала последнего дня.</value></data>
+  <data name="App_De_DaysLeft_one" xml:space="preserve"><value>Остался {0} день</value></data>
+  <data name="App_De_DaysLeft_few" xml:space="preserve"><value>Осталось {0} дня</value></data>
+  <data name="App_De_DaysLeft_many" xml:space="preserve"><value>Осталось {0} дней</value></data>
+  <data name="App_De_DaysLeft_other" xml:space="preserve"><value>Осталось {0} дней</value></data>
+  <data name="App_De_Unsure" xml:space="preserve"><value>Этот гайд не проверяли с {0}. Событие могло закончиться: посмотрите в игре.</value></data>
+  <data name="App_De_OverNote" xml:space="preserve"><value>Событие закончилось. Эта страница скоро сама исчезнет.</value></data>
+  <data name="App_De_Run" xml:space="preserve"><value>Ваш забег</value></data>
+  <data name="App_De_RunOf" xml:space="preserve"><value>{0} из {1} этапов</value></data>
+  <data name="App_De_NewRun" xml:space="preserve"><value>Новый забег</value></data>
+  <data name="App_De_HowToWin" xml:space="preserve"><value>Как победить</value></data>
+  <data name="App_De_Levels" xml:space="preserve"><value>Уровни сложности</value></data>
+  <data name="App_De_LevelsLead" xml:space="preserve"><value>Как часто команды побеждали, из {0} забегов.</value></data>
+  <data name="App_De_Won" xml:space="preserve"><value>{0}% побед</value></data>
+  <data name="App_De_Rewards" xml:space="preserve"><value>Награды</value></data>
+  <data name="App_De_Cogs" xml:space="preserve"><value>Сколько Cogs даёт забег</value></data>
+  <data name="App_De_CogsForm" xml:space="preserve"><value>За каждую побеждённую форму Кольяччи</value></data>
+  <data name="App_De_CogsStar" xml:space="preserve"><value>За каждую звезду</value></data>
+  <data name="App_De_CogsFirst" xml:space="preserve"><value>За первую победу на уровне</value></data>
+  <data name="App_De_CogsLevel" xml:space="preserve"><value>За каждый уровень выше первого</value></data>
+  <data name="App_De_CogsParty" xml:space="preserve"><value>За каждого друга в группе</value></data>
+  <data name="App_De_Lives" xml:space="preserve"><value>Жизни</value></data>
+  <data name="App_De_LivesText" xml:space="preserve"><value>В начале есть {0} возвращения к жизни. Ещё одно стоит {1} золота и на {2} больше с каждым уровнем, максимум {3}. Берегите это золото на финал.</value></data>
+  <data name="App_De_Fight" xml:space="preserve"><value>Бой</value></data>
+  <data name="App_De_Boss" xml:space="preserve"><value>Босс</value></data>
+  <data name="App_De_Show" xml:space="preserve"><value>Аттракцион</value></data>
+  <data name="App_De_Final" xml:space="preserve"><value>Финал</value></data>
+  <data name="App_De_Act" xml:space="preserve"><value>Акт {0}</value></data>
+  <data name="App_De_FindArena" xml:space="preserve"><value>Найти арену, врага или босса</value></data>
+  <data name="App_De_NoArena" xml:space="preserve"><value>Ничего с таким названием</value></data>
+  <data name="App_De_NoArenaBody" xml:space="preserve"><value>Игра пишет эти названия по-английски.</value></data>
+  <data name="App_De_WhichArena" xml:space="preserve"><value>Что выпало?</value></data>
+  <data name="App_De_Comes" xml:space="preserve"><value>Что будет</value></data>
+  <data name="App_De_Todo" xml:space="preserve"><value>Что делать</value></data>
+  <data name="App_De_Gold" xml:space="preserve"><value>{0} золота каждому игроку</value></data>
+  <data name="App_De_ShowGold" xml:space="preserve"><value>200 или 400 золота за первое место</value></data>
+  <data name="App_De_Seconds" xml:space="preserve"><value>{0} секунд</value></data>
+  <data name="App_De_Reroll" xml:space="preserve"><value>Обновить магазин: от {0} золота</value></data>
+  <data name="App_De_Health" xml:space="preserve"><value>{0} здоровья</value></data>
+  <data name="App_De_Armor" xml:space="preserve"><value>{0} брони</value></data>
+  <data name="App_De_Magic" xml:space="preserve"><value>{0}% сопротивления магии</value></data>
+  <data name="App_De_FirstLevel" xml:space="preserve"><value>Числа первого уровня. Каждый следующий добавляет 9% здоровья и 6% урона.</value></data>
+  <data name="App_De_MarkDone" xml:space="preserve"><value>Этап пройден</value></data>
+  <data name="App_De_Undo" xml:space="preserve"><value>Ещё не пройден</value></data>
+  <data name="App_De_GoldSoFar" xml:space="preserve"><value>К концу этого этапа игрок может заработать около {0} золота.</value></data>
+  <data name="App_De_FindHero" xml:space="preserve"><value>Найти героя или предмет</value></data>
+  <data name="App_De_Kind" xml:space="preserve"><value>Как герой сражается</value></data>
+  <data name="App_De_KindAll" xml:space="preserve"><value>Все</value></data>
+  <data name="App_De_KindAttack" xml:space="preserve"><value>Атаки</value></data>
+  <data name="App_De_KindSpells" xml:space="preserve"><value>Умения</value></data>
+  <data name="App_De_KindFront" xml:space="preserve"><value>Передняя линия</value></data>
+  <data name="App_De_Free" xml:space="preserve"><value>Только бесплатные герои</value></data>
+  <data name="App_De_HeroesHint" xml:space="preserve"><value>Число — как часто забеги с героем были победными.</value></data>
+  <data name="App_De_NoHero" xml:space="preserve"><value>Нет таких героев</value></data>
+  <data name="App_De_NoHeroBody" xml:space="preserve"><value>Измените поиск или фильтры.</value></data>
+  <data name="App_De_IsFree" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="App_De_Price" xml:space="preserve"><value>{0} Cogs</value></data>
+  <data name="App_De_Story" xml:space="preserve"><value>После главы 2 второго акта</value></data>
+  <data name="App_De_Level" xml:space="preserve"><value>Сложность</value></data>
+  <data name="App_De_From" xml:space="preserve"><value>Забегов: {0}</value></data>
+  <data name="App_De_Order" xml:space="preserve"><value>Что покупать, по порядку</value></data>
+  <data name="App_De_Total" xml:space="preserve"><value>Вся сборка</value></data>
+  <data name="App_De_Left" xml:space="preserve"><value>Осталось купить</value></data>
+  <data name="App_De_TooMuch" xml:space="preserve"><value>Забег даёт игроку около {0} золота, поэтому все шесть собирают редко. Покупайте сверху.</value></data>
+  <data name="App_De_Share" xml:space="preserve"><value>В {0}% победных сборок, обычно к {1}</value></data>
+  <data name="App_De_Saved" xml:space="preserve"><value>Сюда идёт {0}</value></data>
+  <data name="App_De_Only" xml:space="preserve"><value>Только здесь</value></data>
+  <data name="App_De_Bought" xml:space="preserve"><value>Куплено</value></data>
+  <data name="App_De_Start" xml:space="preserve"><value>Для первых магазинов</value></data>
+  <data name="App_De_StartLead" xml:space="preserve"><value>В магазине лишь несколько предметов, поэтому берите, что попадётся.</value></data>
+  <data name="App_De_Into" xml:space="preserve"><value>Потом станет: {0}</value></data>
+  <data name="App_De_Swaps" xml:space="preserve"><value>Если что-то не так</value></data>
+  <data name="App_De_NeedArmor" xml:space="preserve"><value>Босс почти не чувствует ваших атак</value></data>
+  <data name="App_De_NeedHits" xml:space="preserve"><value>Вы гибнете от атак</value></data>
+  <data name="App_De_NeedMagic" xml:space="preserve"><value>Вы гибнете от умений</value></data>
+  <data name="App_De_NeedCooldown" xml:space="preserve"><value>Ваши умения никогда не готовы</value></data>
+  <data name="App_De_NeedTeam" xml:space="preserve"><value>Команде нужна помощь</value></data>
+  <data name="App_De_NeedEscape" xml:space="preserve"><value>Вы не успеваете убежать</value></data>
+  <data name="App_De_Souvenirs" xml:space="preserve"><value>Какие сувениры искать</value></data>
+  <data name="App_De_Partners" xml:space="preserve"><value>Лучше всего побеждает с</value></data>
+  <data name="App_De_From_Title" xml:space="preserve"><value>Откуда эти данные</value></data>
+  <data name="App_De_Sources" xml:space="preserve"><value>Названия, цены и этапы — из игры. Сборки — из {0} забегов, которыми поделились игроки, на {1}. Советы наши.</value></data>
 </root>

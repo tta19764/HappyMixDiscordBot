@@ -454,21 +454,21 @@ internal sealed class ApiFixture : IAsyncDisposable
     internal sealed class FakeLibrary(IUtilityStore store) : IUtilityLibrary
     {
         public async Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side, UtilityKind? kind,
-            string? landing, string? throwFrom, CancellationToken ct)
+            string? landing, string? throwFrom, int? startsAt, CancellationToken ct)
         {
             if (ClipLinks.Parse(url) is not { } link)
                 return (AddOutcome.NotAVideo, null);
             if (link.Key == "404404")
                 return (AddOutcome.Dead, null);
-            var clip = new UtilityClip(Guid.NewGuid(), guildId, link.Provider, link.Key, link.Url, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, null, null, userId, DateTimeOffset.UtcNow);
+            var clip = new UtilityClip(Guid.NewGuid(), guildId, link.Provider, link.Key, link.Url, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, null, null, userId, DateTimeOffset.UtcNow) { StartsAt = startsAt };
             return await store.AddAsync(clip, ct) ? (AddOutcome.Added, clip) : (AddOutcome.Duplicate, null);
         }
 
-        public Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct) =>
-            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, userId, ct);
+        public Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct) =>
+            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, startsAt, userId, ct);
 
-        public async Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct) =>
-            await store.AddAsync(clip.Another(UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, userId), ct) ? AddOutcome.Added : AddOutcome.Duplicate;
+        public async Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct) =>
+            await store.AddAsync(clip.Another(UtilityMaps.IdFor(map), side!.Value, kind!.Value, landing!, throwFrom, startsAt, userId), ct) ? AddOutcome.Added : AddOutcome.Duplicate;
 
         public async Task<IReadOnlyDictionary<ulong, string>> ChannelsAsync(ulong guildId, CancellationToken ct) =>
             (await store.ChannelsAsync(guildId, ct)).ToDictionary(channel => channel.ChannelId, channel => channel.Map);

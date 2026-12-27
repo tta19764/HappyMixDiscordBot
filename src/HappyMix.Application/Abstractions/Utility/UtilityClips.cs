@@ -18,7 +18,8 @@ public enum UtilityKind { Smoke, Flash, Molotov, Grenade, Decoy }
 /// Scanned links start unsorted, as one row with the video's own id: only the map (from the channel name) is known until
 /// someone sets the side, the grenade and where it lands. <see cref="VideoKey"/> identifies the video at its provider
 /// (TikTok video id, or "vt:" plus the short code when it couldn't be resolved; Instagram code).
-/// <see cref="AddedBy"/> added the video, <see cref="SortedBy"/> this lineup.
+/// <see cref="AddedBy"/> added the video, <see cref="SortedBy"/> this lineup. <see cref="StartsAt"/>: the second of the
+/// video it begins at, when somebody marked it.
 /// </summary>
 public sealed record UtilityClip(Guid Id, ulong GuildId, ClipProvider Provider, string VideoKey, string Url, string Map,
     UtilitySide? Side, UtilityKind? Kind, string? Landing, string? ThrowFrom, ulong? ChannelId, ulong? MessageId,
@@ -26,12 +27,13 @@ public sealed record UtilityClip(Guid Id, ulong GuildId, ClipProvider Provider, 
 {
     public Guid VideoId { get; init; } = Id;
     public ulong? SortedBy { get; init; }
+    public int? StartsAt { get; init; }
 
     public bool Sorted => Side is not null && Kind is not null && Landing is not null;
 
     /// <summary>One more lineup of the same video.</summary>
-    public UtilityClip Another(string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, ulong userId) =>
-        this with { Id = Guid.NewGuid(), Map = map, Side = side, Kind = kind, Landing = landing, ThrowFrom = throwFrom, SortedBy = userId };
+    public UtilityClip Another(string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, int? startsAt, ulong userId) =>
+        this with { Id = Guid.NewGuid(), Map = map, Side = side, Kind = kind, Landing = landing, ThrowFrom = throwFrom, StartsAt = startsAt, SortedBy = userId };
 
     /// <summary>The provider's own player for the video, or null when the video id isn't known.</summary>
     public string? EmbedUrl => Provider switch
@@ -168,7 +170,7 @@ public interface IUtilityStore
     Task<bool> AddAsync(UtilityClip clip, CancellationToken cancellationToken);
 
     /// <summary>Changes a lineup, or gives an unsorted video its first one; false when it isn't in the server.</summary>
-    Task<bool> UpdateAsync(ulong guildId, Guid id, string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, ulong userId,
+    Task<bool> UpdateAsync(ulong guildId, Guid id, string map, UtilitySide side, UtilityKind kind, string landing, string? throwFrom, int? startsAt, ulong userId,
         CancellationToken cancellationToken);
 
     /// <summary>Removes a lineup or an unsorted video. The video goes with its last lineup.</summary>

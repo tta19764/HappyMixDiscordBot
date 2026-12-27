@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
+using System.Text.Json.Serialization;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Groups;
 using HappyMix.Application.Abstractions.Utility;
@@ -33,8 +34,9 @@ public sealed record LineupMap(string Id, string Name, bool InPool, string? Imag
 /// <param name="Side">Empty, like the grenade and the landing, while nobody sorted the video.</param>
 /// <param name="EmbedUrl">The site's own player; null when the video can only be opened there.</param>
 /// <param name="MessageUrl">The Discord message it was found in.</param>
+/// <param name="StartsAt">The second of the video this lineup begins at; null while nobody marked it.</param>
 public sealed record Lineup(Guid Id, Guid VideoId, string Map, UtilitySide? Side, UtilityKind? Kind, string? Landing, string? ThrowFrom, ClipProvider Provider, string Url, string? EmbedUrl,
-    string? MessageUrl, ulong AddedBy, DateTimeOffset AddedAt, bool CanEdit, bool CanRemove);
+    string? MessageUrl, ulong AddedBy, DateTimeOffset AddedAt, bool CanEdit, bool CanRemove, int? StartsAt);
 
 public sealed record LineupsPage(IReadOnlyList<LineupMap> Maps, IReadOnlyList<Lineup> Lineups);
 
@@ -49,6 +51,12 @@ public sealed class LineupInput
     [Required] public UtilityKind? Kind { get; init; }
     [Required, StringLength(40)] public string Landing { get; init; } = "";
     [StringLength(40)] public string? ThrowFrom { get; init; }
+
+    /// <summary>The second of the video it begins at. Null takes it away; left out, it stays as it was.</summary>
+    [Range(0, 3600)]
+    public int? StartsAt { get; init { field = value; StartGiven = true; } }
+
+    [JsonIgnore] internal bool StartGiven { get; private init; }
 }
 
 public sealed class PositionInput
@@ -99,7 +107,7 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
                 [.. positions[map].Select(Shown)], [.. UtilityMaps.HiddenPositions(map, saved).Select(Shown)])).ToArray(),
             clips.Select(clip => new Lineup(clip.Id, clip.VideoId, clip.Map, clip.Side, clip.Kind, Now(clip.Map, clip.Landing), Now(clip.Map, clip.ThrowFrom), clip.Provider, clip.Url, clip.EmbedUrl,
                 clip is { ChannelId: { } channel, MessageId: { } message } ? $"https://discord.com/channels/{guildId}/{channel}/{message}" : null,
-                clip.AddedBy, clip.AddedAt, CanEdit(clip), CanRemove(clip, perVideo))).ToArray());
+                clip.AddedBy, clip.AddedAt, CanEdit(clip), CanRemove(clip, perVideo), clip.StartsAt)).ToArray());
     }
 
     [HttpPost(Name = "addLineup")]
@@ -108,9 +116,9 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
     public async Task<ActionResult> Add(ulong guildId, LineupInput input, CancellationToken cancellationToken)
     {
         var outcome = input.With is not { } with
-            ? (await library.AddAsync(guildId, UserId, input.Url ?? "", input.Map, input.Side, input.Kind, input.Landing, input.ThrowFrom, cancellationToken)).Outcome
+            ? (await library.AddAsync(guildId, UserId, input.Url ?? "", input.Map, input.Side, input.Kind, input.Landing, input.ThrowFrom, input.StartsAt, cancellationToken)).Outcome
             : await FindAsync(guildId, with, cancellationToken) is { } clip
-                ? await library.AddToAsync(clip, UserId, input.Map, input.Side, input.Kind, input.Landing, input.ThrowFrom, cancellationToken)
+                ? await library.AddToAsync(clip, UserId, input.Map, input.Side, input.Kind, input.Landing, input.ThrowFrom, input.StartsAt, cancellationToken)
                 : AddOutcome.Dead;
         return outcome == AddOutcome.Added ? NoContent() : Refused(new ErrorDescriptor($"Lineups.{outcome}", $"App_Ln_Add_{outcome}"));
     }
@@ -124,7 +132,8 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
         if (await FindAsync(guildId, id, cancellationToken) is not { } clip || !CanEdit(clip))
             return Refused(NotYours);
         return UtilityMaps.CleanPosition(input.Landing) is not null
-            && await library.UpdateAsync(guildId, UserId, id, input.Map, input.Side, input.Kind, input.Landing, input.ThrowFrom, cancellationToken)
+            && await library.UpdateAsync(guildId, UserId, id, input.Map, input.Side, input.Kind, input.Landing, input.ThrowFrom,
+                input.StartGiven ? input.StartsAt : clip.StartsAt, cancellationToken)
             ? NoContent() : Refused(new ErrorDescriptor("Lineups.MissingDetails", "App_Ln_Add_MissingDetails"));
     }
 

@@ -458,6 +458,61 @@ test('one video gets several lineups', async ({ page, isMobile }) => {
   }
 });
 
+test('a video goes to the moment of a lineup, and moments are marked while it plays', async ({ page }) => {
+  // Stands in for TikTok's player: it answers only once it plays, says its second and goes where it is told.
+  await page.route('https://www.tiktok.com/player/**', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<p id="at"></p><script>
+        const say = (type, value) => parent.postMessage({ type, value, 'x-tiktok-player': true }, '*');
+        const at = (value) => { document.getElementById('at').textContent = value; say('onCurrentTime', { currentTime: value + 0.4, duration: 78 }); };
+        if (location.search.includes('autoplay=1')) {
+          addEventListener('message', ({ data }) => {
+            if (data.type === 'seekTo') at(data.value);
+            if (data.type === 'unMute') document.body.append('loud');
+          });
+          say('onPlayerReady');
+          at(0);
+          say('onStateChange', 1);
+        }
+      </script>`,
+    }),
+  );
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/lineups?map=mirage`);
+  const main = page.getByRole('main');
+  const sheet = page.getByRole('dialog');
+  const second = page.frameLocator('iframe').locator('#at');
+  await main.getByRole('button', { name: 'Watch: Connector' }).first().click();
+  await expect(second).toHaveText('41');
+  await expect(page.frameLocator('iframe').getByText('loud')).toBeVisible();
+  const first = sheet.getByRole('listitem').first();
+  await expect(first).toContainText('0:04');
+  await first.getByRole('button').click();
+  await expect(second).toHaveText('4');
+  await expect(first.getByRole('button')).toHaveAttribute('aria-current', 'true');
+  expect(await fits(page)).toBe(true);
+  // The third has no time yet.
+  await sheet.getByRole('listitem').filter({ hasText: 'Connector' }).getByRole('button').click();
+  await sheet.getByRole('button', { name: 'Set times' }).click();
+  await sheet.getByRole('listitem').filter({ hasText: 'A Site' }).getByRole('button').click();
+  await expect(sheet.getByRole('listitem').filter({ hasText: 'A Site' })).toContainText('0:41');
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await page.keyboard.press('Escape');
+  // It can be written too, and taken away.
+  const card = main.getByRole('listitem').filter({ hasText: 'A Site' }).filter({ hasText: 'A Ramp' });
+  await expect(card).toContainText('0:41');
+  await card.getByRole('button', { name: 'More: A Site' }).click();
+  await page.getByRole('menuitem', { name: 'Edit' }).click();
+  const starts = sheet.getByRole('textbox', { name: 'Starts at' });
+  await expect(starts).toHaveValue('0:41');
+  await starts.fill('soon');
+  await expect(sheet.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
+  await starts.fill('');
+  await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(card).not.toContainText('0:41');
+});
+
 test('a place of a map gets another name', async ({ page, isMobile }) => {
   const [name, other] = isMobile ? ['Sandwich', 'Toast'] : ['Stairs', 'Steps'];
   await signIn(page, 'oleh');

@@ -18,7 +18,7 @@ import { kindLooks, utilityKinds, zoneLooks } from '../names';
 import { type InVideo, InVideoList } from './InVideoList';
 import { refresh } from './Library';
 import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
-import { byZone, inVideo, spotAt, spotNamed } from './shapes';
+import { byZone, clock, inVideo, secondsOf, spotAt, spotNamed } from './shapes';
 
 type End = 'landing' | 'throwFrom';
 
@@ -59,6 +59,9 @@ export function LineupSheet({
   });
   const [end, setEnd] = useState<End>('landing');
   const [missed, setMissed] = useState(false);
+  const [starts, setStarts] = useState(lineup?.startsAt == null ? '' : clock(lineup.startsAt));
+  /** Undefined when it isn't a time. */
+  const startsAt = secondsOf(starts);
   /** What was saved here before going on with the next one of the video. */
   const [made, setMade] = useState<InVideo[]>([]);
   const top = useRef<HTMLDivElement>(null);
@@ -79,6 +82,7 @@ export function LineupSheet({
         kind: kind ?? null,
         landing: nameOf(spots.landing),
         throwFrom: nameOf(spots.throwFrom) || null,
+        startsAt: startsAt ?? null,
       };
       return changing
         ? saveLineup({ path: { ...path, id: changing.id }, body, throwOnError: true })
@@ -88,10 +92,11 @@ export function LineupSheet({
     after: (then) => {
       if (then === 'close') return close();
       const { landing, throwFrom } = spots;
-      const added = { map: mapId, side: side ?? null, kind: kind ?? null };
+      const added = { map: mapId, side: side ?? null, kind: kind ?? null, startsAt: startsAt ?? null };
       setMade([...made, { ...added, landing: nameOf(landing), throwFrom: nameOf(throwFrom) || null }]);
       setKind(undefined);
       setSpots({ landing: '', throwFrom: '' });
+      setStarts('');
       setEnd('landing');
       top.current?.scrollIntoView();
     },
@@ -104,7 +109,7 @@ export function LineupSheet({
     // The throw usually comes next.
     if (end === 'landing') setEnd('throwFrom');
   };
-  const ready = (source || url.trim()) && side && kind && spots.landing.trim();
+  const ready = (source || url.trim()) && side && kind && spots.landing.trim() && startsAt !== undefined;
   const field = (name: End) => (
     <Field label={t(name === 'landing' ? 'Ln_Landing' : 'Ln_From')} hint={name === 'throwFrom' && t('Ln_Optional')}>
       <input
@@ -221,6 +226,23 @@ export function LineupSheet({
         </fieldset>
         {field('landing')}
         {field('throwFrom')}
+        <Field
+          label={t('Ln_StartsAt')}
+          hint={
+            <span role="status" className={cn(startsAt === undefined && 'text-warn')}>
+              {`${t('Ln_Optional')}. ${t('Ln_StartsHint')}`}
+            </span>
+          }
+        >
+          <input
+            value={starts}
+            inputMode="decimal"
+            maxLength={5}
+            autoComplete="off"
+            onChange={(event) => setStarts(event.target.value)}
+            className={inputClass}
+          />
+        </Field>
         <datalist id={list}>
           {byZone(positions).map(({ zone, positions: here }) =>
             here.map((position) => (

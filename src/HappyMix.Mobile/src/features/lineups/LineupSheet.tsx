@@ -9,7 +9,7 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
-import { inVideo, spotAt, spotNamed } from '@/features/lineups/shapes';
+import { clock, inVideo, secondsOf, spotAt, spotNamed } from '@/features/lineups/shapes';
 import { kindLooks, utilityKinds } from '@/features/names';
 import { useChange } from '../../changes';
 import { Select } from '../../pickers';
@@ -58,6 +58,9 @@ export function LineupSheet({
   });
   const [end, setEnd] = useState<End>('landing');
   const [missed, setMissed] = useState(false);
+  const [starts, setStarts] = useState(lineup?.startsAt == null ? '' : clock(lineup.startsAt));
+  /** Undefined when it isn't a time. */
+  const startsAt = secondsOf(starts);
   /** What was saved here before going on with the next one of the video. */
   const [made, setMade] = useState<InVideo[]>([]);
   const source = lineup ?? from;
@@ -78,6 +81,7 @@ export function LineupSheet({
         kind: kind ?? null,
         landing: nameOf(spots.landing),
         throwFrom: nameOf(spots.throwFrom) || null,
+        startsAt: startsAt ?? null,
       };
       return changing
         ? saveLineup({ path: { ...path, id: changing.id }, body, throwOnError: true })
@@ -87,10 +91,11 @@ export function LineupSheet({
     after: (then) => {
       if (then === 'close') return close();
       const { landing, throwFrom } = spots;
-      const added = { map: mapId, side: side ?? null, kind: kind ?? null };
+      const added = { map: mapId, side: side ?? null, kind: kind ?? null, startsAt: startsAt ?? null };
       setMade([...made, { ...added, landing: nameOf(landing), throwFrom: nameOf(throwFrom) || null }]);
       setKind(undefined);
       setSpots({ landing: '', throwFrom: '' });
+      setStarts('');
       setEnd('landing');
     },
   });
@@ -104,7 +109,7 @@ export function LineupSheet({
     setMissed(!found);
     if (found) choose(found.label);
   };
-  const ready = (source || url.trim()) && side && kind && spots.landing.trim();
+  const ready = (source || url.trim()) && side && kind && spots.landing.trim() && startsAt !== undefined;
   const field = (name: End) => {
     const text = spots[name].trim().toLocaleLowerCase();
     const similar =
@@ -202,6 +207,14 @@ export function LineupSheet({
       />
       {field('landing')}
       {field('throwFrom')}
+      <Input
+        label={t('Ln_StartsAt')}
+        hint={`${t('Ln_Optional')}. ${t('Ln_StartsHint')}`}
+        value={starts}
+        maxLength={5}
+        inputMode="decimal"
+        onChangeText={setStarts}
+      />
       {map?.imageUrl && (
         <>
           <Txt size="small" bold>

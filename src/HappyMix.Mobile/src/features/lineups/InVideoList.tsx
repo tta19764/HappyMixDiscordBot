@@ -1,11 +1,11 @@
 import { View } from 'react-native';
 import type { Lineup, LineupMap } from '@/api/generated';
-import { labelOn } from '@/features/lineups/shapes';
+import { clock, labelOn } from '@/features/lineups/shapes';
 import { kindLooks } from '@/features/names';
 import { useText } from '../../server';
 import { Badge, Rows, Txt } from '../../ui';
 
-export type InVideo = Pick<Lineup, 'map' | 'side' | 'kind' | 'landing' | 'throwFrom'>;
+export type InVideo = Pick<Lineup, 'map' | 'side' | 'kind' | 'landing' | 'throwFrom' | 'startsAt'>;
 
 /** Everything one video shows. */
 export function InVideoList({ maps, lineups }: { maps: LineupMap[]; lineups: InVideo[] }) {
@@ -21,6 +21,11 @@ export function InVideoList({ maps, lineups }: { maps: LineupMap[]; lineups: InV
             key={[lineup.map, lineup.side, lineup.kind, lineup.landing, lineup.throwFrom].join()}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: 10 }}
           >
+            {lineup.startsAt !== null && (
+              <Txt size="small" bold>
+                {clock(lineup.startsAt)}
+              </Txt>
+            )}
             <View style={{ flex: 1 }}>
               <Txt lines={1}>{labelOn(maps, lineup.map, lineup.landing)}</Txt>
               {lineup.throwFrom && (

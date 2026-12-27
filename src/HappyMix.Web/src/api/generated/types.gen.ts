@@ -1862,6 +1862,7 @@ export type Lineup = {
     addedAt: string;
     canEdit: boolean;
     canRemove: boolean;
+    startsAt: null | number;
 };
 
 export type LineupChannelsInput = {
@@ -1883,6 +1884,7 @@ export type LineupInput = {
     kind: null | UtilityKind;
     landing: string;
     throwFrom?: null | string;
+    startsAt?: null | number;
 };
 
 export type LineupMap = {

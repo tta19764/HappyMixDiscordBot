@@ -60,7 +60,7 @@ public sealed partial class UtilityLibrary(IUtilityStore store, IHttpClientFacto
     /// Adds one video with its lineup. A video that is here already gets one more. New position names are remembered for the map, so they show in the lists next time.
     /// </summary>
     public async Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side,
-        UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct)
+        UtilityKind? kind, string? landing, string? throwFrom, int? startsAt, CancellationToken ct)
     {
         if (ClipLinks.Parse(url) is not { } link)
             return (AddOutcome.NotAVideo, null);
@@ -71,24 +71,24 @@ public sealed partial class UtilityLibrary(IUtilityStore store, IHttpClientFacto
             return (AddOutcome.MissingDetails, null);
         if ((await store.ListAsync(guildId, ct)).FirstOrDefault(clip => clip.Provider == link.Provider && (clip.VideoKey == link.Key || clip.Url == link.Url)) is { } known)
         {
-            var another = known.Another(mapId, side.Value, kind.Value, landing, throwFrom, userId);
+            var another = known.Another(mapId, side.Value, kind.Value, landing, throwFrom, startsAt, userId);
             return await SaveAsync(another, userId, ct) ? (AddOutcome.Added, another) : (AddOutcome.Duplicate, null);
         }
         var check = await CheckAsync(link, ct);
         if (check.State == LinkState.Dead)
             return (AddOutcome.Dead, null);
         var clip = new UtilityClip(Guid.NewGuid(), guildId, link.Provider, check.Key, link.Url, mapId, side, kind, landing, throwFrom, null, null,
-            userId, DateTimeOffset.UtcNow);
+            userId, DateTimeOffset.UtcNow) { StartsAt = startsAt };
         return await SaveAsync(clip, userId, ct) ? (AddOutcome.Added, clip) : (AddOutcome.Duplicate, null);
     }
 
     public async Task<AddOutcome> AddToAsync(UtilityClip clip, ulong userId, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom,
-        CancellationToken ct)
+        int? startsAt, CancellationToken ct)
     {
         string mapId = UtilityMaps.IdFor(map);
         if (mapId.Length == 0 || side is not { } forSide || kind is not { } grenade || UtilityMaps.CleanPosition(landing) is not { } lands)
             return AddOutcome.MissingDetails;
-        return await SaveAsync(clip.Another(mapId, forSide, grenade, lands, UtilityMaps.CleanPosition(throwFrom), userId), userId, ct)
+        return await SaveAsync(clip.Another(mapId, forSide, grenade, lands, UtilityMaps.CleanPosition(throwFrom), startsAt, userId), userId, ct)
             ? AddOutcome.Added : AddOutcome.Duplicate;
     }
 
@@ -102,13 +102,13 @@ public sealed partial class UtilityLibrary(IUtilityStore store, IHttpClientFacto
 
     /// <summary>Sets a lineup's details (sorting a scanned video, or fixing a lineup) and remembers new position names.</summary>
     public async Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing,
-        string? throwFrom, CancellationToken ct)
+        string? throwFrom, int? startsAt, CancellationToken ct)
     {
         string mapId = UtilityMaps.IdFor(map);
         landing = UtilityMaps.CleanPosition(landing);
         throwFrom = UtilityMaps.CleanPosition(throwFrom);
         if (mapId.Length == 0 || side is not { } forSide || kind is not { } grenade || landing is null
-            || !await store.UpdateAsync(guildId, id, mapId, forSide, grenade, landing, throwFrom, userId, ct))
+            || !await store.UpdateAsync(guildId, id, mapId, forSide, grenade, landing, throwFrom, startsAt, userId, ct))
             return false;
         await RememberPositionsAsync(guildId, mapId, userId, ct, landing, throwFrom);
         return true;

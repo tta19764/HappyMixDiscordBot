@@ -8,7 +8,7 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
-import { inVideo, spotAt } from '@/features/lineups/shapes';
+import { clock, inVideo, spotAt } from '@/features/lineups/shapes';
 import { kindLooks, utilityKinds } from '@/features/names';
 import { useChange } from '../../changes';
 import { visit } from '../../pictures';
@@ -108,6 +108,7 @@ export function Library({ page, map, start }: { page: LineupsPage; map: LineupMa
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
           <Badge>{lineup.side?.toUpperCase()}</Badge>
+          {lineup.startsAt !== null && <Badge>{clock(lineup.startsAt)}</Badge>}
           {inVideo(page.lineups, lineup).length > 1 && (
             <Badge>{t('Ln_InVideo', inVideo(page.lineups, lineup).length)}</Badge>
           )}
