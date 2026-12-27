@@ -1,5 +1,5 @@
 import { Dialog } from '@base-ui/react/dialog';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { type Lineup, type LineupsPage, saveLineup } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Button, IconButton } from '@/components/ui';
@@ -45,8 +45,9 @@ const tikTok = 'https://www.tiktok.com';
 
 /**
  * TikTok's player says which second it is at and goes to another one when told, but only after it has started
- * (https://developers.tiktok.com/doc/embed-player). So a lineup with a time starts the video by itself. Instagram's
- * player can't do either: times are only shown there.
+ * (https://developers.tiktok.com/doc/embed-player). So a lineup with a time starts the video by itself. A video that
+ * starts itself is muted, and can be told otherwise only once it plays. Instagram's player can't do any of it: times are
+ * only shown there.
  */
 function Player({ lineup, page, title }: { lineup: Lineup; page: LineupsPage; title: string }) {
   const t = useText();
@@ -55,29 +56,34 @@ function Player({ lineup, page, title }: { lineup: Lineup; page: LineupsPage; ti
   const ready = useRef(false);
   /** Where to go as soon as the video has started. */
   const wanted = useRef(lineup.startsAt);
+  const loud = useRef(false);
   const jumps = lineup.provider === 'tikTok' && lineup.embedUrl !== null;
   const [started, setStarted] = useState(jumps && lineup.startsAt !== null);
   const [now, setNow] = useState<number>();
   const [marking, setMarking] = useState(false);
   const all = inVideo(page.lineups, lineup);
-  const tell = (type: string, value?: number) =>
-    frame.current?.contentWindow?.postMessage({ type, value, 'x-tiktok-player': true }, tikTok);
+  const tell = useCallback(
+    (type: string, value?: number) =>
+      frame.current?.contentWindow?.postMessage({ type, value, 'x-tiktok-player': true }, tikTok),
+    [],
+  );
   useEffect(() => {
     const hear = ({ origin, source, data }: MessageEvent) => {
       if (origin !== tikTok || !source || source !== frame.current?.contentWindow) return;
       if (data?.type === 'onPlayerReady') {
         ready.current = true;
-        if (wanted.current !== null) {
-          const value = wanted.current;
-          frame.current.contentWindow.postMessage({ type: 'seekTo', value, 'x-tiktok-player': true }, tikTok);
-        }
+        if (wanted.current !== null) tell('seekTo', wanted.current);
+      }
+      if (data?.type === 'onStateChange' && data.value === 1 && !loud.current) {
+        loud.current = true;
+        tell('unMute');
       }
       if (data?.type === 'onCurrentTime' && Number.isFinite(data.value?.currentTime))
         setNow(Math.floor(data.value.currentTime));
     };
     window.addEventListener('message', hear);
     return () => window.removeEventListener('message', hear);
-  }, []);
+  }, [tell]);
   const go = (seconds: number) => {
     if (ready.current) {
       tell('seekTo', seconds);

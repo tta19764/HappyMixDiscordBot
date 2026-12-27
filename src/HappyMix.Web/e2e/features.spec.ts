@@ -467,9 +467,13 @@ test('a video goes to the moment of a lineup, and moments are marked while it pl
         const say = (type, value) => parent.postMessage({ type, value, 'x-tiktok-player': true }, '*');
         const at = (value) => { document.getElementById('at').textContent = value; say('onCurrentTime', { currentTime: value + 0.4, duration: 78 }); };
         if (location.search.includes('autoplay=1')) {
-          addEventListener('message', ({ data }) => data.type === 'seekTo' && at(data.value));
+          addEventListener('message', ({ data }) => {
+            if (data.type === 'seekTo') at(data.value);
+            if (data.type === 'unMute') document.body.append('loud');
+          });
           say('onPlayerReady');
           at(0);
+          say('onStateChange', 1);
         }
       </script>`,
     }),
@@ -481,6 +485,7 @@ test('a video goes to the moment of a lineup, and moments are marked while it pl
   const second = page.frameLocator('iframe').locator('#at');
   await main.getByRole('button', { name: 'Watch: Connector' }).first().click();
   await expect(second).toHaveText('41');
+  await expect(page.frameLocator('iframe').getByText('loud')).toBeVisible();
   const first = sheet.getByRole('listitem').first();
   await expect(first).toContainText('0:04');
   await first.getByRole('button').click();
