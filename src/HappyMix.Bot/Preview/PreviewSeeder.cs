@@ -10,6 +10,7 @@ using HappyMix.Application.Abstractions.Streaks;
 using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Events;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Settings;
 using MediatR;
 
 namespace HappyMix.Bot.Preview;
@@ -32,6 +33,10 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         ulong P(int index) => people[index];
         var now = services.GetRequiredService<IClock>().UtcNow;
         await services.GetRequiredService<HappyMix.Application.Hearthstone.BattlegroundsBook>().RefreshAsync(stoppingToken);
+        // Today is always in the middle of the esports week, so the sample matches around it never fall into another one.
+        var weekStart = TimeZoneInfo.ConvertTime(now, TimeZoneInfo.FindSystemTimeZoneById(Kyiv)).AddDays(-3).DayOfWeek;
+        await sender.Send(new SaveServerSettingsCommand(Guild, PreviewWorld.DefaultUser, Kyiv,
+            new Dictionary<string, string> { ["esports.weekStart"] = weekStart.ToString() }, [], []), stoppingToken);
         var random = new Random(7);
         // Each part fills in only when it's missing, so a preview stopped halfway through finishes on the next start.
         bool seeded = false;
