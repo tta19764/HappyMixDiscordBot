@@ -1,17 +1,19 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { augmentKey, augmentsNext, souvenirsNext, souvenirsToAdd } from '@/features/dota-event/advice';
+import { augmentsHad, augmentsNext, effectOf, souvenirsNext, souvenirsToAdd } from '@/features/dota-event/advice';
 import {
+  type Augment,
   abilities,
   abilityPicture,
+  augmentKey,
   grows,
-  type Hero,
   heroOf,
   item,
   kinds,
   type Level,
   levels,
   say,
+  souvenirOf,
   souvenirs,
   withAugment,
   withLearned,
@@ -33,10 +35,12 @@ import {
   Own,
   Picture,
   type Props,
+  Raised,
   SouvenirPicture,
 } from './parts';
 
 const shown = 3;
+const shownAugments = 5;
 
 /** Everything about the hero one plays: what to look for next, without what is already there. */
 export function Mine({ run, onChange }: Props) {
@@ -148,6 +152,7 @@ function Taken({ hero, run, onChange }: HeroProps) {
           picture={<SouvenirPicture souvenir={one} />}
           name={say(one.name, t.language)}
           hint={one.text[t.language]}
+          note={effectOf(hero, run, one.key, t, t.language)}
           onDrop={() => toggle(one.key)}
         />
       ))}
@@ -219,25 +224,40 @@ function Skills({ hero, run, onChange }: HeroProps) {
 
 function Augments({ hero, run, onChange }: HeroProps) {
   const t = useText();
-  const next = augmentsNext(hero, run).slice(0, 4);
-  const own = hero.augments.filter((one) => (run.augments[hero.key] ?? []).includes(augmentKey(one)));
-  const skillOf = ({ skill }: Hero['augments'][number]) => say(abilities[skill]?.name ?? skill, t.language);
-  const nameOf = (one: Hero['augments'][number]) => `${skillOf(one)}: ${t(grows[one.what])}`;
+  const [all, setAll] = useState(false);
+  const next = augmentsNext(hero, run);
+  const own = augmentsHad(hero, run);
+  const skillOf = ({ skill, souvenir }: Augment) =>
+    say((souvenir ? souvenirOf(skill) : abilities[skill])?.name ?? skill, t.language);
+  const nameOf = (one: Augment) => `${skillOf(one)}: ${t(grows[one.what])}`;
   return (
     <Part title={t('De_Augments')} lead={t('De_AugmentsLead')}>
       {next.length === 0 && <Txt bold>{t('De_HaveAll')}</Txt>}
-      {next.map((one) => (
+      {next.slice(0, all ? next.length : shownAugments).map((one) => (
         <View key={augmentKey(one)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Picture url={abilityPicture(one.skill)} name={skillOf(one)} width={40} height={40} />
+          {one.souvenir ? (
+            <SouvenirPicture souvenir={souvenirOf(one.skill)} width={40} />
+          ) : (
+            <Picture url={abilityPicture(one.skill)} name={skillOf(one)} width={40} height={40} />
+          )}
           <View style={{ flex: 1 }}>
             <Txt bold>{nameOf(one)}</Txt>
+            <Raised thing={one} />
             <Txt size="small" tone="muted">
-              {one.share}%{one.holder ? ` · ${t('De_Holder', say(item(one.holder).name, t.language))}` : ''}
+              {[
+                !one.by?.length && (one.souvenir ? t('De_Owners', one.share) : `${one.share}%`),
+                one.holder && t('De_Holder', say(item(one.holder).name, t.language)),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </Txt>
           </View>
           <Have name={nameOf(one)} onPress={() => onChange(withAugment(run, augmentKey(one)))} />
         </View>
       ))}
+      {!all && next.length > shownAugments && (
+        <Button onPress={() => setAll(true)}>{t('De_ShowAll', next.length)}</Button>
+      )}
       {own.length > 0 && (
         <Txt size="small" bold>
           {t('De_YouHave')}

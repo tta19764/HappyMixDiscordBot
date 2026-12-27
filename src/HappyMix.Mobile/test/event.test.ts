@@ -1,11 +1,12 @@
 import { expect, test } from 'vitest';
-import { augmentKey } from '@/features/dota-event/advice';
 import {
   allPoints,
+  augmentKey,
   firstRun,
   heroes,
   readRun,
   runKept,
+  skillAugments,
   souvenirs,
   withBought,
   withDone,
@@ -27,7 +28,7 @@ test('the phone can keep a run of the event', () => {
     team: heroes.slice(0, 3).map(({ key }) => key),
     souvenirs: souvenirs.slice(0, 8).map(({ key }) => key),
     learned: Object.fromEntries(heroes.slice(0, 2).map(({ key }) => [key, 10])),
-    augments: Object.fromEntries(heroes.slice(0, 1).map(({ key, augments }) => [key, augments.map(augmentKey)])),
+    augments: Object.fromEntries(heroes.slice(0, 1).map((hero) => [hero.key, skillAugments(hero).map(augmentKey)])),
   };
   const kept = JSON.stringify(busy);
   expect(kept.length).toBeLessThan(2048);

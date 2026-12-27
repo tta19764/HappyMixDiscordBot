@@ -1,12 +1,21 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { carried, firstBuys, itemsNext, itemsToAdd, places, swapsFor, type Wanted } from '@/features/dota-event/advice';
+import {
+  buildWith,
+  carried,
+  firstBuys,
+  itemsNext,
+  itemsToAdd,
+  places,
+  swapsFor,
+  type Wanted,
+} from '@/features/dota-event/advice';
 import { goldOfRun, item, reasons, say, stages, troubles, withBought } from '@/features/dota-event/event';
 import { useServer, useText } from '../../server';
 import { useColors } from '../../theme';
 import { Badge, Button, Card, Rows, Txt } from '../../ui';
 import { Fold } from '../parts';
-import { Chooser, Gold, Have, type HeroProps, ItemPicture, Own } from './parts';
+import { Chooser, Gold, Have, type HeroProps, ItemPicture, Own, Raised } from './parts';
 
 const shown = 3;
 
@@ -15,7 +24,7 @@ export function Items({ hero, run, onChange }: HeroProps) {
   const t = useText();
   const { format } = useServer();
   const [all, setAll] = useState(false);
-  const build = hero[run.level];
+  const build = buildWith(hero, run);
   const bought = run.bought[hero.key] ?? [];
   const next = itemsNext(build, bought);
   const first = firstBuys(build, bought);
@@ -112,9 +121,10 @@ export function Items({ hero, run, onChange }: HeroProps) {
 function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: () => void }) {
   const t = useText();
   const colors = useColors();
-  const { key, cost, pay, from, instead, share, stage } = wanted;
+  const { key, cost, pay, from, instead, share, usual, by = [], stage } = wanted;
   const { name: called, event, parts } = item(key);
   const name = say(called, t.language);
+  const until = say(stages[stage - 1]?.name ?? '', t.language);
   return (
     <View
       style={{ flexDirection: 'row', gap: 12, padding: 14, backgroundColor: first ? colors.surface2 : 'transparent' }}
@@ -138,8 +148,9 @@ function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: 
             {t('De_Instead', say(item(instead).name, t.language))}
           </Txt>
         )}
+        <Raised thing={wanted} />
         <Txt size="small" tone="muted">
-          {t('De_Share', share, say(stages[stage - 1]?.name ?? '', t.language))}
+          {by.length > 0 ? t('De_By', until) : t(usual === undefined ? 'De_Share' : 'De_ShareYours', share, until)}
         </Txt>
         {parts.length > 0 && (
           <Txt size="caption" tone="subtle">

@@ -42,13 +42,37 @@ export interface Stage {
   arenas: Arena[];
 }
 
+/** Filled in by advice.ts when chosen souvenirs change how many winners have a thing. */
+export interface Changed {
+  /** How many have it without them, in percent. */
+  usual?: number;
+  /** The souvenirs that make it clearly more frequent. */
+  by?: string[];
+  /** Several souvenirs change it, so the share is reckoned and not counted. */
+  mixed?: boolean;
+}
+
+/** An item, how many of the winners had it, in percent, and by which stage. */
+export interface BuildItem extends Changed {
+  item: string;
+  share: number;
+  stage: number;
+}
+
 export interface Build {
   games: number;
   winRate: number;
-  items: { item: string; share: number; stage: number }[];
+  /** The six items most winners had. */
+  items: BuildItem[];
+  /** What souvenirs can bring instead. */
+  more: BuildItem[];
   first: { item: string; share: number }[];
   /** Everything that helps in a trouble, the best known first. */
   swaps: { trouble: Trouble; items: string[] }[];
+  /** The augments most winners had, the most frequent first, and those that souvenirs can bring. */
+  augments: Augment[];
+  /** By souvenir: what winners who had it had more or less often, in percent. */
+  with: Record<string, { items?: Record<string, number>; augments?: Record<string, number> }>;
   /** For every way to spend points: how many players took each of its steps, in percent. Null: nobody counted. */
   points: (number | null)[][];
 }
@@ -66,10 +90,13 @@ export interface Way {
   steps: Step[];
 }
 
-export type Grows = 'damage' | 'heal' | 'cooldown' | 'area' | 'time' | 'speed' | 'power';
+export type Grows =
+  'damage' | 'heal' | 'cooldown' | 'area' | 'time' | 'speed' | 'power' | 'often' | 'amount' | 'defense';
 
-export interface Augment {
+export interface Augment extends Changed {
+  /** What it improves: a skill of the hero, or a souvenir. */
   skill: string;
+  souvenir?: boolean;
   what: Grows;
   share: number;
   /** The items that hold it most often. */
@@ -91,7 +118,6 @@ export interface Hero {
   winRate: number;
   /** The skills in the order most winners learn them. */
   skills: string[];
-  augments: Augment[];
   /** The souvenirs players could take first, the best ones first. */
   souvenirs: FirstSouvenir[];
   low: Build;
@@ -109,12 +135,19 @@ export interface Souvenir {
   /** How much more often runs with it were won than the same hero's other runs; null when too few had it. */
   more: number | null;
   by: { hero: string; more: number }[];
+  /** The augments that improve it, and how many of its owners have them. */
+  augments: Pick<Augment, 'what' | 'share' | 'into'>[];
 }
 
 export const stages = facts.stages as Stage[];
-export const heroes = facts.heroes as Hero[];
+export const heroes = facts.heroes as unknown as Hero[];
 export const items = facts.items as unknown as Record<string, Item>;
 export const souvenirs = facts.souvenirs as Souvenir[];
+export function souvenirOf(key: string): Souvenir {
+  const found = souvenirs.find((one) => one.key === key);
+  if (!found) throw new Error(`No souvenir ${key}`);
+  return found;
+}
 export const abilities = facts.abilities as Record<string, { name: Name; picture: string | null }>;
 export const people = facts.people as {
   key: string;
@@ -176,6 +209,9 @@ export const grows: Record<Grows, TextKey> = {
   time: 'De_GrowsTime',
   speed: 'De_GrowsSpeed',
   power: 'De_GrowsPower',
+  often: 'De_GrowsOften',
+  amount: 'De_GrowsAmount',
+  defense: 'De_GrowsDefense',
 };
 export const stageKinds: Record<StageKind, TextKey> = {
   fight: 'De_Fight',
@@ -326,6 +362,14 @@ export const withBought = (run: Run, key: string): Run => ({
   bought: { ...run.bought, [run.hero]: toggled(run.bought[run.hero] ?? [], key) },
 });
 
+export const augmentKey = ({ skill, what }: Pick<Augment, 'skill' | 'what'>) => `${skill}.${what}`;
+/** The augments of the hero's skills on both levels of difficulty. */
+export const skillAugments = ({ low, high }: Hero) => [
+  ...new Map([...high.augments, ...low.augments].map((one) => [augmentKey(one), one])).values(),
+];
+export const ownAugments = ({ key, augments }: Souvenir): Augment[] =>
+  augments.map((one) => ({ ...one, skill: key, souvenir: true }));
+
 export const withAugment = (run: Run, key: string): Run => ({
   ...run,
   augments: { ...run.augments, [run.hero]: toggled(run.augments[run.hero] ?? [], key) },
@@ -390,6 +434,7 @@ export function readRun(kept: string | null): Run {
         return list.length > 0 ? [[hero.key, list]] : [];
       }),
     );
+  const ofSouvenirs = new Set(souvenirs.flatMap(ownAugments).map(augmentKey));
   return {
     part: partKeys.find((key) => key === found.part) ?? moved[found.part ?? ''] ?? 'about',
     stage: isStage(found.stage) ? found.stage : 0,
@@ -411,8 +456,9 @@ export function readRun(kept: string | null): Run {
         return count > 0 ? [[key, count]] : [];
       }),
     ),
-    augments: listsOf(found.augments, (hero, one) =>
-      hero.augments.some(({ skill, what }) => one === `${skill}.${what}`),
+    augments: listsOf(
+      found.augments,
+      (hero, one) => ofSouvenirs.has(one) || skillAugments(hero).some((known) => augmentKey(known) === one),
     ),
     points: pointsOf(found.points),
     opened: strings(found.opened).filter(isHero),

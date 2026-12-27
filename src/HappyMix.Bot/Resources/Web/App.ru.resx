@@ -4561,6 +4561,16 @@
   <data name="App_De_From" xml:space="preserve"><value>Забегов: {0}</value></data>
   <data name="App_De_TooMuch" xml:space="preserve"><value>Забег даёт игроку около {0} золота, поэтому все шесть собирают редко. Покупайте сверху.</value></data>
   <data name="App_De_Share" xml:space="preserve"><value>В {0}% победных сборок, чаще всего к: {1}</value></data>
+  <data name="App_De_RaisedWith" xml:space="preserve"><value>{0}% победителей с сувениром «{1}», обычно {2}%</value></data>
+  <data name="App_De_RaisedAbout" xml:space="preserve"><value>Около {0}% победителей с вашими сувенирами ({1}), обычно {2}%</value></data>
+  <data name="App_De_ShareYours" xml:space="preserve"><value>Примерно в {0}% победных сборок с вашими сувенирами, чаще всего к: {1}</value></data>
+  <data name="App_De_By" xml:space="preserve"><value>Чаще всего к: {0}</value></data>
+  <data name="App_De_Raises" xml:space="preserve"><value>С ним у победителей чаще есть: {0}</value></data>
+  <data name="App_De_NoChange" xml:space="preserve"><value>Сборка остаётся обычной: победителей с ним слишком мало или он мало что меняет.</value></data>
+  <data name="App_De_Owners" xml:space="preserve"><value>{0}% его владельцев</value></data>
+  <data name="App_De_GrowsOften" xml:space="preserve"><value>как часто срабатывает</value></data>
+  <data name="App_De_GrowsAmount" xml:space="preserve"><value>количество</value></data>
+  <data name="App_De_GrowsDefense" xml:space="preserve"><value>защита</value></data>
   <data name="App_De_Saved" xml:space="preserve"><value>У вас есть {0}, поэтому платите только остаток</value></data>
   <data name="App_De_OtherHero" xml:space="preserve"><value>Другой герой</value></data>
   <data name="App_De_ItemsNext" xml:space="preserve"><value>Что искать дальше</value></data>
@@ -4624,7 +4634,7 @@
   <data name="App_De_Skills" xml:space="preserve"><value>Какое умение учить</value></data>
   <data name="App_De_SkillsLead" xml:space="preserve"><value>Порядок большинства победителей. Нажмите на умение, когда изучите.</value></data>
   <data name="App_De_Augments" xml:space="preserve"><value>Какие примочки искать</value></data>
-  <data name="App_De_AugmentsLead" xml:space="preserve"><value>У скольких игроков этого героя он есть и в каком предмете.</value></data>
+  <data name="App_De_AugmentsLead" xml:space="preserve"><value>У скольких победителей с этим героем она есть и в каком предмете.</value></data>
   <data name="App_De_GrowsDamage" xml:space="preserve"><value>урон</value></data>
   <data name="App_De_GrowsHeal" xml:space="preserve"><value>лечение</value></data>
   <data name="App_De_GrowsCooldown" xml:space="preserve"><value>перезарядка</value></data>

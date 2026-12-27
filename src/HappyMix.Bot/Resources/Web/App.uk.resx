@@ -4561,6 +4561,16 @@
   <data name="App_De_From" xml:space="preserve"><value>Забігів: {0}</value></data>
   <data name="App_De_TooMuch" xml:space="preserve"><value>Забіг дає гравцеві близько {0} золота, тож усі шість збирають рідко. Купуйте згори.</value></data>
   <data name="App_De_Share" xml:space="preserve"><value>У {0}% переможних збірок, найчастіше до: {1}</value></data>
+  <data name="App_De_RaisedWith" xml:space="preserve"><value>{0}% переможців із сувеніром «{1}», зазвичай {2}%</value></data>
+  <data name="App_De_RaisedAbout" xml:space="preserve"><value>Близько {0}% переможців із вашими сувенірами ({1}), зазвичай {2}%</value></data>
+  <data name="App_De_ShareYours" xml:space="preserve"><value>Приблизно в {0}% переможних збірок із вашими сувенірами, найчастіше до: {1}</value></data>
+  <data name="App_De_By" xml:space="preserve"><value>Найчастіше до: {0}</value></data>
+  <data name="App_De_Raises" xml:space="preserve"><value>З ним переможці частіше мають: {0}</value></data>
+  <data name="App_De_NoChange" xml:space="preserve"><value>Збірка лишається звичайною: переможців із ним замало або він мало що змінює.</value></data>
+  <data name="App_De_Owners" xml:space="preserve"><value>{0}% його власників</value></data>
+  <data name="App_De_GrowsOften" xml:space="preserve"><value>як часто спрацьовує</value></data>
+  <data name="App_De_GrowsAmount" xml:space="preserve"><value>кількість</value></data>
+  <data name="App_De_GrowsDefense" xml:space="preserve"><value>захист</value></data>
   <data name="App_De_Saved" xml:space="preserve"><value>У вас є {0}, тож платите лише решту</value></data>
   <data name="App_De_OtherHero" xml:space="preserve"><value>Інший герой</value></data>
   <data name="App_De_ItemsNext" xml:space="preserve"><value>Що шукати далі</value></data>
@@ -4624,7 +4634,7 @@
   <data name="App_De_Skills" xml:space="preserve"><value>Яке вміння вчити</value></data>
   <data name="App_De_SkillsLead" xml:space="preserve"><value>Порядок більшості переможців. Натисніть уміння, коли вивчите.</value></data>
   <data name="App_De_Augments" xml:space="preserve"><value>Які поліпшення шукати</value></data>
-  <data name="App_De_AugmentsLead" xml:space="preserve"><value>Скільки гравців цього героя його мають і в якому предметі.</value></data>
+  <data name="App_De_AugmentsLead" xml:space="preserve"><value>Скільки переможців із цим героєм його мають і в якому предметі.</value></data>
   <data name="App_De_GrowsDamage" xml:space="preserve"><value>шкода</value></data>
   <data name="App_De_GrowsHeal" xml:space="preserve"><value>лікування</value></data>
   <data name="App_De_GrowsCooldown" xml:space="preserve"><value>зарядка</value></data>

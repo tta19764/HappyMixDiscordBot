@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Fold } from '@/admin/parts';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card } from '@/components/ui';
@@ -7,11 +7,12 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { augmentKey, augmentsNext, souvenirsNext, souvenirsToAdd } from './advice';
+import { augmentsHad, augmentsNext, effectOf, souvenirsNext, souvenirsToAdd } from './advice';
 import {
+  type Augment,
   abilities,
+  augmentKey,
   grows,
-  type Hero,
   heroOf,
   heroPicture,
   item,
@@ -19,6 +20,7 @@ import {
   type Level,
   levels,
   say,
+  souvenirOf,
   souvenirs,
   withAugment,
   withLearned,
@@ -26,10 +28,21 @@ import {
 } from './event';
 import { Items } from './Items';
 import { Bonuses } from './Points';
-import { AbilityPicture, Chooser, Drop, Have, HeroChooser, type HeroProps, Options, SouvenirPicture } from './parts';
+import {
+  AbilityPicture,
+  Chooser,
+  Drop,
+  Have,
+  HeroChooser,
+  type HeroProps,
+  Options,
+  Raised,
+  SouvenirPicture,
+} from './parts';
 import { partnersOf } from './picks';
 
 const shown = 3;
+const shownAugments = 5;
 
 /** Everything about the hero one plays: what to look for next, without what is already there. */
 export function Mine({ run, onChange }: Omit<HeroProps, 'hero'>) {
@@ -127,6 +140,7 @@ function Taken({ hero, run, onChange }: HeroProps) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-small font-medium">{say(one.name, t.language)}</span>
                   <span className="block text-caption text-text-muted">{one.text[t.language]}</span>
+                  <span className="mt-0.5 block text-caption">{effectOf(hero, run, one.key, t, t.language)}</span>
                 </span>
                 <Drop name={say(one.name, t.language)} onClick={() => onChange(withSouvenir(run, one.key))} />
               </li>
@@ -191,27 +205,43 @@ function Skills({ hero, run, onChange }: HeroProps) {
 
 function Augments({ hero, run, onChange }: HeroProps) {
   const t = useText();
-  const next = augmentsNext(hero, run).slice(0, 4);
-  const own = hero.augments.filter((one) => (run.augments[hero.key] ?? []).includes(augmentKey(one)));
-  const nameOf = ({ skill, what }: Hero['augments'][number]) =>
-    `${say(abilities[skill]?.name ?? skill, t.language)}: ${t(grows[what])}`;
+  const [all, setAll] = useState(false);
+  const next = augmentsNext(hero, run);
+  const own = augmentsHad(hero, run);
+  const nameOf = ({ skill, souvenir, what }: Augment) =>
+    `${say((souvenir ? souvenirOf(skill) : abilities[skill])?.name ?? skill, t.language)}: ${t(grows[what])}`;
   return (
     <Part title={t('De_Augments')} lead={t('De_AugmentsLead')}>
       {next.length === 0 && <p className="font-medium">{t('De_HaveAll')}</p>}
       <ul aria-label={t('De_Augments')} className="space-y-3">
-        {next.map((one) => (
+        {next.slice(0, all ? next.length : shownAugments).map((one) => (
           <li key={augmentKey(one)} className="flex items-center gap-3">
-            <AbilityPicture ability={one.skill} />
+            {one.souvenir ? (
+              <SouvenirPicture souvenir={souvenirOf(one.skill)} className="h-7 w-10" />
+            ) : (
+              <AbilityPicture ability={one.skill} />
+            )}
             <span className="min-w-0 flex-1">
               <strong className="block font-medium">{nameOf(one)}</strong>
+              <Raised thing={one} />
               <span className="block text-small text-text-muted tabular-nums">
-                {one.share}%{one.holder && ` · ${t('De_Holder', say(item(one.holder).name, t.language))}`}
+                {[
+                  !one.by?.length && (one.souvenir ? t('De_Owners', one.share) : `${one.share}%`),
+                  one.holder && t('De_Holder', say(item(one.holder).name, t.language)),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
               </span>
             </span>
             <Have name={nameOf(one)} onClick={() => onChange(withAugment(run, augmentKey(one)))} />
           </li>
         ))}
       </ul>
+      {!all && next.length > shownAugments && (
+        <Button className="w-full" onClick={() => setAll(true)}>
+          {t('De_ShowAll', next.length)}
+        </Button>
+      )}
       {own.length > 0 && (
         <div className="space-y-1 border-t border-border pt-3">
           <h4 className="text-small font-medium">{t('De_YouHave')}</h4>

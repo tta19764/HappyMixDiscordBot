@@ -74,6 +74,45 @@ test('what to look for next changes with what is bought', async ({ page: tab }) 
   await expect(next.first()).toContainText('4,000');
 });
 
+test('a souvenir changes the items and the augments, and taking it away brings the usual ones back', async ({
+  page: tab,
+}) => {
+  await signIn(tab);
+  await tab.addInitScript(([key, kept]) => localStorage.getItem(key) ?? localStorage.setItem(key, kept), [
+    'happymix.cosmic-chaos',
+    JSON.stringify({ part: 'mine', hero: 'sniper', level: 'high' }),
+  ] as const);
+  await tab.goto(page);
+  const items = tab.getByRole('list', { name: 'What to look for next', exact: true }).getByRole('listitem');
+  const augments = tab.getByRole('list', { name: 'Augments to look for', exact: true }).getByRole('listitem');
+  await tab.getByRole('button', { name: 'Show all: 6' }).click();
+  await expect(items).toHaveCount(6);
+  await expect(items.filter({ hasText: "Aghanim's Scepter" })).toHaveCount(0);
+
+  const add = async (name: string) => {
+    await tab.getByRole('button', { name: 'Add a souvenir' }).click();
+    await tab.getByRole('dialog').getByRole('searchbox').fill(name);
+    await tab.getByRole('dialog').getByRole('button', { name }).click();
+  };
+  await add('Training Scope');
+  await expect(items).toHaveCount(6);
+  await expect(items.filter({ hasText: "Aghanim's Scepter" })).toContainText(
+    /\d+% of winners with Training Scope, usually \d+%/,
+  );
+  await expect(tab.getByText(/Winners with it more often have: .*Aghanim/)).toBeVisible();
+  await expect(augments.first()).toContainText('Training Scope: strength of the effect');
+  expect(await fits(tab)).toBe(true);
+  await shot(tab, 'event-souvenir-build');
+  await tab.getByRole('button', { name: 'I have it: Training Scope: strength of the effect' }).click();
+  await expect(augments.filter({ hasText: 'Training Scope: strength' })).toHaveCount(0);
+
+  await tab.reload();
+  await expect(tab.getByText(/Winners with it more often have: .*Aghanim/)).toBeVisible();
+  await tab.getByRole('button', { name: 'Take Training Scope away', exact: true }).click();
+  await tab.getByRole('button', { name: 'Show all: 6' }).click();
+  await expect(items.filter({ hasText: "Aghanim's Scepter" })).toHaveCount(0);
+});
+
 test('souvenirs, skills, augments and upgrades of a hero', async ({ page: tab }) => {
   await signIn(tab);
   // A run that was kept when these were parts of their own.
