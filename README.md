@@ -5,7 +5,7 @@ groups and events, vote on what to play or watch, follow esports, compare game s
 are worth. Everything works in English, Ukrainian and Russian.
 
 Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.4.9**
-(December 27, 2026).
+(December 28, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)
 - **See the plan and progress:** [roadmap](docs/ROADMAP.md) and the [offline progress dashboard](docs/progress.html)
