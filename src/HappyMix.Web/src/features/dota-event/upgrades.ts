@@ -1,8 +1,8 @@
-import { type Build, type Hero, heroes, type Level, type Name, type Run, rules, type Words } from './event';
+import { type Build, type Hero, heroes, type Level, type Name, type Run, type Words } from './event';
 import facts from './facts.json';
 import words from './words.json';
 
-/** Cogs and what they buy for good: points for upgrades, and heroes. */
+/** What Cogs buy for good: points for upgrades, and heroes. */
 export interface Step {
   type: string;
   cost: number;
@@ -24,52 +24,36 @@ const upgradeWords = words.upgrades as Record<string, Words>;
 export const stepWords = ({ type, value }: Step, language: keyof Words) =>
   (upgradeWords[type]?.[language] ?? '').replace('{n}', String(value));
 
-const [firstPrice = 0, dearer = 0] = rules.point;
-export const allPoints = waysOf.flatMap(({ steps }) => steps).reduce((sum, { cost }) => sum + cost, 0);
-/** The Cogs so many points cost together. Every next one is dearer. */
-export const cogsFor = (points: number) => points * firstPrice + (dearer * points * (points - 1)) / 2;
-/** How many points so many Cogs buy. */
-export function pointsFor(cogs: number) {
-  let points = 0;
-  while (points < allPoints && cogsFor(points + 1) <= cogs) points++;
-  return points;
-}
-
-export const openSteps = (points: readonly number[]) =>
-  waysOf.flatMap(({ steps }, way) => steps.slice(0, points[way] ?? 0));
-export const spentOn = (points: readonly number[]) => openSteps(points).reduce((sum, { cost }) => sum + cost, 0);
+/** How many points the open steps took. */
+export const spentOn = (points: readonly number[]) =>
+  waysOf.flatMap(({ steps }, way) => steps.slice(0, points[way] ?? 0)).reduce((sum, { cost }) => sum + cost, 0);
 
 export interface Next {
   way: number;
   /** The place of the step in its way. */
   step: number;
-  cost: number;
+  points: number;
   /** How many players of the hero have it, in percent. */
   share: number;
 }
 
-/** The step most players of the hero took of those that can be opened now and cost no more than what is left. */
-export function nextStep(build: Build, points: readonly number[], left = Number.POSITIVE_INFINITY): Next | undefined {
-  let best: Next | undefined;
-  waysOf.forEach(({ steps }, way) => {
-    const step = points[way] ?? 0;
-    const cost = steps[step]?.cost;
-    if (cost === undefined || cost > left) return;
-    const share = build.points[way]?.[step] ?? 0;
-    if (!best || share > best.share) best = { way, step, cost, share };
-  });
-  return best;
-}
-
-/** Spends points the way most players of the hero do. */
-export function planFor(build: Build, budget: number) {
-  const points = waysOf.map(() => 0);
-  let left = budget;
-  for (let next = nextStep(build, points, left); next; next = nextStep(build, points, left)) {
-    points[next.way] = next.step + 1;
-    left -= next.cost;
+/** The steps to open next: each time the one most players of the hero have, of those that can be opened. */
+export function stepsNext(build: Build, points: readonly number[], count: number) {
+  const open = waysOf.map((_, way) => points[way] ?? 0);
+  const found: Next[] = [];
+  while (found.length < count) {
+    const [best] = waysOf
+      .flatMap(({ steps }, way): Next[] => {
+        const step = open[way] ?? 0;
+        const cost = steps[step]?.cost;
+        return cost === undefined ? [] : [{ way, step, points: cost, share: build.points[way]?.[step] ?? 0 }];
+      })
+      .sort((a, b) => b.share - a.share);
+    if (!best) break;
+    open[best.way] = best.step + 1;
+    found.push(best);
   }
-  return points;
+  return found;
 }
 
 export const isOpen = ({ cogs, key }: Hero, { opened }: Pick<Run, 'opened'>) => cogs === 0 || opened.includes(key);

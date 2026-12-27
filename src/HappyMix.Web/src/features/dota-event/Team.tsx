@@ -16,10 +16,12 @@ import {
   mostTeammates,
   type Run,
   say,
+  withOpened,
   withTeammate,
 } from './event';
-import { HeroButton, Search } from './parts';
+import { Chooser, HeroButton, Options, Search } from './parts';
 import { bestWith, type Candidate, missingIn, picksFor } from './picks';
+import { forCogs } from './upgrades';
 
 type Change = (run: Run) => void;
 const shownFirst = 6;
@@ -119,6 +121,7 @@ function Picks({ run, onChange }: { run: Run; onChange: Change }) {
             onChange={(level) => onChange({ ...run, level })}
           />
           <Check label={t('De_PicksOpen')} checked={onlyOpen} onChange={(event) => setOnlyOpen(event.target.checked)} />
+          <MyHeroes run={run} onChange={onChange} />
         </div>
         {run.team.length > 0 && (
           <p className="font-medium">{missing.length > 0 ? t('De_Missing', format.list(missing)) : t('De_Whole')}</p>
@@ -131,7 +134,7 @@ function Picks({ run, onChange }: { run: Run; onChange: Change }) {
             one={one}
             place={index + 1}
             level={run.level}
-            onOpen={() => onChange({ ...run, hero: one.hero.key, part: 'builds' })}
+            onOpen={() => onChange({ ...run, hero: one.hero.key, part: 'mine' })}
           />
         ))}
       </ol>
@@ -143,6 +146,47 @@ function Picks({ run, onChange }: { run: Run; onChange: Change }) {
         </div>
       )}
     </Card>
+  );
+}
+
+/** Which heroes that cost Cogs are open already. */
+function MyHeroes({ run, onChange }: { run: Run; onChange: Change }) {
+  const t = useText();
+  const { format } = useServer();
+  return (
+    <Chooser
+      title={t('De_MyHeroes')}
+      find={t('De_FindName')}
+      button={
+        <>
+          <Icon name="check" />
+          {t('De_MyHeroes')}
+        </>
+      }
+    >
+      {(search) => (
+        <>
+          <p className="mb-3 text-small text-text-muted">{t('De_ToOpenLead', say(levels[run.level], t.language))}</p>
+          <Options
+            chosen={run.opened}
+            options={forCogs(run.level)
+              .filter(({ name }) => name.toLowerCase().includes(search.trim().toLowerCase()))
+              .map((hero) => ({
+                key: hero.key,
+                name: hero.name,
+                picture: <Pick name={hero.name} url={heroPicture(hero.key)} className="h-8 w-14" />,
+                text: t('De_Won', format.number(hero[run.level].winRate)),
+                aside: run.opened.includes(hero.key) ? (
+                  <Badge tone="good">{t('De_HaveHero')}</Badge>
+                ) : (
+                  <Badge>{t.count('De_Price', hero.cogs)}</Badge>
+                ),
+              }))}
+            onChoose={(key) => onChange(withOpened(run, key))}
+          />
+        </>
+      )}
+    </Chooser>
   );
 }
 

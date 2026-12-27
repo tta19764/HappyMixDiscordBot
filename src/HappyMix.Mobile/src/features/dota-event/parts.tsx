@@ -1,10 +1,17 @@
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { type DimensionValue, Pressable, ScrollView, View } from 'react-native';
+import type { IconName } from '@/components/icons';
 import {
-  heroes,
+  firstFilter,
+  type Hero,
+  heroesFor,
   heroOf,
   heroPicture,
+  item,
+  itemPicture,
+  type Kind,
+  kinds,
   type Run,
   type Souvenir,
   say,
@@ -13,11 +20,15 @@ import {
 import { Choice } from '../../pickers';
 import { useServer, useText } from '../../server';
 import { useColors } from '../../theme';
-import { Button, Icon, Input, Sheet, Txt } from '../../ui';
+import { Button, Empty, Icon, IconButton, Input, Segments, Sheet, Toggle, Txt } from '../../ui';
 
 export interface Props {
   run: Run;
   onChange: (run: Run) => void;
+}
+
+export interface HeroProps extends Props {
+  hero: Hero;
 }
 
 /** A picture of the game, or the first letter where there is none. */
@@ -68,8 +79,60 @@ export function SouvenirPicture({ souvenir }: { souvenir: Souvenir }) {
   return <Picture url={souvenirPicture(souvenir)} name={say(souvenir.name, t.language)} width={58} height={42} />;
 }
 
+/** A hero to press, with how often their runs were won. */
+export function HeroCard({
+  hero,
+  chosen,
+  disabled,
+  width = 104,
+  onPress,
+}: {
+  hero: string;
+  chosen: boolean;
+  disabled?: boolean;
+  width?: DimensionValue;
+  onPress: () => void;
+}) {
+  const colors = useColors();
+  const { format } = useServer();
+  const { name, winRate } = heroOf(hero);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={name}
+      accessibilityState={{ selected: chosen, disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        width,
+        borderRadius: 8,
+        borderWidth: 2,
+        borderColor: chosen ? colors.brand : colors.border,
+        backgroundColor: colors.surface2,
+        overflow: 'hidden',
+        opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
+      })}
+    >
+      <Image
+        source={{ uri: heroPicture(hero) }}
+        contentFit="cover"
+        accessible={false}
+        style={{ width: '100%', aspectRatio: 16 / 9 }}
+      />
+      <View style={{ paddingHorizontal: 8, paddingVertical: 5 }}>
+        <Txt size="caption" bold lines={1}>
+          {name}
+        </Txt>
+        <Txt size="caption" tone="muted">
+          {format.number(winRate)}%
+        </Txt>
+      </View>
+    </Pressable>
+  );
+}
+
 /** Heroes to press, in a row that scrolls sideways. */
-export function HeroRow({
+export const HeroRow = ({
   keys,
   chosen,
   full,
@@ -80,100 +143,90 @@ export function HeroRow({
   /** Nobody else can be chosen now. */
   full?: boolean;
   onPress: (key: string) => void;
-}) {
-  const colors = useColors();
-  const { format } = useServer();
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }}>
-      <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16 }}>
-        {keys.map(heroOf).map(({ key, name, winRate }) => {
-          const open = chosen.includes(key);
-          const disabled = full && !open;
-          return (
-            <Pressable
-              key={key}
-              accessibilityRole="button"
-              accessibilityLabel={name}
-              accessibilityState={{ selected: open, disabled }}
-              disabled={disabled}
-              onPress={() => onPress(key)}
-              style={({ pressed }) => ({
-                width: 104,
-                borderRadius: 8,
-                borderWidth: 2,
-                borderColor: open ? colors.brand : colors.border,
-                backgroundColor: colors.surface2,
-                overflow: 'hidden',
-                opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
-              })}
-            >
-              <Image
-                source={{ uri: heroPicture(key) }}
-                contentFit="cover"
-                accessible={false}
-                style={{ width: '100%', aspectRatio: 16 / 9 }}
-              />
-              <View style={{ paddingHorizontal: 8, paddingVertical: 5 }}>
-                <Txt size="caption" bold lines={1}>
-                  {name}
-                </Txt>
-                <Txt size="caption" tone="muted">
-                  {format.number(winRate)}%
-                </Txt>
-              </View>
-            </Pressable>
-          );
-        })}
-      </View>
-    </ScrollView>
-  );
-}
+}) => (
+  <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }}>
+    <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16 }}>
+      {keys.map((key) => (
+        <HeroCard
+          key={key}
+          hero={key}
+          chosen={chosen.includes(key)}
+          disabled={full && !chosen.includes(key)}
+          onPress={() => onPress(key)}
+        />
+      ))}
+    </View>
+  </ScrollView>
+);
 
 export interface Option {
   key: string;
   name: string;
+  hint?: string;
   picture?: ReactNode;
+  after?: ReactNode;
 }
 
 /** A button that opens a list with a search in it. */
 export function Chooser({
   label,
   shown,
-  value,
+  icon = 'search',
+  title = label,
+  lead,
+  find,
+  chosen = [],
   options,
+  many,
   onChoose,
 }: {
   label: string;
-  /** What the button says, when it is not the label. */
+  /** What the button says after the label. */
   shown?: string;
-  value?: string;
-  options: Option[];
+  icon?: IconName;
+  title?: string;
+  lead?: string;
+  /** What the search is for. */
+  find: string;
+  chosen?: readonly string[];
+  /** What fits the search. */
+  options: (search: string) => Option[];
+  /** Stays open to choose several. */
+  many?: boolean;
   onChoose: (key: string) => void;
 }) {
+  const t = useText();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const close = () => {
     setOpen(false);
     setSearch('');
   };
-  const asked = search.trim().toLowerCase();
-  const found = options.filter(({ name }) => name.toLowerCase().includes(asked));
+  const found = open ? options(search) : [];
   return (
     <>
-      <Button icon="search" onPress={() => setOpen(true)}>
+      <Button icon={icon} onPress={() => setOpen(true)}>
         {shown ? `${label}: ${shown}` : label}
       </Button>
-      <Sheet open={open} close={close} title={label}>
-        <Input label={label} value={search} onChangeText={setSearch} />
-        {found.map(({ key, name, picture }) => (
+      <Sheet open={open} close={close} title={title}>
+        {lead && (
+          <Txt size="small" tone="muted">
+            {lead}
+          </Txt>
+        )}
+        <Input label={find} value={search} onChangeText={setSearch} />
+        {found.length === 0 && <Empty title={t('De_NoArena')} body={t('De_NoArenaBody')} />}
+        {found.map(({ key, name, hint, picture, after }) => (
           <Choice
             key={key}
             label={name}
+            hint={hint}
             before={picture}
-            selected={key === value}
+            after={after}
+            selected={chosen.includes(key)}
             onPress={() => {
               onChoose(key);
-              close();
+              if (!many) close();
             }}
           />
         ))}
@@ -182,73 +235,165 @@ export function Chooser({
   );
 }
 
+export const HeroPicture = ({ hero, width = 56 }: { hero: string; width?: number }) => (
+  <Picture url={heroPicture(hero)} name={heroOf(hero).name} width={width} height={Math.round((width * 9) / 16)} />
+);
+
+export function ItemPicture({ item: key }: { item: string }) {
+  const t = useText();
+  return <Picture url={itemPicture(key)} name={say(item(key).name, t.language)} width={44} height={32} />;
+}
+
+/** Portraits of the heroes, found by name, by an item of the build, by kind or by price. */
 export function HeroChooser({ run, onChange }: Props) {
   const t = useText();
+  const [open, setOpen] = useState(false);
+  const [filter, setFilter] = useState(firstFilter);
+  const found = open ? heroesFor(filter, run.level) : [];
+  const close = () => {
+    setOpen(false);
+    setFilter({ ...filter, search: '' });
+  };
   return (
-    <Chooser
-      label={t('De_Hero')}
-      shown={heroOf(run.hero).name}
-      value={run.hero}
-      options={heroes.map(({ key, name }) => ({
-        key,
-        name,
-        picture: <Picture url={heroPicture(key)} name={name} width={56} height={32} />,
-      }))}
-      onChoose={(hero) => onChange({ ...run, hero })}
-    />
+    <>
+      <Button icon="search" onPress={() => setOpen(true)}>
+        {t('De_OtherHero')}
+      </Button>
+      <Sheet open={open} close={close} title={t('De_OtherHero')}>
+        <Input
+          label={t('De_FindHero')}
+          value={filter.search}
+          onChangeText={(search) => setFilter({ ...filter, search })}
+        />
+        <Segments
+          value={filter.kind}
+          options={[
+            { value: 'all' as const, label: t('De_KindAll') },
+            ...(Object.keys(kinds) as Kind[]).map((kind) => ({ value: kind, label: t(kinds[kind]) })),
+          ]}
+          onChange={(kind) => setFilter({ ...filter, kind })}
+        />
+        <Toggle label={t('De_Free')} value={filter.free} onChange={(free) => setFilter({ ...filter, free })} />
+        {found.length === 0 ? (
+          <Empty title={t('De_NoHero')} body={t('De_NoHeroBody')} />
+        ) : (
+          <Txt size="caption" tone="subtle">
+            {t('De_HeroesHint')}
+          </Txt>
+        )}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {found.map(({ key }) => (
+            <HeroCard
+              key={key}
+              hero={key}
+              chosen={run.hero === key}
+              width="31%"
+              onPress={() => {
+                onChange({ ...run, hero: key });
+                close();
+              }}
+            />
+          ))}
+        </View>
+      </Sheet>
+    </>
   );
 }
 
-/** A number with a button to make it smaller and one to make it bigger. */
-export function Count({
-  label,
-  value,
-  least,
-  most,
-  onChange,
+/** A price in the event's gold. */
+export function Gold({ value, was }: { value: number; was?: number }) {
+  const colors = useColors();
+  const { format } = useServer();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+      {was !== undefined && (
+        <Txt size="small" tone="subtle" style={{ textDecorationLine: 'line-through' }}>
+          {format.number(was)}
+        </Txt>
+      )}
+      <Icon name="coin" size={16} color={colors.warn} />
+      <Txt bold>{format.number(value)}</Txt>
+    </View>
+  );
+}
+
+/** Points for upgrades. */
+export function Points({ value }: { value: number }) {
+  const t = useText();
+  const colors = useColors();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+      <Icon name="points" size={16} color={colors.violet} />
+      <Txt size="small" bold>
+        {t.count('De_Points', value)}
+      </Txt>
+    </View>
+  );
+}
+
+/** Marks something as already there. */
+export function Have({ name, onPress }: { name: string; onPress: () => void }) {
+  const t = useText();
+  const colors = useColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${t('De_Have')}: ${name}`}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        borderWidth: 1,
+        borderColor: colors.borderStrong,
+        backgroundColor: pressed ? colors.surface2 : 'transparent',
+        alignItems: 'center',
+        justifyContent: 'center',
+      })}
+    >
+      <Icon name="check" color={colors.muted} />
+    </Pressable>
+  );
+}
+
+/** Something one has: a picture, a name and a button to take it away. */
+export function Own({
+  picture,
+  name,
+  hint,
+  onDrop,
 }: {
-  label: string;
-  value: number;
-  least: number;
-  most: number;
-  onChange: (value: number) => void;
+  picture?: ReactNode;
+  name: string;
+  hint?: string;
+  onDrop: () => void;
 }) {
   const t = useText();
   const colors = useColors();
-  const button = (name: string, by: 1 | -1) => {
-    const off = value + by < least || value + by > most;
-    return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${name}: ${label}`}
-        accessibilityState={{ disabled: off }}
-        disabled={off}
-        onPress={() => onChange(value + by)}
-        style={{
-          width: 48,
-          height: 48,
-          borderRadius: 8,
-          borderWidth: 1,
-          borderColor: colors.borderStrong,
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity: off ? 0.35 : 1,
-        }}
-      >
-        <Icon name={by > 0 ? 'plus' : 'minus'} />
-      </Pressable>
-    );
-  };
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <Txt size="small" tone="muted" style={{ flex: 1 }}>
-        {label}
-      </Txt>
-      {button(t('De_Fewer'), -1)}
-      <Txt bold style={{ width: 36, textAlign: 'center' }}>
-        {String(value)}
-      </Txt>
-      {button(t('De_MoreOf'), 1)}
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        paddingLeft: 10,
+        paddingVertical: 4,
+        borderRadius: 8,
+        backgroundColor: colors.mintTint,
+      }}
+    >
+      {picture}
+      <View style={{ flex: 1 }}>
+        <Txt size="small" bold>
+          {name}
+        </Txt>
+        {hint && (
+          <Txt size="caption" tone="muted">
+            {hint}
+          </Txt>
+        )}
+      </View>
+      <IconButton icon="close" label={t('De_TeamRemove', name)} onPress={onDrop} />
     </View>
   );
 }

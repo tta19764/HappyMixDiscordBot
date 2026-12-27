@@ -12,43 +12,15 @@ export type Level = 'low' | 'high';
 export type Trouble = 'armor' | 'hits' | 'magic' | 'cooldown' | 'team' | 'escape';
 type StageKind = 'fight' | 'boss' | 'show' | 'final';
 
-/** What an item, a souvenir or an upgrade can add. The numbers ending in Pct, and magic, spell and the like, are percents. */
-export type Stat =
-  | 'str'
-  | 'agi'
-  | 'int'
-  | 'all'
-  /** The hero's own attribute. */
-  | 'main'
-  /** The attribute the owner of the item chose. */
-  | 'chosen'
-  | 'health'
-  | 'mana'
-  | 'damage'
-  | 'armor'
-  | 'haste'
-  | 'hastePct'
-  | 'speed'
-  | 'speedPct'
-  | 'magic'
-  | 'spell'
-  | 'cooldown'
-  | 'lifesteal'
-  | 'spellLifesteal'
-  | 'castRange'
-  | 'range'
-  | 'evasion';
-export type Gives = Partial<Record<Stat, number>>;
-
 export interface Item {
   name: Name;
   cost: number;
   picture: string | null;
   /** Only this event sells it. */
   event?: boolean;
+  /** Only one pair of boots counts. */
+  boots?: boolean;
   parts: { key: string; name: Name; cost: number }[];
-  /** What it adds to a hero who carries it. */
-  gives: Gives;
 }
 
 export interface Arena {
@@ -75,29 +47,25 @@ export interface Build {
   winRate: number;
   items: { item: string; share: number; stage: number }[];
   first: { item: string; share: number }[];
-  swaps: { trouble: Trouble; item: string }[];
+  /** Everything that helps in a trouble, the best known first. */
+  swaps: { trouble: Trouble; items: string[] }[];
   /** For every way to spend points: how many players took each of its steps, in percent. */
   points: number[][];
 }
 
 export type Grows = 'damage' | 'heal' | 'cooldown' | 'area' | 'time' | 'speed' | 'power';
 
-/** A hero at the first level; an attribute also has what each level adds. */
-export interface Stats {
-  main: 'str' | 'agi' | 'int' | 'all';
-  str: [number, number];
-  agi: [number, number];
-  int: [number, number];
-  health: number;
-  mana: number;
-  armor: number;
-  magic: number;
-  damage: number;
-  haste: number;
-  rate: number;
-  range: number;
-  melee: boolean;
-  speed: number;
+export interface Augment {
+  skill: string;
+  what: Grows;
+  share: number;
+  /** The items that hold it most often. */
+  into: string[];
+}
+export interface FirstSouvenir {
+  key: string;
+  share: number;
+  winRate: number;
 }
 
 export interface Hero {
@@ -108,12 +76,11 @@ export interface Hero {
   story: boolean;
   games: number;
   winRate: number;
-  stats: Stats;
   /** The skills in the order most winners learn them. */
   skills: string[];
-  augments: { skill: string; what: Grows; share: number }[];
+  augments: Augment[];
   /** The souvenirs players could take first, the best ones first. */
-  souvenirs: { key: string; share: number; winRate: number }[];
+  souvenirs: FirstSouvenir[];
   low: Build;
   high: Build;
 }
@@ -129,9 +96,6 @@ export interface Souvenir {
   /** How much more often runs with it were won than the same hero's other runs; null when too few had it. */
   more: number | null;
   by: { hero: string; more: number }[];
-  adds?: Gives;
-  /** What it adds each time: after a fight, or for a captain. */
-  grows?: Gives;
 }
 
 export const stages = facts.stages as Stage[];
@@ -144,7 +108,7 @@ export const people = facts.people as {
   name: Name;
   choices: { name: Name; share: number; winRate: number }[];
 }[];
-export const { rules, winRate, runs, read } = facts;
+export const { rules, runs, read } = facts;
 export const levels = facts.levels as Record<Level, Name>;
 export const difficulties = facts.difficulties as { name: Name; runs: number; winRate: number }[];
 export const { name: eventName, mode, lead, basics, rewards } = words;
@@ -155,7 +119,7 @@ export const peopleWords = words.people as Record<string, Words>;
 
 export const say = (name: Name, language: keyof Words) => (typeof name === 'string' ? name : name[language]);
 /** Players write a name in the language of their game, so every language is looked through. */
-const has = (name: Name | undefined, asked: string) =>
+export const has = (name: Name | undefined, asked: string) =>
   name !== undefined &&
   (typeof name === 'string' ? [name] : Object.values(name)).some((one) => one.toLowerCase().includes(asked));
 
@@ -213,39 +177,6 @@ export const stageMark = ({ name }: Stage) => say(name, 'en').match(/\d-\d/)?.[0
 export const goldBy = (stage: number) => stages.slice(0, stage + 1).reduce((sum, { gold }) => sum + gold, 0);
 export const goldOfRun = goldBy(stages.length - 1);
 
-export interface Step {
-  key: string;
-  share: number;
-  stage: number;
-  /** The item's whole price. */
-  cost: number;
-  /** What is left to pay when the earlier items of the build go into it. */
-  pay: number;
-  from: string[];
-}
-
-/** The build in its order. An item made of an earlier one costs only the rest. */
-export function stepsOf(build: Build): Step[] {
-  const owned: string[] = [];
-  return build.items.map(({ item: key, share, stage }) => {
-    const { cost, parts } = item(key);
-    const needed = parts.map((part) => part.key);
-    const from: string[] = [];
-    let saved = 0;
-    for (const have of [...owned]) {
-      // Kaya and Sange goes into Trident, which is made of the same two.
-      const pieces = needed.includes(have) ? [have] : item(have).parts.map((part) => part.key);
-      if (pieces.length === 0 || !pieces.every((piece) => needed.includes(piece))) continue;
-      for (const piece of pieces) needed.splice(needed.indexOf(piece), 1);
-      owned.splice(owned.indexOf(have), 1);
-      from.push(have);
-      saved += Math.min(item(have).cost, cost);
-    }
-    owned.push(key);
-    return { key, share, stage, cost, pay: cost - saved, from };
-  });
-}
-
 export function item(key: string): Item {
   const found = items[key];
   if (!found) throw new Error(`No item ${key}`);
@@ -257,14 +188,6 @@ export function heroOf(key: string): Hero {
   if (!found) throw new Error(`No hero ${key}`);
   return found;
 }
-
-export const totalOf = (steps: Step[]) => steps.reduce((sum, { pay }) => sum + pay, 0);
-export const leftOf = (steps: Step[], bought: readonly string[]) =>
-  totalOf(steps.filter(({ key }) => !bought.includes(key)));
-
-/** Which item of the build a first purchase goes into. */
-export const goesInto = (key: string, build: Build) =>
-  build.items.find((step) => item(step.item).parts.some((part) => part.key === key))?.item;
 
 export interface HeroFilter {
   search: string;
@@ -314,16 +237,16 @@ export function souvenirsFor({ search, whose, good }: SouvenirFilter) {
     .sort((a, b) => place(b) - place(a));
 }
 
-const partKeys = ['about', 'team', 'cogs', 'builds', 'souvenirs', 'stages', 'mine'] as const;
+const partKeys = ['about', 'team', 'mine', 'souvenirs', 'stages'] as const;
 export type Part = (typeof partKeys)[number];
+/** Parts that went into another one; a run kept in one of them opens there. */
+const moved: Record<string, Part> = { cogs: 'mine', builds: 'mine' };
 export const parts: { key: Part; label: TextKey; icon: IconName }[] = [
   { key: 'about', label: 'De_About', icon: 'help' },
   { key: 'team', label: 'De_Team', icon: 'groups' },
-  { key: 'cogs', label: 'De_CogsPart', icon: 'settings' },
-  { key: 'builds', label: 'De_Builds', icon: 'backpack' },
+  { key: 'mine', label: 'De_Mine', icon: 'backpack' },
   { key: 'souvenirs', label: 'De_SouvenirsPart', icon: 'ticket' },
   { key: 'stages', label: 'De_Stages', icon: 'map' },
-  { key: 'mine', label: 'De_Mine', icon: 'stats' },
 ];
 
 /** What somebody has done in the run they play now, and what they bought for good. */
@@ -341,9 +264,9 @@ export interface Run {
   /** What the teammates play, three at most. */
   team: string[];
   souvenirs: string[];
-  /** How many times a souvenir has grown. */
-  grown: Record<string, number>;
-  heroLevel: number;
+  /** By hero: how many skills of the order are learned, and the augments that are there. */
+  learned: Record<string, number>;
+  augments: Record<string, string[]>;
   /** How many steps of each way are open, in the order of the game. */
   points: number[];
   /** The heroes opened with Cogs. The free ones are always there. */
@@ -351,8 +274,6 @@ export interface Run {
 }
 
 export const mostTeammates = 3;
-export const topLevel = 30;
-export const mostGrown = 50;
 /** The ways to spend points and how many steps each has. */
 export const ways = facts.paths.length;
 export const wayLength = 8;
@@ -367,8 +288,8 @@ export const firstRun: Run = {
   arenas: {},
   team: [],
   souvenirs: [],
-  grown: {},
-  heroLevel: 1,
+  learned: {},
+  augments: {},
   points: Array(ways).fill(0),
   opened: [],
 };
@@ -389,6 +310,21 @@ export const withBought = (run: Run, key: string): Run => ({
   bought: { ...run.bought, [run.hero]: toggled(run.bought[run.hero] ?? [], key) },
 });
 
+export const withAugment = (run: Run, key: string): Run => ({
+  ...run,
+  augments: { ...run.augments, [run.hero]: toggled(run.augments[run.hero] ?? [], key) },
+});
+/** Learns a skill with all before it; the last one learned is forgotten. */
+export const withLearned = (run: Run, count: number): Run => ({
+  ...run,
+  learned: { ...run.learned, [run.hero]: count === run.learned[run.hero] ? count - 1 : count },
+});
+/** Opens a step with all before it; the last open one closes. */
+export const withPoints = (run: Run, way: number, step: number): Run => ({
+  ...run,
+  points: run.points.map((open, place) => (place !== way ? open : step === open ? step - 1 : step)),
+});
+
 export const withSouvenir = (run: Run, key: string): Run => ({ ...run, souvenirs: toggled(run.souvenirs, key) });
 export const withOpened = (run: Run, key: string): Run => ({ ...run, opened: toggled(run.opened, key) });
 export const withTeammate = (run: Run, key: string): Run =>
@@ -403,11 +339,14 @@ export const newRun = (run: Run): Run => ({
   arenas: {},
   team: [],
   souvenirs: [],
-  grown: {},
-  heroLevel: 1,
+  learned: {},
+  augments: {},
 });
-export const isStarted = ({ done, bought, souvenirs: own }: Run) =>
-  done.length > 0 || own.length > 0 || Object.values(bought).some((list) => list.length > 0);
+export const isStarted = ({ done, bought, souvenirs: own, learned, augments }: Run) =>
+  done.length > 0 ||
+  own.length > 0 ||
+  Object.values(learned).some((count) => count > 0) ||
+  [bought, augments].some((lists) => Object.values(lists).some((list) => list.length > 0));
 
 const strings = (value: unknown) => (Array.isArray(value) ? value.filter((one) => typeof one === 'string') : []);
 
@@ -423,19 +362,21 @@ export function readRun(kept: string | null): Run {
   const isHero = (one: string) => heroes.some(({ key }) => key === one);
   const whole = (value: unknown, least: number, most: number) =>
     Number.isInteger(value) ? Math.min(most, Math.max(least, value as number)) : least;
-  const own = strings(found.souvenirs).filter((one) => souvenirs.some(({ key }) => key === one));
+  /** Lists by hero, each only with what is known. */
+  const listsOf = (lists: Record<string, string[]> | undefined, known: (hero: Hero, one: string) => boolean) =>
+    Object.fromEntries(
+      heroes.flatMap((hero) => {
+        const list = strings(lists?.[hero.key]).filter((one) => known(hero, one));
+        return list.length > 0 ? [[hero.key, list]] : [];
+      }),
+    );
   return {
-    part: partKeys.find((key) => key === found.part) ?? 'about',
+    part: partKeys.find((key) => key === found.part) ?? moved[found.part ?? ''] ?? 'about',
     stage: isStage(found.stage) ? found.stage : 0,
     done: Array.isArray(found.done) ? [...new Set(found.done.filter(isStage))] : [],
     hero: isHero(found.hero as string) ? (found.hero as string) : firstRun.hero,
     level: found.level === 'high' ? 'high' : 'low',
-    bought: Object.fromEntries(
-      heroes.flatMap(({ key }) => {
-        const list = strings(found.bought?.[key]).filter((one) => items[one]);
-        return list.length > 0 ? [[key, list]] : [];
-      }),
-    ),
+    bought: listsOf(found.bought, (_, one) => items[one] !== undefined),
     arenas: Object.fromEntries(
       stages.flatMap(({ arenas }, index) => {
         const chosen = found.arenas?.[index];
@@ -443,14 +384,16 @@ export function readRun(kept: string | null): Run {
       }),
     ),
     team: strings(found.team).filter(isHero).slice(0, mostTeammates),
-    souvenirs: own,
-    grown: Object.fromEntries(
-      own.flatMap((key) => {
-        const times = whole(found.grown?.[key], 0, mostGrown);
-        return times > 0 ? [[key, times]] : [];
+    souvenirs: strings(found.souvenirs).filter((one) => souvenirs.some(({ key }) => key === one)),
+    learned: Object.fromEntries(
+      heroes.flatMap(({ key, skills }) => {
+        const count = whole(found.learned?.[key], 0, skills.length);
+        return count > 0 ? [[key, count]] : [];
       }),
     ),
-    heroLevel: whole(found.heroLevel, 1, topLevel),
+    augments: listsOf(found.augments, (hero, one) =>
+      hero.augments.some(({ skill, what }) => one === `${skill}.${what}`),
+    ),
     points: firstRun.points.map((_, index) => whole(found.points?.[index], 0, wayLength)),
     opened: strings(found.opened).filter(isHero),
   };
