@@ -273,7 +273,13 @@ function full(official, own, id) {
 }
 const version = (file) => all({ in: [read(file)] }, 'contentpackage')[0].at;
 
-const beastly = creatures.filter(({ id }) => words.creatures[id]);
+/** Our own advice; the kind is its heading. */
+const advised = (list = []) => list.map(({ kind, en, uk, ru }) => ({ kind, text: { en, uk, ru } }));
+const beastly = creatures.filter(({ id }) => words.creatures[id]).map((one) => {
+  // Spikes, clouds and arms are items of their own in the files, so what they do is added by hand.
+  const { gives = [], hull = 0, best = [], advice } = words.creatures[one.id];
+  return { ...one, hull: Math.max(one.hull, hull), gives: [...new Set([...one.gives, ...gives])], best, advice: advised(advice) };
+});
 const used = new Set(wikiItems.filter(({ made, stores, helps }) => made.length || stores?.length || helps.length).map(({ id }) => id));
 for (const { id, made, into } of wikiItems) if (used.has(id)) for (const { of } of [...made.flatMap(({ from }) => from), ...into]) for (const part of of) used.add(part);
 for (const { loot } of beastly) for (const id of loot) used.add(id);
@@ -322,9 +328,9 @@ const wiki = {
       from: beastly.filter(({ gives }) => gives.includes(id)).map((creature) => creature.id),
     };
   }),
-  creatures: beastly.map(({ id, name: official, dlc: extra, health, hull, enters, gives, loot }) => ({
+  creatures: beastly.map(({ id, name: official, dlc: extra, health, hull, enters, gives, loot, advice, best }) => ({
     id, name: full(official, words.creatures[id], id), text: words.creatures[id].text, dlc: extra, health, hull, enters,
-    gives: gives.filter((affliction) => words.afflictions[affliction]), loot,
+    gives: gives.filter((affliction) => words.afflictions[affliction]), loot, advice, best,
   })),
   submarines: submarines.filter(({ head }) => head.type === 'Player' && !/hideinmenus/i.test(head.tags)).map(({ head, counts, extra }) => ({
     id: head.name.toLowerCase(),
@@ -340,9 +346,12 @@ const wiki = {
     length: Math.round(number(head.dimensions.split(',')[0]) / 80),
     height: Math.round(number(head.dimensions.split(',')[1]) / 80),
     guns: Object.values(counts).reduce((sum, count) => sum + count, 0),
+    advice: advised(words.submarines[head.name.toLowerCase()]?.advice),
   })),
   ruins: words.ruins,
 };
+for (const { id, best } of wiki.creatures) for (const item of best) if (!used.has(item)) throw new Error(`The advice on ${id} names an unknown item: ${item}`);
+for (const { id, advice } of [...wiki.creatures, ...wiki.submarines]) if (!advice.length) console.log(`No advice yet: ${id}`);
 for (const { id, items: tools } of wiki.ruins) for (const tool of tools) if (!used.has(tool)) throw new Error(`The chapter ${id} names an unknown item: ${tool}`);
 const lines = (value) => (Array.isArray(value) ? `[\n${value.map((one) => `    ${JSON.stringify(one)}`).join(',\n')}\n  ]` : JSON.stringify(value));
 writeFileSync(out, `{\n${Object.entries(wiki).map(([key, value]) => `  ${JSON.stringify(key)}: ${lines(value)}`).join(',\n')}\n}\n`);

@@ -17,7 +17,7 @@ public sealed class WikiTests
         var talents = Wiki.Talents.Select(one => one.Id).ToHashSet();
         Assert.Equal(6, Wiki.Jobs.Count);
         Assert.DoesNotContain(Wiki.Items.SelectMany(one => one.Made.SelectMany(recipe => recipe.From).Concat(one.Into)).SelectMany(part => part.Of), id => !items.Contains(id));
-        Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Loot).Concat(Wiki.Afflictions.SelectMany(one => one.Cures)).Concat(Wiki.Talents.SelectMany(one => one.Recipes))
+        Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Loot.Concat(one.Best)).Concat(Wiki.Afflictions.SelectMany(one => one.Cures)).Concat(Wiki.Talents.SelectMany(one => one.Recipes))
             .Concat(Wiki.Jobs.SelectMany(one => one.Gear)).Concat(Wiki.Ruins.SelectMany(one => one.Items)).Concat(Wiki.Items.SelectMany(one => one.Where?.Seeds ?? [])), id => !items.Contains(id));
         Assert.DoesNotContain(Wiki.Afflictions.SelectMany(one => one.From), id => !creatures.Contains(id));
         Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Gives), id => !afflictions.Contains(id));
@@ -31,7 +31,7 @@ public sealed class WikiTests
         var names = Wiki.Items.Select(one => one.Name).Concat(Wiki.Talents.Select(one => one.Name)).Concat(Wiki.Afflictions.Select(one => one.Name)).Concat(Wiki.Creatures.Select(one => one.Name))
             .Concat(Wiki.Jobs.SelectMany(job => job.Trees).Select(tree => tree.Name)).Concat(Wiki.Talents.Select(one => one.Text).OfType<WikiText>())
             .Concat(Wiki.Afflictions.Select(one => one.Text)).Concat(Wiki.Creatures.Select(one => one.Text))
-            .Concat(Wiki.Ruins.SelectMany(one => one.Steps.Prepend(one.Name))).ToArray();
+            .Concat(Wiki.Ruins.SelectMany(one => one.Steps.Prepend(one.Name))).Concat(Advice.Select(one => one.Text)).ToArray();
         Assert.All(names, name => Assert.All(new[] { name.En, name.Uk, name.Ru }, text => Assert.False(string.IsNullOrWhiteSpace(text))));
         // Not a Russian letter in Ukrainian and the other way round.
         Assert.DoesNotContain(names, name => name.Uk.IndexOfAny(['ы', 'э', 'ъ', 'ё']) >= 0 || name.Ru.IndexOfAny(['і', 'ї', 'є', 'ґ']) >= 0);
@@ -39,6 +39,19 @@ public sealed class WikiTests
     }
 
     private static readonly string[] Languages = ["en", "uk", "ru"];
+
+    private static IEnumerable<WikiAdvice> Advice => Wiki.Creatures.SelectMany(one => one.Advice).Concat(Wiki.Submarines.SelectMany(one => one.Advice));
+
+    [Fact]
+    public void EveryCreatureAndSubmarineHasAdvice()
+    {
+        Assert.All(Wiki.Creatures, one => Assert.Equal("meet", one.Advice[0].Kind));
+        // The list of submarines shows it too.
+        Assert.All(Wiki.Submarines, one => Assert.Equal("who", one.Advice[0].Kind));
+        // Each heading once, and with a text of ours.
+        Assert.All(Wiki.Creatures.Select(one => one.Advice).Concat(Wiki.Submarines.Select(one => one.Advice)), list => Assert.Equal(list.Count, list.Select(one => one.Kind).Distinct().Count()));
+        Assert.All(Advice.Select(one => "App_Baro_WAdvice_" + one.Kind).Distinct(), key => Assert.All(Languages, language => Assert.NotEqual(key, NotificationText.Get(language, key))));
+    }
 
     [Fact]
     public void ItemsSayWhereTheyComeFrom()

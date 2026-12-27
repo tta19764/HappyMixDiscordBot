@@ -108,6 +108,9 @@ function three(text: WikiText) {
   return known;
 }
 
+/** Submarines are called the same in every language. */
+const nameOf = ({ name }: { name: string }): WikiText => ({ en: name, uk: name, ru: name });
+
 /** What fits the search in every part: names in any language, and what is written about them. */
 export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
   const words = plain(find).split(/\s+/).filter(Boolean);
@@ -129,13 +132,16 @@ export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
     talents: dlc ? [] : sorted(wiki.talents.filter(({ name, text }) => fits(name, text))),
     items: sorted(wiki.items.filter((one) => fresh(one) && (kind === 'all' || one.kind === kind) && fits(one.name))),
     afflictions: sorted(wiki.afflictions.filter((one) => fresh(one) && fits(one.name, one.text))),
-    creatures: sorted(wiki.creatures.filter((one) => fresh(one) && fits(one.name, one.text))),
+    creatures: sorted(
+      wiki.creatures.filter((one) => fresh(one) && fits(one.name, one.text, ...one.advice.map(({ text }) => text))),
+    ),
     // The guide to alien ruins stays in its own order.
     ruins: dlc ? [] : wiki.ruins.filter(({ name, steps }) => fits(name, ...steps)),
     submarines: wiki.submarines
-      .filter((one) => fresh(one) && fits({ en: one.name, uk: '', ru: '' }))
+      .filter((one) => fresh(one) && fits(nameOf(one), ...one.advice.map(({ text }) => text)))
       .toSorted(
         (one, other) =>
+          (first ? rank(nameOf(one)) - rank(nameOf(other)) : 0) ||
           Number(one.kind === 'shuttle') - Number(other.kind === 'shuttle') ||
           one.tier - other.tier ||
           one.price - other.price,

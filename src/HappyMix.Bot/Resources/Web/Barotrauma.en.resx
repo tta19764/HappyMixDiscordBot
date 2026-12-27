@@ -300,4 +300,18 @@
   <data name="App_Baro_WPlan_door" xml:space="preserve"><value>door</value></data>
   <data name="App_Baro_WPlan_entrance" xml:space="preserve"><value>way in</value></data>
   <data name="App_Baro_WPlan_artifact" xml:space="preserve"><value>artifact</value></data>
+  <data name="App_Baro_WBest" xml:space="preserve"><value>Works best against it</value></data>
+  <data name="App_Baro_WAdvice_meet" xml:space="preserve"><value>When you meet it</value></data>
+  <data name="App_Baro_WAdvice_guns" xml:space="preserve"><value>At the guns</value></data>
+  <data name="App_Baro_WAdvice_inside" xml:space="preserve"><value>Inside the submarine</value></data>
+  <data name="App_Baro_WAdvice_diver" xml:space="preserve"><value>Out in the water</value></data>
+  <data name="App_Baro_WAdvice_hurt" xml:space="preserve"><value>If it hurt you</value></data>
+  <data name="App_Baro_WAdvice_avoid" xml:space="preserve"><value>Mind this</value></data>
+  <data name="App_Baro_WAdvice_care" xml:space="preserve"><value>How to keep it</value></data>
+  <data name="App_Baro_WAdvice_who" xml:space="preserve"><value>Who it's for</value></data>
+  <data name="App_Baro_WAdvice_good" xml:space="preserve"><value>Good at</value></data>
+  <data name="App_Baro_WAdvice_bad" xml:space="preserve"><value>Weak at</value></data>
+  <data name="App_Baro_WAdvice_first" xml:space="preserve"><value>Do this first</value></data>
+  <data name="App_Baro_WAdvice_tips" xml:space="preserve"><value>Handling and defence</value></data>
+  <data name="App_Baro_WAdvice_versus" xml:space="preserve"><value>Compared with others</value></data>
 </root>

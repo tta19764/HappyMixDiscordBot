@@ -13,7 +13,11 @@ it('finds things by a name in any language, the closest first', () => {
   expect(ids(search(data, { ...everything, find: 'деревʼяна' }).items)).toEqual(['woodenleg']);
   expect(ids(search(data, { ...everything, find: "дерев'яна" }).items)).toEqual(['woodenleg']);
   expect(search(data, { ...everything, find: 'кровотечение' }).afflictions[0]?.id).toBe('bleeding');
-  expect(ids(search(data, { ...everything, find: 'dugong' }).submarines)).toEqual(['dugong']);
+  // Then those whose advice mentions it.
+  const { submarines } = search(data, { ...everything, find: 'dugong' });
+  expect(submarines[0]?.id).toBe('dugong');
+  expect(submarines.length).toBeGreaterThan(1);
+  expect(ids(search(data, { ...everything, find: 'дрон' }).submarines)).toContain('remora');
 });
 
 it('filters by kind and by the expansion', () => {

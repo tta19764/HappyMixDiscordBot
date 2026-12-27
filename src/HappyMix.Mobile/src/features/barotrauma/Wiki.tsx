@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { memo, type ReactNode, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
 import Svg, { Path, Rect, Text as SvgText } from 'react-native-svg';
-import type { WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import type { WikiAdvice, WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
 import { sceneOf } from '@/features/barotrauma/crew';
 import { planParts, planSize, type VaultPlan, vaults } from '@/features/barotrauma/vaults';
 import {
@@ -314,7 +314,7 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
           </Tile>
         ))}
       {part === 'submarines' &&
-        found.submarines.map(({ id, name, dlc, kind, tier, price: cost, crewFrom, crewTo }) => (
+        found.submarines.map(({ id, name, dlc, kind, tier, price: cost, crewFrom, crewTo, advice }) => (
           <Tile
             key={id}
             picture={pictureOf(wiki, 'submarine', id)}
@@ -327,6 +327,11 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
                 .filter(Boolean)
                 .join(' · ')}
             </Txt>
+            {advice[0] && (
+              <Txt size="small" tone="muted">
+                {say(advice[0].text)}
+              </Txt>
+            )}
             <Txt size="small">{`${t('Baro_WCrew')}: ${range(crewFrom, crewTo)}`}</Txt>
           </Tile>
         ))}
@@ -646,6 +651,12 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
         <Links kind={to} ids={ids} wiki={wiki} show={show} />
       </Fact>
     );
+  const advice = (list: WikiAdvice[]) =>
+    list.map(({ kind: heading, text }) => (
+      <Fact key={heading} label={word(`Advice_${heading}`)}>
+        <Txt>{say(text)}</Txt>
+      </Fact>
+    ));
   if (kind === 'item') {
     const item = wiki.item(id);
     if (!item) return null;
@@ -736,6 +747,8 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
             [t('Baro_WEnter'), t(one.enters ? 'Baro_WYes' : 'Baro_WNo')],
           ]}
         />
+        {advice(one.advice)}
+        {links(t('Baro_WBest'), 'item', one.best)}
         {links(t('Baro_WGives'), 'affliction', one.gives)}
         {links(t('Baro_WLoot'), 'item', one.loot)}
       </>
@@ -756,17 +769,20 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
   const one = wiki.submarine(id);
   if (!one) return null;
   return (
-    <Facts
-      facts={[
-        [t('Baro_WKind'), word(`Sub_${one.kind}`)],
-        ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), `${one.tier}`] as [string, string]]),
-        [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
-        [t('Baro_WCrew'), range(one.crewFrom, one.crewTo)],
-        [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
-        [t('Baro_WGuns'), `${one.guns}`],
-        [t('Baro_WCargo'), `${one.cargo}`],
-      ]}
-    />
+    <>
+      <Facts
+        facts={[
+          [t('Baro_WKind'), word(`Sub_${one.kind}`)],
+          ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), `${one.tier}`] as [string, string]]),
+          [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
+          [t('Baro_WCrew'), range(one.crewFrom, one.crewTo)],
+          [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
+          [t('Baro_WGuns'), `${one.guns}`],
+          [t('Baro_WCargo'), `${one.cargo}`],
+        ]}
+      />
+      {advice(one.advice)}
+    </>
   );
 }
 

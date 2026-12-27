@@ -52,11 +52,18 @@ public sealed record WikiItem(string Id, WikiText Name, string Kind, bool Dlc, i
 /// <param name="From">Creatures that cause it.</param>
 public sealed record WikiAffliction(string Id, WikiText Name, WikiText Text, bool Dlc, IReadOnlyList<string> Cures, IReadOnlyList<string> From);
 
+/// <summary>A piece of advice of our own.</summary>
+/// <param name="Kind">Its heading: meet, guns, inside, diver, hurt, avoid or care for creatures, who, good, bad, first, tips or versus for submarines.</param>
+public sealed record WikiAdvice(string Kind, WikiText Text);
+
 /// <param name="Hull">The strongest hit on a wall.</param>
 /// <param name="Enters">Whether it gets inside a submarine.</param>
-public sealed record WikiCreature(string Id, WikiText Name, WikiText Text, bool Dlc, double Health, double Hull, bool Enters, IReadOnlyList<string> Gives, IReadOnlyList<string> Loot);
+/// <param name="Best">Items that work well against it.</param>
+public sealed record WikiCreature(string Id, WikiText Name, WikiText Text, bool Dlc, double Health, double Hull, bool Enters, IReadOnlyList<string> Gives, IReadOnlyList<string> Loot,
+    IReadOnlyList<WikiAdvice> Advice, IReadOnlyList<string> Best);
 
-public sealed record WikiSubmarine(string Id, string Name, bool Dlc, string Kind, int Tier, int Price, int CrewFrom, int CrewTo, int Cargo, int Length, int Height, int Guns);
+public sealed record WikiSubmarine(string Id, string Name, bool Dlc, string Kind, int Tier, int Price, int CrewFrom, int CrewTo, int Cargo, int Length, int Height, int Guns,
+    IReadOnlyList<WikiAdvice> Advice);
 
 /// <summary>A part of the guide to alien ruins.</summary>
 /// <param name="Items">What it takes.</param>

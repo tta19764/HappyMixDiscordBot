@@ -4258,6 +4258,11 @@ export type WeeklyConflict = {
     alternate: Array<WeeklyAvailability>;
 };
 
+export type WikiAdvice = {
+    kind: string;
+    text: WikiText;
+};
+
 export type WikiAffliction = {
     id: string;
     name: WikiText;
@@ -4284,6 +4289,8 @@ export type WikiCreature = {
     enters: boolean;
     gives: Array<string>;
     loot: Array<string>;
+    advice: Array<WikiAdvice>;
+    best: Array<string>;
 };
 
 export type WikiData = {
@@ -4367,6 +4374,7 @@ export type WikiSubmarine = {
     length: number;
     height: number;
     guns: number;
+    advice: Array<WikiAdvice>;
 };
 
 export type WikiTalent = {

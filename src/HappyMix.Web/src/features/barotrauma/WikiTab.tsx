@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useMemo, useState } from 'react';
-import type { WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import type { WikiAdvice, WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card } from '@/components/ui';
@@ -338,7 +338,7 @@ function List({
             </Tile>
           ))}
         {part === 'submarines' &&
-          found.submarines.map(({ id, name, dlc, kind, tier, price, crewFrom, crewTo }) => (
+          found.submarines.map(({ id, name, dlc, kind, tier, price, crewFrom, crewTo, advice }) => (
             <Tile
               key={id}
               picture={pictureOf(wiki, 'submarine', id)}
@@ -355,6 +355,7 @@ function List({
                   .filter(Boolean)
                   .join(' · ')}
               </span>
+              {advice[0] && <span className="text-small text-text-muted">{say(advice[0].text)}</span>}
               <span className="text-small">
                 {t('Baro_WCrew')}: <b>{crewFrom === crewTo ? crewTo : `${crewFrom}–${crewTo}`}</b>
               </span>
@@ -647,6 +648,12 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
         <Links kind={to} ids={ids} wiki={wiki} show={show} />
       </Fact>
     );
+  const advice = (list: WikiAdvice[]) =>
+    list.map(({ kind: heading, text }) => (
+      <Fact key={heading} label={word(`Advice_${heading}`)}>
+        <p className="max-w-prose">{say(text)}</p>
+      </Fact>
+    ));
   if (kind === 'item') {
     const item = wiki.item(id);
     if (!item) return null;
@@ -729,6 +736,8 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
             [t('Baro_WEnter'), t(one.enters ? 'Baro_WYes' : 'Baro_WNo')],
           ]}
         />
+        {advice(one.advice)}
+        {links(t('Baro_WBest'), 'item', one.best)}
         {links(t('Baro_WGives'), 'affliction', one.gives)}
         {links(t('Baro_WLoot'), 'item', one.loot)}
       </>
@@ -749,17 +758,20 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
   const one = wiki.submarine(id);
   if (!one) return null;
   return (
-    <Numbers
-      rows={[
-        [t('Baro_WKind'), word(`Sub_${one.kind}`)],
-        ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), one.tier] as [string, ReactNode]]),
-        [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
-        [t('Baro_WCrew'), one.crewFrom === one.crewTo ? one.crewTo : `${one.crewFrom}–${one.crewTo}`],
-        [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
-        [t('Baro_WGuns'), one.guns],
-        [t('Baro_WCargo'), one.cargo],
-      ]}
-    />
+    <>
+      <Numbers
+        rows={[
+          [t('Baro_WKind'), word(`Sub_${one.kind}`)],
+          ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), one.tier] as [string, ReactNode]]),
+          [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
+          [t('Baro_WCrew'), one.crewFrom === one.crewTo ? one.crewTo : `${one.crewFrom}–${one.crewTo}`],
+          [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
+          [t('Baro_WGuns'), one.guns],
+          [t('Baro_WCargo'), one.cargo],
+        ]}
+      />
+      {advice(one.advice)}
+    </>
   );
 }
 

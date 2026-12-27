@@ -42172,6 +42172,21 @@
           }
         }
       },
+      "WikiAdvice": {
+        "required": [
+          "kind",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "text": {
+            "$ref": "#/components/schemas/WikiText"
+          }
+        }
+      },
       "WikiAffliction": {
         "required": [
           "id",
@@ -42248,7 +42263,9 @@
           "hull",
           "enters",
           "gives",
-          "loot"
+          "loot",
+          "advice",
+          "best"
         ],
         "type": "object",
         "properties": {
@@ -42282,6 +42299,18 @@
             }
           },
           "loot": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "advice": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiAdvice"
+            }
+          },
+          "best": {
             "type": "array",
             "items": {
               "type": "string"
@@ -42598,7 +42627,8 @@
           "cargo",
           "length",
           "height",
-          "guns"
+          "guns",
+          "advice"
         ],
         "type": "object",
         "properties": {
@@ -42645,6 +42675,12 @@
           "guns": {
             "type": "integer",
             "format": "int32"
+          },
+          "advice": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiAdvice"
+            }
           }
         }
       },

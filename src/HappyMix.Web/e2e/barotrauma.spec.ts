@@ -194,6 +194,22 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await main.getByRole('checkbox', { name: 'Only from Home & Harbor' }).uncheck();
   await main.getByRole('button', { name: /^Creatures/ }).click();
   await shot(page, 'wiki-creatures', true);
+  await main
+    .getByRole('button', { name: /^Moloch \d|^Moloch(?! Pupa)/ })
+    .first()
+    .click();
+  await expect(sheet.getByRole('heading', { name: 'At the guns' })).toBeVisible();
+  await expect(sheet.getByRole('heading', { name: 'Works best against it' })).toBeVisible();
+  await expect(sheet.getByRole('button', { name: 'Railgun Shell', exact: true })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'wiki-creature');
+  await page.keyboard.press('Escape');
+  await main.getByRole('button', { name: /^Submarines/ }).click();
+  await main.getByRole('button', { name: /^Orca 2/ }).click();
+  await expect(sheet.getByRole('heading', { name: 'Do this first' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'wiki-submarine');
+  await page.keyboard.press('Escape');
   await main.getByRole('button', { name: /^Items/ }).click();
   await main.getByLabel('Kind').selectOption('medical');
   await expect(main.getByRole('button', { name: /^Bandage/ })).toBeVisible();

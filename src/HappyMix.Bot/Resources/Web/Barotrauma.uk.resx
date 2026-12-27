@@ -300,4 +300,18 @@
   <data name="App_Baro_WPlan_door" xml:space="preserve"><value>двері</value></data>
   <data name="App_Baro_WPlan_entrance" xml:space="preserve"><value>вхід</value></data>
   <data name="App_Baro_WPlan_artifact" xml:space="preserve"><value>артефакт</value></data>
+  <data name="App_Baro_WBest" xml:space="preserve"><value>Найкраще діє</value></data>
+  <data name="App_Baro_WAdvice_meet" xml:space="preserve"><value>Коли й чим небезпечна зустріч</value></data>
+  <data name="App_Baro_WAdvice_guns" xml:space="preserve"><value>За гарматами</value></data>
+  <data name="App_Baro_WAdvice_inside" xml:space="preserve"><value>Усередині човна</value></data>
+  <data name="App_Baro_WAdvice_diver" xml:space="preserve"><value>Назовні, у воді</value></data>
+  <data name="App_Baro_WAdvice_hurt" xml:space="preserve"><value>Якщо вас поранено</value></data>
+  <data name="App_Baro_WAdvice_avoid" xml:space="preserve"><value>Памʼятайте</value></data>
+  <data name="App_Baro_WAdvice_care" xml:space="preserve"><value>Як доглядати</value></data>
+  <data name="App_Baro_WAdvice_who" xml:space="preserve"><value>Для кого</value></data>
+  <data name="App_Baro_WAdvice_good" xml:space="preserve"><value>Сильні сторони</value></data>
+  <data name="App_Baro_WAdvice_bad" xml:space="preserve"><value>Слабкі сторони</value></data>
+  <data name="App_Baro_WAdvice_first" xml:space="preserve"><value>Що зробити спершу</value></data>
+  <data name="App_Baro_WAdvice_tips" xml:space="preserve"><value>Керування й оборона</value></data>
+  <data name="App_Baro_WAdvice_versus" xml:space="preserve"><value>Порівняно з іншими</value></data>
 </root>
