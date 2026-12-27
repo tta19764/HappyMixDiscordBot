@@ -1,5 +1,5 @@
 import { Dialog } from '@base-ui/react/dialog';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { type Lineup, type LineupsPage, saveLineup } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Button, IconButton } from '@/components/ui';
@@ -8,6 +8,7 @@ import { useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { InVideoList } from './InVideoList';
 import { refresh } from './Library';
+import { jumps, order, playerUrl, shownAt, talk, tikTok, timed } from './player';
 import { clock, inVideo } from './shapes';
 
 /** The video in its site's own player. */
@@ -41,64 +42,35 @@ export function Video({
   );
 }
 
-const tikTok = 'https://www.tiktok.com';
-
-/**
- * TikTok's player says which second it is at and goes to another one when told, but only after it has started
- * (https://developers.tiktok.com/doc/embed-player). So a lineup with a time starts the video by itself. A video that
- * starts itself is muted, and can be told otherwise only once it plays. Instagram's player can't do any of it: times are
- * only shown there.
- */
+/** A lineup with a time starts the video by itself. */
 function Player({ lineup, page, title }: { lineup: Lineup; page: LineupsPage; title: string }) {
   const t = useText();
   const { server } = useServer();
   const frame = useRef<HTMLIFrameElement>(null);
-  const ready = useRef(false);
-  /** Where to go as soon as the video has started. */
-  const wanted = useRef(lineup.startsAt);
-  const loud = useRef(false);
-  const jumps = lineup.provider === 'tikTok' && lineup.embedUrl !== null;
-  const [started, setStarted] = useState(jumps && lineup.startsAt !== null);
+  const [started, setStarted] = useState(jumps(lineup) && lineup.startsAt !== null);
   const [now, setNow] = useState<number>();
   const [marking, setMarking] = useState(false);
-  const all = inVideo(page.lineups, lineup);
-  const tell = useCallback(
-    (type: string, value?: number) =>
-      frame.current?.contentWindow?.postMessage({ type, value, 'x-tiktok-player': true }, tikTok),
-    [],
+  const [player] = useState(() =>
+    talk(
+      lineup.startsAt,
+      (type, value) => frame.current?.contentWindow?.postMessage(order(type, value), tikTok),
+      setNow,
+    ),
   );
+  const all = inVideo(page.lineups, lineup);
   useEffect(() => {
     const hear = ({ origin, source, data }: MessageEvent) => {
-      if (origin !== tikTok || !source || source !== frame.current?.contentWindow) return;
-      if (data?.type === 'onPlayerReady') {
-        ready.current = true;
-        if (wanted.current !== null) tell('seekTo', wanted.current);
-      }
-      if (data?.type === 'onStateChange' && data.value === 1 && !loud.current) {
-        loud.current = true;
-        tell('unMute');
-      }
-      if (data?.type === 'onCurrentTime' && Number.isFinite(data.value?.currentTime))
-        setNow(Math.floor(data.value.currentTime));
+      if (origin === tikTok && source && source === frame.current?.contentWindow) player.hear(data);
     };
     window.addEventListener('message', hear);
     return () => window.removeEventListener('message', hear);
-  }, [tell]);
-  const go = (seconds: number) => {
-    if (ready.current) {
-      tell('seekTo', seconds);
-      tell('play');
-    } else {
-      wanted.current = seconds;
-      setStarted(true);
-    }
-  };
+  }, [player]);
   const mark = useChange<{ lineup: Lineup; startsAt: number }>({
     refresh,
-    send: ({ lineup: { id, map, side, kind, landing, throwFrom }, startsAt }) =>
+    send: ({ lineup, startsAt }) =>
       saveLineup({
-        path: { guildId: server.id, id },
-        body: { map, side, kind, landing: landing ?? '', throwFrom, startsAt },
+        path: { guildId: server.id, id: lineup.id },
+        body: timed(lineup, startsAt),
         throwOnError: true,
       }),
   });
@@ -106,14 +78,14 @@ function Player({ lineup, page, title }: { lineup: Lineup; page: LineupsPage; ti
     const { startsAt } = one;
     if (marking)
       return one.canEdit && now !== undefined ? () => mark.mutate({ lineup: one, startsAt: now }) : undefined;
-    return startsAt === null ? undefined : () => go(startsAt);
+    return startsAt === null ? undefined : () => void (player.go(startsAt) || setStarted(true));
   };
   return (
     <>
       {lineup.embedUrl ? (
         <iframe
           ref={frame}
-          src={started ? lineup.embedUrl.replace('autoplay=0', 'autoplay=1') : lineup.embedUrl}
+          src={playerUrl(lineup.embedUrl, started)}
           title={title}
           allow="autoplay; fullscreen; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -128,18 +100,16 @@ function Player({ lineup, page, title }: { lineup: Lineup; page: LineupsPage; ti
             maps={page.maps}
             lineups={all}
             hint={marking ? t('Ln_SetTimesHint') : undefined}
-            current={
-              now === undefined ? undefined : all.findLast(({ startsAt }) => startsAt !== null && startsAt <= now)
-            }
-            {...(jumps && { press })}
+            current={shownAt(all, now)}
+            {...(jumps(lineup) && { press })}
             action={
-              jumps &&
+              jumps(lineup) &&
               all.some(({ canEdit }) => canEdit) && (
                 <Button
                   aria-pressed={marking}
                   onClick={() => {
                     setMarking(!marking);
-                    if (!marking && !ready.current) setStarted(true);
+                    if (!marking && !player.ready()) setStarted(true);
                   }}
                 >
                   {marking && now !== undefined && <span className="tabular-nums">{clock(now)}</span>}
