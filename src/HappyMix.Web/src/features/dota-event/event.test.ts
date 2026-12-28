@@ -2,9 +2,11 @@ import { expect, test } from 'vitest';
 import { shapes } from '@/components/icons';
 import { featureGames, tabsFor } from '../games';
 import {
-  augmentKey,
+  augmentsHad,
   augmentsNext,
+  buildWith,
   carried,
+  effectOf,
   firstBuys,
   goesInto,
   itemsNext,
@@ -12,10 +14,13 @@ import {
   souvenirsNext,
   souvenirsToAdd,
   swapsFor,
+  whyMore,
 } from './advice';
 import {
+  allPoints,
   anySouvenir,
   arenaWords,
+  augmentKey,
   basics,
   difficulties,
   difficultyWords,
@@ -39,8 +44,10 @@ import {
   say,
   souvenirs,
   souvenirsFor,
+  spentOn,
   stages,
   type Words,
+  waysOf,
   withAugment,
   withBought,
   withDone,
@@ -51,7 +58,7 @@ import {
   withTeammate,
 } from './event';
 import { bestWith, missingIn, pairOf, partnersOf, picksFor } from './picks';
-import { forCogs, spentOn, stepsNext, stepWords, upgradeNames, waysOf, wayWords } from './upgrades';
+import { adviceFor, forCogs, givenBy, layoutsFor } from './upgrades';
 import { daysLeft, type EventDates, eventState } from './when';
 import words from './words.json';
 
@@ -97,11 +104,8 @@ test('every arena, item and level has words in the three languages', () => {
   expect(Object.keys(reasons).filter((key) => !items[key])).toEqual([]);
   expect(souvenirs.filter(({ text }) => !said(text) || /[<>{}]/.test(JSON.stringify(Object.values(text))))).toEqual([]);
   expect(people.filter(({ key }) => !said(peopleWords[key]))).toEqual([]);
-  expect(waysOf.filter(({ key }) => !said(wayWords[key]))).toEqual([]);
-  for (const step of waysOf.flatMap(({ steps }) => steps)) {
-    expect(stepWords(step, 'uk')).not.toBe('');
-    expect(upgradeNames[step.type]).toBeDefined();
-  }
+  for (const step of waysOf.flatMap(({ steps }) => steps))
+    for (const language of ['en', 'uk', 'ru'] as const) expect(givenBy([step], language)[0]).toMatch(/^[^{}]{4,}$/);
   expect(difficultyWords).toHaveLength(difficulties.length);
   expect(basics.filter(({ icon }) => !(icon in shapes))).toEqual([]);
   // The site's font has no ʼ, and names of the game stay as they are.
@@ -189,7 +193,7 @@ test('a trouble something bought helps with is not told about', () => {
 test('souvenirs and augments that are there are not advised again', () => {
   const sniper = hero('sniper');
   const [souvenir, second] = sniper.souvenirs;
-  const [augment] = sniper.augments;
+  const [augment] = sniper.high.augments;
   if (!souvenir || !second || !augment) throw new Error('Sniper has nothing');
   let run: Run = { ...firstRun, hero: 'sniper', level: 'high' };
   expect(augmentsNext(sniper, run)[0]).toMatchObject({ skill: augment.skill, holder: augment.into[0] });
@@ -197,8 +201,109 @@ test('souvenirs and augments that are there are not advised again', () => {
   expect(augmentsNext(sniper, withBought(run, last))[0]?.holder).toBe(last);
   run = withAugment(withSouvenir(run, souvenir.key), augmentKey(augment));
   expect(souvenirsNext(sniper, run)[0]).toEqual(second);
-  expect(augmentsNext(sniper, run)).toHaveLength(sniper.augments.length - 1);
+  expect(augmentsNext(sniper, { ...run, souvenirs: [] })).toHaveLength(7);
+  expect(augmentsHad(sniper, run)).toHaveLength(1);
   expect(readRun(JSON.stringify(run))).toEqual(run);
+});
+
+const played = (souvenirs: string[], level: Run['level'] = 'high'): Run => ({
+  ...firstRun,
+  hero: 'sniper',
+  level,
+  souvenirs,
+});
+const itemsWith = (run: Run) => buildWith(hero('sniper'), run).items;
+const t = (key: string, ...values: (string | number)[]) => [key, ...values].join('|');
+
+test('a souvenir changes the build, and without it the usual one is back', () => {
+  const sniper = hero('sniper');
+  const usual = itemsWith(played([]));
+  expect(usual).toEqual(sniper.high.items);
+  const changed = itemsWith(played(['training_scope']));
+  const scepter = changed.find((one) => one.item === 'ultimate_scepter');
+  expect(usual.some((one) => one.item === 'ultimate_scepter')).toBe(false);
+  // One souvenir alone: the counted number itself.
+  expect(scepter).toMatchObject({
+    share: sniper.high.with.training_scope?.items?.ultimate_scepter,
+    usual: sniper.high.more.find((one) => one.item === 'ultimate_scepter')?.share,
+    by: ['training_scope'],
+    mixed: false,
+  });
+  expect(changed).toHaveLength(6);
+  expect(changed.map(({ stage }) => stage)).toEqual(changed.map(({ stage }) => stage).sort((a, b) => a - b));
+  if (scepter) expect(whyMore(scepter, t, 'en')).toBe(`De_RaisedWith|${scepter.share}|Training Scope|${scepter.usual}`);
+  expect(effectOf(sniper, played(['training_scope']), 'training_scope', t, 'en')).toContain("Aghanim's Scepter");
+  const removed = withSouvenir(played(['training_scope']), 'training_scope');
+  expect(itemsWith(removed)).toEqual(usual);
+});
+
+test('two souvenirs move the odds together, and each level has its own numbers', () => {
+  const sniper = hero('sniper');
+  const share = (run: Run) => itemsWith(run).find((one) => one.item === 'ultimate_scepter');
+  const alone = share(played(['training_scope']))?.share ?? 0;
+  const both = share(played(['training_scope', 'aggrons_lucky_tibia']));
+  expect(both?.share).toBeGreaterThan(alone);
+  expect(both).toMatchObject({ by: ['training_scope', 'aggrons_lucky_tibia'], mixed: true });
+  if (both) expect(whyMore(both, t, 'en')).toMatch(/^De_RaisedAbout\|\d+\|Training Scope, Aggron/);
+  expect(itemsWith(played(['training_scope'], 'low'))).not.toEqual(itemsWith(played(['training_scope'])));
+  // One that makes everything of the build only less frequent is no reason to take it.
+  for (const { by, share: now, usual } of itemsWith(played(Object.keys(sniper.high.with))))
+    if (by?.length) expect(now).toBeGreaterThanOrEqual((usual ?? 0) + 5);
+});
+
+test('a souvenir nobody counted leaves the build alone and says so', () => {
+  const sniper = hero('sniper');
+  const unknown = souvenirs.find(({ key }) => !sniper.high.with[key])?.key ?? '';
+  expect(itemsWith(played([unknown]))).toEqual(sniper.high.items);
+  expect(itemsWith(played([unknown, 'training_scope']))).toEqual(itemsWith(played(['training_scope'])));
+  expect(effectOf(sniper, played([unknown]), unknown, t, 'en')).toBe('De_NoChange');
+  // Its winners seldom have the scepter that Training Scope brings.
+  expect(effectOf(sniper, played(['side_gunner', 'training_scope']), 'side_gunner', t, 'en')).toBe(
+    "De_Lowers|Aghanim's Scepter",
+  );
+  // This one brings Moon Shard, but next to Training Scope that is not among the six.
+  expect(effectOf(sniper, played(['old_pebble']), 'old_pebble', t, 'en')).toBe('De_Raises|Moon Shard');
+  expect(effectOf(sniper, played(['old_pebble', 'training_scope']), 'old_pebble', t, 'en')).toBe('De_NoChange');
+});
+
+test('whatever the souvenirs, a build has six different items and at most one pair of boots', () => {
+  for (const one of heroes)
+    for (const level of ['low', 'high'] as const) {
+      const keys = Object.keys(one[level].with);
+      expect(keys.every((key) => souvenirs.some((known) => known.key === key))).toBe(true);
+      for (const own of [
+        ...keys.map((key) => [key]),
+        ...keys.map((key, index) => [key, ...keys.slice(index, index + 4)]),
+      ]) {
+        const build = buildWith(one, { level, souvenirs: [...new Set(own)] });
+        expect(new Set(build.items.map((step) => step.item)).size).toBe(6);
+        expect(build.items.filter((step) => items[step.item]?.boots).length).toBeLessThan(2);
+        expect(build.items.every(({ share }) => share >= 0 && share <= 100)).toBe(true);
+      }
+    }
+});
+
+test('what a souvenir brought follows the rules of the shop', () => {
+  const run = played(['training_scope']);
+  const build = buildWith(hero('sniper'), run);
+  expect(keysOf(itemsNext(build, []))).toContain('ultimate_scepter');
+  expect(keysOf(itemsNext(build, ['ultimate_scepter']))).not.toContain('ultimate_scepter');
+  expect(keysOf(firstBuys({ ...build, first: [{ item: 'ultimate_scepter', share: 9 }] }, []))).toEqual([]);
+});
+
+test('the augments of a souvenir come and go with it', () => {
+  const sniper = hero('sniper');
+  const own = (run: Run) => augmentsNext(sniper, run).filter((one) => one.souvenir);
+  expect(own(played([]))).toEqual([]);
+  expect(own(played(['training_scope']))).toMatchObject([{ skill: 'training_scope', what: 'power' }]);
+  const run = withAugment(played(['training_scope']), 'training_scope.power');
+  expect(own(run)).toEqual([]);
+  expect(augmentsHad(sniper, run)).toHaveLength(1);
+  expect(readRun(JSON.stringify(run))).toEqual(run);
+  // Axe can't have it.
+  expect(augmentsNext(hero('axe'), played(['training_scope'])).some((one) => one.souvenir)).toBe(false);
+  const shares = augmentsNext(sniper, played(['training_scope', 'drum_magazine'])).map(({ share }) => share);
+  expect(shares).toEqual([...shares].sort((a, b) => b - a));
 });
 
 test('the pickers offer only what is not there, by name in any language', () => {
@@ -242,16 +347,12 @@ test('a new run forgets what is done but keeps the hero', () => {
   expect(isStarted(run)).toBe(true);
   expect(run.bought).toEqual({ axe: ['assault'] });
   expect(isStarted(withBought(withDone(run, 0), 'assault'))).toBe(false);
-  const lasting = withOpened({ ...run, points: [3, 0, 0, 0, 0, 0, 0, 0] }, 'axe');
+  const lasting = withOpened({ ...run, points: 3 }, 'axe');
   const next = newRun(withTeammate(withSouvenir(withLearned(lasting, 4), 'tether'), 'sniper'));
-  expect(next).toEqual({ ...firstRun, hero: 'axe', level: 'high', opened: ['axe'], points: lasting.points });
+  expect(next).toEqual({ ...firstRun, hero: 'axe', level: 'high', opened: ['axe'], points: 3 });
 });
 
-test('pressing a step opens all before it, and the last one closes', () => {
-  const run = withPoints(firstRun, 2, 5);
-  expect(run.points).toEqual([0, 0, 5, 0, 0, 0, 0, 0]);
-  expect(withPoints(run, 2, 5).points[2]).toBe(4);
-  expect(withPoints(run, 2, 2).points[2]).toBe(2);
+test('pressing a skill learns all before it, and the last one is forgotten', () => {
   expect(withLearned(withLearned(firstRun, 3), 3).learned).toEqual({ [firstRun.hero]: 2 });
 });
 
@@ -266,9 +367,14 @@ test('what was kept comes back, and broken or old parts of it do not', () => {
     team: ['axe', 'sniper'],
     souvenirs: ['old_pebble'],
     learned: { sniper: 4 },
-    points: [8, 1, 0, 0, 0, 0, 0, 2],
+    points: 21,
     opened: ['axe'],
   };
+  // Steps were marked one by one before: what they cost is the number of points.
+  const marked = [8, 1, 0, 0, 0, 0, 0, 2];
+  expect(readRun(JSON.stringify({ ...run, points: marked }))).toEqual(run);
+  expect(readRun(JSON.stringify({ ...run, points: 999 })).points).toBe(allPoints);
+  expect(readRun(JSON.stringify({ ...run, points: marked.map(() => 99) })).points).toBe(allPoints);
   // The level and what a souvenir grew by are not asked any more.
   expect(readRun(JSON.stringify({ ...run, grown: { old_pebble: 4 }, heroLevel: 17 }))).toEqual(run);
   expect(readRun(null)).toEqual(firstRun);
@@ -294,28 +400,94 @@ test('what was kept comes back, and broken or old parts of it do not', () => {
   ).toEqual({ ...firstRun, done: [0] });
 });
 
-test('the next upgrades are those most players of the hero have, of the ones that can be opened', () => {
-  const build = hero('sniper').high;
+test('points stay between nothing and what everything costs', () => {
+  expect(allPoints).toBe(146);
+  expect(withPoints(firstRun, 41).points).toBe(41);
+  expect(withPoints(firstRun, -1).points).toBe(0);
+  expect(withPoints(firstRun, 500).points).toBe(allPoints);
   expect(spentOn([4, 0, 0, 0, 0, 0, 0, 1])).toBe(7);
-  const points = [2, 0, 3, 0, 0, 1, 0, 0];
-  const next = stepsNext(build, points, 3);
-  expect(next).toHaveLength(3);
-  const open = [...points];
-  for (const { way, step, share } of next) {
-    expect(step).toBe(open[way]);
-    const others = waysOf.map((_, index) => build.points[index]?.[open[index] ?? 0] ?? 0);
-    expect(share).toBe(Math.max(...others));
-    open[way] = step + 1;
-  }
-  expect(
-    stepsNext(
-      build,
-      waysOf.map(() => 8),
-      3,
-    ),
-  ).toEqual([]);
-  expect(stepsNext(build, firstRun.points, 100)).toHaveLength(64);
   expect(forCogs('high').every(({ cogs }) => cogs > 0)).toBe(true);
+});
+
+const everyBuild = heroes.flatMap(({ low, high }) => [low, high]);
+/** The steps that could be taken next. */
+const openTo = (layout: readonly number[]) => waysOf.flatMap(({ steps }, way) => steps.slice(layout[way]).slice(0, 1));
+
+test('the best bonuses never cost more than there is, and leave nothing that could be bought', () => {
+  for (const build of everyBuild)
+    layoutsFor(build).forEach((layout, points) => {
+      const left = points - spentOn(layout);
+      expect(layout).toHaveLength(waysOf.length);
+      expect(left).toBeGreaterThanOrEqual(0);
+      expect(openTo(layout).every(({ cost }) => cost > left)).toBe(true);
+    });
+});
+
+test('no other layout has more in common with the players of the hero', () => {
+  // All layouts of up to twelve points, one by one.
+  const all = (way: number, points: number): number[][] =>
+    way === waysOf.length
+      ? [[]]
+      : [0, ...(waysOf[way]?.steps ?? []).map((_, step) => step + 1)].flatMap((count) => {
+          const left = points - spentOn([...Array(way).fill(0), count]);
+          return left < 0 ? [] : all(way + 1, left).map((rest) => [count, ...rest]);
+        });
+  const worth = (shares: (number | null)[][], layout: readonly number[]) =>
+    layout.reduce(
+      (sum, count, way) =>
+        (waysOf[way]?.steps ?? [])
+          .slice(0, count)
+          .reduce((before, { cost }, step) => before + cost * (shares[way]?.[step] ?? 0), sum),
+      0,
+    );
+  for (const points of [1, 4, 7, 9]) {
+    const others = all(0, points);
+    for (const build of [hero('sniper').low, hero('axe').high]) {
+      const best = worth(build.points, layoutsFor(build)[points] ?? []);
+      // Two of 0.2 make up for steps that 0% have.
+      expect(best).toBeGreaterThanOrEqual(Math.max(...others.map((one) => worth(build.points, one))) - 0.2 * points);
+    }
+  }
+});
+
+test('more points change the layout only a little, and what comes next only adds', () => {
+  for (const build of everyBuild) {
+    const layouts = layoutsFor(build);
+    layouts.slice(1).forEach((layout, points) => {
+      const gone = (layouts[points] ?? []).reduce(
+        (sum, count, way) => sum + Math.max(0, count - (layout[way] ?? 0)),
+        0,
+      );
+      expect(gone).toBeLessThanOrEqual(4);
+    });
+  }
+  const build = hero('sniper').high;
+  for (const points of [0, 13, 40, 99]) {
+    const { layout, next } = adviceFor(build, points);
+    if (!next) throw new Error('Nothing comes next');
+    const then = adviceFor(build, points + next.points).layout;
+    expect(then.every((count, way) => count >= (layout[way] ?? 0))).toBe(true);
+    expect(next.steps.length).toBeGreaterThan(0);
+    expect(spentOn(then) - spentOn(layout)).toBe(next.steps.reduce((sum, { cost }) => sum + cost, 0));
+  }
+});
+
+test('steps that nobody counted come last, and with all points everything is there', () => {
+  const build = hero('sniper').high;
+  expect(build.points.map((shares) => shares.includes(null))).toEqual(
+    waysOf.map(({ key }) => !/power|survival/.test(key)),
+  );
+  expect(adviceFor(build, 60)).toMatchObject({ guessed: false });
+  expect(adviceFor(build, 130)).toMatchObject({ guessed: true });
+  expect(adviceFor(build, allPoints)).toEqual({ layout: waysOf.map(() => 8), left: 0, next: null, guessed: true });
+  expect(adviceFor(build, 0)).toMatchObject({ layout: waysOf.map(() => 0), left: 0, guessed: false });
+});
+
+test('the same bonuses are added up', () => {
+  const steps = (key: string) => waysOf.find((way) => way.key === key)?.steps ?? [];
+  expect(givenBy(steps('shop').slice(0, 3), 'en')).toEqual(['+50 gold at the start', 'Rerolls 5% cheaper']);
+  expect(givenBy(steps('shop'), 'uk')).toContain('Безкоштовних замін за забіг: +2');
+  expect(givenBy(steps('power'), 'en')).toContain('That augment is one rarity better ×2');
 });
 
 test('the team picker leaves out the teammates and heroes one does not have', () => {

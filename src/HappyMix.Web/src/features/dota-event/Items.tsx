@@ -4,9 +4,9 @@ import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
-import { carried, firstBuys, itemsNext, itemsToAdd, places, swapsFor, type Wanted } from './advice';
+import { buildWith, carried, firstBuys, itemsNext, itemsToAdd, places, swapsFor, type Wanted } from './advice';
 import { goldOfRun, item, reasons, say, stages, troubles, withBought } from './event';
-import { Chooser, Drop, Gold, Have, type HeroProps, ItemPicture, Options } from './parts';
+import { Chooser, Drop, Gold, Have, type HeroProps, ItemPicture, Options, Raised } from './parts';
 
 const shown = 3;
 
@@ -15,7 +15,7 @@ export function Items({ hero, run, onChange }: HeroProps) {
   const t = useText();
   const { format } = useServer();
   const [all, setAll] = useState(false);
-  const build = hero[run.level];
+  const build = buildWith(hero, run);
   const bought = run.bought[hero.key] ?? [];
   const next = itemsNext(build, bought);
   const first = firstBuys(build, bought);
@@ -115,10 +115,10 @@ export function Items({ hero, run, onChange }: HeroProps) {
 
 function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: () => void }) {
   const t = useText();
-  const { key, cost, pay, from, instead, share, stage } = wanted;
+  const { key, cost, pay, from, instead, share, usual, by = [], stage } = wanted;
   const { name: called, event, parts } = item(key);
   const name = say(called, t.language);
-  const until = stages[stage - 1];
+  const until = say(stages[stage - 1]?.name ?? '', t.language);
   return (
     <li className={cn('flex gap-3 px-4 py-4 sm:gap-4 sm:px-5', first && 'bg-surface-2')}>
       <ItemPicture item={key} />
@@ -139,7 +139,10 @@ function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: 
           </p>
         )}
         {instead && <p className="text-small text-mint">{t('De_Instead', say(item(instead).name, t.language))}</p>}
-        <p className="text-small text-text-muted">{t('De_Share', share, until ? say(until.name, t.language) : '')}</p>
+        <Raised thing={wanted} />
+        <p className="text-small text-text-muted">
+          {by.length > 0 ? t('De_By', until) : t(usual === undefined ? 'De_Share' : 'De_ShareYours', share, until)}
+        </p>
         {parts.length > 0 && (
           <p className="text-caption text-text-subtle">{parts.map((part) => say(part.name, t.language)).join(' + ')}</p>
         )}

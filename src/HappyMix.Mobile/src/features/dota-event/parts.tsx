@@ -2,7 +2,9 @@ import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { type DimensionValue, Pressable, ScrollView, View } from 'react-native';
 import type { IconName } from '@/components/icons';
+import { whyMore } from '@/features/dota-event/advice';
 import {
+  type Changed,
   firstFilter,
   type Hero,
   heroesFor,
@@ -15,6 +17,7 @@ import {
   type Run,
   type Souvenir,
   say,
+  souvenirOf,
   souvenirPicture,
 } from '@/features/dota-event/event';
 import { Choice } from '../../pickers';
@@ -74,9 +77,32 @@ export function Picture({
   );
 }
 
-export function SouvenirPicture({ souvenir }: { souvenir: Souvenir }) {
+export function SouvenirPicture({ souvenir, width = 58 }: { souvenir: Souvenir; width?: number }) {
   const t = useText();
-  return <Picture url={souvenirPicture(souvenir)} name={say(souvenir.name, t.language)} width={58} height={42} />;
+  return (
+    <Picture
+      url={souvenirPicture(souvenir)}
+      name={say(souvenir.name, t.language)}
+      width={width}
+      height={Math.round(width * 0.72)}
+    />
+  );
+}
+
+/** Why a thing is more frequent than usual: the souvenirs that made it so. */
+export function Raised({ thing }: { thing: Changed & { share: number } }) {
+  const t = useText();
+  const why = whyMore(thing, t, t.language);
+  return (
+    why && (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <SouvenirPicture souvenir={souvenirOf(thing.by?.[0] ?? '')} width={34} />
+        <Txt size="small" tone="mint" style={{ flex: 1 }}>
+          {why}
+        </Txt>
+      </View>
+    )
+  );
 }
 
 /** A hero to press, with how often their runs were won. */
@@ -361,11 +387,13 @@ export function Own({
   picture,
   name,
   hint,
+  note,
   onDrop,
 }: {
   picture?: ReactNode;
   name: string;
   hint?: string;
+  note?: string | null;
   onDrop: () => void;
 }) {
   const t = useText();
@@ -392,6 +420,7 @@ export function Own({
             {hint}
           </Txt>
         )}
+        {note && <Txt size="caption">{note}</Txt>}
       </View>
       <IconButton icon="close" label={t('De_TeamRemove', name)} onPress={onDrop} />
     </View>

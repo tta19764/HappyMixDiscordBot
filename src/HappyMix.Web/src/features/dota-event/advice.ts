@@ -1,6 +1,10 @@
+import type { Text } from '@/lib/textKey';
 import {
   type Augment,
+  augmentKey,
   type Build,
+  type BuildItem,
+  type Changed,
   type FirstSouvenir,
   type Hero,
   has,
@@ -8,16 +12,110 @@ import {
   isFor,
   item,
   items,
+  ownAugments,
   type Run,
+  say,
+  skillAugments,
+  souvenirOf,
   souvenirs,
   type Trouble,
+  type Words,
 } from './event';
 
 /**
- * What a hero should look for next, without what is already there. Nobody counts how items win together, so the order is
- * that of the build; an item that something bought goes into comes first, because it costs only the rest.
+ * What a hero should look for next, without what is already there. The build is what most winners had, changed by the
+ * souvenirs one has: it tells what winners bought, not what made them win. The order is that of the build; an item that
+ * something bought goes into comes first, because it costs only the rest.
  */
 export const places = 6;
+const mostAugments = 8;
+/** A smaller difference, in percent, is not worth telling. */
+const least = 5;
+
+const odds = (percent: number) => {
+  const part = Math.min(0.998, Math.max(0.002, percent / 100));
+  return Math.log(part / (1 - part));
+};
+
+/** How many winners have a thing with these souvenirs: each one moves the odds as far as it does alone. */
+function changed<Thing extends { share: number }>(thing: Thing, shares: [string, number | undefined][]) {
+  const { share: usual } = thing;
+  const known = shares.flatMap(([souvenir, share]) => (share === undefined ? [] : [{ souvenir, share }]));
+  const sum = known.reduce((before, { share }) => before + odds(share) - odds(usual), odds(usual));
+  if (known.length === 0) return { thing: thing as Thing & Changed, sum };
+  const share = Math.round(100 / (1 + Math.exp(-sum)));
+  const by =
+    share - usual < least
+      ? []
+      : known
+          .filter((one) => one.share > usual)
+          .sort((a, b) => b.share - a.share)
+          .map(({ souvenir }) => souvenir);
+  return { thing: { ...thing, share, usual, by, mixed: known.length > 1 }, sum };
+}
+
+/** The build of a hero with the souvenirs one has: the likeliest six items with one pair of boots, and the augments. */
+export function buildWith(hero: Hero, { level, souvenirs: own }: Pick<Run, 'level' | 'souvenirs'>): Build {
+  const build = hero[level];
+  const chosen = own.filter((key) => build.with[key]);
+  if (chosen.length === 0) return { ...build, augments: build.augments.slice(0, mostAugments) };
+  const likeliest = [...build.items, ...build.more]
+    .map((one) =>
+      changed(
+        one,
+        chosen.map((key) => [key, build.with[key]?.items?.[one.item]]),
+      ),
+    )
+    .sort((a, b) => b.sum - a.sum)
+    .map(({ thing }) => thing);
+  const boots = likeliest.find((one) => item(one.item).boots);
+  return {
+    ...build,
+    items: likeliest
+      .filter((one) => one === boots || !item(one.item).boots)
+      .slice(0, places)
+      .sort((a, b) => a.stage - b.stage || b.share - a.share),
+    augments: build.augments
+      .map((one) =>
+        changed(
+          one,
+          chosen.map((key) => [key, build.with[key]?.augments?.[augmentKey(one)]]),
+        ),
+      )
+      .sort((a, b) => b.sum - a.sum)
+      .slice(0, mostAugments)
+      .map(({ thing }) => thing),
+  };
+}
+
+/** "46% of winners with Training Scope, usually 6%", or null when no souvenir made it more frequent. */
+export function whyMore({ share, usual, by = [], mixed }: Changed & { share: number }, t: Text, language: keyof Words) {
+  if (by.length === 0 || usual === undefined) return null;
+  const names = by.map((key) => say(souvenirOf(key).name, language)).join(', ');
+  return t(mixed ? 'De_RaisedAbout' : 'De_RaisedWith', share, names, usual);
+}
+
+/**
+ * What a souvenir does to the build, told where it is chosen: on a phone the items are far above. Null when it only
+ * brings what is there anyway.
+ */
+export function effectOf(
+  hero: Hero,
+  run: Pick<Run, 'level' | 'souvenirs'>,
+  souvenir: string,
+  t: Text,
+  language: keyof Words,
+) {
+  const names = (list: readonly { item: string }[]) => list.map((one) => say(item(one.item).name, language)).join(', ');
+  const now = buildWith(hero, run).items;
+  const raised = now.filter(({ by }) => by?.includes(souvenir));
+  if (raised.length > 0) return t('De_Raises', names(raised));
+  const without = buildWith(hero, { ...run, souvenirs: run.souvenirs.filter((key) => key !== souvenir) }).items;
+  const shares = hero[run.level].with[souvenir]?.items;
+  const lowered = without.filter((one) => (one.usual ?? one.share) - (shares?.[one.item] ?? 100) >= least);
+  if (lowered.length > 0) return t('De_Lowers', names(lowered));
+  return now.every((one) => without.some((other) => other.item === one.item)) ? t('De_NoChange') : null;
+}
 
 const partsOf = (key: string) => item(key).parts.map((part) => part.key);
 
@@ -45,11 +143,8 @@ export const carried = (bought: readonly string[]) => bought.filter((key) => !is
 
 const bootsIn = (owned: readonly string[]) => owned.find((key) => item(key).boots);
 
-export interface Wanted {
+export interface Wanted extends Omit<BuildItem, 'item'> {
   key: string;
-  /** How many of the winners had it, in percent, and by which stage. */
-  share: number;
-  stage: number;
   cost: number;
   /** What is left to pay when the items in `from` go into it. */
   pay: number;
@@ -62,14 +157,14 @@ export interface Wanted {
 export function itemsNext(build: Build, bought: readonly string[]): Wanted[] {
   const owned = carried(bought);
   const boots = bootsIn(owned);
-  const wanted = build.items.flatMap(({ item: key, share, stage }): Wanted[] => {
+  const wanted = build.items.flatMap(({ item: key, ...step }): Wanted[] => {
     if (bought.includes(key) || isInside(key, owned)) return [];
     const { cost, boots: isBoots } = item(key);
     const { from, pay } = madeFrom(key, owned);
     const instead = isBoots && boots && !from.includes(boots) ? boots : undefined;
     // The first boots are only a start, but nobody buys a second dear pair.
     if (instead && item(instead).cost * 2 >= cost) return [];
-    return [{ key, share, stage, cost, pay, from, instead }];
+    return [{ key, ...step, cost, pay, from, instead }];
   });
   let free = places - owned.length;
   return [...wanted.filter(({ from }) => from.length > 0), ...wanted.filter(({ from }) => from.length === 0)].filter(
@@ -87,6 +182,8 @@ export function firstBuys(build: Build, bought: readonly string[]) {
   const begun = build.items.some(({ item: key }) => bought.includes(key));
   const next = new Set(itemsNext(build, bought).map(({ key }) => key));
   return build.first.flatMap(({ item: key }) => {
+    // A souvenir may have brought it to the build itself.
+    if (build.items.some((step) => step.item === key)) return [];
     if (bought.includes(key) || isInside(key, owned) || (item(key).boots && bootsIn(owned))) return [];
     const into = goesInto(key, build);
     const useful = into !== undefined && next.has(into);
@@ -110,13 +207,27 @@ export function swapsFor(build: Build, bought: readonly string[]): { trouble: Tr
 export const souvenirsNext = (hero: Hero, { souvenirs: own }: Pick<Run, 'souvenirs'>): FirstSouvenir[] =>
   hero.souvenirs.filter(({ key }) => !own.includes(key));
 
-export const augmentKey = ({ skill, what }: Augment) => `${skill}.${what}`;
+/** The augments of the souvenirs one has. Those of another hero's souvenirs are of no use. */
+const augmentsOfOwn = (hero: Hero, { souvenirs: own }: Pick<Run, 'souvenirs'>) =>
+  souvenirs.filter((one) => own.includes(one.key) && isFor(one, hero.key)).flatMap(ownAugments);
 
-/** The augments that are not there yet, each with the item that holds it: a bought one if it can. */
-export const augmentsNext = (hero: Hero, { augments, bought }: Pick<Run, 'augments' | 'bought'>) => {
-  const owned = carried(bought[hero.key] ?? []);
-  return hero.augments
-    .filter((one) => !(augments[hero.key] ?? []).includes(augmentKey(one)))
+type ForAugments = Pick<Run, 'augments' | 'bought' | 'level' | 'souvenirs'>;
+
+/** What is marked as there. */
+export const augmentsHad = (hero: Hero, run: ForAugments): Augment[] =>
+  [...skillAugments(hero), ...augmentsOfOwn(hero, run)].filter((one) =>
+    (run.augments[hero.key] ?? []).includes(augmentKey(one)),
+  );
+
+/**
+ * The augments that are not there yet, for the skills and for the souvenirs one has, the most frequent first, each with
+ * the item that holds it: a bought one if it can.
+ */
+export const augmentsNext = (hero: Hero, run: ForAugments) => {
+  const owned = carried(run.bought[hero.key] ?? []);
+  return [...buildWith(hero, run).augments, ...augmentsOfOwn(hero, run)]
+    .filter((one) => !(run.augments[hero.key] ?? []).includes(augmentKey(one)))
+    .sort((a, b) => b.share - a.share)
     .map((one) => ({ ...one, holder: one.into.find((key) => owned.includes(key)) ?? one.into[0] }));
 };
 

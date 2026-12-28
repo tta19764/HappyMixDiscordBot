@@ -1,136 +1,174 @@
-import { Pressable, View } from 'react-native';
-import { firstRun, say, withPoints } from '@/features/dota-event/event';
-import { spentOn, stepsNext, stepWords, type Way, waysOf, wayWords } from '@/features/dota-event/upgrades';
+import { useState } from 'react';
+import { TextInput, View } from 'react-native';
+import { allPoints, levels, say, type Way, waysOf, withPoints } from '@/features/dota-event/event';
+import { adviceFor, givenBy } from '@/features/dota-event/upgrades';
 import { useText } from '../../server';
 import { useColors } from '../../theme';
-import { Button, Card, Icon, Txt } from '../../ui';
-import { Fold } from '../parts';
-import { Have, type HeroProps, Points } from './parts';
+import { Card, Icon, IconButton, Txt } from '../../ui';
+import { type HeroProps, Points } from './parts';
 
-/** The upgrades that points open: the next ones first, all of them folded. */
-export function Upgrades({ hero, run, onChange }: HeroProps) {
+/** How many points one has, and right under it what to take for them. */
+export function Bonuses({ hero, run, onChange }: HeroProps) {
   const t = useText();
-  const next = stepsNext(hero[run.level], run.points, 3);
-  const spent = spentOn(run.points);
+  const colors = useColors();
+  const { layout, left, next, guessed } = adviceFor(hero[run.level], run.points);
   return (
-    <>
-      <Card style={{ gap: 14 }}>
-        <View style={{ gap: 4 }}>
-          <Txt bold>{t('De_UpgradesNext')}</Txt>
-          <Txt size="small" tone="muted">
-            {t('De_UpgradesLead')}
-          </Txt>
-          {spent > 0 && (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Txt size="small" tone="muted">
-                {t('De_Marked')}:
-              </Txt>
-              <Points value={spent} />
-            </View>
-          )}
-        </View>
-        {next.length === 0 && <Txt bold>{t('De_HaveAll')}</Txt>}
-        {next.map(({ way, step, points, share }) => {
-          const found = waysOf[way];
-          const one = found?.steps[step];
-          if (!found || !one) return null;
-          const place = `${say(found.name, t.language)}, ${t('De_Step', step + 1)}`;
-          return (
-            <View key={`${way}-${step}`} style={{ flexDirection: 'row', gap: 12 }}>
-              <View style={{ flex: 1, gap: 3 }}>
-                <Txt bold>{stepWords(one, t.language)}</Txt>
-                <Txt size="small" tone="muted">
-                  {place}
-                </Txt>
-                <Points value={points} />
-                <Txt size="small" tone="muted">
-                  {t('De_Taken', share)}
-                </Txt>
-              </View>
-              <Have name={place} onPress={() => onChange(withPoints(run, way, step + 1))} />
-            </View>
-          );
-        })}
-      </Card>
-      <Fold title={t('De_AllUpgrades')}>
+    <Card style={{ gap: 14 }}>
+      <View style={{ gap: 4 }}>
+        <Txt bold>{t('De_Bonuses')}</Txt>
         <Txt size="small" tone="muted">
-          {t('De_AllUpgradesLead')}
+          {t('De_BonusesLead', hero.name, say(levels[run.level], t.language))}
         </Txt>
-        {spent > 0 && <Button onPress={() => onChange({ ...run, points: firstRun.points })}>{t('De_Clear')}</Button>}
-        {waysOf.map((one, index) => (
-          <Path
-            key={one.key}
-            way={one}
-            open={run.points[index] ?? 0}
-            onPress={(step) => onChange(withPoints(run, index, step))}
-          />
-        ))}
-      </Fold>
-    </>
+      </View>
+      <Amount value={run.points} onChange={(points) => onChange(withPoints(run, points))} />
+      <View
+        accessibilityLiveRegion="polite"
+        style={{ gap: 4, padding: 12, borderRadius: 8, backgroundColor: colors.surface2 }}
+      >
+        {next ? (
+          <Txt size="small">
+            <Txt size="small" bold>
+              {t.count('De_WithMore', next.points)}:
+            </Txt>{' '}
+            {givenBy(next.steps, t.language).join(' · ')}
+          </Txt>
+        ) : (
+          <Txt size="small" bold>
+            {t('De_BonusAll')}
+          </Txt>
+        )}
+        {left > 0 && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Txt size="small" tone="muted">
+              {t('De_BonusLeft')}:
+            </Txt>
+            <Points value={left} />
+          </View>
+        )}
+      </View>
+      <Txt size="small" tone="muted">
+        {t('De_BonusSteps')}
+      </Txt>
+      {waysOf.map((way, index) => (
+        <Path key={way.key} way={way} count={layout[index] ?? 0} />
+      ))}
+      {guessed && (
+        <Txt size="small" tone="muted">
+          {t('De_BonusUnknown')}
+        </Txt>
+      )}
+    </Card>
   );
 }
 
-/** One way to spend points: eight steps, each needs the one before. */
-function Path({ way, open, onPress }: { way: Way; open: number; onPress: (step: number) => void }) {
+function Amount({ value, onChange }: { value: number; onChange: (value: number) => void }) {
   const t = useText();
   const colors = useColors();
-  const name = say(way.name, t.language);
+  // While one types, the field may be empty.
+  const [typed, setTyped] = useState<string>();
   return (
-    <View style={{ gap: 6, paddingTop: 8 }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-        <Txt bold>{name}</Txt>
+    <View style={{ gap: 6 }}>
+      <Txt size="small" bold>
+        {t('De_BonusPoints')}
+      </Txt>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <IconButton icon="minus" label={t('De_BonusLess')} disabled={value === 0} onPress={() => onChange(value - 1)} />
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+            width: 104,
+            minHeight: 48,
+            paddingHorizontal: 12,
+            borderRadius: 8,
+            borderWidth: 1,
+            borderColor: colors.borderStrong,
+            backgroundColor: colors.bg,
+          }}
+        >
+          <Icon name="points" size={20} color={colors.violet} />
+          <TextInput
+            accessibilityLabel={t('De_BonusPoints')}
+            accessibilityHint={t('De_BonusPointsHint')}
+            keyboardType="number-pad"
+            selectTextOnFocus
+            maxLength={3}
+            value={typed ?? String(value)}
+            onChangeText={(text) => {
+              const digits = text.replace(/\D/g, '');
+              setTyped(digits && String(Math.min(allPoints, Number(digits))));
+              onChange(Number(digits));
+            }}
+            onBlur={() => setTyped(undefined)}
+            style={{ flex: 1, minWidth: 0, minHeight: 46, color: colors.text, fontSize: 17, fontWeight: '600' }}
+          />
+        </View>
+        <IconButton
+          icon="plus"
+          label={t('De_BonusMore')}
+          disabled={value === allPoints}
+          onPress={() => onChange(value + 1)}
+        />
         <Txt size="small" tone="muted">
-          {t('De_Steps', open, way.steps.length)}
+          {t('De_BonusOf', allPoints)}
         </Txt>
       </View>
       <Txt size="small" tone="muted">
-        {wayWords[way.key]?.[t.language]}
+        {t('De_BonusPointsHint')}
       </Txt>
-      {way.steps.map((step, index) => {
-        const has = index < open;
-        return (
-          <Pressable
-            // biome-ignore lint/suspicious/noArrayIndexKey: the same upgrade comes several times, always in this order.
-            key={index}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: has }}
-            accessibilityLabel={`${name}, ${t('De_Step', index + 1)}: ${stepWords(step, t.language)}`}
-            onPress={() => onPress(index + 1)}
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 12,
-              minHeight: 46,
-              paddingHorizontal: 10,
-              borderRadius: 8,
-              backgroundColor: has ? colors.mintTint : 'transparent',
-            }}
-          >
+    </View>
+  );
+}
+
+/** One way to spend points: what to take is bright, and its sum is under it. */
+function Path({ way: { name, steps }, count }: { way: Way; count: number }) {
+  const t = useText();
+  const colors = useColors();
+  const taken = steps.slice(0, count);
+  return (
+    <View style={{ gap: 6 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <Txt bold tone={count === 0 ? 'muted' : undefined}>
+          {say(name, t.language)}
+        </Txt>
+        {count > 0 && <Points value={taken.reduce((sum, { cost }) => sum + cost, 0)} />}
+      </View>
+      <View
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={t('De_Steps', count, steps.length)}
+        style={{ flexDirection: 'row', gap: 4 }}
+      >
+        {steps.map(({ cost }, index) => {
+          const has = index < count;
+          return (
             <View
+              // biome-ignore lint/suspicious/noArrayIndexKey: the same upgrade comes several times, always in this order.
+              key={index}
               style={{
-                width: 26,
-                height: 26,
-                borderRadius: 13,
-                borderWidth: 1,
-                borderColor: has ? 'transparent' : colors.borderStrong,
-                backgroundColor: has ? colors.brand : 'transparent',
+                flex: 1,
+                height: 28,
                 alignItems: 'center',
                 justifyContent: 'center',
+                borderRadius: 4,
+                borderWidth: 1,
+                borderColor: has ? 'transparent' : colors.border,
+                backgroundColor: has ? colors.mint : 'transparent',
               }}
             >
-              {has ? (
-                <Icon name="check" size={14} color={colors.brandInk} />
-              ) : (
-                <Txt size="caption">{String(index + 1)}</Txt>
-              )}
+              <Txt size="caption" bold={has} tone={has ? undefined : 'subtle'} style={has && { color: colors.bg }}>
+                {String(cost)}
+              </Txt>
             </View>
-            <Txt size="small" style={{ flex: 1 }}>
-              {stepWords(step, t.language)}
-            </Txt>
-            <Points value={step.cost} />
-          </Pressable>
-        );
-      })}
+          );
+        })}
+      </View>
+      {count > 0 && (
+        <Txt size="small" tone="muted">
+          {givenBy(taken, t.language).join(' · ')}
+        </Txt>
+      )}
     </View>
   );
 }

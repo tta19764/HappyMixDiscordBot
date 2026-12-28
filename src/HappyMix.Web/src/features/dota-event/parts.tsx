@@ -7,9 +7,11 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Check, Empty, inputClass, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { whyMore } from './advice';
 import {
   abilities,
   abilityPicture,
+  type Changed,
   firstFilter,
   type Hero,
   heroesFor,
@@ -22,6 +24,7 @@ import {
   type Run,
   type Souvenir,
   say,
+  souvenirOf,
   souvenirPicture,
 } from './event';
 
@@ -74,6 +77,20 @@ export function SouvenirPicture({ souvenir, className }: { souvenir: Souvenir; c
       url={souvenirPicture(souvenir)}
       className={cn('h-10 w-14', className)}
     />
+  );
+}
+
+/** Why a thing is more frequent than usual: the souvenirs that made it so. */
+export function Raised({ thing }: { thing: Changed & { share: number } }) {
+  const t = useText();
+  const why = whyMore(thing, t, t.language);
+  return (
+    why && (
+      <p className="flex items-center gap-2 text-small text-mint">
+        <SouvenirPicture souvenir={souvenirOf(thing.by?.[0] ?? '')} className="h-6 w-8.5" />
+        <span className="min-w-0">{why}</span>
+      </p>
+    )
   );
 }
 

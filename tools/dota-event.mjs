@@ -23,6 +23,8 @@ const ourWords = (name) =>
   );
 /** Our sentences, and those about souvenirs, which get their numbers and names here. */
 const ours = { ...ourWords('words'), souvenirs: ourWords('souvenirWords') };
+/** What winners had, and what they had more or less often with each souvenir; dota-event-souvenirs.py counted it. */
+const counted = JSON.parse(readFileSync(new URL('dota-event-souvenirs.json', import.meta.url), 'utf8'));
 const out = new URL('../src/HappyMix.Web/src/features/dota-event/facts.json', import.meta.url);
 
 /** The levels of difficulty whose runs the two builds of a hero come from, as the feed counts them. */
@@ -180,11 +182,73 @@ const kindOf = ({ items }) => {
   return has('greater_crit', 'hydras_breath') ? 'attack' : 'spells';
 };
 
-function buildOf(runsOf, offered) {
-  const items = runsOf.build_path.map(({ item, share: part, round }) => {
-    used.add(strip(item));
-    return { item: strip(item), share: Math.round(part * 100), stage: Math.round(round) };
+/** The odds of a share in percent, as advice.ts reckons them too. */
+const odds = (percent) => {
+  const part = Math.min(0.998, Math.max(0.002, percent / 100));
+  return Math.log(part / (1 - part));
+};
+/**
+ * What souvenirs can bring to the first `size` things: those that get near the last of them with the two souvenirs that
+ * help them most. The rest would only make the page heavier.
+ */
+function reachable(usual, souvenirs, last) {
+  const line = odds(last) - 0.3;
+  return Object.keys(usual).filter((key) => {
+    const lifts = souvenirs
+      .map((changed) => (changed[key] === undefined ? 0 : odds(changed[key]) - odds(usual[key])))
+      .filter((lift) => lift > 0)
+      .sort((a, b) => b - a);
+    return odds(usual[key]) + (lifts[0] ?? 0) + (lifts[1] ?? 0) >= line;
   });
+}
+
+/** The six items most winners had, with one pair of boots, and those that souvenirs can bring instead. */
+function itemsOf({ items, souvenirs }) {
+  const known = Object.entries(items)
+    .filter(([key]) => key !== 'boots' && !key.startsWith('dark_carnival_') && costOf(key) > 0)
+    .sort(([, [a]], [, [b]]) => b - a);
+  const boots = known.find(([key]) => isBoots(key))?.[0];
+  const six = known.filter(([key]) => key === boots || !isBoots(key)).slice(0, 6);
+  const usual = Object.fromEntries(known.map(([key, [percent]]) => [key, percent]));
+  const near = new Set(
+    reachable(
+      usual,
+      Object.values(souvenirs).map((one) => one.items ?? {}),
+      six.at(-1)[1][0],
+    ),
+  );
+  const tell = ([key, [percent, round]]) => {
+    used.add(key);
+    return { item: key, share: Math.round(percent), stage: round };
+  };
+  return {
+    items: six.map(tell).sort((a, b) => a.stage - b.stage || b.share - a.share),
+    more: known.filter((one) => near.has(one[0]) && !six.includes(one)).map(tell),
+  };
+}
+
+/** With which souvenirs winners had other things, in percent; `named` gives our name of a thing, or none. */
+const changedBy = (souvenirs, named) =>
+  Object.fromEntries(
+    Object.entries(souvenirs).flatMap(([souvenir, one]) => {
+      const changed = Object.fromEntries(
+        ['items', 'augments'].flatMap((which) => {
+          const found = Object.entries(one[which] ?? {}).flatMap(([key, percent]) => {
+            const name = named[which](key);
+            return name ? [[name, Math.round(percent)]] : [];
+          });
+          return found.length > 0 ? [[which, Object.fromEntries(found)]] : [];
+        }),
+      );
+      return Object.keys(changed).length > 0 ? [[souvenir, changed]] : [];
+    }),
+  );
+
+function buildOf(hero, level, runsOf, offered) {
+  const own = counted[level][hero];
+  const { items, more } = itemsOf(own);
+  const { augments, names } = augmentsOf(hero, own);
+  const known = new Set([...items, ...more].map(({ item }) => item));
   const chosen = new Set(items.map(({ item }) => item));
   const first = runsOf.checkpoints[early].items
     .map(({ item, rate }) => ({ item: strip(item), share: Math.round(rate * 100) }))
@@ -202,8 +266,14 @@ function buildOf(runsOf, offered) {
     games: runsOf.games,
     winRate: share(runsOf.wr),
     items,
+    more,
     first,
     swaps: other,
+    augments,
+    with: changedBy(own.souvenirs, {
+      items: (key) => known.has(key) && key,
+      augments: (key) => names.get(key),
+    }),
     points: takenOf(runsOf.upgrades.rows),
   };
 }
@@ -226,17 +296,14 @@ const paths = nodes
     name: named3(title),
     steps: steps.map(({ BlessingType, nCost, flValue }) => ({ type: BlessingType, cost: nCost, value: flValue })),
   }));
-const upgradeNames = Object.fromEntries(
-  [...new Set(paths.flatMap(({ steps }) => steps.map(({ type }) => type)))].map((type) => [
-    type,
-    named3(`DOTA_LabyrinthBlessing_${type}_Name`),
-  ]),
-);
-/** How many of a hero's players have each step, in percent. The feed misses a few steps, so those take the next one. */
+/**
+ * How many of a hero's players have each step, in percent. The feed misses a few steps: those take the next one, and
+ * the last ones stay unknown.
+ */
 const takenOf = (rows) =>
   paths.map(({ key }) => {
     const shares = rows[key].map((one) => (one ? Math.round(one.rate * 100) : null));
-    return shares.map((share, step) => share ?? shares.slice(step).find((next) => next !== null) ?? 0);
+    return shares.map((share, step) => share ?? shares.slice(step).find((next) => next !== null) ?? null);
   });
 
 const numberOf = (value) => Number(String(typeof value === 'object' ? value.value : value).split(' ')[0]);
@@ -311,11 +378,31 @@ const augmentKinds = [
   [/duration/i, 'time'],
   [/speed|slow/i, 'speed'],
 ];
-/** The augments most of a hero's winners look for: the skill, what of it grows, and the items that usually hold it. */
-function augmentsOf(key, runsOf) {
-  const found = [];
-  for (const { augment, rate, n, hosts } of runsOf.augments) {
-    if (found.length === 8 || n < 200) break;
+/** What of a souvenir grows; the first that fits. */
+const souvenirKinds = [
+  [/cooldown/i, 'cooldown'],
+  [/magic_resist_reduction|health_loss|per_kill|agility|attributes|^int$/, 'power'],
+  [/chance|frequency|interval|num_attacks/, 'often'],
+  [/speed|slow|rate|per_second|attack_time/, 'speed'],
+  [/barrier|armor|block|defense|resist|health$|evasion|^reduction$|^egg$/, 'defense'],
+  [/^damage|burst|impact|amp$|crit|burn$|bleed|splash|slash|falloff|explosion$/, 'damage'],
+  [/duration|extension/, 'time'],
+  [/lifesteal|heal(?!th)|regen/, 'heal'],
+  [/radius|area|aoe|size|width|distance|range|reach|cleave/, 'area'],
+  [/damage/, 'damage'],
+  [
+    /count|charges|stacks|strikes|targets|bounces|jumps|quills|fish|zombies|troopers|gunners|turrets|archers|warriors|hawks|bombs|fireballs|meteors|heroes|illusions|gold|rerolls/,
+    'amount',
+  ],
+];
+/**
+ * The augments of a hero's skills that most winners have, and those that souvenirs can bring: the skill, what of it
+ * grows, and the items that usually hold it. `names` tells which key of the count is which.
+ */
+function augmentsOf(key, { augments, souvenirs }) {
+  const names = new Map();
+  const known = {};
+  for (const [augment, [percent, hosts]] of Object.entries(augments).sort(([, [a]], [, [b]]) => b - a)) {
     const skill = abilityNames
       .map(([one]) => one.replace('dota_tooltip_ability_', ''))
       .filter((one) => one.startsWith(`${key}_`) && augment.toLowerCase().startsWith(`${one}_`))
@@ -323,10 +410,37 @@ function augmentsOf(key, runsOf) {
       .at(0);
     if (!skill) continue;
     const what = augmentKinds.find(([pattern]) => pattern.test(augment.slice(skill.length)))?.[1] ?? 'power';
-    if (found.some((one) => one.skill === skill && one.what === what)) continue;
-    const into = hosts.map(strip);
-    for (const item of into) used.add(item);
-    found.push({ skill: abilityOf(skill), what, share: Math.round(rate * 100), into });
+    const name = `${skill}.${what}`;
+    if ([...names.values()].includes(name)) continue;
+    names.set(augment, name);
+    known[augment] = { skill, what, share: percent, into: hosts };
+  }
+  const list = Object.keys(known);
+  const usual = Object.fromEntries(list.map((one) => [one, known[one].share]));
+  const last = usual[list[Math.min(8, list.length) - 1]];
+  const near = new Set(
+    reachable(
+      usual,
+      Object.values(souvenirs).map((one) => one.augments ?? {}),
+      last,
+    ),
+  );
+  for (const one of list) if (!near.has(one)) names.delete(one);
+  return {
+    names,
+    augments: [...names.keys()].map((one) => {
+      const { skill, share, ...rest } = known[one];
+      return { skill: abilityOf(skill), ...rest, share: Math.round(share) };
+    }),
+  };
+}
+/** The augments that improve a souvenir itself, and how many of its owners have them. */
+function ownAugmentsOf(souvenir) {
+  const found = [];
+  for (const [augment, [percent, hosts]] of Object.entries(counted.own[souvenir] ?? {})) {
+    const part = augment.replace(`relic_${souvenir}_`, '');
+    const what = souvenirKinds.find(([pattern]) => pattern.test(part))?.[1] ?? 'power';
+    if (!found.some((one) => one.what === what)) found.push({ what, share: Math.round(percent), into: hosts });
   }
   return found;
 }
@@ -344,7 +458,7 @@ for (const one of Object.values(pool).filter((one) => one?.m_sHeroName)) {
   const found = meta.heroes[one.m_sHeroName];
   const offered = new Set([...one.m_Items.m_vecItemNames, ...one.m_Antiques.m_vecItemNames].map(strip));
   const { all } = found;
-  const high = buildOf(found[levels.high], offered);
+  const high = buildOf(key, 'high', found[levels.high], offered);
   for (const [pool, list] of [
     ['own', one.m_Souvenirs],
     ['extra', one.m_FlexSouvenirPool],
@@ -363,9 +477,8 @@ for (const one of Object.values(pool).filter((one) => one?.m_sHeroName)) {
     games: all.games,
     winRate: share(all.wr),
     skills: found[levels.high].skill_builds[0].order.map(abilityOf),
-    augments: augmentsOf(key, found[levels.high]),
     souvenirs: firstSouvenirs(found[levels.high]),
-    low: buildOf(found[levels.low], offered),
+    low: buildOf(key, 'low', found[levels.low], offered),
     high,
   });
 }
@@ -412,6 +525,7 @@ const souvenirs = Object.entries(offeredTo)
       hero,
       games,
       more: games >= 200 ? share(more / games) : null,
+      augments: ownAugmentsOf(key),
       by: hero
         ? []
         : by
@@ -485,6 +599,10 @@ const items = Object.fromEntries(
   ),
 );
 
+// Who holds an augment is only a hint, so it brings no new items to the page.
+for (const { augments } of [...heroes.flatMap(({ low, high }) => [low, high]), ...souvenirs])
+  for (const one of augments) one.into = one.into.filter((key) => items[key]);
+
 const own = mode.dark_carnival_act2;
 const troops = Object.values(units)[0];
 const boss = (encounter) => {
@@ -553,7 +671,6 @@ const facts = {
   difficulties,
   stages,
   paths,
-  upgradeNames,
   heroes,
   pairs: { low: pairsOf(levels.low), high: pairsOf(levels.high) },
   abilities,
