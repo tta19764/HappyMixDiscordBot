@@ -5,6 +5,7 @@ import type { IconName } from '@/components/icons';
 import { Badge, Bar, Button, Card } from '@/components/ui';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
+import { AllItems } from './AllItems';
 import {
   basics,
   difficulties,
@@ -31,7 +32,9 @@ import {
   say,
   stages,
 } from './event';
+import { ItemSheet } from './ItemSheet';
 import { Mine } from './Mine';
+import { ShowItem } from './parts';
 import { Souvenirs } from './Souvenirs';
 import { Stages } from './Stages';
 import { Team } from './Team';
@@ -42,6 +45,7 @@ const pages: Record<Part, ComponentType<{ run: Run; onChange: (run: Run) => void
   about: About,
   team: Team,
   mine: Mine,
+  items: AllItems,
   souvenirs: Souvenirs,
   stages: Stages,
 };
@@ -71,6 +75,7 @@ function useRun() {
 export default function EventTab() {
   const t = useText();
   const [run, setRun] = useRun();
+  const [path, setPath] = useState<string[]>([]);
   const Page = pages[run.part];
   return (
     <div className="page-in space-y-5">
@@ -93,9 +98,12 @@ export default function EventTab() {
       </fieldset>
       {run.part === 'about' && <Head />}
       <Now run={run} onChange={setRun} />
-      <div key={run.part} className="page-in">
-        <Page run={run} onChange={setRun} />
-      </div>
+      <ShowItem value={(key) => setPath([...path, key])}>
+        <div key={run.part} className="page-in">
+          <Page run={run} onChange={setRun} />
+        </div>
+        <ItemSheet path={path} setPath={setPath} run={run} onChange={setRun} />
+      </ShowItem>
       <Sources />
     </div>
   );

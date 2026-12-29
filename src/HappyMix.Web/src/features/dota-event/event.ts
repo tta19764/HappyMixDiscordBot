@@ -12,6 +12,8 @@ export type Level = 'low' | 'high';
 export type Trouble = 'armor' | 'hits' | 'magic' | 'cooldown' | 'team' | 'escape';
 type StageKind = 'fight' | 'boss' | 'show' | 'final';
 
+export type Gives = keyof typeof words.gives;
+
 export interface Item {
   name: Name;
   cost: number;
@@ -20,7 +22,14 @@ export interface Item {
   event?: boolean;
   /** Only one pair of boots counts. */
   boots?: boolean;
-  parts: { key: string; name: Name; cost: number }[];
+  /** What it is built of; a part may come twice. What they do not cover is the price of the recipe. */
+  parts: string[];
+  /** The numbers it adds. */
+  gives: Partial<Record<Gives, number>>;
+  /** The heroes the game's shop has it for. */
+  to?: string[];
+  /** The heroes whose winners had it most often, in percent. */
+  by: [hero: string, share: number][];
 }
 
 export interface Arena {
@@ -287,7 +296,7 @@ export function souvenirsFor({ search, whose, good }: SouvenirFilter) {
     .sort((a, b) => place(b) - place(a));
 }
 
-const partKeys = ['about', 'team', 'mine', 'souvenirs', 'stages'] as const;
+const partKeys = ['about', 'team', 'mine', 'items', 'souvenirs', 'stages'] as const;
 export type Part = (typeof partKeys)[number];
 /** Parts that went into another one; a run kept in one of them opens there. */
 const moved: Record<string, Part> = { cogs: 'mine', builds: 'mine' };
@@ -295,6 +304,7 @@ export const parts: { key: Part; label: TextKey; icon: IconName }[] = [
   { key: 'about', label: 'De_About', icon: 'help' },
   { key: 'team', label: 'De_Team', icon: 'groups' },
   { key: 'mine', label: 'De_Mine', icon: 'backpack' },
+  { key: 'items', label: 'De_MyItems', icon: 'shield' },
   { key: 'souvenirs', label: 'De_SouvenirsPart', icon: 'ticket' },
   { key: 'stages', label: 'De_Stages', icon: 'map' },
 ];

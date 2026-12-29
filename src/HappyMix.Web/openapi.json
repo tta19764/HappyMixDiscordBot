@@ -42449,6 +42449,26 @@
           }
         }
       },
+      "WikiBand": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "WikiChapter": {
         "required": [
           "id",
@@ -42553,7 +42573,9 @@
           "afflictions",
           "creatures",
           "submarines",
-          "ruins"
+          "ruins",
+          "plants",
+          "garden"
         ],
         "type": "object",
         "properties": {
@@ -42604,6 +42626,39 @@
             "items": {
               "$ref": "#/components/schemas/WikiChapter"
             }
+          },
+          "plants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiPlant"
+            }
+          },
+          "garden": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiChapter"
+            }
+          }
+        }
+      },
+      "WikiFruit": {
+        "required": [
+          "item",
+          "worst",
+          "best"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "worst": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "best": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -42753,6 +42808,83 @@
           "count": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "WikiPlant": {
+        "required": [
+          "id",
+          "text",
+          "large",
+          "water",
+          "feed",
+          "light",
+          "salt",
+          "first",
+          "full",
+          "perHour",
+          "drinks",
+          "waterLasts",
+          "feedLasts",
+          "breathes",
+          "fruits"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "large": {
+            "type": "boolean"
+          },
+          "water": {
+            "$ref": "#/components/schemas/WikiBand"
+          },
+          "feed": {
+            "$ref": "#/components/schemas/WikiBand"
+          },
+          "light": {
+            "$ref": "#/components/schemas/WikiBand"
+          },
+          "salt": {
+            "type": "string"
+          },
+          "first": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "full": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "perHour": {
+            "type": "number",
+            "format": "double"
+          },
+          "drinks": {
+            "type": "number",
+            "format": "double"
+          },
+          "waterLasts": {
+            "type": "number",
+            "format": "double"
+          },
+          "feedLasts": {
+            "type": "number",
+            "format": "double"
+          },
+          "breathes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fruits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiFruit"
+            }
           }
         }
       },

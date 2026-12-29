@@ -1,8 +1,8 @@
 import type { CrewJob, WikiData, WikiItem, WikiText } from '@/api/generated';
 import type { TextKey } from '@/lib/textKey';
 
-export type Part = 'jobs' | 'items' | 'afflictions' | 'creatures' | 'ruins' | 'submarines';
-export const parts: Part[] = ['jobs', 'items', 'afflictions', 'creatures', 'ruins', 'submarines'];
+export type Part = 'jobs' | 'items' | 'afflictions' | 'creatures' | 'garden' | 'ruins' | 'submarines';
+export const parts: Part[] = ['jobs', 'items', 'afflictions', 'creatures', 'garden', 'ruins', 'submarines'];
 export type EntryKind = 'talent' | 'item' | 'affliction' | 'creature' | 'submarine';
 
 /** What is open, like "item:steel". */
@@ -43,6 +43,8 @@ export function openWiki(data: WikiData) {
     talent: (id: string) => talents.get(id),
     affliction: (id: string) => afflictions.get(id),
     creature: (id: string) => creatures.get(id),
+    /** How it grows, when it is something one plants. */
+    plant: (id: string) => data.plants.find((one) => one.id === id),
     submarine: (id: string) => data.submarines.find((one) => one.id === id),
     /** Whose talent it is. */
     placeOf: (talent: string) => places.get(talent),
@@ -127,6 +129,7 @@ export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
   const sorted = <T extends { name: WikiText }>(list: T[]) =>
     first ? list.toSorted((one, other) => rank(one.name) - rank(other.name)) : list;
   const fresh = (one: { dlc: boolean }) => !dlc || one.dlc;
+  const things = new Map(wiki.items.map((one) => [one.id, one]));
   return {
     // Talents come with the game itself, none with the expansion.
     talents: dlc ? [] : sorted(wiki.talents.filter(({ name, text }) => fits(name, text))),
@@ -135,6 +138,11 @@ export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
     creatures: sorted(
       wiki.creatures.filter((one) => fresh(one) && fits(one.name, one.text, ...one.advice.map(({ text }) => text))),
     ),
+    plants: wiki.plants.filter(({ id, text, fruits }) => {
+      const names = [id, ...fruits.map(({ item }) => item)].map((one) => things.get(one)?.name);
+      return (!dlc || things.get(id)?.dlc) && fits(text, ...names);
+    }),
+    garden: dlc ? [] : wiki.garden.filter(({ name, steps }) => fits(name, ...steps)),
     // The guide to alien ruins stays in its own order.
     ruins: dlc ? [] : wiki.ruins.filter(({ name, steps }) => fits(name, ...steps)),
     submarines: wiki.submarines
@@ -149,7 +157,10 @@ export function search(wiki: WikiData, { find, kind, dlc }: WikiFilter) {
   };
 }
 export type Found = ReturnType<typeof search>;
-export const countOf = (found: Found, part: Part) => (part === 'jobs' ? found.talents : found[part]).length;
+export const countOf = (found: Found, part: Part) =>
+  part === 'garden'
+    ? found.plants.length + found.garden.length
+    : (part === 'jobs' ? found.talents : found[part]).length;
 
 /** Where to go when the open part has nothing: the first one that has. */
 export const partWith = (found: Found, open: Part) =>

@@ -18,7 +18,7 @@ public sealed class WikiTests
         Assert.Equal(6, Wiki.Jobs.Count);
         Assert.DoesNotContain(Wiki.Items.SelectMany(one => one.Made.SelectMany(recipe => recipe.From).Concat(one.Into)).SelectMany(part => part.Of), id => !items.Contains(id));
         Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Loot.Concat(one.Best)).Concat(Wiki.Afflictions.SelectMany(one => one.Cures)).Concat(Wiki.Talents.SelectMany(one => one.Recipes))
-            .Concat(Wiki.Jobs.SelectMany(one => one.Gear)).Concat(Wiki.Ruins.SelectMany(one => one.Items)).Concat(Wiki.Items.SelectMany(one => one.Where?.Seeds ?? [])), id => !items.Contains(id));
+            .Concat(Wiki.Jobs.SelectMany(one => one.Gear)).Concat(Wiki.Ruins.Concat(Wiki.Garden).SelectMany(one => one.Items)).Concat(Wiki.Plants.SelectMany(one => one.Fruits.Select(fruit => fruit.Item).Prepend(one.Id))).Concat(Wiki.Items.SelectMany(one => one.Where?.Seeds ?? [])), id => !items.Contains(id));
         Assert.DoesNotContain(Wiki.Afflictions.SelectMany(one => one.From), id => !creatures.Contains(id));
         Assert.DoesNotContain(Wiki.Creatures.SelectMany(one => one.Gives), id => !afflictions.Contains(id));
         Assert.Equal(talents.Order(), Wiki.Jobs.SelectMany(job => job.Trees).SelectMany(tree => tree.Steps).SelectMany(step => step.Of).Distinct().Order());
@@ -31,11 +31,27 @@ public sealed class WikiTests
         var names = Wiki.Items.Select(one => one.Name).Concat(Wiki.Talents.Select(one => one.Name)).Concat(Wiki.Afflictions.Select(one => one.Name)).Concat(Wiki.Creatures.Select(one => one.Name))
             .Concat(Wiki.Jobs.SelectMany(job => job.Trees).Select(tree => tree.Name)).Concat(Wiki.Talents.Select(one => one.Text).OfType<WikiText>())
             .Concat(Wiki.Afflictions.Select(one => one.Text)).Concat(Wiki.Creatures.Select(one => one.Text))
-            .Concat(Wiki.Ruins.SelectMany(one => one.Steps.Prepend(one.Name))).Concat(Advice.Select(one => one.Text)).ToArray();
+            .Concat(Wiki.Ruins.Concat(Wiki.Garden).SelectMany(one => one.Steps.Prepend(one.Name))).Concat(Wiki.Plants.Select(one => one.Text)).Concat(Advice.Select(one => one.Text)).ToArray();
         Assert.All(names, name => Assert.All(new[] { name.En, name.Uk, name.Ru }, text => Assert.False(string.IsNullOrWhiteSpace(text))));
         // Not a Russian letter in Ukrainian and the other way round.
         Assert.DoesNotContain(names, name => name.Uk.IndexOfAny(['ы', 'э', 'ъ', 'ё']) >= 0 || name.Ru.IndexOfAny(['і', 'ї', 'є', 'ґ']) >= 0);
         Assert.True(Wiki.Items.Count(one => one.Dlc) > 50);
+    }
+
+    [Fact]
+    public void EveryPlantCanGrow()
+    {
+        Assert.True(Wiki.Plants.Count >= 15);
+        Assert.All(Wiki.Plants, one =>
+        {
+            Assert.All(new[] { one.Water, one.Feed }, band => Assert.InRange(band.From, 0, (band.To ?? 100) - 1));
+            Assert.True(one.Light.To is null || one.Light.To > one.Light.From, one.Id);
+            Assert.InRange(one.First, 1, one.Full);
+            Assert.True(one.PerHour > 0 && one.Drinks > 0 && one.FeedLasts > 1, one.Id);
+            Assert.True(one.Salt is "good" or "bad" or "none", one.Id);
+            Assert.Equal(100, one.Fruits.Sum(fruit => fruit.Best));
+            Assert.Equal(100, one.Fruits.Sum(fruit => fruit.Worst));
+        });
     }
 
     private static readonly string[] Languages = ["en", "uk", "ru"];

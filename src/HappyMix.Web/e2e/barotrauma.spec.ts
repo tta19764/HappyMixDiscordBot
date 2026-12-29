@@ -226,3 +226,27 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await expect(main.getByText('Other icons made by Andy Meneely')).toBeVisible();
   await expect(main.getByRole('link', { name: 'https://game-icons.net' })).toBeVisible();
 });
+
+test('the garden shows what grows in a place and why the rest does not', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/games/barotrauma/wiki`);
+  const main = page.getByRole('main');
+  await main.getByRole('button', { name: /^Gardening/ }).click();
+  const grows = main.getByRole('region', { name: 'Grows here' });
+  const others = main.getByRole('region', { name: 'Does not grow here' });
+  await expect(others.getByRole('button', { name: /^Banana.*needs a large box, not enough light/ })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'wiki-garden', true);
+
+  await main.getByRole('button', { name: 'Flooded room' }).click();
+  await main.getByRole('button', { name: 'Dark', exact: true }).click();
+  await expect(grows.getByRole('button', { name: /^Sea Yeast Shroom/ }).first()).toBeVisible();
+  await expect(others.getByRole('button', { name: /^Banana.*too much water/ })).toBeVisible();
+  await main.getByRole('button', { name: 'Hydroponic box' }).click();
+  await expect(main.getByRole('button', { name: 'Small', exact: true })).toBeHidden();
+
+  await others.getByRole('button', { name: /^Banana/ }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByText('Full-grown after')).toBeVisible();
+  await shot(page, 'wiki-plant');
+});

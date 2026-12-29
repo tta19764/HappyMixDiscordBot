@@ -14,12 +14,24 @@ interface SheetProps {
   side?: 'right' | 'bottom';
   /** Room for two columns. */
   wide?: boolean;
+  /** Another one starts at the top again. */
+  step?: number;
   footer?: ReactNode;
   children: ReactNode;
 }
 
 /** A panel for quick edits that keeps the page in place behind it. */
-export function Sheet({ open, onOpenChange, title, description, side = 'right', wide, footer, children }: SheetProps) {
+export function Sheet({
+  open,
+  onOpenChange,
+  title,
+  description,
+  side = 'right',
+  wide,
+  step,
+  footer,
+  children,
+}: SheetProps) {
   const t = useText();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -49,7 +61,9 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
               }
             />
           </header>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">{children}</div>
+          <div key={step} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
+            {children}
+          </div>
           {footer && <footer className="border-t border-border px-5 py-4">{footer}</footer>}
         </Dialog.Popup>
       </Dialog.Portal>

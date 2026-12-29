@@ -4303,6 +4303,11 @@ export type WikiAffliction = {
     from: Array<string>;
 };
 
+export type WikiBand = {
+    from: number;
+    to: null | number;
+};
+
 export type WikiChapter = {
     id: string;
     name: WikiText;
@@ -4334,6 +4339,14 @@ export type WikiData = {
     creatures: Array<WikiCreature>;
     submarines: Array<WikiSubmarine>;
     ruins: Array<WikiChapter>;
+    plants: Array<WikiPlant>;
+    garden: Array<WikiChapter>;
+};
+
+export type WikiFruit = {
+    item: string;
+    worst: number;
+    best: number;
 };
 
 export type WikiItem = {
@@ -4369,6 +4382,24 @@ export type WikiOre = {
 export type WikiPart = {
     of: Array<string>;
     count: number;
+};
+
+export type WikiPlant = {
+    id: string;
+    text: WikiText;
+    large: boolean;
+    water: WikiBand;
+    feed: WikiBand;
+    light: WikiBand;
+    salt: string;
+    first: number;
+    full: number;
+    perHour: number;
+    drinks: number;
+    waterLasts: number;
+    feedLasts: number;
+    breathes: number;
+    fruits: Array<WikiFruit>;
 };
 
 export type WikiRecipe = {

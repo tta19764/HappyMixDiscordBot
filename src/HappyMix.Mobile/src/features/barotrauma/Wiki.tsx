@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { Image } from 'expo-image';
-import { memo, type ReactNode, useDeferredValue, useMemo, useState } from 'react';
+import { type ReactNode, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
 import Svg, { Path, Rect, Text as SvgText } from 'react-native-svg';
-import type { WikiAdvice, WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import type { WikiAdvice, WikiData, WikiItem, WikiJob } from '@/api/generated';
 import { sceneOf } from '@/features/barotrauma/crew';
 import { planParts, planSize, type VaultPlan, vaults } from '@/features/barotrauma/vaults';
 import {
@@ -24,24 +23,22 @@ import {
   type Wiki as WikiPages,
 } from '@/features/barotrauma/wiki';
 import {
+  gardenPicture,
   iconCredits,
   partIcons,
-  pathOf,
   pictureOf,
   sheets,
   type WikiCell,
-  type WikiIcon,
   type WikiPicture,
 } from '@/features/barotrauma/wikiIcons';
-import type { TextKey } from '@/lib/textKey';
 import { Blend, Effect, Moves } from '../../looks';
 import { Select } from '../../pickers';
 import { visit } from '../../pictures';
 import { useServer, useText } from '../../server';
 import { named, useColors } from '../../theme';
 import { Badge, Bar, Button, Card, Empty, Facts, Input, Loaded, Segments, Sheet, Toggle, Txt } from '../../ui';
-
-type Show = (key: Key) => void;
+import { Garden, Growing } from './GardenPart';
+import { Drawing, Fact, Framed, isWide, Links, type Show, Shown, Steps, useWords, water } from './wikiParts';
 
 /** Jobs, items, illnesses, creatures and submarines of the game, all linked to each other. */
 export function Wiki() {
@@ -49,56 +46,6 @@ export function Wiki() {
   const query = useQuery(queries.barotraumaWiki);
   return <Loaded query={query}>{(data) => <Pages data={data} />}</Loaded>;
 }
-
-const useWords = () => {
-  const t = useText();
-  return {
-    t,
-    say: (text: WikiText) => text[t.language],
-    /** The game's words come from the server as parts of a key. */
-    word: (key: string) => t(`Baro_W${key}` as TextKey),
-  };
-};
-
-const files = {
-  item: require('../../../../HappyMix.Web/src/features/barotrauma/items.webp'),
-  creature: require('../../../../HappyMix.Web/src/features/barotrauma/creatures.webp'),
-  submarine: require('../../../../HappyMix.Web/src/features/barotrauma/submarines.webp'),
-};
-/** Many creatures are dark, so they swim in lighter water, in both looks. */
-const water = '#4b7888';
-const isWide = ({ cell }: WikiPicture) => cell !== undefined && cell.sheet !== 'item';
-
-/** Only decoration: the name is always next to it. */
-const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; color: string; size: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 512 512">
-      <Path d={pathOf(icon)} fill={color} />
-    </Svg>
-  );
-});
-
-/** Something as it is in the game: a window onto the sheet with all of its kind. */
-const Shown = memo(function Shown({ cell: { sheet, column, row }, width }: { cell: WikiCell; width: number }) {
-  const { columns, rows, ratio } = sheets[sheet];
-  const height = width / ratio;
-  return (
-    <View style={{ width, height, overflow: 'hidden' }}>
-      <Image
-        source={files[sheet]}
-        // Every size shares the same picture in memory.
-        allowDownscaling={false}
-        style={{
-          position: 'absolute',
-          left: -column * width,
-          top: -row * height,
-          width: columns * width,
-          height: rows * height,
-        }}
-      />
-    </View>
-  );
-});
 
 /** A creature or a submarine, as wide as there is room. */
 function Wide({ cell }: { cell: WikiCell }) {
@@ -118,46 +65,6 @@ function Wide({ cell }: { cell: WikiCell }) {
 /** The large picture on the page of one thing. */
 const Banner = ({ of }: { of: WikiPicture }) =>
   of.cell && isWide(of) ? <Wide cell={of.cell} /> : <Framed of={of} size={96} large />;
-
-/** A picture on a pale field of its own color. */
-function Framed({ of: { icon, tone, cell }, size, large }: { of: WikiPicture; size: number; large?: boolean }) {
-  const colors = useColors();
-  const color = named(colors, tone) ?? colors.text;
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{
-        width: large ? undefined : size * 1.45,
-        height: size * 1.45,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: large ? 10 : 8,
-        overflow: 'hidden',
-      }}
-    >
-      <View
-        style={{
-          position: 'absolute',
-          top: 0,
-          right: 0,
-          bottom: 0,
-          left: 0,
-          backgroundColor: color,
-          opacity: cell ? 0.25 : 0.1,
-        }}
-      />
-      {large && (
-        <View
-          style={{ position: 'absolute', right: -40, bottom: -80, opacity: 0.1, transform: [{ rotate: '-12deg' }] }}
-        >
-          <Drawing icon={icon} color={color} size={size * 2.6} />
-        </View>
-      )}
-      {cell ? <Shown cell={cell} width={size * 1.25} /> : <Drawing icon={icon} color={color} size={size} />}
-    </View>
-  );
-}
 
 function Pages({ data }: { data: WikiData }) {
   const { t, word } = useWords();
@@ -193,7 +100,12 @@ function Pages({ data }: { data: WikiData }) {
         options={parts.map((value) => ({
           value,
           label: `${word(`Part_${value}`)} ${countOf(found, value)}`,
-          icon: <Drawing icon={partIcons[value]} color={value === part ? colors.text : colors.muted} size={18} />,
+          icon:
+            value === 'garden' ? (
+              gardenPicture.cell && <Shown cell={gardenPicture.cell} width={22} />
+            ) : (
+              <Drawing icon={partIcons[value]} color={value === part ? colors.text : colors.muted} size={18} />
+            ),
         }))}
       />
       {part === 'items' && (
@@ -210,6 +122,8 @@ function Pages({ data }: { data: WikiData }) {
         <Jobs wiki={wiki} show={show} />
       ) : part === 'ruins' ? (
         <Ruins found={found} wiki={wiki} show={show} />
+      ) : part === 'garden' ? (
+        <Garden found={found} wiki={wiki} show={show} />
       ) : (
         <List key={part + kind + dlc + text} part={part} found={found} wiki={wiki} show={show} />
       )}
@@ -416,16 +330,7 @@ function Ruins({ found, wiki, show }: { found: Found; wiki: WikiPages; show: Sho
                 </View>
               </View>
             )}
-            <View style={{ gap: 10 }}>
-              {steps.map((step, index) => (
-                <View key={step.en} style={{ flexDirection: 'row', gap: 10 }}>
-                  <Txt bold tone="subtle" style={{ minWidth: 20 }}>
-                    {`${index + 1}.`}
-                  </Txt>
-                  <Txt style={{ flex: 1 }}>{say(step)}</Txt>
-                </View>
-              ))}
-            </View>
+            <Steps of={steps} />
             {tools.length > 0 && (
               <Fact label={t('Baro_WTake')}>
                 <Links kind="item" ids={tools} wiki={wiki} show={show} />
@@ -599,59 +504,6 @@ function Talent({ id, wiki, show, place }: { id: string; wiki: WikiPages; show: 
   );
 }
 
-/** Names that lead to their own pages. */
-function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki: WikiPages; show: Show }) {
-  const { t, say } = useWords();
-  const colors = useColors();
-  const [all, setAll] = useState(false);
-  const shown = all ? ids : ids.slice(0, 10);
-  return (
-    <View style={{ flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-      {shown.map((id) => {
-        const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
-        const picture = pictureOf(wiki, kind, id);
-        const { icon, tone, cell } = picture;
-        return (
-          name && (
-            <Button
-              key={id}
-              icon={
-                cell ? (
-                  <View style={isWide(picture) && { borderRadius: 6, overflow: 'hidden', backgroundColor: water }}>
-                    <Shown cell={cell} width={isWide(picture) ? 52 : 26} />
-                  </View>
-                ) : (
-                  <Drawing icon={icon} color={named(colors, tone) ?? colors.text} size={20} />
-                )
-              }
-              style={{ maxWidth: '100%' }}
-              onPress={() => show(keyOf(kind, id))}
-            >
-              {say(name)}
-            </Button>
-          )
-        );
-      })}
-      {shown.length < ids.length && (
-        <Button kind="quiet" onPress={() => setAll(true)}>
-          {t('Baro_WMore', ids.length - shown.length)}
-        </Button>
-      )}
-    </View>
-  );
-}
-
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <View style={{ gap: 8 }}>
-      <Txt size="small" bold>
-        {label}
-      </Txt>
-      {children}
-    </View>
-  );
-}
-
 /** One thing, with everything it is linked to; the way back stays. */
 function Entry({ wiki, path, setPath }: { wiki: WikiPages; path: Key[]; setPath: (path: Key[]) => void }) {
   const { t, say } = useWords();
@@ -693,6 +545,7 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
     const item = wiki.item(id);
     if (!item) return null;
     const sources = sourcesOf(item, t);
+    const plant = wiki.plant(id);
     return (
       <>
         <Txt tone="muted">{`${word(`Kind_${item.kind}`)} · ${price(item)}`}</Txt>
@@ -710,6 +563,11 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
                 ))}
               </View>
             ))}
+          </Fact>
+        )}
+        {plant && (
+          <Fact label={t('Baro_WGarden')}>
+            <Growing plant={plant} wiki={wiki} show={show} />
           </Fact>
         )}
         {links(t('Baro_WGrown'), 'item', item.where?.seeds.filter((seed) => seed !== id) ?? [])}

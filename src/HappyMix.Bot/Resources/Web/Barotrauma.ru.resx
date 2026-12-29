@@ -253,6 +253,47 @@
   <data name="App_Baro_WIcons" xml:space="preserve"><value>Другие иконки: {0}; мы изменили цвета и немного упростили. Доступны на</value></data>
   <data name="App_Baro_WApart" xml:space="preserve"><value>Можно получить, разобрав</value></data>
   <data name="App_Baro_WPart_ruins" xml:space="preserve"><value>Инопланетные руины</value></data>
+  <data name="App_Baro_WPart_garden" xml:space="preserve"><value>Садоводство</value></data>
+  <data name="App_Baro_WGd_Where" xml:space="preserve"><value>Где будет стоять ящик?</value></data>
+  <data name="App_Baro_WGd_Lead" xml:space="preserve"><value>Выберите место и увидите, что там вырастет.</value></data>
+  <data name="App_Baro_WGd_Water" xml:space="preserve"><value>Вода</value></data>
+  <data name="App_Baro_WGd_can" xml:space="preserve"><value>Из лейки</value></data>
+  <data name="App_Baro_WGd_hydroponic" xml:space="preserve"><value>Гидропоника</value></data>
+  <data name="App_Baro_WGd_flooded" xml:space="preserve"><value>Под водой</value></data>
+  <data name="App_Baro_WGd_Box" xml:space="preserve"><value>Ящик</value></data>
+  <data name="App_Baro_WGd_small" xml:space="preserve"><value>Маленький</value></data>
+  <data name="App_Baro_WGd_large" xml:space="preserve"><value>Большой</value></data>
+  <data name="App_Baro_WGd_Light" xml:space="preserve"><value>Свет</value></data>
+  <data name="App_Baro_WGd_dark" xml:space="preserve"><value>Темно</value></data>
+  <data name="App_Baro_WGd_lamp" xml:space="preserve"><value>Лампа рядом</value></data>
+  <data name="App_Baro_WGd_lamps" xml:space="preserve"><value>Две лампы</value></data>
+  <data name="App_Baro_WGd_grow" xml:space="preserve"><value>Фитолампа</value></data>
+  <data name="App_Baro_WGd_Fits" xml:space="preserve"><value>Здесь вырастет</value></data>
+  <data name="App_Baro_WGd_Others" xml:space="preserve"><value>Здесь не вырастет</value></data>
+  <data name="App_Baro_WGd_Nothing" xml:space="preserve"><value>Здесь ничего не вырастет. Измените место.</value></data>
+  <data name="App_Baro_WGd_No_box" xml:space="preserve"><value>нужен большой ящик</value></data>
+  <data name="App_Baro_WGd_No_dry" xml:space="preserve"><value>мало воды</value></data>
+  <data name="App_Baro_WGd_No_wet" xml:space="preserve"><value>слишком много воды</value></data>
+  <data name="App_Baro_WGd_No_dark" xml:space="preserve"><value>мало света</value></data>
+  <data name="App_Baro_WGd_No_bright" xml:space="preserve"><value>слишком много света</value></data>
+  <data name="App_Baro_WGd_Often" xml:space="preserve"><value>Поливать каждые {0} мин</value></data>
+  <data name="App_Baro_WGd_Feed" xml:space="preserve"><value>Удобрение</value></data>
+  <data name="App_Baro_WGd_Any" xml:space="preserve"><value>любой</value></data>
+  <data name="App_Baro_WGd_From" xml:space="preserve"><value>от {0}</value></data>
+  <data name="App_Baro_WGd_To" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Baro_WGd_First" xml:space="preserve"><value>Первые плоды через</value></data>
+  <data name="App_Baro_WGd_Full" xml:space="preserve"><value>Взрослое через</value></data>
+  <data name="App_Baro_WGd_Hour" xml:space="preserve"><value>Плодов в час</value></data>
+  <data name="App_Baro_WGd_WaterLasts" xml:space="preserve"><value>Воды хватает на</value></data>
+  <data name="App_Baro_WGd_FeedLasts" xml:space="preserve"><value>Удобрения хватает на</value></data>
+  <data name="App_Baro_WGd_Air" xml:space="preserve"><value>Воздуха на человек</value></data>
+  <data name="App_Baro_WGd_Salt" xml:space="preserve"><value>Солёная вода</value></data>
+  <data name="App_Baro_WGd_Salt_good" xml:space="preserve"><value>на пользу</value></data>
+  <data name="App_Baro_WGd_Salt_bad" xml:space="preserve"><value>вредит</value></data>
+  <data name="App_Baro_WGd_Salt_none" xml:space="preserve"><value>не вредит</value></data>
+  <data name="App_Baro_WGd_Gives" xml:space="preserve"><value>Даёт</value></data>
+  <data name="App_Baro_WGd_Good" xml:space="preserve"><value>На здоровом растении хороших плодов {0}%, на едва живом — {1}%.</value></data>
+  <data name="App_Baro_WGd_Note" xml:space="preserve"><value>Все числа — для взрослого растения, которому всего хватает.</value></data>
   <data name="App_Baro_WWhere" xml:space="preserve"><value>Где взять</value></data>
   <data name="App_Baro_WShops" xml:space="preserve"><value>Магазины</value></data>
   <data name="App_Baro_WStore_any" xml:space="preserve"><value>все виды аванпостов и колонии</value></data>

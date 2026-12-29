@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { createContext, type ReactNode, use, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button, IconButton } from '@/components/ui';
@@ -8,6 +8,7 @@ import { useText } from '@/lib/useText';
 import { Check, Empty, inputClass, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { whyMore } from './advice';
+import { counted } from './assembly';
 import {
   abilities,
   abilityPicture,
@@ -57,10 +58,56 @@ export const Search = ({
 );
 
 /** An item, or its first letter where the game's site has no picture of it. */
-export function ItemPicture({ item: key }: { item: string }) {
+export function ItemPicture({ item: key, className }: { item: string; className?: string }) {
   const t = useText();
-  return <Picture name={say(item(key).name, t.language)} url={itemPicture(key)} className="h-8 w-11" />;
+  return (
+    <Picture name={say(item(key).name, t.language)} url={itemPicture(key)} className={cn('h-8 w-11', className)} />
+  );
 }
+
+/** Opens the window about an item, from wherever it is shown. */
+export const ShowItem = createContext<(key: string) => void>(() => {});
+
+/** An item to press: its picture, or what is inside. */
+export function ItemButton({
+  item: key,
+  had,
+  className,
+  children,
+}: {
+  item: string;
+  /** It is bought. */
+  had?: boolean;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const t = useText();
+  const show = use(ShowItem);
+  return (
+    <button
+      type="button"
+      aria-label={children ? undefined : t('De_AboutItem', say(item(key).name, t.language))}
+      data-had={had || undefined}
+      onClick={() => show(key)}
+      className={cn('shrink-0 rounded-[3px] transition-opacity duration-120 hover:opacity-80', className)}
+    >
+      {children ?? <ItemPicture item={key} />}
+    </button>
+  );
+}
+
+/** What an item is built of, as pictures to press. */
+export const PartsOf = ({ item: key }: { item: string }) => (
+  <span className="flex flex-wrap items-center gap-x-1.5">
+    {counted(item(key).parts).map(({ key: part, count }, index) => (
+      <span key={part} className="flex items-center gap-1.5 text-caption text-text-subtle">
+        {index > 0 && '+'}
+        <ItemButton item={part} className="py-1.5" />
+        {count > 1 && `×${count}`}
+      </span>
+    ))}
+  </span>
+);
 
 /** A skill of a hero. */
 export function AbilityPicture({ ability: key }: { ability: string }) {

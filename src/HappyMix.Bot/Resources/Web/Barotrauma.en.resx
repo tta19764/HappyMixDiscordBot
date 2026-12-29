@@ -253,6 +253,47 @@
   <data name="App_Baro_WIcons" xml:space="preserve"><value>Other icons made by {0}; recolored and slightly simplified. Available on</value></data>
   <data name="App_Baro_WApart" xml:space="preserve"><value>Got by taking apart</value></data>
   <data name="App_Baro_WPart_ruins" xml:space="preserve"><value>Alien ruins</value></data>
+  <data name="App_Baro_WPart_garden" xml:space="preserve"><value>Gardening</value></data>
+  <data name="App_Baro_WGd_Where" xml:space="preserve"><value>Where will the box stand?</value></data>
+  <data name="App_Baro_WGd_Lead" xml:space="preserve"><value>Choose the place, and see what grows there.</value></data>
+  <data name="App_Baro_WGd_Water" xml:space="preserve"><value>Water</value></data>
+  <data name="App_Baro_WGd_can" xml:space="preserve"><value>Watering can</value></data>
+  <data name="App_Baro_WGd_hydroponic" xml:space="preserve"><value>Hydroponic box</value></data>
+  <data name="App_Baro_WGd_flooded" xml:space="preserve"><value>Flooded room</value></data>
+  <data name="App_Baro_WGd_Box" xml:space="preserve"><value>Box</value></data>
+  <data name="App_Baro_WGd_small" xml:space="preserve"><value>Small</value></data>
+  <data name="App_Baro_WGd_large" xml:space="preserve"><value>Large</value></data>
+  <data name="App_Baro_WGd_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="App_Baro_WGd_dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="App_Baro_WGd_lamp" xml:space="preserve"><value>A lamp nearby</value></data>
+  <data name="App_Baro_WGd_lamps" xml:space="preserve"><value>Two lamps</value></data>
+  <data name="App_Baro_WGd_grow" xml:space="preserve"><value>Grow light</value></data>
+  <data name="App_Baro_WGd_Fits" xml:space="preserve"><value>Grows here</value></data>
+  <data name="App_Baro_WGd_Others" xml:space="preserve"><value>Does not grow here</value></data>
+  <data name="App_Baro_WGd_Nothing" xml:space="preserve"><value>Nothing grows here. Change the place.</value></data>
+  <data name="App_Baro_WGd_No_box" xml:space="preserve"><value>needs a large box</value></data>
+  <data name="App_Baro_WGd_No_dry" xml:space="preserve"><value>not enough water</value></data>
+  <data name="App_Baro_WGd_No_wet" xml:space="preserve"><value>too much water</value></data>
+  <data name="App_Baro_WGd_No_dark" xml:space="preserve"><value>not enough light</value></data>
+  <data name="App_Baro_WGd_No_bright" xml:space="preserve"><value>too much light</value></data>
+  <data name="App_Baro_WGd_Often" xml:space="preserve"><value>Water it every {0} min</value></data>
+  <data name="App_Baro_WGd_Feed" xml:space="preserve"><value>Fertilizer</value></data>
+  <data name="App_Baro_WGd_Any" xml:space="preserve"><value>any</value></data>
+  <data name="App_Baro_WGd_From" xml:space="preserve"><value>from {0}</value></data>
+  <data name="App_Baro_WGd_To" xml:space="preserve"><value>up to {0}</value></data>
+  <data name="App_Baro_WGd_First" xml:space="preserve"><value>First fruit after</value></data>
+  <data name="App_Baro_WGd_Full" xml:space="preserve"><value>Full-grown after</value></data>
+  <data name="App_Baro_WGd_Hour" xml:space="preserve"><value>Fruit per hour</value></data>
+  <data name="App_Baro_WGd_WaterLasts" xml:space="preserve"><value>Water lasts</value></data>
+  <data name="App_Baro_WGd_FeedLasts" xml:space="preserve"><value>Fertilizer lasts</value></data>
+  <data name="App_Baro_WGd_Air" xml:space="preserve"><value>Air for people</value></data>
+  <data name="App_Baro_WGd_Salt" xml:space="preserve"><value>Salt water</value></data>
+  <data name="App_Baro_WGd_Salt_good" xml:space="preserve"><value>does it good</value></data>
+  <data name="App_Baro_WGd_Salt_bad" xml:space="preserve"><value>harms it</value></data>
+  <data name="App_Baro_WGd_Salt_none" xml:space="preserve"><value>does nothing</value></data>
+  <data name="App_Baro_WGd_Gives" xml:space="preserve"><value>Gives</value></data>
+  <data name="App_Baro_WGd_Good" xml:space="preserve"><value>On a healthy plant {0}% of the fruit is good, on a dying one {1}%.</value></data>
+  <data name="App_Baro_WGd_Note" xml:space="preserve"><value>All numbers are for a full-grown plant that has everything it needs.</value></data>
   <data name="App_Baro_WWhere" xml:space="preserve"><value>Where to get it</value></data>
   <data name="App_Baro_WShops" xml:space="preserve"><value>Shops</value></data>
   <data name="App_Baro_WStore_any" xml:space="preserve"><value>outposts of every kind and colonies</value></data>

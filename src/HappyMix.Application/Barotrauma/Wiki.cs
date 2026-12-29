@@ -65,14 +65,34 @@ public sealed record WikiCreature(string Id, WikiText Name, WikiText Text, bool 
 public sealed record WikiSubmarine(string Id, string Name, bool Dlc, string Kind, int Tier, int Price, int CrewFrom, int CrewTo, int Cargo, int Length, int Height, int Guns,
     IReadOnlyList<WikiAdvice> Advice);
 
-/// <summary>A part of the guide to alien ruins.</summary>
+/// <summary>The limits a plant lives in. Percent for water and fertilizer, the game's own number for light.</summary>
+/// <param name="To">Null when there can't be too much.</param>
+public sealed record WikiBand(int From, int? To);
+
+/// <param name="Worst">Its share, in percent, on a plant that is almost dead.</param>
+/// <param name="Best">Its share on a healthy plant.</param>
+public sealed record WikiFruit(string Item, int Worst, int Best);
+
+/// <summary>What grows in a planter box; times are in minutes and count a full-grown plant.</summary>
+/// <param name="Id">The item one plants.</param>
+/// <param name="Large">A small box has no room for it.</param>
+/// <param name="Salt">"good", "bad" or "none".</param>
+/// <param name="First">When the first fruit can come.</param>
+/// <param name="Drinks">Percent of the box in a second.</param>
+/// <param name="WaterLasts">From the most water it stands to the least.</param>
+/// <param name="Breathes">For how many people it makes enough air.</param>
+public sealed record WikiPlant(string Id, WikiText Text, bool Large, WikiBand Water, WikiBand Feed, WikiBand Light, string Salt, int First, int Full, double PerHour, double Drinks, double WaterLasts, double FeedLasts,
+    int Breathes, IReadOnlyList<WikiFruit> Fruits);
+
+/// <summary>A part of the guide to alien ruins or of the one to the garden.</summary>
 /// <param name="Items">What it takes.</param>
 public sealed record WikiChapter(string Id, WikiText Name, IReadOnlyList<string> Items, IReadOnlyList<WikiText> Steps);
 
 /// <param name="Game">The game's version the facts are from.</param>
 /// <param name="Dlc">The version of the Home &amp; Harbor expansion.</param>
 public sealed record WikiData(string Game, string Dlc, IReadOnlyList<WikiJob> Jobs, IReadOnlyList<WikiTalent> Talents, IReadOnlyList<WikiItem> Items, IReadOnlyList<WikiAffliction> Afflictions,
-    IReadOnlyList<WikiCreature> Creatures, IReadOnlyList<WikiSubmarine> Submarines, IReadOnlyList<WikiChapter> Ruins);
+    IReadOnlyList<WikiCreature> Creatures, IReadOnlyList<WikiSubmarine> Submarines, IReadOnlyList<WikiChapter> Ruins,
+    IReadOnlyList<WikiPlant> Plants, IReadOnlyList<WikiChapter> Garden);
 
 /// <summary>One thing of the wiki by its key, like "item:steel".</summary>
 public sealed record WikiEntry(string Key, WikiText Name);

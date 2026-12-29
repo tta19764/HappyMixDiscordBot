@@ -117,18 +117,31 @@ export function effectOf(
   return now.every((one) => without.some((other) => other.item === one.item)) ? t('De_NoChange') : null;
 }
 
-const partsOf = (key: string) => item(key).parts.map((part) => part.key);
+const partsOf = (key: string) => item(key).parts;
+
+/** Takes something one has out of the needed parts, also when it is only a part of a part. */
+function taken(needed: string[], have: string): boolean {
+  // Kaya and Sange goes into Trident, which is made of the same two.
+  const pieces = needed.includes(have) ? [have] : partsOf(have);
+  if (pieces.length > 0 && pieces.every((piece) => needed.includes(piece))) {
+    for (const piece of pieces) needed.splice(needed.indexOf(piece), 1);
+    return true;
+  }
+  return needed.some((part, index) => {
+    const deeper = [...partsOf(part)];
+    if (!taken(deeper, have)) return false;
+    needed.splice(index, 1, ...deeper);
+    return true;
+  });
+}
 
 /** What of the owned items goes into another one, and what they were worth. */
 function madeFrom(key: string, owned: readonly string[]) {
-  const needed = partsOf(key);
+  const needed = [...partsOf(key)];
   const from: string[] = [];
   let saved = 0;
   for (const have of owned) {
-    // Kaya and Sange goes into Trident, which is made of the same two.
-    const pieces = needed.includes(have) ? [have] : partsOf(have);
-    if (have === key || pieces.length === 0 || !pieces.every((piece) => needed.includes(piece))) continue;
-    for (const piece of pieces) needed.splice(needed.indexOf(piece), 1);
+    if (have === key || !taken(needed, have)) continue;
     from.push(have);
     saved += item(have).cost;
   }
@@ -172,9 +185,9 @@ export function itemsNext(build: Build, bought: readonly string[]): Wanted[] {
   );
 }
 
-/** Which item of the build a purchase goes into. */
+/** Which item of the build a purchase goes into, at once or as a part of its part. */
 export const goesInto = (key: string, build: Build) =>
-  build.items.find((step) => partsOf(step.item).includes(key))?.item;
+  build.items.find((step) => taken([...partsOf(step.item)], key))?.item;
 
 /** Cheap things for the first shops. Once the build has begun, only its own parts are worth it. */
 export function firstBuys(build: Build, bought: readonly string[]) {
