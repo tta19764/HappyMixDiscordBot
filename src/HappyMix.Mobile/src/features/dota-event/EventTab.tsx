@@ -35,8 +35,10 @@ import { storage } from '../../storage';
 import { useColors } from '../../theme';
 import { Badge, Bar, Button, Card, Icon, Rows, Txt } from '../../ui';
 import { Fold, SourceLink } from '../parts';
+import { AllItems } from './AllItems';
+import { ItemSheet } from './ItemSheet';
 import { Mine } from './Mine';
-import type { Props } from './parts';
+import { type Props, ShowItem } from './parts';
 import { Souvenirs } from './Souvenirs';
 import { Stages } from './Stages';
 import { Team } from './Team';
@@ -45,6 +47,7 @@ const pages: Record<Part, ComponentType<Props>> = {
   about: About,
   team: Team,
   mine: Mine,
+  items: AllItems,
   souvenirs: Souvenirs,
   stages: Stages,
 };
@@ -74,6 +77,7 @@ function useRun() {
 /** The guide of the Dota 2 event that runs now. */
 export function EventTab() {
   const [run, setRun] = useRun();
+  const [path, setPath] = useState<string[]>([]);
   if (!run) return null;
   const Page = pages[run.part];
   return (
@@ -81,7 +85,10 @@ export function EventTab() {
       <Parts run={run} onChange={setRun} />
       {run.part === 'about' && <Head />}
       <Now run={run} onChange={setRun} />
-      <Page run={run} onChange={setRun} />
+      <ShowItem value={(key) => setPath([...path, key])}>
+        <Page run={run} onChange={setRun} />
+        <ItemSheet path={path} setPath={setPath} run={run} onChange={setRun} />
+      </ShowItem>
       <Sources />
     </>
   );
@@ -92,7 +99,7 @@ function Parts({ run, onChange }: Props) {
   const t = useText();
   const colors = useColors();
   return (
-    <View accessibilityRole="tablist" style={{ flexDirection: 'row', gap: 4 }}>
+    <View accessibilityRole="tablist" style={{ flexDirection: 'row', gap: 3, marginHorizontal: -6 }}>
       {parts.map(({ key, label, icon }) => {
         const selected = run.part === key;
         return (
@@ -103,7 +110,7 @@ function Parts({ run, onChange }: Props) {
             onPress={() => onChange({ ...run, part: key })}
             style={{
               flexGrow: 1,
-              paddingHorizontal: 4,
+              paddingHorizontal: 2,
               minHeight: 58,
               alignItems: 'center',
               justifyContent: 'center',

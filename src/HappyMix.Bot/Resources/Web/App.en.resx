@@ -4681,5 +4681,26 @@
   <data name="App_De_NoSouvenir" xml:space="preserve"><value>No souvenirs fit</value></data>
   <data name="App_De_MyItems" xml:space="preserve"><value>Items</value></data>
   <data name="App_De_OtherItem" xml:space="preserve"><value>Another item</value></data>
+  <data name="App_De_ItemsLead" xml:space="preserve"><value>Antiques exist only in this event and are built of usual items. Press an item to see what it is built of and what it goes into.</value></data>
+  <data name="App_De_ItemKind" xml:space="preserve"><value>Which items</value></data>
+  <data name="App_De_ItemsAll" xml:space="preserve"><value>All</value></data>
+  <data name="App_De_Item_antique" xml:space="preserve"><value>Antiques</value></data>
+  <data name="App_De_Item_built" xml:space="preserve"><value>Built</value></data>
+  <data name="App_De_Item_part" xml:space="preserve"><value>Parts</value></data>
+  <data name="App_De_ItemsFor" xml:space="preserve"><value>Only for {0}</value></data>
+  <data name="App_De_NoItem" xml:space="preserve"><value>No such items</value></data>
+  <data name="App_De_AboutItem" xml:space="preserve"><value>About {0}</value></data>
+  <data name="App_De_BuiltOf" xml:space="preserve"><value>Built of</value></data>
+  <data name="App_De_Recipe" xml:space="preserve"><value>Recipe</value></data>
+  <data name="App_De_GoesInto" xml:space="preserve"><value>Goes into</value></data>
+  <data name="App_De_GoesNowhere" xml:space="preserve"><value>Nothing more is built of it.</value></data>
+  <data name="App_De_Besides" xml:space="preserve"><value>Also needs: {0}</value></data>
+  <data name="App_De_BesidesRecipe" xml:space="preserve"><value>Also needs only the recipe</value></data>
+  <data name="App_De_Later" xml:space="preserve"><value>Later: {0}</value></data>
+  <data name="App_De_ForBuild" xml:space="preserve"><value>Goes into your build: {0}</value></data>
+  <data name="App_De_InBuild" xml:space="preserve"><value>It is in your build</value></data>
+  <data name="App_De_ItemWinners" xml:space="preserve"><value>Winners who had it</value></data>
+  <data name="App_De_ItemShop" xml:space="preserve"><value>The shop offers it to</value></data>
+  <data name="App_De_ItemShopAll" xml:space="preserve"><value>The shop offers it to every hero.</value></data>
   <data name="App_De_AddSouvenir" xml:space="preserve"><value>Add a souvenir</value></data>
 </root>

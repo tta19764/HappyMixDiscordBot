@@ -15,7 +15,7 @@ import { useServer, useText } from '../../server';
 import { useColors } from '../../theme';
 import { Badge, Button, Card, Rows, Txt } from '../../ui';
 import { Fold } from '../parts';
-import { Chooser, Gold, Have, type HeroProps, ItemPicture, Own, Raised } from './parts';
+import { Chooser, Gold, Have, type HeroProps, ItemButton, ItemPicture, Own, PartsOf, Raised } from './parts';
 
 const shown = 3;
 
@@ -66,7 +66,7 @@ export function Items({ hero, run, onChange }: HeroProps) {
         {owned.map((key) => (
           <Own
             key={key}
-            picture={<ItemPicture item={key} />}
+            picture={<ItemButton item={key} />}
             name={say(item(key).name, t.language)}
             onDrop={() => buy(key)}
           />
@@ -129,7 +129,7 @@ function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: 
     <View
       style={{ flexDirection: 'row', gap: 12, padding: 14, backgroundColor: first ? colors.surface2 : 'transparent' }}
     >
-      <ItemPicture item={key} />
+      <ItemButton item={key} />
       <View style={{ flex: 1, gap: 6 }}>
         <Txt bold>{name}</Txt>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
@@ -152,11 +152,7 @@ function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: 
         <Txt size="small" tone="muted">
           {by.length > 0 ? t('De_By', until) : t(usual === undefined ? 'De_Share' : 'De_ShareYours', share, until)}
         </Txt>
-        {parts.length > 0 && (
-          <Txt size="caption" tone="subtle">
-            {parts.map((part) => say(part.name, t.language)).join(' + ')}
-          </Txt>
-        )}
+        {parts.length > 0 && <PartsOf item={key} />}
       </View>
       <Have name={name} onPress={onBuy} />
     </View>
@@ -168,7 +164,7 @@ function Small({ item: key, title, note, onBuy }: { item: string; title?: string
   const name = say(item(key).name, t.language);
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
-      <ItemPicture item={key} />
+      <ItemButton item={key} />
       <View style={{ flex: 1, gap: 2 }}>
         {title && (
           <Txt size="small" tone="muted">

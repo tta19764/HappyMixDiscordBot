@@ -1,6 +1,9 @@
 {
   "about": "Our own words for the Barotrauma wiki. The Ukrainian names are unofficial: the game has none.",
   "items": {
+    "saltbulb": "Соляна цибулина",
+    "badcreepingorange": "Мутований помогранат",
+    "badraptorbane": "Мутований рапторобій",
     "captainscap3": "Капелюх адмірала",
     "captainsuniform3": "Мундир адмірала",
     "advancedgenesplicer": "Удосконалений генний сплайсер",
@@ -939,6 +942,52 @@
       {"en":"Put the artifact into the case at once: without it, the artifact takes both your hands. The cell runs down while the artifact is inside, so change it in time.","uk":"Одразу покладіть артефакт у кейс: без нього він займає обидві руки. Поки артефакт усередині, акумулятор розряджається, тож вчасно його міняйте.","ru":"Сразу положите артефакт в контейнер: без него он занимает обе руки. Пока артефакт внутри, аккумулятор разряжается, так что вовремя его меняйте."},
       {"en":"Bring it aboard and keep it in the working case. Then take the submarine out of the level: that is when the reward comes.","uk":"Занесіть його на борт і тримайте в увімкненому кейсі. Потім виведіть субмарину з рівня: тоді й отримаєте нагороду.","ru":"Занесите его на борт и держите в работающем контейнере. Затем выведите подлодку с уровня: тогда и получите награду."},
       {"en":"Outside the case, the thermal artifact burns and starts fires, the Faraday one shocks and knocks out electrics, the sky one takes the oxygen, the psychosis one drives people mad, and the Nasonov one jams the sonar.","uk":"Поза кейсом тепловий артефакт обпікає й спричиняє пожежі, артефакт Фарадея бʼє струмом і вимикає електрику, небесний забирає кисень, психотропний зводить з розуму, а артефакт Насонова глушить сонар.","ru":"Вне контейнера тепловой артефакт обжигает и устраивает пожары, фарадеевый бьёт током и отключает электрику, небесный забирает кислород, психотропный сводит с ума, а артефакт Насонова глушит сонар."}
+    ]}
+  ],
+  "plants": {
+    "fiberplant": {"en":"Needs so much water that it only grows under water. Taken apart, it gives organic fiber.","uk":"Потребує стільки води, що росте лише затопленою. Розібрана дає органічне волокно.","ru":"Нужно столько воды, что растёт только затопленным. При разборке даёт органическое волокно."},
+    "elastinplant": {"en":"Also grows only under water and does not like bright light. Taken apart, it gives elastin.","uk":"Теж росте лише затопленою й не любить яскравого світла. Розібрана дає еластин.","ru":"Тоже растёт только затопленным и не любит яркого света. При разборке даёт эластин."},
+    "aquaticpoppy": {"en":"Drinks the least of the wild plants, so a hydroponic box is enough. Taken apart, it gives opium.","uk":"П’є найменше з диких рослин, тож вистачить гідропонної грядки. Розібраний дає опій.","ru":"Пьёт меньше всех диких растений, хватит гидропонного ящика. При разборке даёт опиум."},
+    "yeastshroom": {"en":"Grows under water in the dark and needs very little fertilizer. Taken apart, it gives ethanol.","uk":"Росте під водою в темряві й майже не потребує добрива. Розібраний дає етанол.","ru":"Растут под водой в темноте и почти не требуют удобрений. При разборке дают этанол."},
+    "slimebacteria": {"en":"Grows under water in the dark; keep the fertilizer almost full. Taken apart, it gives antibiotics.","uk":"Ростуть під водою в темряві; добрива тримайте майже повну грядку. Розібрані дають антибіотики.","ru":"Растут под водой в темноте; удобрений держите почти полный ящик. При разборке дают антибиотики."},
+    "creepingorangevineseed": {"en":"The easiest to start with: it forgives mistakes with water and fertilizer, and any lamp is enough.","uk":"Найпростіший для початку: пробачає помилки з водою й добривом, і вистачить будь-якої лампи.","ru":"Самый простой для начала: прощает ошибки с водой и удобрением, хватит любой лампы."},
+    "tobaccovineseed": {"en":"The fussiest: a narrow range of water that a big vine drinks in minutes. A hydroponic box keeps it for you.","uk":"Найвибагливіша: вузька межа води, яку велика лоза випиває за лічені хвилини. Гідропонна грядка тримає її сама.","ru":"Самая капризная: узкие пределы воды, которую большая лоза выпивает за считаные минуты. Гидропонный ящик держит их сам."},
+    "saltvineseed": {"en":"Grows even in the dark, and salt water only does it good. Never let the bulbs touch water: they explode.","uk":"Росте навіть у темряві, а солона вода їй лише на користь. Цибулини бережіть від води: вони вибухають.","ru":"Растёт даже в темноте, а солёная вода ей только на пользу. Луковицы берегите от воды: они взрываются."},
+    "raptorbaneseed": {"en":"Grows without light but wants a lot of fertilizer. The healthier the vine, the fewer mutated fruits.","uk":"Росте без світла, але хоче багато добрива. Що здоровіша лоза, то менше мутованих плодів.","ru":"Растёт без света, но требует много удобрений. Чем здоровее лоза, тем меньше мутировавших плодов."},
+    "banana": {"en":"Needs a large box and a bright place. Plant a banana itself.","uk":"Потребує великої грядки й світлого місця. Садять сам банан.","ru":"Нужны большой ящик и светлое место. Сажают сам банан."},
+    "snakeplantseed": {"en":"Makes air for the crew. Needs a grow light; salt water kills it.","uk":"Дає екіпажу повітря. Потребує фітолампи; солона вода його вбиває.","ru":"Даёт экипажу воздух. Нужна лампа для растений; солёная вода его убивает."},
+    "bladderkelp": {"en":"Makes the most air of all, but only under water and with a grow light.","uk":"Дає найбільше повітря, але лише під водою і з фітолампою.","ru":"Даёт больше всего воздуха, но только под водой и с лампой для растений."},
+    "molochbolete": {"en":"Food for the crew from a dark room: needs a large box, and light harms it.","uk":"Їжа для екіпажу з темної кімнати: потребує великої грядки, а світло йому шкодить.","ru":"Еда для экипажа из тёмной комнаты: нужен большой ящик, а свет ему вредит."},
+    "halophytegrainseed": {"en":"Gives many grains for cooking, but grows for hours and needs strong light.","uk":"Дає багато зерна для кухні, але росте годинами й потребує сильного світла.","ru":"Даёт много зерна для кухни, но растёт часами и требует сильного света."},
+    "greengraspseed": {"en":"Grows up in minutes and gives food in any light, but the box must stay full of water.","uk":"Виростає за хвилини й дає їжу за будь-якого світла, але грядка має бути весь час повна води.","ru":"Вырастает за минуты и даёт еду при любом свете, но ящик должен быть всё время полон воды."}
+  },
+  "garden": [
+    {"id":"start","name":{"en":"How to start","uk":"З чого почати","ru":"С чего начать"},"items":["smallplanter","wateringcan","fertilizer","wrench"],"steps":[
+      {"en":"Put a planter box in its place and fasten it to the floor with a wrench.","uk":"Поставте грядку на місце й прикріпіть її до підлоги гайковим ключем.","ru":"Поставьте ящик на место и прикрепите его к полу гаечным ключом."},
+      {"en":"Drop a seed into the box. One box holds one plant.","uk":"Перетягніть насіння в грядку. В одній грядці росте одна рослина.","ru":"Перетащите семя в ящик. В одном ящике растёт одно растение."},
+      {"en":"Water it with the watering can: an empty box is full in ten seconds, so for most plants stop earlier.","uk":"Полийте з лійки: порожня грядка повна за десять секунд, тож для більшості рослин спиніться раніше.","ru":"Полейте из лейки: пустой ящик полон за десять секунд, так что для большинства растений остановитесь раньше."},
+      {"en":"Add fertilizer the same way. One pack is enough for about eight full boxes.","uk":"Так само додайте добриво. Однієї пачки вистачає приблизно на вісім повних грядок.","ru":"Так же добавьте удобрение. Одной пачки хватает примерно на восемь полных ящиков."},
+      {"en":"Check the light. A plant grows only while water, fertilizer and light are all in its range.","uk":"Перевірте світло. Рослина росте, лише поки вода, добриво й світло всі в її межах.","ru":"Проверьте свет. Растение растёт, только пока вода, удобрение и свет все в его пределах."},
+      {"en":"Pick the fruit in time. Mutated fruit left lying bursts in a few seconds.","uk":"Вчасно збирайте плоди. Мутовані, якщо лежать, за кілька секунд лопаються.","ru":"Вовремя собирайте плоды. Мутировавшие, если лежат, через несколько секунд лопаются."}
+    ]},
+    {"id":"trouble","name":{"en":"What the plant tells you","uk":"Що каже сама рослина","ru":"О чём говорит само растение"},"items":[],"steps":[
+      {"en":"Yellowish: too dry.","uk":"Жовтувата: замало води.","ru":"Желтоватое: мало воды."},
+      {"en":"Orange: too much water.","uk":"Помаранчева: забагато води.","ru":"Оранжевое: слишком много воды."},
+      {"en":"Light green: too little fertilizer.","uk":"Світло-зелена: замало добрива.","ru":"Светло-зелёное: мало удобрений."},
+      {"en":"Brown: too much fertilizer.","uk":"Коричнева: забагато добрива.","ru":"Коричневое: слишком много удобрений."},
+      {"en":"If there is too much of something, press Empty: water, fertilizer and salt go away, the plant stays.","uk":"Якщо чогось забагато, натисніть «Спорожнити»: зникнуть вода, добриво й сіль, а рослина залишиться.","ru":"Если чего-то слишком много, нажмите «Опустошить»: исчезнут вода, удобрение и соль, а растение останется."}
+    ]},
+    {"id":"easier","name":{"en":"How to make it easier","uk":"Як полегшити собі роботу","ru":"Как облегчить себе работу"},"items":["hydroponicplanter","plantergoggles","growlight"],"steps":[
+      {"en":"Connect the box to power and put on planter goggles: they show the exact water, fertilizer, light and harvest per hour.","uk":"Під’єднайте грядку до струму й надягніть окуляри садівника: вони покажуть точну воду, добриво, світло й урожай за годину.","ru":"Подключите ящик к питанию и наденьте очки садовода: они покажут точные воду, удобрение, свет и урожай за час."},
+      {"en":"A hydroponic box holds the water level you set by itself while it has power.","uk":"Гідропонна грядка сама тримає заданий рівень води, поки має струм.","ru":"Гидропонный ящик сам держит заданный уровень воды, пока есть питание."},
+      {"en":"Order a bot to look after the garden.","uk":"Накажіть боту доглядати за садом.","ru":"Прикажите боту ухаживать за садом."},
+      {"en":"The closer the lamp, the more light. A grow light works within about six meters.","uk":"Що ближча лампа, то більше світла. Фітолампа світить приблизно на шість метрів.","ru":"Чем ближе лампа, тем больше света. Лампа для растений светит примерно на шесть метров."}
+    ]},
+    {"id":"ideas","name":{"en":"Good ideas for a garden","uk":"Вдалі ідеї для саду","ru":"Удачные идеи для сада"},"items":["yeastshroom","slimebacteria","bladderkelp","snakeplantseed","saltvineseed"],"steps":[
+      {"en":"Medicine without watering: flood a dark room and put sea yeast shrooms and slime bacteria there, each in its own box.","uk":"Ліки без поливу: затопіть темну кімнату й поставте туди морський дріжджовий гриб і слизові бактерії, кожного у свою грядку.","ru":"Лекарства без полива: затопите тёмную комнату и поставьте туда морские дрожжи и слизистые бактерии, каждых в свой ящик."},
+      {"en":"Air without a generator: a full-grown breathemore is enough for about eight people, bladder kelp for about seventeen.","uk":"Повітря без генератора: дорослого дихайлика вистачає приблизно на вісьмох людей, міхурової ламінарії — на сімнадцятьох.","ru":"Воздух без генератора: взрослого дыхолиста хватает примерно на восемь человек, пузырчатой ламинарии — на семнадцать."},
+      {"en":"Fertilizer from your own salt vines: take the salt bulbs apart for seeds, and make fertilizer from the seeds.","uk":"Добриво зі своєї соляної лози: розбирайте соляні цибулини на насіння, а з насіння робіть добриво.","ru":"Удобрение из своей солевой лозы: разбирайте солевые луковицы на семена, а из семян делайте удобрение."},
+      {"en":"Do not put salt bulbs where it may flood.","uk":"Не тримайте соляних цибулин там, де може затопити.","ru":"Не держите солевые луковицы там, где может затопить."}
     ]}
   ]
 }

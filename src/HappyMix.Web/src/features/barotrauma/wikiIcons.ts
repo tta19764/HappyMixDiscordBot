@@ -173,7 +173,8 @@ export const chosen = {
   affliction: byId(afflictions),
 };
 
-export const partIcons: Record<Part, WikiIcon> = {
+/** The garden has a picture of the game: `gardenPicture`. */
+export const partIcons: Record<Exclude<Part, 'garden'>, WikiIcon> = {
   jobs: 'team-idea',
   items: 'toolbox',
   afflictions: 'virus',
@@ -230,6 +231,7 @@ const cellOf = (sheet: WikiSheet, id: string): WikiCell | undefined => {
 };
 
 export type WikiPicture = { icon: WikiIcon; tone: WikiTone; cell?: WikiCell };
+export const gardenPicture: WikiPicture = { icon: 'cargo-crate', tone: 'mint', cell: cellOf('item', 'creepingorange') };
 
 /** The picture of one entry and its color; everything has one, also what a later update of the game brings. */
 export function pictureOf(wiki: Pick<Wiki, 'item'>, kind: EntryKind, id: string): WikiPicture {

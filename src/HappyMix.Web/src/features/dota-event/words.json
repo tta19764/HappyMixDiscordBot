@@ -623,10 +623,30 @@
       "uk": "Застосовуєте вміння здалеку й не лізете в натовп.",
       "ru": "Применяете умения издалека и не лезете в толпу."
     },
+    "aghanims_shard": {
+      "en": "Improves one of your skills or gives a new one.",
+      "uk": "Поліпшує одне з ваших умінь або дає нове.",
+      "ru": "Улучшает одно из ваших умений или даёт новое."
+    },
+    "ancient_janggo": {
+      "en": "The whole team runs and attacks faster for a while.",
+      "uk": "Уся команда якийсь час швидше бігає й атакує.",
+      "ru": "Вся команда какое-то время быстрее бегает и атакует."
+    },
+    "arcane_blink": {
+      "en": "Jump out of trouble, with health and mana on arrival.",
+      "uk": "Стрибок із небезпеки, а на місці — трохи здоров’я й мани.",
+      "ru": "Прыжок из опасности, а на месте — немного здоровья и маны."
+    },
     "arcane_boots": {
       "en": "Mana for you and everyone near.",
       "uk": "Мана для вас і всіх поруч.",
       "ru": "Мана для вас и всех рядом."
+    },
+    "armlet": {
+      "en": "Turned on, it gives a lot of damage and strength but drains health. The drain never kills.",
+      "uk": "Увімкнений дає багато шкоди й сили, але забирає здоров’я. Від цього не помирають.",
+      "ru": "Во включённом виде даёт много урона и силы, но отнимает здоровье. От этого не умирают."
     },
     "assault": {
       "en": "Armor and attack speed for the whole team, and less armor on bosses.",
@@ -663,15 +683,30 @@
       "uk": "Ваші атаки знижують броню з самого початку.",
       "ru": "Ваши атаки снижают броню с самого начала."
     },
+    "blink": {
+      "en": "Jump to a place nearby. After a hit you have to wait a moment.",
+      "uk": "Стрибок на місце неподалік. Після отриманого удару треба трохи зачекати.",
+      "ru": "Прыжок на место неподалёку. После полученного удара нужно немного подождать."
+    },
     "bloodstone": {
       "en": "Spells heal you, and enemies near you take more damage from spells.",
       "uk": "Уміння вас лікують, а вороги поруч отримують більше шкоди від умінь.",
       "ru": "Умения вас лечат, а враги рядом получают больше урона от умений."
     },
+    "bloodthorn": {
+      "en": "Silences one target, and everybody’s attacks hurt it more.",
+      "uk": "Глушить одну ціль, і атаки всієї команди ранять її сильніше.",
+      "ru": "Лишает одну цель умений, и атаки всей команды ранят её сильнее."
+    },
     "bracer": {
       "en": "Health for little gold.",
       "uk": "Здоров’я за малі гроші.",
       "ru": "Здоровье за малые деньги."
+    },
+    "broom_handle": {
+      "en": "Melee heroes reach a little farther.",
+      "uk": "Герої ближнього бою дістають трохи далі.",
+      "ru": "Герои ближнего боя достают чуть дальше."
     },
     "buckler": {
       "en": "Cheap armor for the whole team.",
@@ -683,15 +718,45 @@
       "uk": "Багато атак по вас не влучає, а ви б’єте швидше.",
       "ru": "Многие атаки по вам не попадают, а вы бьёте быстрее."
     },
+    "caduceus": {
+      "en": "A skill on an enemy hurts and slows more, a skill on a friend heals. Pushes either away too.",
+      "uk": "Уміння на ворога додатково ранить і сповільнює, на друга — лікує. Ще й відштовхує обох.",
+      "ru": "Умение на врага дополнительно ранит и замедляет, на союзника — лечит. И ещё отталкивает обоих."
+    },
+    "chasm_stone": {
+      "en": "Your skills cover more ground.",
+      "uk": "Ваші вміння дістають ширше.",
+      "ru": "Ваши умения захватывают больше места."
+    },
     "consecrated_wraps": {
       "en": "A shield grows on you between hits and takes the next one; you also run faster.",
       "uk": "Між ударами на вас росте щит, що приймає наступний; ще й бігаєте швидше.",
       "ru": "Между ударами на вас растёт щит, который примет следующий; ещё и бегаете быстрее."
     },
+    "crellas_crozier": {
+      "en": "For a few seconds physical hits do nothing to you. Heals you from the enemies around.",
+      "uk": "Кілька секунд фізичні удари вам не шкодять. Лікує вас коштом ворогів поруч.",
+      "ru": "Несколько секунд физические удары вам не вредят. Лечит вас за счёт врагов рядом."
+    },
     "crimson_guard": {
       "en": "Takes a part of every hit off the whole team against crowds.",
       "uk": "Знімає частину кожного удару з усієї команди проти натовпу.",
       "ru": "Снимает часть каждого удара со всей команды против толпы."
+    },
+    "cyclone": {
+      "en": "Lifts you or an enemy into a whirlwind, where nothing can hurt.",
+      "uk": "Підіймає вас або ворога у вихор, де ніщо не ранить.",
+      "ru": "Поднимает вас или врага в вихрь, где ничто не ранит."
+    },
+    "dagon_5": {
+      "en": "One button, a lot of magical damage to one target.",
+      "uk": "Одна кнопка — багато магічної шкоди одній цілі.",
+      "ru": "Одна кнопка — много магического урона одной цели."
+    },
+    "dc_apex": {
+      "en": "Gives the most to one attribute that you choose, and a lot to the other two.",
+      "uk": "Найбільше дає одній характеристиці на ваш вибір, але й двом іншим чимало.",
+      "ru": "Больше всего даёт одному атрибуту на ваш выбор, но и двум другим немало."
     },
     "dc_arcanists_armor": {
       "en": "A shield for the whole team that also returns damage, plus armor and magic resistance.",
@@ -708,6 +773,26 @@
       "uk": "Уся команда бігає й б’є швидше та потроху лікується.",
       "ru": "Вся команда бегает и бьёт быстрее и понемногу лечится."
     },
+    "dc_devils_will": {
+      "en": "Dagon that gets stronger with every captain that dies right after it.",
+      "uk": "Dagon, що сильнішає з кожним капітаном, який гине одразу після нього.",
+      "ru": "Dagon, который крепнет с каждым капитаном, погибшим сразу после него."
+    },
+    "dc_elven_tunic": {
+      "en": "Attack and run faster, and many attacks miss you.",
+      "uk": "Швидше атакуєте й бігаєте, а багато атак по вас не влучає.",
+      "ru": "Быстрее атакуете и бегаете, а многие атаки по вам промахиваются."
+    },
+    "dc_enchanted_quiver": {
+      "en": "Every few seconds an attack never misses, reaches farther and deals much magical damage.",
+      "uk": "Раз на кілька секунд атака точно влучає, дістає далі й завдає багато магічної шкоди.",
+      "ru": "Раз в несколько секунд атака точно попадает, достаёт дальше и наносит много магического урона."
+    },
+    "dc_fairy_trinket": {
+      "en": "Stronger skills for a little less mana.",
+      "uk": "Сильніші вміння за трохи меншу ману.",
+      "ru": "Умения сильнее и тратят чуть меньше маны."
+    },
     "dc_force_boots": {
       "en": "Pushes you or a friend out of danger, and spells reach farther.",
       "uk": "Виштовхують вас або друга з небезпеки, а вміння дістають далі.",
@@ -718,6 +803,41 @@
       "uk": "Ходите просто по натовпу й раните його своєю силою.",
       "ru": "Ходите прямо по толпе и раните её своей силой."
     },
+    "dc_havoc_hammer": {
+      "en": "Pulls the crowd around to you, slows and hurts it. Your skills cover more ground.",
+      "uk": "Стягує натовп до вас, сповільнює й ранить його. Ваші вміння дістають ширше.",
+      "ru": "Стягивает толпу к вам, замедляет и ранит её. Ваши умения захватывают больше места."
+    },
+    "dc_keen_optic": {
+      "en": "You cast from a little farther away.",
+      "uk": "Застосовуєте вміння з трохи більшої відстані.",
+      "ru": "Применяете умения с чуть большего расстояния."
+    },
+    "dc_khanda": {
+      "en": "Skills on one target hit harder, also with a share of your attack, sometimes doubled.",
+      "uk": "Уміння по одній цілі б’ють сильніше, ще й часткою вашої атаки, інколи подвоєною.",
+      "ru": "Умения по одной цели бьют сильнее, ещё и долей вашей атаки, иногда удвоенной."
+    },
+    "dc_minotaur_horn": {
+      "en": "Charge through the crowd: it is thrown aside, the target is stunned, and nothing stops you.",
+      "uk": "Розгін крізь натовп: він розлітається, ціль оглушена, і вас ніщо не спиняє.",
+      "ru": "Разгон сквозь толпу: она разлетается, цель оглушена, и вас ничто не остановит."
+    },
+    "dc_paladin_sword": {
+      "en": "Attacks and skills heal you, and all healing on you is stronger.",
+      "uk": "Атаки й уміння лікують вас, і будь-яке лікування на вас сильніше.",
+      "ru": "Атаки и умения лечат вас, и любое лечение на вас сильнее."
+    },
+    "dc_penta_edged_sword": {
+      "en": "Melee heroes reach farther; every few seconds a strong hit that slows.",
+      "uk": "Герої ближнього бою дістають далі; раз на кілька секунд — сильний удар, що сповільнює.",
+      "ru": "Герои ближнего боя достают дальше; раз в несколько секунд — сильный удар, который замедляет."
+    },
+    "dc_princes_knife": {
+      "en": "Every few seconds an attack turns the target harmless. Bosses take damage instead.",
+      "uk": "Раз на кілька секунд атака робить ціль безпорадною. Боси натомість отримують шкоду.",
+      "ru": "Раз в несколько секунд атака делает цель беспомощной. Боссы вместо этого получают урон."
+    },
     "dc_quickening_charm": {
       "en": "All your skills and items are ready sooner.",
       "uk": "Усі ваші вміння й предмети заряджаються швидше.",
@@ -727,6 +847,16 @@
       "en": "Spells and items come back sooner. Adds up with Octarine Core.",
       "uk": "Уміння й предмети повертаються швидше. Додається до Octarine Core.",
       "ru": "Умения и предметы возвращаются быстрее. Складывается с Octarine Core."
+    },
+    "dc_telescope": {
+      "en": "You and friends around attack and cast from farther away.",
+      "uk": "Ви та друзі поруч атакуєте й застосовуєте вміння здалеку.",
+      "ru": "Вы и союзники рядом атакуете и применяете умения издалека."
+    },
+    "dc_timeless_relic": {
+      "en": "Stronger skills, and what they do to enemies lasts longer.",
+      "uk": "Сильніші вміння, а їхні ефекти на ворогах тривають довше.",
+      "ru": "Умения сильнее, а их эффекты на врагах держатся дольше."
     },
     "dc_tranquil_boots": {
       "en": "Fast, cheap, and you heal between fights.",
@@ -743,10 +873,25 @@
       "uk": "Усього потроху: шкода, вміння, швидкість, а сповільнення тримають менше.",
       "ru": "Всего понемногу: урон, умения, скорость, а замедления держат меньше."
     },
+    "dc_vambrace": {
+      "en": "Gives the most to one attribute that you choose, and some to the other two.",
+      "uk": "Найбільше дає одній характеристиці на ваш вибір і трохи двом іншим.",
+      "ru": "Больше всего даёт одному атрибуту на ваш выбор и немного двум другим."
+    },
     "dc_vermillion_robe": {
       "en": "Takes a part of every hit off the team and burns everyone near you.",
       "uk": "Знімає частину кожного удару з команди й палить усіх біля вас.",
       "ru": "Снимает часть каждого удара с команды и жжёт всех возле вас."
+    },
+    "dc_vindicators_axe": {
+      "en": "A few seconds of very fast attacks and extra damage, but no skills meanwhile. Attacks heal you.",
+      "uk": "Кілька секунд дуже швидких і сильніших атак, але без умінь. Атаки лікують вас.",
+      "ru": "Несколько секунд очень быстрых и более сильных атак, но без умений. Атаки лечат вас."
+    },
+    "desolator": {
+      "en": "Your attacks lower armor, so the whole team hits harder.",
+      "uk": "Ваші атаки знижують броню, тож уся команда б’є сильніше.",
+      "ru": "Ваши атаки снижают броню, и вся команда бьёт сильнее."
     },
     "devastator": {
       "en": "Your attacks poison with magic damage and lower magic resistance.",
@@ -768,10 +913,30 @@
       "uk": "Багато мани на початку.",
       "ru": "Много маны в начале."
     },
+    "ethereal_blade": {
+      "en": "Magic hurts the target much more, and it can hardly move. A friend can be saved from physical hits.",
+      "uk": "Магія ранить ціль значно сильніше, і вона ледве рухається. Друга рятує від фізичних ударів.",
+      "ru": "Магия ранит цель намного сильнее, и та еле движется. Союзника спасает от физических ударов."
+    },
     "fluffy_hat": {
       "en": "Health for the price of almost nothing.",
       "uk": "Здоров’я майже задарма.",
       "ru": "Здоровье почти даром."
+    },
+    "force_staff": {
+      "en": "Pushes you, a friend or an enemy forward.",
+      "uk": "Штовхає вперед вас, друга або ворога.",
+      "ru": "Толкает вперёд вас, союзника или врага."
+    },
+    "ghost": {
+      "en": "For a few seconds physical hits do nothing to you, but you cannot attack and magic hurts more.",
+      "uk": "Кілька секунд фізичні удари вам не шкодять, але й атакувати не можна, а магія ранить сильніше.",
+      "ru": "Несколько секунд физические удары вам не вредят, но и атаковать нельзя, а магия ранит сильнее."
+    },
+    "glimmer_cape": {
+      "en": "Hides you or a friend and takes some of the magical damage.",
+      "uk": "Ховає вас або друга й приймає частину магічної шкоди.",
+      "ru": "Скрывает вас или союзника и принимает часть магического урона."
     },
     "gloves": {
       "en": "Cheap attack speed; many boots and weapons need it.",
@@ -788,10 +953,25 @@
       "uk": "Лікують усю команду, дають ману й знімають з вас погані ефекти.",
       "ru": "Лечат всю команду, дают ману и снимают с вас плохие эффекты."
     },
+    "gungir": {
+      "en": "Roots a whole crowd to the spot and hurts it.",
+      "uk": "Приковує цілий натовп до місця й ранить його.",
+      "ru": "Приковывает целую толпу к месту и ранит её."
+    },
+    "harpoon": {
+      "en": "Pulls you to the enemy and strikes twice in a row.",
+      "uk": "Підтягує вас до ворога й б’є двічі поспіль.",
+      "ru": "Подтягивает вас к врагу и бьёт дважды подряд."
+    },
     "headdress": {
       "en": "Slow healing for everyone near.",
       "uk": "Повільне лікування для всіх поруч.",
       "ru": "Медленное лечение для всех рядом."
+    },
+    "hurricane_pike": {
+      "en": "Throws you and an enemy apart; then a few fast shots from any distance. Ranged heroes reach farther.",
+      "uk": "Розкидає вас і ворога в різні боки, а далі — кілька швидких пострілів з будь-якої відстані. Стрільці дістають далі.",
+      "ru": "Разбрасывает вас и врага в стороны, а затем — несколько быстрых выстрелов с любого расстояния. Стрелки достают дальше."
     },
     "hydras_breath": {
       "en": "Shots hit several enemies and poison them by a part of their health: good on bosses.",
@@ -813,6 +993,36 @@
       "uk": "Лікуєтеся кожною атакою: рідше ходите до святині.",
       "ru": "Лечитесь каждой атакой: реже ходите к святыне."
     },
+    "maelstrom": {
+      "en": "Some attacks release lightning that jumps from enemy to enemy.",
+      "uk": "Деякі атаки випускають блискавку, що стрибає від ворога до ворога.",
+      "ru": "Некоторые атаки выпускают молнию, которая прыгает от врага к врагу."
+    },
+    "mage_slayer": {
+      "en": "Your attacks burn the target, and its skills hurt less.",
+      "uk": "Ваші атаки палять ціль, а її вміння ранять менше.",
+      "ru": "Ваши атаки жгут цель, а её умения ранят меньше."
+    },
+    "manta": {
+      "en": "Two copies of you fight along, and bad effects go away.",
+      "uk": "Дві ваші копії б’ються поруч, а погані ефекти зникають.",
+      "ru": "Две ваши копии бьются рядом, а плохие эффекты исчезают."
+    },
+    "mask_of_madness": {
+      "en": "A few seconds of very fast attacks, but with less armor and no skills.",
+      "uk": "Кілька секунд дуже швидких атак, але з меншою бронею й без умінь.",
+      "ru": "Несколько секунд очень быстрых атак, но с меньшей бронёй и без умений."
+    },
+    "mekansm": {
+      "en": "One button heals everybody around.",
+      "uk": "Одна кнопка лікує всіх поруч.",
+      "ru": "Одна кнопка лечит всех рядом."
+    },
+    "meteor_hammer": {
+      "en": "Stand still for two seconds, and a meteor stuns and burns the crowd.",
+      "uk": "Постійте дві секунди, і метеор оглушить та підпалить натовп.",
+      "ru": "Постойте две секунды, и метеор оглушит и подожжёт толпу."
+    },
     "mithril_hammer": {
       "en": "A lot of damage at once.",
       "uk": "Одразу багато шкоди.",
@@ -833,6 +1043,16 @@
       "uk": "Багато швидкості атаки. З’їжте його, коли потрібне місце: частина швидкості лишиться.",
       "ru": "Много скорости атаки. Съешьте его, когда нужно место: часть скорости останется."
     },
+    "necronomicon_3": {
+      "en": "Calls two helpers who fight for you.",
+      "uk": "Кличе двох помічників, що б’ються за вас.",
+      "ru": "Зовёт двух помощников, которые сражаются за вас."
+    },
+    "necronomicon_4": {
+      "en": "Calls four strong helpers who fight for you for about a minute.",
+      "uk": "Кличе чотирьох сильних помічників, що б’ються за вас близько хвилини.",
+      "ru": "Зовёт четырёх сильных помощников, которые сражаются за вас около минуты."
+    },
     "null_talisman": {
       "en": "Mana and stronger spells for little gold.",
       "uk": "Мана й розум за малі гроші.",
@@ -848,6 +1068,31 @@
       "uk": "Сила на початку.",
       "ru": "Сила в начале."
     },
+    "orb_of_frost": {
+      "en": "Your attacks slow the enemy.",
+      "uk": "Ваші атаки сповільнюють ворога.",
+      "ru": "Ваши атаки замедляют врага."
+    },
+    "orb_of_venom": {
+      "en": "Your attacks poison the enemy.",
+      "uk": "Ваші атаки отруюють ворога.",
+      "ru": "Ваши атаки отравляют врага."
+    },
+    "orchid": {
+      "en": "Takes the skills of one target away for a few seconds, then hurts it.",
+      "uk": "На кілька секунд забирає в цілі вміння, а потім ранить її.",
+      "ru": "На несколько секунд отнимает у цели умения, а потом ранит её."
+    },
+    "overwhelming_blink": {
+      "en": "Jump into the crowd: it is slowed and takes damage from your strength.",
+      "uk": "Стрибок у натовп: він сповільнюється й отримує шкоду від вашої сили.",
+      "ru": "Прыжок в толпу: она замедляется и получает урон от вашей силы."
+    },
+    "pavise": {
+      "en": "A shield for a friend against physical hits.",
+      "uk": "Щит для друга від фізичних ударів.",
+      "ru": "Щит для союзника от физических ударов."
+    },
     "pers": {
       "en": "Health and mana come back by themselves.",
       "uk": "Здоров’я й мана відновлюються самі.",
@@ -857,6 +1102,11 @@
       "en": "Damage, armor and a way out of the crowd.",
       "uk": "Шкода, броня й вихід із натовпу.",
       "ru": "Урон, броня и выход из толпы."
+    },
+    "phylactery": {
+      "en": "Every few seconds a skill on one target hits harder and slows it.",
+      "uk": "Раз на кілька секунд уміння по одній цілі б’є сильніше й сповільнює її.",
+      "ru": "Раз в несколько секунд умение по одной цели бьёт сильнее и замедляет её."
     },
     "pipe": {
       "en": "A shield against magic for everyone near, and less magic damage all the time.",
@@ -873,10 +1123,25 @@
       "uk": "Швидкість атаки на початку й потрібна вам характеристика.",
       "ru": "Скорость атаки в начале и нужная вам характеристика."
     },
+    "quelling_blade": {
+      "en": "A little more damage to everybody except heroes.",
+      "uk": "Трохи більше шкоди всім, крім героїв.",
+      "ru": "Чуть больше урона всем, кроме героев."
+    },
     "radiance": {
       "en": "Burns everyone near you all the time, and some attacks miss you.",
       "uk": "Постійно палить усіх біля вас, а частина атак не влучає.",
       "ru": "Постоянно жжёт всех возле вас, а часть атак промахивается."
+    },
+    "refresher": {
+      "en": "All your skills are ready again at once, once in three minutes.",
+      "uk": "Усі ваші вміння одразу знову готові — раз на три хвилини.",
+      "ru": "Все ваши умения сразу снова готовы — раз в три минуты."
+    },
+    "ring_of_basilius": {
+      "en": "Mana comes back a little for everybody around.",
+      "uk": "Мана потроху відновлюється в усіх поруч.",
+      "ru": "Мана понемногу восстанавливается у всех рядом."
     },
     "ristuls_devotion": {
       "en": "Lifesteal for attacks and spells, damage, mana and armor for the whole team.",
@@ -888,6 +1153,11 @@
       "uk": "Дешевий розум: більше мани.",
       "ru": "Дешёвый интеллект: больше маны."
     },
+    "rod_of_atos": {
+      "en": "Roots one enemy to the spot.",
+      "uk": "Приковує одного ворога до місця.",
+      "ru": "Приковывает одного врага к месту."
+    },
     "sange_and_yasha": {
       "en": "Health, speed, and stuns and slows last less.",
       "uk": "Здоров’я, швидкість, а оглушення й сповільнення коротші.",
@@ -897,6 +1167,11 @@
       "en": "In a hard moment one button gives you your health back while you attack.",
       "uk": "У скрутну мить одна кнопка повертає здоров’я, поки ви атакуєте.",
       "ru": "В трудный момент одна кнопка возвращает здоровье, пока вы атакуете."
+    },
+    "shadow_amulet": {
+      "en": "Hides you or a friend for a while, but one walks slower.",
+      "uk": "На якийсь час ховає вас або друга, але хода повільніша.",
+      "ru": "На время скрывает вас или союзника, но шаг медленнее."
     },
     "shawl": {
       "en": "Cheap protection from magic.",
@@ -908,15 +1183,40 @@
       "uk": "Багато броні; натовп навколо повільніший і б’є рідше.",
       "ru": "Много брони; толпа вокруг медленнее и бьёт реже."
     },
+    "skadi": {
+      "en": "A lot of every attribute, and your attacks slow enemies and weaken their healing.",
+      "uk": "Багато всіх характеристик, а ваші атаки сповільнюють ворогів і послаблюють їхнє лікування.",
+      "ru": "Много всех атрибутов, а ваши атаки замедляют врагов и ослабляют их лечение."
+    },
     "slippers_of_the_abyss": {
       "en": "Run through the crowd with faster attacks; lifesteal and evasion keep you alive.",
       "uk": "Біжите крізь натовп і швидше атакуєте; вампіризм та ухилення тримають вас живими.",
       "ru": "Бежите сквозь толпу и быстрее атакуете; вампиризм и уклонение держат вас в живых."
     },
+    "solar_crest": {
+      "en": "A friend gets armor, a shield and faster attacks. On yourself it works by half.",
+      "uk": "Друг отримує броню, щит і швидші атаки. На собі діє наполовину.",
+      "ru": "Союзник получает броню, щит и быстрые атаки. На себе действует наполовину."
+    },
+    "specialists_array": {
+      "en": "Ranged heroes sometimes hit two more enemies at once.",
+      "uk": "Стрільці інколи влучають одразу ще у двох ворогів.",
+      "ru": "Стрелки иногда попадают сразу ещё в двух врагов."
+    },
     "staff_of_wizardry": {
       "en": "Intelligence early: more mana.",
       "uk": "Розум на початку: більше мани.",
       "ru": "Интеллект в начале: больше маны."
+    },
+    "starforge": {
+      "en": "A meteor stuns and burns the crowd, and your skills burn enemies too.",
+      "uk": "Метеор оглушує й палить натовп, та й ваші вміння підпалюють ворогів.",
+      "ru": "Метеор оглушает и жжёт толпу, да и ваши умения поджигают врагов."
+    },
+    "swift_blink": {
+      "en": "Jump, and for a few seconds you are faster and stronger.",
+      "uk": "Стрибок, а після нього кілька секунд ви швидші й сильніші.",
+      "ru": "Прыжок, а после него несколько секунд вы быстрее и сильнее."
     },
     "treads_of_ermacor": {
       "en": "Like Power Treads, but with far more of every attribute.",
@@ -932,6 +1232,11 @@
       "en": "Takes a part of every hit off you.",
       "uk": "Знімає частину кожного удару з вас.",
       "ru": "Снимает часть каждого удара с вас."
+    },
+    "veil_of_discord": {
+      "en": "The crowd takes more damage from skills for a while.",
+      "uk": "Натовп якийсь час отримує більше шкоди від умінь.",
+      "ru": "Толпа какое-то время получает больше урона от умений."
     },
     "vladmir": {
       "en": "Lifesteal, damage and mana for the whole team.",
@@ -962,6 +1267,11 @@
       "en": "You can't be hurt in the whirlwind and fly out of danger. Works on friends too.",
       "uk": "У вихорі вас не поранити, і ви вилітаєте з небезпеки. Працює й на друзях.",
       "ru": "В вихре вас не ранить, и вы вылетаете из опасности. Работает и на друзьях."
+    },
+    "witch_blade": {
+      "en": "Every few seconds an attack never misses, poisons and slows.",
+      "uk": "Раз на кілька секунд атака точно влучає, отруює й сповільнює.",
+      "ru": "Раз в несколько секунд атака точно попадает, отравляет и замедляет."
     },
     "wraith_band": {
       "en": "Attack speed and agility for little gold.",
@@ -1258,6 +1568,108 @@
       "en": "Trades room for one life for gold, cheaper shops or a condition. Good only if you rarely die.",
       "uk": "Міняє місце для одного життя на золото, дешевшу крамницю чи стан. Варто, лише якщо ви рідко гинете.",
       "ru": "Меняет место для одной жизни на золото, более дешёвую лавку или состояние. Стоит, только если вы редко гибнете."
+    }
+  },
+  "gives": {
+    "damage": {
+      "en": "+{n} damage",
+      "uk": "+{n} шкоди",
+      "ru": "+{n} урона"
+    },
+    "strength": {
+      "en": "+{n} strength",
+      "uk": "+{n} сили",
+      "ru": "+{n} силы"
+    },
+    "agility": {
+      "en": "+{n} agility",
+      "uk": "+{n} спритності",
+      "ru": "+{n} ловкости"
+    },
+    "intellect": {
+      "en": "+{n} intelligence",
+      "uk": "+{n} розуму",
+      "ru": "+{n} интеллекта"
+    },
+    "stats": {
+      "en": "+{n} to every attribute",
+      "uk": "+{n} до всіх характеристик",
+      "ru": "+{n} ко всем атрибутам"
+    },
+    "health": {
+      "en": "+{n} health",
+      "uk": "+{n} здоров’я",
+      "ru": "+{n} здоровья"
+    },
+    "mana": {
+      "en": "+{n} mana",
+      "uk": "+{n} мани",
+      "ru": "+{n} маны"
+    },
+    "healthRegen": {
+      "en": "+{n} health per second",
+      "uk": "+{n} здоров’я за секунду",
+      "ru": "+{n} здоровья в секунду"
+    },
+    "manaRegen": {
+      "en": "+{n} mana per second",
+      "uk": "+{n} мани за секунду",
+      "ru": "+{n} маны в секунду"
+    },
+    "armor": {
+      "en": "+{n} armor",
+      "uk": "+{n} броні",
+      "ru": "+{n} брони"
+    },
+    "attackSpeed": {
+      "en": "+{n} attack speed",
+      "uk": "+{n} швидкості атаки",
+      "ru": "+{n} скорости атаки"
+    },
+    "moveSpeed": {
+      "en": "+{n} movement speed",
+      "uk": "+{n} швидкості бігу",
+      "ru": "+{n} скорости бега"
+    },
+    "moveShare": {
+      "en": "+{n}% movement speed",
+      "uk": "+{n}% швидкості бігу",
+      "ru": "+{n}% скорости бега"
+    },
+    "magicResist": {
+      "en": "+{n}% magic resistance",
+      "uk": "+{n}% опору магії",
+      "ru": "+{n}% сопротивления магии"
+    },
+    "evasion": {
+      "en": "{n}% evasion",
+      "uk": "{n}% ухилення",
+      "ru": "{n}% уклонения"
+    },
+    "spellDamage": {
+      "en": "+{n}% skill damage",
+      "uk": "+{n}% шкоди від умінь",
+      "ru": "+{n}% урона от умений"
+    },
+    "lifesteal": {
+      "en": "{n}% lifesteal",
+      "uk": "{n}% вампіризму атак",
+      "ru": "{n}% вампиризма атак"
+    },
+    "spellLifesteal": {
+      "en": "{n}% skill lifesteal",
+      "uk": "{n}% вампіризму вмінь",
+      "ru": "{n}% вампиризма умений"
+    },
+    "castRange": {
+      "en": "+{n} cast range",
+      "uk": "+{n} дальності вмінь",
+      "ru": "+{n} дальности умений"
+    },
+    "attackRange": {
+      "en": "+{n} attack range",
+      "uk": "+{n} дальності атаки",
+      "ru": "+{n} дальности атаки"
     }
   }
 }

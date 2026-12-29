@@ -1,19 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useMemo, useState } from 'react';
-import type { WikiAdvice, WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import type { WikiAdvice, WikiData, WikiItem, WikiJob } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Effect } from '@/looks/Dressed';
 import { Check, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import creatures from './creatures.webp?url';
 import { sceneOf } from './crew';
-import items from './items.webp?url';
-import submarines from './submarines.webp?url';
+import { Garden, Growing } from './GardenPart';
 import { planParts, planSize, type VaultPlan, vaults } from './vaults';
 import {
   countOf,
@@ -33,16 +30,8 @@ import {
   type Wiki,
   type WikiFilter,
 } from './wiki';
-import {
-  iconCredits,
-  partIcons,
-  pathOf,
-  pictureOf,
-  sheets,
-  type WikiIcon,
-  type WikiPicture,
-  type WikiTone,
-} from './wikiIcons';
+import { gardenPicture, iconCredits, partIcons, pictureOf, type WikiPicture } from './wikiIcons';
+import { Drawing, Fact, inks, isWide, Links, Numbers, Picture, Steps, useWords, water } from './wikiParts';
 
 const nothing: WikiFilter = { find: '', kind: 'all', dlc: false };
 
@@ -54,58 +43,6 @@ export default function WikiTab() {
     <Loaded query={query} skeleton="h-96">
       {(data) => <Pages data={data} />}
     </Loaded>
-  );
-}
-
-const useWords = () => {
-  const t = useText();
-  return {
-    t,
-    say: (text: WikiText) => text[t.language],
-    /** The game's words come from the server as parts of a key. */
-    word: (key: string) => t(`Baro_W${key}` as TextKey),
-  };
-};
-
-const inks: Record<WikiTone, string> = {
-  mint: 'text-c-mint',
-  coral: 'text-c-coral',
-  slate: 'text-c-slate',
-  sky: 'text-c-sky',
-  amber: 'text-c-amber',
-  violet: 'text-c-violet',
-  pink: 'text-c-pink',
-};
-
-/** Only decoration: the name is always next to it. */
-const Drawing = ({ icon, className }: { icon: WikiIcon; className?: string }) => (
-  <svg viewBox="0 0 512 512" aria-hidden="true" className={cn('shrink-0 fill-current', className)}>
-    <path d={pathOf(icon)} />
-  </svg>
-);
-
-/** Loaded when the first picture of theirs is shown. */
-const files = { item: items, creature: creatures, submarine: submarines };
-/** Many creatures are dark, so they swim in lighter water, in both looks. */
-const water = 'bg-linear-to-b from-[#6b98a6] to-[#2f5a6b]';
-const isWide = ({ cell }: WikiPicture) => cell !== undefined && cell.sheet !== 'item';
-
-/** Items, creatures and submarines as they are in the game, anything else drawn in its color. */
-function Picture({ of: { icon, tone, cell }, className }: { of: WikiPicture; className?: string }) {
-  if (!cell) return <Drawing icon={icon} className={cn(inks[tone], className)} />;
-  const { columns, rows, ratio } = sheets[cell.sheet];
-  return (
-    <span
-      aria-hidden="true"
-      data-game-picture={cell.sheet}
-      className={cn('block shrink-0', className)}
-      style={{
-        aspectRatio: ratio,
-        backgroundImage: `url("${files[cell.sheet]}")`,
-        backgroundSize: `${columns * 100}% ${rows * 100}%`,
-        backgroundPosition: `${(cell.column / (columns - 1)) * 100}% ${(cell.row / (rows - 1)) * 100}%`,
-      }}
-    />
   );
 }
 
@@ -190,7 +127,11 @@ function Pages({ data }: { data: WikiData }) {
           value,
           label: (
             <>
-              <Drawing icon={partIcons[value]} className="size-4" />
+              {value === 'garden' ? (
+                <Picture of={gardenPicture} className="-my-1 size-6" />
+              ) : (
+                <Drawing icon={partIcons[value]} className="size-4" />
+              )}
               {word(`Part_${value}`)}{' '}
               <span className="text-caption text-text-subtle">{format.number(countOf(found, value))}</span>
             </>
@@ -211,6 +152,8 @@ function Pages({ data }: { data: WikiData }) {
         ) : (
           <Jobs wiki={wiki} show={show} />
         )
+      ) : part === 'garden' ? (
+        <Garden found={found} wiki={wiki} show={show} />
       ) : part === 'ruins' ? (
         <Ruins found={found} wiki={wiki} show={show} />
       ) : (
@@ -293,7 +236,7 @@ function List({
   wiki,
   show,
 }: {
-  part: Exclude<Part, 'jobs' | 'ruins'>;
+  part: Exclude<Part, 'jobs' | 'garden' | 'ruins'>;
   found: Found;
   wiki: Wiki;
   show: (key: Key) => void;
@@ -418,13 +361,7 @@ function Ruins({ found, wiki, show }: { found: Found; wiki: Wiki; show: (key: Ke
                 </figcaption>
               </figure>
             )}
-            <ol className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-text-subtle">
-              {steps.map((step) => (
-                <li key={step.en} className="pl-1">
-                  {say(step)}
-                </li>
-              ))}
-            </ol>
+            <Steps of={steps} />
             {items.length > 0 && (
               <Fact label={t('Baro_WTake')}>
                 <Links kind="item" ids={items} wiki={wiki} show={show} />
@@ -575,73 +512,6 @@ function Talent({ id, wiki, show, place }: { id: string; wiki: Wiki; show: (key:
   );
 }
 
-/** Names that lead to their own pages. */
-function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki: Wiki; show: (key: Key) => void }) {
-  const { say } = useWords();
-  const [all, setAll] = useState(false);
-  const { t } = useWords();
-  const shown = all ? ids : ids.slice(0, 14);
-  return (
-    <ul className="flex flex-wrap gap-2">
-      {shown.map((id) => {
-        const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
-        const picture = pictureOf(wiki, kind, id);
-        return (
-          name && (
-            <li key={id}>
-              <button
-                type="button"
-                onClick={() => show(keyOf(kind, id))}
-                className="flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1 text-left text-small hover:border-border-hover hover:bg-hover max-md:min-h-11"
-              >
-                {isWide(picture) ? (
-                  <span className={cn('-ml-1 overflow-hidden rounded-control', water)}>
-                    <Picture of={picture} className="h-7" />
-                  </span>
-                ) : (
-                  <Picture of={picture} className={picture.cell ? 'size-6' : 'size-5'} />
-                )}
-                {say(name)}
-              </button>
-            </li>
-          )
-        );
-      })}
-      {shown.length < ids.length && (
-        <li>
-          <button
-            type="button"
-            onClick={() => setAll(true)}
-            className="min-h-9 px-1 text-small underline underline-offset-2 max-md:min-h-11"
-          >
-            {t('Baro_WMore', ids.length - shown.length)}
-          </button>
-        </li>
-      )}
-    </ul>
-  );
-}
-
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="space-y-2">
-      <h3 className="text-small font-semibold">{label}</h3>
-      {children}
-    </div>
-  );
-}
-
-const Numbers = ({ rows }: { rows: [string, ReactNode][] }) => (
-  <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-small">
-    {rows.map(([label, value]) => (
-      <div key={label} className="contents">
-        <dt className="text-text-muted">{label}</dt>
-        <dd className="font-medium">{value}</dd>
-      </div>
-    ))}
-  </dl>
-);
-
 /** One thing, with everything it is linked to; the way back stays. */
 function Entry({ wiki, path, setPath }: { wiki: Wiki; path: Key[]; setPath: (path: Key[]) => void }) {
   const { t, say } = useWords();
@@ -687,6 +557,7 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
     const item = wiki.item(id);
     if (!item) return null;
     const sources = sourcesOf(item, t);
+    const plant = wiki.plant(id);
     return (
       <>
         <p className="text-text-muted">{[word(`Kind_${item.kind}`), priceOf(item, t, format.number)].join(' · ')}</p>
@@ -702,6 +573,11 @@ function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: Wi
                 )),
               ])}
             />
+          </Fact>
+        )}
+        {plant && (
+          <Fact label={t('Baro_WGarden')}>
+            <Growing plant={plant} wiki={wiki} show={show} />
           </Fact>
         )}
         {links(t('Baro_WGrown'), 'item', item.where?.seeds.filter((seed) => seed !== id) ?? [])}

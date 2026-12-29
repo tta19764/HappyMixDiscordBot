@@ -4681,5 +4681,26 @@
   <data name="App_De_NoSouvenir" xml:space="preserve"><value>Немає таких сувенірів</value></data>
   <data name="App_De_MyItems" xml:space="preserve"><value>Предмети</value></data>
   <data name="App_De_OtherItem" xml:space="preserve"><value>Інший предмет</value></data>
+  <data name="App_De_ItemsLead" xml:space="preserve"><value>Антикваріат є лише в цій події, його збирають зі звичайних предметів. Натисніть предмет, щоб побачити, з чого він складається й у що збирається далі.</value></data>
+  <data name="App_De_ItemKind" xml:space="preserve"><value>Які предмети</value></data>
+  <data name="App_De_ItemsAll" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_De_Item_antique" xml:space="preserve"><value>Антикваріат</value></data>
+  <data name="App_De_Item_built" xml:space="preserve"><value>Складені</value></data>
+  <data name="App_De_Item_part" xml:space="preserve"><value>Деталі</value></data>
+  <data name="App_De_ItemsFor" xml:space="preserve"><value>Лише для {0}</value></data>
+  <data name="App_De_NoItem" xml:space="preserve"><value>Немає таких предметів</value></data>
+  <data name="App_De_AboutItem" xml:space="preserve"><value>Про {0}</value></data>
+  <data name="App_De_BuiltOf" xml:space="preserve"><value>З чого складається</value></data>
+  <data name="App_De_Recipe" xml:space="preserve"><value>Рецепт</value></data>
+  <data name="App_De_GoesInto" xml:space="preserve"><value>У що збирається</value></data>
+  <data name="App_De_GoesNowhere" xml:space="preserve"><value>Далі з нього нічого не збирають.</value></data>
+  <data name="App_De_Besides" xml:space="preserve"><value>Ще потрібно: {0}</value></data>
+  <data name="App_De_BesidesRecipe" xml:space="preserve"><value>Потрібен ще тільки рецепт</value></data>
+  <data name="App_De_Later" xml:space="preserve"><value>Згодом: {0}</value></data>
+  <data name="App_De_ForBuild" xml:space="preserve"><value>Піде у вашу збірку: {0}</value></data>
+  <data name="App_De_InBuild" xml:space="preserve"><value>Є у вашій збірці</value></data>
+  <data name="App_De_ItemWinners" xml:space="preserve"><value>Переможці, що його мали</value></data>
+  <data name="App_De_ItemShop" xml:space="preserve"><value>Кому пропонує крамниця</value></data>
+  <data name="App_De_ItemShopAll" xml:space="preserve"><value>Крамниця пропонує його всім героям.</value></data>
   <data name="App_De_AddSouvenir" xml:space="preserve"><value>Додати сувенір</value></data>
 </root>

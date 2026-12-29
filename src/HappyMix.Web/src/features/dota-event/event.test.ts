@@ -16,6 +16,7 @@ import {
   swapsFor,
   whyMore,
 } from './advice';
+import { givesOf } from './assembly';
 import {
   allPoints,
   anySouvenir,
@@ -100,7 +101,10 @@ test('every arena, item and level has words in the three languages', () => {
   const arenas = stages.flatMap((stage) => stage.arenas.map(({ key }) => key));
   expect(arenas.filter((key) => !said(arenaWords[key]?.comes) || !said(arenaWords[key]?.todo))).toEqual([]);
   expect(Object.keys(arenaWords).filter((key) => !arenas.includes(key))).toEqual([]);
-  expect(Object.keys(items).filter((key) => !said(reasons[key]))).toEqual([]);
+  expect(Object.keys(items).filter((key) => !said(reasons[key]) && givesOf(key, 'en', String).length === 0)).toEqual(
+    [],
+  );
+  expect(Object.values(words.gives).filter((one) => !said(one))).toEqual([]);
   expect(Object.keys(reasons).filter((key) => !items[key])).toEqual([]);
   expect(souvenirs.filter(({ text }) => !said(text) || /[<>{}]/.test(JSON.stringify(Object.values(text))))).toEqual([]);
   expect(people.filter(({ key }) => !said(peopleWords[key]))).toEqual([]);
@@ -174,7 +178,9 @@ test('first purchases are for the start, later only the parts of the build', () 
   ]);
   expect(keysOf(firstBuys(build, ['greater_crit']))).toEqual(['power_treads']);
   expect(keysOf(firstBuys(build, ['phase_boots']))).toEqual(['vladmir']);
-  expect(goesInto('bracer', build)).toBeUndefined();
+  // Two of them make a Vambrace, and that goes into the Treads.
+  expect(goesInto('bracer', build)).toBe('treads_of_ermacor');
+  expect(goesInto('wraith_band', build)).toBeUndefined();
 });
 
 test('a trouble something bought helps with is not told about', () => {

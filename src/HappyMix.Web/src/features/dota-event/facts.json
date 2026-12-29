@@ -25104,7 +25104,7 @@
       "picture": "windrunner_shackleshot"
     }
   },
-  "souvenirPictures": "https://cdn.jsdelivr.net/gh/highestop/dota2-midway-of-madness@d9fb4e73245c01964c3cf70f25b992f37fff5527/site/assets/icons/",
+  "souvenirPictures": "https://cdn.jsdelivr.net/gh/highestop/dota2-midway-of-madness@3b6f90bcb8c3ac9f485aec69a0ccd52077680ddb/site/assets/icons/",
   "souvenirs": [
     {
       "key": "adepts_talon",
@@ -31091,249 +31091,638 @@
       "name": "Aether Lens",
       "cost": 2100,
       "picture": "aether_lens",
-      "parts": [
-        {
-          "key": "energy_booster",
-          "name": "Energy Booster",
-          "cost": 800
-        },
-        {
-          "key": "void_stone",
-          "name": "Void Stone",
-          "cost": 700
-        }
-      ]
+      "parts": ["energy_booster", "void_stone"],
+      "gives": {
+        "mana": 300,
+        "manaRegen": 2.5,
+        "castRange": 200
+      },
+      "by": [["oracle", 13], ["lina", 7]]
+    },
+    "aghanims_shard": {
+      "name": "Aghanim's Shard",
+      "cost": 1400,
+      "picture": "aghanims_shard",
+      "parts": [],
+      "gives": {},
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": []
+    },
+    "ancient_janggo": {
+      "name": "Drum of Endurance",
+      "cost": 1625,
+      "picture": "ancient_janggo",
+      "parts": ["headdress", "belt_of_strength", "wind_lace"],
+      "gives": {
+        "strength": 8
+      },
+      "by": []
+    },
+    "arcane_blink": {
+      "name": "Arcane Blink",
+      "cost": 6800,
+      "picture": "arcane_blink",
+      "parts": ["blink", "mystic_staff"],
+      "gives": {
+        "intellect": 25
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "invoker",
+        "keeper_of_the_light",
+        "lina",
+        "oracle",
+        "shredder",
+        "techies",
+        "void_spirit"
+      ],
+      "by": []
     },
     "arcane_boots": {
       "name": "Arcane Boots",
       "cost": 1500,
       "picture": "arcane_boots",
       "boots": true,
-      "parts": [
-        {
-          "key": "boots",
-          "name": "Boots of Speed",
-          "cost": 500
-        },
-        {
-          "key": "ring_of_basilius",
-          "name": "Ring of Basilius",
-          "cost": 425
-        },
-        {
-          "key": "wizard_hat",
-          "name": "Wizard Hat",
-          "cost": 250
-        }
-      ]
+      "parts": ["boots", "ring_of_basilius", "wizard_hat"],
+      "gives": {
+        "mana": 150,
+        "manaRegen": 0.25,
+        "moveSpeed": 50
+      },
+      "by": [["shredder", 18], ["techies", 11], ["bex", 6], ["hoodwink", 3]]
+    },
+    "armlet": {
+      "name": "Armlet of Mordiggian",
+      "cost": 2500,
+      "picture": "armlet",
+      "parts": ["helm_of_iron_will", "gloves", "blades_of_attack"],
+      "gives": {
+        "damage": 15,
+        "healthRegen": 5,
+        "armor": 6,
+        "attackSpeed": 25
+      },
+      "by": []
     },
     "assault": {
       "name": "Assault Cuirass",
       "cost": 5125,
       "picture": "assault",
-      "parts": [
-        {
-          "key": "buckler",
-          "name": "Buckler",
-          "cost": 425
-        },
-        {
-          "key": "hyperstone",
-          "name": "Hyperstone",
-          "cost": 2000
-        },
-        {
-          "key": "platemail",
-          "name": "Platemail",
-          "cost": 1400
-        }
+      "parts": ["buckler", "hyperstone", "platemail"],
+      "gives": {
+        "armor": 10,
+        "attackSpeed": 30
+      },
+      "to": [
+        "axe",
+        "bex",
+        "dark_seer",
+        "dawnbreaker",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "mars",
+        "shredder",
+        "spirit_breaker"
+      ],
+      "by": [
+        ["legion_commander", 38],
+        ["dawnbreaker", 31],
+        ["axe", 27],
+        ["mars", 22],
+        ["kunkka", 19],
+        ["spirit_breaker", 14]
       ]
+    },
+    "belt_of_strength": {
+      "name": "Belt of Strength",
+      "cost": 450,
+      "picture": "belt_of_strength",
+      "parts": [],
+      "gives": {
+        "strength": 6
+      },
+      "by": []
     },
     "berserkers_sabatons": {
       "name": "Sabatons of Mordiggian",
       "cost": 5950,
       "picture": "berserkers_sabatons",
       "boots": true,
-      "parts": [
-        {
-          "key": "phase_boots",
-          "name": "Phase Boots",
-          "cost": 1450
-        },
-        {
-          "key": "armlet",
-          "name": "Armlet of Mordiggian",
-          "cost": 2500
-        }
+      "parts": ["phase_boots", "armlet"],
+      "gives": {
+        "damage": 40,
+        "healthRegen": 5,
+        "armor": 10,
+        "attackSpeed": 30,
+        "moveSpeed": 55
+      },
+      "to": [
+        "axe",
+        "dawnbreaker",
+        "gyrocopter",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "marci",
+        "mars",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa"
+      ],
+      "by": [
+        ["legion_commander", 42],
+        ["marci", 42],
+        ["dawnbreaker", 40],
+        ["spirit_breaker", 40],
+        ["axe", 35],
+        ["kunkka", 33]
       ]
     },
     "bfury": {
       "name": "Battle Fury",
       "cost": 3900,
       "picture": "bfury",
-      "parts": [
-        {
-          "key": "pers",
-          "name": "Perseverance",
-          "cost": 1400
-        },
-        {
-          "key": "broadsword",
-          "name": "Broadsword",
-          "cost": 1000
-        },
-        {
-          "key": "broadsword",
-          "name": "Broadsword",
-          "cost": 1000
-        },
-        {
-          "key": "quelling_blade",
-          "name": "Quelling Blade",
-          "cost": 100
-        }
-      ]
+      "parts": ["pers", "broadsword", "broadsword", "quelling_blade"],
+      "gives": {
+        "damage": 50,
+        "healthRegen": 7.5,
+        "manaRegen": 2.75
+      },
+      "to": ["kez", "kunkka", "legion_commander", "troll_warlord", "ursa"],
+      "by": [["ursa", 27]]
     },
     "black_king_bar": {
       "name": "Black King Bar",
       "cost": 4050,
       "picture": "black_king_bar",
-      "parts": [
-        {
-          "key": "mithril_hammer",
-          "name": "Mithril Hammer",
-          "cost": 1600
-        },
-        {
-          "key": "ogre_axe",
-          "name": "Ogre Axe",
-          "cost": 1000
-        }
-      ]
+      "parts": ["mithril_hammer", "ogre_axe"],
+      "gives": {
+        "damage": 24,
+        "strength": 10
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": []
     },
     "blade_of_alacrity": {
       "name": "Blade of Alacrity",
       "cost": 1000,
       "picture": "blade_of_alacrity",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "agility": 10
+      },
+      "by": []
     },
     "blades_of_attack": {
       "name": "Blades of Attack",
       "cost": 450,
       "picture": "blades_of_attack",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "damage": 9
+      },
+      "by": []
     },
     "blight_stone": {
       "name": "Orb of Blight",
       "cost": 300,
       "picture": "blight_stone",
-      "parts": []
+      "parts": [],
+      "gives": {},
+      "by": []
+    },
+    "blink": {
+      "name": "Blink Dagger",
+      "cost": 2250,
+      "picture": "blink",
+      "parts": [],
+      "gives": {},
+      "by": []
+    },
+    "blitz_knuckles": {
+      "name": "Blitz Knuckles",
+      "cost": 1000,
+      "picture": "blitz_knuckles",
+      "parts": [],
+      "gives": {
+        "attackSpeed": 35
+      },
+      "by": []
     },
     "bloodstone": {
       "name": "Bloodstone",
       "cost": 4700,
       "picture": "bloodstone",
-      "parts": [
-        {
-          "key": "veil_of_discord",
-          "name": "Veil of Discord",
-          "cost": 1700
-        },
-        {
-          "key": "soul_booster",
-          "name": "Soul Booster",
-          "cost": 3000
-        }
-      ]
+      "parts": ["veil_of_discord", "soul_booster"],
+      "gives": {
+        "intellect": 15,
+        "health": 625,
+        "mana": 450,
+        "spellLifesteal": 20
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": [["shredder", 33], ["largo", 19], ["bex", 18], ["dark_seer", 18], ["techies", 18], ["venomancer", 18]]
+    },
+    "bloodthorn": {
+      "name": "Bloodthorn",
+      "cost": 6250,
+      "picture": "bloodthorn",
+      "parts": ["orchid", "oblivion_staff"],
+      "gives": {
+        "damage": 20,
+        "intellect": 25,
+        "manaRegen": 4,
+        "attackSpeed": 70
+      },
+      "to": ["invoker"],
+      "by": [["invoker", 15]]
+    },
+    "boots": {
+      "name": "Boots of Speed",
+      "cost": 500,
+      "picture": "boots",
+      "boots": true,
+      "parts": [],
+      "gives": {
+        "moveSpeed": 45
+      },
+      "by": [["invoker", 13], ["shredder", 12], ["arc_warden", 7]]
+    },
+    "boots_of_elves": {
+      "name": "Band of Elvenskin",
+      "cost": 450,
+      "picture": "boots_of_elves",
+      "parts": [],
+      "gives": {
+        "agility": 6
+      },
+      "by": []
     },
     "bracer": {
       "name": "Bracer",
       "cost": 505,
       "picture": "bracer",
-      "parts": [
-        {
-          "key": "circlet",
-          "name": "Circlet",
-          "cost": 155
-        },
-        {
-          "key": "gauntlets",
-          "name": "Gauntlets of Strength",
-          "cost": 140
-        }
-      ]
+      "parts": ["circlet", "gauntlets"],
+      "gives": {
+        "strength": 5,
+        "agility": 2,
+        "intellect": 2,
+        "health": 50,
+        "healthRegen": 0.75
+      },
+      "by": []
+    },
+    "broadsword": {
+      "name": "Broadsword",
+      "cost": 1000,
+      "picture": "broadsword",
+      "parts": [],
+      "gives": {
+        "damage": 15
+      },
+      "by": []
+    },
+    "broom_handle": {
+      "name": "Broom Handle",
+      "cost": 600,
+      "picture": "broom_handle",
+      "parts": ["ring_of_protection", "quelling_blade"],
+      "gives": {
+        "damage": 8,
+        "armor": 4
+      },
+      "by": []
     },
     "buckler": {
       "name": "Buckler",
       "cost": 425,
       "picture": "buckler",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "armor": 2
+      },
+      "by": []
     },
     "butterfly": {
       "name": "Butterfly",
       "cost": 5000,
       "picture": "butterfly",
-      "parts": [
-        {
-          "key": "eagle",
-          "name": "Eaglesong",
-          "cost": 2800
-        },
-        {
-          "key": "talisman_of_evasion",
-          "name": "Talisman of Evasion",
-          "cost": 1300
-        },
-        {
-          "key": "quarterstaff",
-          "name": "Quarterstaff",
-          "cost": 900
-        }
-      ]
+      "parts": ["eagle", "talisman_of_evasion", "quarterstaff"],
+      "gives": {
+        "damage": 30,
+        "agility": 30,
+        "attackSpeed": 30,
+        "evasion": 30
+      },
+      "to": [
+        "arc_warden",
+        "gyrocopter",
+        "hoodwink",
+        "kez",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mirana",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit"
+      ],
+      "by": [["hoodwink", 29], ["arc_warden", 23], ["kez", 23], ["sniper", 19], ["gyrocopter", 18], ["mirana", 18]]
+    },
+    "caduceus": {
+      "name": "Caduceus",
+      "cost": 5400,
+      "picture": "caduceus",
+      "parts": ["force_staff", "phylactery"],
+      "gives": {
+        "strength": 8,
+        "agility": 8,
+        "intellect": 20,
+        "health": 175,
+        "healthRegen": 6,
+        "manaRegen": 3
+      },
+      "to": [
+        "arc_warden",
+        "crystal_maiden",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "largo",
+        "muerta",
+        "oracle",
+        "snapfire",
+        "techies",
+        "venomancer"
+      ],
+      "by": []
+    },
+    "chainmail": {
+      "name": "Chainmail",
+      "cost": 500,
+      "picture": "chainmail",
+      "parts": [],
+      "gives": {
+        "armor": 4
+      },
+      "by": []
+    },
+    "chasm_stone": {
+      "name": "Chasm Stone",
+      "cost": 900,
+      "picture": "chasm_stone",
+      "parts": [],
+      "gives": {},
+      "by": []
+    },
+    "circlet": {
+      "name": "Circlet",
+      "cost": 155,
+      "picture": "circlet",
+      "parts": [],
+      "gives": {
+        "stats": 2
+      },
+      "by": []
+    },
+    "claymore": {
+      "name": "Claymore",
+      "cost": 1350,
+      "picture": "claymore",
+      "parts": [],
+      "gives": {
+        "damage": 20
+      },
+      "by": []
+    },
+    "cloak": {
+      "name": "Cloak",
+      "cost": 900,
+      "picture": "cloak",
+      "parts": [],
+      "gives": {
+        "magicResist": 18
+      },
+      "by": []
     },
     "consecrated_wraps": {
       "name": "Consecrated Wraps",
       "cost": 2600,
       "picture": "consecrated_wraps",
-      "parts": [
-        {
-          "key": "vitality_booster",
-          "name": "Vitality Booster",
-          "cost": 1000
-        },
-        {
-          "key": "shawl",
-          "name": "Shawl",
-          "cost": 450
-        },
-        {
-          "key": "crown",
-          "name": "Crown",
-          "cost": 450
-        }
-      ]
+      "parts": ["vitality_booster", "shawl", "crown"],
+      "gives": {
+        "stats": 5,
+        "health": 250,
+        "magicResist": 12
+      },
+      "by": [["axe", 15], ["shredder", 13], ["mars", 12]]
+    },
+    "crellas_crozier": {
+      "name": "Crella's Crozier",
+      "cost": 4800,
+      "picture": "crellas_crozier",
+      "parts": ["ghost", "soul_booster"],
+      "gives": {
+        "stats": 6,
+        "health": 450,
+        "mana": 450
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "lina",
+        "muerta",
+        "oracle",
+        "shredder",
+        "techies",
+        "void_spirit"
+      ],
+      "by": []
     },
     "crimson_guard": {
       "name": "Crimson Guard",
       "cost": 3725,
       "picture": "crimson_guard",
-      "parts": [
-        {
-          "key": "vanguard",
-          "name": "Vanguard",
-          "cost": 1700
-        },
-        {
-          "key": "buckler",
-          "name": "Buckler",
-          "cost": 425
-        },
-        {
-          "key": "helm_of_iron_will",
-          "name": "Helm of Iron Will",
-          "cost": 975
-        }
+      "parts": ["vanguard", "buckler", "helm_of_iron_will"],
+      "gives": {
+        "health": 250,
+        "healthRegen": 9,
+        "armor": 5
+      },
+      "by": [["axe", 14]]
+    },
+    "crown": {
+      "name": "Crown",
+      "cost": 450,
+      "picture": "crown",
+      "parts": [],
+      "gives": {
+        "stats": 4
+      },
+      "by": []
+    },
+    "cyclone": {
+      "name": "Eul's Scepter of Divinity",
+      "cost": 2600,
+      "picture": "cyclone",
+      "parts": ["staff_of_wizardry", "void_stone", "wind_lace"],
+      "gives": {
+        "intellect": 10,
+        "manaRegen": 2.5,
+        "moveSpeed": 20
+      },
+      "by": [
+        ["spirit_breaker", 16],
+        ["bex", 14],
+        ["keeper_of_the_light", 14],
+        ["oracle", 14],
+        ["shredder", 14],
+        ["dazzle", 13]
       ]
+    },
+    "dagon_5": {
+      "name": "Dagon",
+      "cost": 7400,
+      "picture": "dagon_5",
+      "parts": ["point_booster", "crown", "wizard_hat"],
+      "gives": {
+        "stats": 10,
+        "health": 240,
+        "mana": 450,
+        "castRange": 180
+      },
+      "by": []
+    },
+    "dc_apex": {
+      "name": "Apex",
+      "cost": 7800,
+      "picture": "apex",
+      "event": true,
+      "parts": ["dc_vambrace", "reaver"],
+      "gives": {},
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["venomancer", 4]]
     },
     "dc_arcanists_armor": {
       "name": {
@@ -31344,41 +31733,61 @@
       "cost": 8250,
       "picture": "force_field",
       "event": true,
-      "parts": [
-        {
-          "key": "consecrated_wraps",
-          "name": "Consecrated Wraps",
-          "cost": 2600
-        },
-        {
-          "key": "pipe",
-          "name": "Pipe of Insight",
-          "cost": 3725
-        },
-        {
-          "key": "buckler",
-          "name": "Buckler",
-          "cost": 425
-        }
-      ]
+      "parts": ["consecrated_wraps", "pipe", "buckler"],
+      "gives": {
+        "stats": 5,
+        "health": 250,
+        "healthRegen": 15,
+        "armor": 5,
+        "magicResist": 30
+      },
+      "to": [
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "keeper_of_the_light",
+        "largo",
+        "legion_commander",
+        "marci",
+        "mars",
+        "oracle",
+        "shredder",
+        "spirit_breaker",
+        "techies"
+      ],
+      "by": [["axe", 30], ["dark_seer", 29], ["largo", 27], ["shredder", 26], ["mars", 25], ["oracle", 22]]
     },
     "dc_ballista": {
       "name": "Ballista",
       "cost": 6500,
       "picture": "ballista",
       "event": true,
-      "parts": [
-        {
-          "key": "dc_enchanted_quiver",
-          "name": "Enchanted Quiver",
-          "cost": 2700
-        },
-        {
-          "key": "dragon_lance",
-          "name": "Dragon Lance",
-          "cost": 2000
-        }
-      ]
+      "parts": ["dc_enchanted_quiver", "dragon_lance"],
+      "gives": {
+        "damage": 15,
+        "strength": 10,
+        "agility": 15,
+        "intellect": 10,
+        "attackRange": 400
+      },
+      "to": [
+        "arc_warden",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "lina",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "venomancer",
+        "windrunner"
+      ],
+      "by": [["muerta", 36], ["snapfire", 30], ["windrunner", 27], ["mirana", 24], ["sniper", 24], ["arc_warden", 21]]
     },
     "dc_boots_of_bearing": {
       "name": {
@@ -31389,27 +31798,113 @@
       "cost": 4225,
       "picture": "boots_of_bearing",
       "boots": true,
-      "parts": [
-        {
-          "key": "dc_tranquil_boots",
-          "name": {
-            "en": "Tranquil Boots",
-            "uk": "Черевики рівноваги",
-            "ru": "Tranquil Boots"
-          },
-          "cost": 900
-        },
-        {
-          "key": "ancient_janggo",
-          "name": "Drum of Endurance",
-          "cost": 1625
-        },
-        {
-          "key": "ring_of_tarrasque",
-          "name": "Ring of Tarrasque",
-          "cost": 1700
-        }
+      "parts": ["dc_tranquil_boots", "ancient_janggo", "ring_of_tarrasque"],
+      "gives": {
+        "strength": 8,
+        "healthRegen": 18,
+        "moveSpeed": 65
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "keeper_of_the_light",
+        "largo",
+        "oracle",
+        "techies",
+        "venomancer"
+      ],
+      "by": [
+        ["crystal_maiden", 39],
+        ["keeper_of_the_light", 33],
+        ["venomancer", 30],
+        ["bex", 24],
+        ["dark_seer", 22],
+        ["techies", 22]
       ]
+    },
+    "dc_devils_will": {
+      "name": "Devil's Will",
+      "cost": 8500,
+      "picture": null,
+      "event": true,
+      "parts": ["dagon_5"],
+      "gives": {
+        "stats": 11,
+        "health": 250,
+        "mana": 475,
+        "castRange": 210
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "invoker",
+        "keeper_of_the_light",
+        "lina",
+        "oracle",
+        "shredder",
+        "techies",
+        "void_spirit"
+      ],
+      "by": []
+    },
+    "dc_elven_tunic": {
+      "name": "Elven Tunic",
+      "cost": 5500,
+      "picture": "elven_tunic",
+      "event": true,
+      "parts": ["pelt_of_the_old_wolf", "hyperstone", "talisman_of_evasion"],
+      "gives": {
+        "armor": 6,
+        "attackSpeed": 60,
+        "moveSpeed": 30,
+        "evasion": 30
+      },
+      "to": [
+        "axe",
+        "dawnbreaker",
+        "gyrocopter",
+        "kez",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": []
+    },
+    "dc_enchanted_quiver": {
+      "name": "Enchanted Quiver",
+      "cost": 2700,
+      "picture": "enchanted_quiver",
+      "event": true,
+      "parts": ["broadsword", "staff_of_wizardry"],
+      "gives": {
+        "damage": 16,
+        "intellect": 12,
+        "attackRange": 85
+      },
+      "by": []
+    },
+    "dc_fairy_trinket": {
+      "name": "Fairy's Trinket",
+      "cost": 850,
+      "picture": null,
+      "event": true,
+      "parts": ["fluffy_hat", "mantle"],
+      "gives": {
+        "intellect": 5,
+        "health": 175,
+        "spellDamage": 5
+      },
+      "by": [["gyrocopter", 3]]
     },
     "dc_force_boots": {
       "name": {
@@ -31421,22 +31916,41 @@
       "picture": "force_boots",
       "event": true,
       "boots": true,
-      "parts": [
-        {
-          "key": "boots",
-          "name": "Boots of Speed",
-          "cost": 500
-        },
-        {
-          "key": "force_staff",
-          "name": "Force Staff",
-          "cost": 2200
-        },
-        {
-          "key": "aether_lens",
-          "name": "Aether Lens",
-          "cost": 2100
-        }
+      "parts": ["boots", "force_staff", "aether_lens"],
+      "gives": {
+        "intellect": 10,
+        "health": 175,
+        "mana": 300,
+        "healthRegen": 30,
+        "manaRegen": 2.5,
+        "moveSpeed": 115,
+        "castRange": 200
+      },
+      "to": [
+        "arc_warden",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "mirana",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "techies",
+        "venomancer"
+      ],
+      "by": [
+        ["keeper_of_the_light", 19],
+        ["techies", 18],
+        ["crystal_maiden", 17],
+        ["oracle", 15],
+        ["bex", 14],
+        ["dazzle", 11]
       ]
     },
     "dc_giants_ring": {
@@ -31448,35 +31962,221 @@
       "cost": 5700,
       "picture": "giants_ring",
       "event": true,
-      "parts": [
-        {
-          "key": "ring_of_health",
-          "name": "Ring of Health",
-          "cost": 700
-        },
-        {
-          "key": "reaver",
-          "name": "Reaver",
-          "cost": 2800
-        },
-        {
-          "key": "ogre_axe",
-          "name": "Ogre Axe",
-          "cost": 1000
-        }
-      ]
+      "parts": ["ring_of_health", "reaver", "ogre_axe"],
+      "gives": {
+        "strength": 40,
+        "healthRegen": 5
+      },
+      "to": [
+        "axe",
+        "dark_seer",
+        "dawnbreaker",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "marci",
+        "mars",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer"
+      ],
+      "by": [["axe", 16], ["mars", 10], ["dark_seer", 8], ["dawnbreaker", 7], ["kunkka", 7], ["largo", 7]]
+    },
+    "dc_havoc_hammer": {
+      "name": {
+        "en": "Havoc Hammer",
+        "uk": "Молот спустошення",
+        "ru": "Havoc Hammer"
+      },
+      "cost": 5300,
+      "picture": "havoc_hammer",
+      "event": true,
+      "parts": ["reaver", "chasm_stone", "mithril_hammer"],
+      "gives": {
+        "damage": 35,
+        "strength": 35
+      },
+      "to": [
+        "axe",
+        "bex",
+        "dark_seer",
+        "dawnbreaker",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "mars",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies"
+      ],
+      "by": [["axe", 10]]
+    },
+    "dc_keen_optic": {
+      "name": "Keen Optic",
+      "cost": 600,
+      "picture": "keen_optic",
+      "event": true,
+      "parts": ["sobi_mask", "mantle"],
+      "gives": {
+        "intellect": 5,
+        "manaRegen": 1.4,
+        "castRange": 85
+      },
+      "by": []
+    },
+    "dc_khanda": {
+      "name": {
+        "en": "Khanda",
+        "uk": "Ханда",
+        "ru": "Khanda"
+      },
+      "cost": 4600,
+      "picture": "angels_demise",
+      "event": true,
+      "parts": ["phylactery", "lesser_crit"],
+      "gives": {
+        "damage": 32,
+        "stats": 6,
+        "healthRegen": 5.5,
+        "manaRegen": 2.25
+      },
+      "to": ["arc_warden", "hoodwink", "largo", "lina", "oracle", "sniper"],
+      "by": []
+    },
+    "dc_minotaur_horn": {
+      "name": "Minotaur Horn",
+      "cost": 3925,
+      "picture": "minotaur_horn",
+      "event": true,
+      "boots": true,
+      "parts": ["sange", "vanguard", "wind_lace"],
+      "gives": {
+        "strength": 20,
+        "health": 350,
+        "healthRegen": 6,
+        "moveSpeed": 25
+      },
+      "to": [
+        "axe",
+        "dark_seer",
+        "dawnbreaker",
+        "kunkka",
+        "legion_commander",
+        "marci",
+        "mars",
+        "shredder",
+        "spirit_breaker"
+      ],
+      "by": []
+    },
+    "dc_paladin_sword": {
+      "name": "Paladin Sword",
+      "cost": 4950,
+      "picture": "paladin_sword",
+      "event": true,
+      "parts": ["sange", "vampire_fangs"],
+      "gives": {
+        "damage": 45,
+        "strength": 20,
+        "lifesteal": 20,
+        "spellLifesteal": 10
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "gyrocopter",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["axe", 11], ["troll_warlord", 11], ["ursa", 11], ["muerta", 10], ["lina", 5], ["dark_seer", 4]]
+    },
+    "dc_penta_edged_sword": {
+      "name": "Penta-Edged Sword",
+      "cost": 6500,
+      "picture": "penta_edged_sword",
+      "event": true,
+      "parts": ["broom_handle", "broadsword", "relic"],
+      "gives": {
+        "damage": 87,
+        "armor": 7
+      },
+      "to": ["axe", "dawnbreaker", "kez", "kunkka", "legion_commander", "marci", "mars", "troll_warlord", "ursa"],
+      "by": [["marci", 11], ["kunkka", 4]]
+    },
+    "dc_princes_knife": {
+      "name": "Prince's Knife",
+      "cost": 4700,
+      "picture": "princes_knife",
+      "event": true,
+      "parts": ["falcon_blade", "mage_slayer"],
+      "gives": {
+        "damage": 26,
+        "health": 200,
+        "healthRegen": 5.5,
+        "manaRegen": 4.3,
+        "magicResist": 18
+      },
+      "to": [
+        "arc_warden",
+        "gyrocopter",
+        "hoodwink",
+        "kez",
+        "marci",
+        "muerta",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["void_spirit", 11]]
     },
     "dc_quickening_charm": {
       "name": "Quickening Charm",
       "cost": 2000,
       "picture": "quickening_charm",
       "event": true,
-      "parts": [
-        {
-          "key": "pers",
-          "name": "Perseverance",
-          "cost": 1400
-        }
+      "parts": ["pers"],
+      "gives": {
+        "healthRegen": 7.5,
+        "manaRegen": 2.75
+      },
+      "by": [
+        ["oracle", 15],
+        ["techies", 14],
+        ["venomancer", 14],
+        ["bex", 13],
+        ["keeper_of_the_light", 12],
+        ["dazzle", 11]
       ]
     },
     "dc_spell_prism": {
@@ -31484,17 +32184,133 @@
       "cost": 5400,
       "picture": "spell_prism",
       "event": true,
-      "parts": [
-        {
-          "key": "dc_quickening_charm",
-          "name": "Quickening Charm",
-          "cost": 2000
-        },
-        {
-          "key": "ultimate_orb",
-          "name": "Ultimate Orb",
-          "cost": 2800
-        }
+      "parts": ["dc_quickening_charm", "ultimate_orb"],
+      "gives": {
+        "stats": 15,
+        "healthRegen": 8,
+        "manaRegen": 4
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [
+        ["dazzle", 41],
+        ["oracle", 40],
+        ["techies", 40],
+        ["mars", 38],
+        ["keeper_of_the_light", 35],
+        ["crystal_maiden", 34]
+      ]
+    },
+    "dc_telescope": {
+      "name": "Telescope",
+      "cost": 5675,
+      "picture": "spy_gadget",
+      "event": true,
+      "parts": ["dc_keen_optic", "aether_lens", "ultimate_orb"],
+      "gives": {
+        "strength": 15,
+        "agility": 15,
+        "intellect": 20,
+        "mana": 325,
+        "manaRegen": 4
+      },
+      "to": [
+        "crystal_maiden",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "muerta",
+        "oracle",
+        "snapfire",
+        "sniper",
+        "techies",
+        "venomancer"
+      ],
+      "by": [["dazzle", 10], ["oracle", 10]]
+    },
+    "dc_timeless_relic": {
+      "name": {
+        "en": "Timeless Relic",
+        "uk": "Позачасова реліквія",
+        "ru": "Timeless Relic"
+      },
+      "cost": 4650,
+      "picture": "timeless_relic",
+      "event": true,
+      "parts": ["dc_fairy_trinket", "mystic_staff"],
+      "gives": {
+        "intellect": 35,
+        "health": 225,
+        "spellDamage": 15
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kunkka",
+        "largo",
+        "lina",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": [
+        ["techies", 18],
+        ["crystal_maiden", 16],
+        ["invoker", 13],
+        ["keeper_of_the_light", 13],
+        ["shredder", 13],
+        ["lina", 9]
       ]
     },
     "dc_tranquil_boots": {
@@ -31506,23 +32322,12 @@
       "cost": 900,
       "picture": "tranquil_boots",
       "boots": true,
-      "parts": [
-        {
-          "key": "boots",
-          "name": "Boots of Speed",
-          "cost": 500
-        },
-        {
-          "key": "wind_lace",
-          "name": "Wind Lace",
-          "cost": 225
-        },
-        {
-          "key": "ring_of_regen",
-          "name": "Ring of Regen",
-          "cost": 175
-        }
-      ]
+      "parts": ["boots", "wind_lace", "ring_of_regen"],
+      "gives": {
+        "healthRegen": 6,
+        "moveSpeed": 65
+      },
+      "by": [["keeper_of_the_light", 11]]
     },
     "dc_trickster_cloak": {
       "name": {
@@ -31533,17 +32338,38 @@
       "cost": 5925,
       "picture": "trickster_cloak",
       "event": true,
-      "parts": [
-        {
-          "key": "solar_crest",
-          "name": "Solar Crest",
-          "cost": 2575
-        },
-        {
-          "key": "glimmer_cape",
-          "name": "Glimmer Cape",
-          "cost": 2150
-        }
+      "parts": ["solar_crest", "glimmer_cape"],
+      "gives": {
+        "health": 225,
+        "mana": 225,
+        "armor": 10,
+        "moveSpeed": 35,
+        "magicResist": 25
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "keeper_of_the_light",
+        "largo",
+        "mirana",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "windrunner"
+      ],
+      "by": [
+        ["oracle", 25],
+        ["dazzle", 19],
+        ["keeper_of_the_light", 19],
+        ["crystal_maiden", 16],
+        ["bex", 14],
+        ["largo", 14]
       ]
     },
     "dc_trident": {
@@ -31551,523 +32377,1255 @@
       "cost": 7000,
       "picture": "trident",
       "event": true,
-      "parts": [
-        {
-          "key": "kaya",
-          "name": "Kaya",
-          "cost": 2000
-        },
-        {
-          "key": "sange",
-          "name": "Sange",
-          "cost": 2000
-        },
-        {
-          "key": "yasha",
-          "name": "Yasha",
-          "cost": 2000
-        }
+      "parts": ["kaya", "sange", "yasha"],
+      "gives": {
+        "damage": 30,
+        "strength": 30,
+        "agility": 30,
+        "intellect": 30,
+        "attackSpeed": 30,
+        "moveShare": 15,
+        "spellDamage": 15
+      },
+      "to": [
+        "arc_warden",
+        "bex",
+        "dazzle",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "mirana",
+        "oracle",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [
+        ["void_spirit", 69],
+        ["spirit_breaker", 50],
+        ["techies", 39],
+        ["arc_warden", 36],
+        ["invoker", 34],
+        ["kez", 34]
       ]
+    },
+    "dc_vambrace": {
+      "name": "Vambrace",
+      "cost": 2000,
+      "picture": "vambrace",
+      "event": true,
+      "parts": ["bracer", "bracer"],
+      "gives": {},
+      "by": []
     },
     "dc_vermillion_robe": {
       "name": "Vermillion Robe",
       "cost": 9425,
       "picture": null,
       "event": true,
-      "parts": [
-        {
-          "key": "radiance",
-          "name": "Radiance",
-          "cost": 4700
-        },
-        {
-          "key": "crimson_guard",
-          "name": "Crimson Guard",
-          "cost": 3725
-        }
-      ]
+      "parts": ["radiance", "crimson_guard"],
+      "gives": {
+        "damage": 60,
+        "health": 300,
+        "healthRegen": 10,
+        "armor": 6
+      },
+      "to": [
+        "axe",
+        "bex",
+        "dawnbreaker",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "marci",
+        "mars",
+        "shredder",
+        "spirit_breaker",
+        "venomancer"
+      ],
+      "by": [["axe", 26], ["mars", 16], ["largo", 13], ["shredder", 13], ["dawnbreaker", 11], ["kunkka", 8]]
+    },
+    "dc_vindicators_axe": {
+      "name": {
+        "en": "Vindicator's Axe",
+        "uk": "Сокира поборника",
+        "ru": "Vindicator's Axe"
+      },
+      "cost": 6250,
+      "picture": "vindicators_axe",
+      "event": true,
+      "parts": ["mask_of_madness", "demon_edge", "yasha"],
+      "gives": {
+        "damage": 60,
+        "agility": 20,
+        "attackSpeed": 30,
+        "moveShare": 9,
+        "lifesteal": 22
+      },
+      "to": [
+        "dawnbreaker",
+        "gyrocopter",
+        "kez",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["dawnbreaker", 6]]
+    },
+    "demon_edge": {
+      "name": "Demon Edge",
+      "cost": 2200,
+      "picture": "demon_edge",
+      "parts": [],
+      "gives": {
+        "damage": 40
+      },
+      "by": []
+    },
+    "desolator": {
+      "name": "Desolator",
+      "cost": 3500,
+      "picture": "desolator",
+      "parts": ["mithril_hammer", "mithril_hammer", "blight_stone"],
+      "gives": {
+        "damage": 55
+      },
+      "by": [["snapfire", 22], ["kez", 21], ["hoodwink", 20], ["windrunner", 18], ["sniper", 17], ["dawnbreaker", 16]]
     },
     "devastator": {
       "name": "Parasma",
       "cost": 5975,
       "picture": "devastator",
-      "parts": [
-        {
-          "key": "witch_blade",
-          "name": "Witch Blade",
-          "cost": 2775
-        },
-        {
-          "key": "mystic_staff",
-          "name": "Mystic Staff",
-          "cost": 2800
-        }
-      ]
+      "parts": ["witch_blade", "mystic_staff"],
+      "gives": {
+        "intellect": 40,
+        "manaRegen": 1.5,
+        "armor": 7,
+        "attackSpeed": 40
+      },
+      "to": ["lina", "muerta", "venomancer", "void_spirit"],
+      "by": [["muerta", 34], ["void_spirit", 22], ["lina", 16], ["venomancer", 14]]
+    },
+    "diadem": {
+      "name": "Diadem",
+      "cost": 1000,
+      "picture": "diadem",
+      "parts": [],
+      "gives": {
+        "stats": 6
+      },
+      "by": []
     },
     "dragon_lance": {
       "name": "Dragon Lance",
       "cost": 2000,
       "picture": "dragon_lance",
-      "parts": [
-        {
-          "key": "blade_of_alacrity",
-          "name": "Blade of Alacrity",
-          "cost": 1000
-        },
-        {
-          "key": "belt_of_strength",
-          "name": "Belt of Strength",
-          "cost": 450
-        }
-      ]
+      "parts": ["blade_of_alacrity", "belt_of_strength"],
+      "gives": {
+        "strength": 10,
+        "agility": 15,
+        "attackRange": 130
+      },
+      "by": [["invoker", 7], ["dazzle", 5]]
+    },
+    "eagle": {
+      "name": "Eaglesong",
+      "cost": 2800,
+      "picture": "eagle",
+      "parts": [],
+      "gives": {
+        "agility": 25
+      },
+      "by": []
     },
     "echo_sabre": {
       "name": "Echo Sabre",
       "cost": 2700,
       "picture": "echo_sabre",
-      "parts": [
-        {
-          "key": "ogre_axe",
-          "name": "Ogre Axe",
-          "cost": 1000
-        },
-        {
-          "key": "broadsword",
-          "name": "Broadsword",
-          "cost": 1000
-        },
-        {
-          "key": "void_stone",
-          "name": "Void Stone",
-          "cost": 700
-        }
-      ]
+      "parts": ["ogre_axe", "broadsword", "void_stone"],
+      "gives": {
+        "damage": 20,
+        "strength": 15,
+        "manaRegen": 1.75
+      },
+      "by": [["dawnbreaker", 26], ["kez", 25], ["ursa", 22], ["legion_commander", 18], ["marci", 18], ["kunkka", 10]]
     },
     "energy_booster": {
       "name": "Energy Booster",
       "cost": 800,
       "picture": "energy_booster",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "mana": 250
+      },
+      "by": []
+    },
+    "ethereal_blade": {
+      "name": "Ethereal Blade",
+      "cost": 5200,
+      "picture": "ethereal_blade",
+      "parts": ["ultimate_orb", "ghost"],
+      "gives": {
+        "strength": 25,
+        "agility": 25,
+        "intellect": 25
+      },
+      "to": ["invoker", "oracle"],
+      "by": []
+    },
+    "falcon_blade": {
+      "name": "Falcon Blade",
+      "cost": 1125,
+      "picture": "falcon_blade",
+      "parts": ["blades_of_attack", "fluffy_hat", "sobi_mask"],
+      "gives": {
+        "damage": 14,
+        "health": 200,
+        "manaRegen": 1.8
+      },
+      "by": []
     },
     "fluffy_hat": {
       "name": "Fluffy Hat",
       "cost": 250,
       "picture": "fluffy_hat",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "health": 125
+      },
+      "by": []
+    },
+    "force_staff": {
+      "name": "Force Staff",
+      "cost": 2200,
+      "picture": "force_staff",
+      "parts": ["staff_of_wizardry", "fluffy_hat"],
+      "gives": {
+        "intellect": 10,
+        "health": 175
+      },
+      "by": []
+    },
+    "gauntlets": {
+      "name": "Gauntlets of Strength",
+      "cost": 140,
+      "picture": "gauntlets",
+      "parts": [],
+      "gives": {
+        "strength": 3
+      },
+      "by": []
+    },
+    "ghost": {
+      "name": "Ghost Scepter",
+      "cost": 1500,
+      "picture": "ghost",
+      "parts": [],
+      "gives": {
+        "stats": 5
+      },
+      "by": []
+    },
+    "glimmer_cape": {
+      "name": "Glimmer Cape",
+      "cost": 2150,
+      "picture": "glimmer_cape",
+      "parts": ["shadow_amulet", "shawl"],
+      "gives": {
+        "magicResist": 20
+      },
+      "by": []
     },
     "gloves": {
       "name": "Gloves of Haste",
       "cost": 450,
       "picture": "gloves",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "attackSpeed": 20
+      },
+      "by": []
     },
     "greater_crit": {
       "name": "Daedalus",
       "cost": 5200,
       "picture": "greater_crit",
-      "parts": [
-        {
-          "key": "lesser_crit",
-          "name": "Crystalys",
-          "cost": 2000
-        },
-        {
-          "key": "demon_edge",
-          "name": "Demon Edge",
-          "cost": 2200
-        }
-      ]
+      "parts": ["lesser_crit", "demon_edge"],
+      "gives": {
+        "damage": 88
+      },
+      "to": [
+        "arc_warden",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["muerta", 90], ["marci", 85], ["snapfire", 85], ["windrunner", 84], ["hoodwink", 83], ["kez", 83]]
     },
     "guardian_greaves": {
       "name": "Guardian Greaves",
       "cost": 4350,
       "picture": "guardian_greaves",
       "boots": true,
-      "parts": [
-        {
-          "key": "arcane_boots",
-          "name": "Arcane Boots",
-          "cost": 1500
-        },
-        {
-          "key": "mekansm",
-          "name": "Mekansm",
-          "cost": 1775
-        }
-      ]
+      "parts": ["arcane_boots", "mekansm"],
+      "gives": {
+        "mana": 150,
+        "manaRegen": 1,
+        "armor": 5,
+        "moveSpeed": 55
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "mirana",
+        "oracle",
+        "shredder",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": [["shredder", 48], ["largo", 46], ["oracle", 42], ["dazzle", 34], ["techies", 28], ["dark_seer", 25]]
+    },
+    "gungir": {
+      "name": "Gleipnir",
+      "cost": 4650,
+      "picture": "gungir",
+      "parts": ["rod_of_atos", "point_booster", "chasm_stone"],
+      "gives": {
+        "intellect": 20,
+        "health": 450,
+        "mana": 200
+      },
+      "to": [
+        "arc_warden",
+        "crystal_maiden",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "lina",
+        "snapfire",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": []
+    },
+    "harpoon": {
+      "name": "Harpoon",
+      "cost": 4700,
+      "picture": "harpoon",
+      "parts": ["echo_sabre", "dragon_lance"],
+      "gives": {
+        "damage": 25,
+        "strength": 30,
+        "agility": 15,
+        "manaRegen": 2.5
+      },
+      "to": ["axe", "dawnbreaker", "kez", "kunkka", "legion_commander", "marci", "mars", "troll_warlord", "ursa"],
+      "by": []
     },
     "headdress": {
       "name": "Headdress",
       "cost": 425,
       "picture": "headdress",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "healthRegen": 0.5
+      },
+      "by": []
+    },
+    "helm_of_iron_will": {
+      "name": "Helm of Iron Will",
+      "cost": 975,
+      "picture": "helm_of_iron_will",
+      "parts": [],
+      "gives": {
+        "healthRegen": 4,
+        "armor": 4
+      },
+      "by": []
+    },
+    "hurricane_pike": {
+      "name": "Hurricane Pike",
+      "cost": 4550,
+      "picture": "hurricane_pike",
+      "parts": ["force_staff", "dragon_lance"],
+      "gives": {
+        "strength": 15,
+        "agility": 20,
+        "intellect": 15,
+        "health": 200,
+        "attackRange": 130
+      },
+      "to": [
+        "arc_warden",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "lina",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "windrunner"
+      ],
+      "by": []
     },
     "hydras_breath": {
       "name": "Hydra's Breath",
       "cost": 5900,
       "picture": "hydras_breath",
-      "parts": [
-        {
-          "key": "specialists_array",
-          "name": "Specialist's Array",
-          "cost": 2550
-        },
-        {
-          "key": "dragon_lance",
-          "name": "Dragon Lance",
-          "cost": 2000
-        },
-        {
-          "key": "orb_of_venom",
-          "name": "Orb of Venom",
-          "cost": 350
-        }
-      ]
+      "parts": ["specialists_array", "dragon_lance", "orb_of_venom"],
+      "gives": {
+        "strength": 15,
+        "attackRange": 150
+      },
+      "to": [
+        "arc_warden",
+        "gyrocopter",
+        "hoodwink",
+        "lina",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "venomancer",
+        "windrunner"
+      ],
+      "by": [["sniper", 67], ["muerta", 66], ["hoodwink", 62], ["windrunner", 59], ["snapfire", 54], ["arc_warden", 53]]
+    },
+    "hyperstone": {
+      "name": "Hyperstone",
+      "cost": 2000,
+      "picture": "hyperstone",
+      "parts": [],
+      "gives": {
+        "attackSpeed": 60
+      },
+      "by": []
+    },
+    "kaya": {
+      "name": "Kaya",
+      "cost": 2000,
+      "picture": "kaya",
+      "parts": ["staff_of_wizardry", "robe"],
+      "gives": {
+        "intellect": 16,
+        "spellDamage": 6
+      },
+      "by": [["gyrocopter", 3]]
     },
     "kaya_and_sange": {
       "name": "Kaya and Sange",
       "cost": 4000,
       "picture": "kaya_and_sange",
-      "parts": [
-        {
-          "key": "kaya",
-          "name": "Kaya",
-          "cost": 2000
-        },
-        {
-          "key": "sange",
-          "name": "Sange",
-          "cost": 2000
-        }
+      "parts": ["kaya", "sange"],
+      "gives": {
+        "strength": 16,
+        "intellect": 16,
+        "spellDamage": 10
+      },
+      "to": ["crystal_maiden", "dark_seer", "gyrocopter", "largo", "shredder", "snapfire", "sniper"],
+      "by": [
+        ["shredder", 52],
+        ["largo", 47],
+        ["dark_seer", 22],
+        ["crystal_maiden", 20],
+        ["gyrocopter", 11],
+        ["snapfire", 5]
       ]
     },
     "lesser_crit": {
       "name": "Crystalys",
       "cost": 2000,
       "picture": "lesser_crit",
-      "parts": [
-        {
-          "key": "claymore",
-          "name": "Claymore",
-          "cost": 1350
-        },
-        {
-          "key": "blades_of_attack",
-          "name": "Blades of Attack",
-          "cost": 450
-        }
-      ]
+      "parts": ["claymore", "blades_of_attack"],
+      "gives": {
+        "damage": 32
+      },
+      "by": []
     },
     "lifesteal": {
       "name": "Morbid Mask",
       "cost": 900,
       "picture": "lifesteal",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "lifesteal": 18
+      },
+      "by": []
+    },
+    "maelstrom": {
+      "name": "Maelstrom",
+      "cost": 2950,
+      "picture": "maelstrom",
+      "parts": ["mithril_hammer", "gloves"],
+      "gives": {
+        "damage": 25,
+        "attackSpeed": 25
+      },
+      "by": []
+    },
+    "mage_slayer": {
+      "name": "Mage Slayer",
+      "cost": 3100,
+      "picture": "mage_slayer",
+      "parts": ["pers", "cloak", "blades_of_attack", "orb_of_venom"],
+      "gives": {
+        "damage": 12,
+        "healthRegen": 5.5,
+        "manaRegen": 2.5,
+        "magicResist": 18
+      },
+      "by": []
+    },
+    "manta": {
+      "name": "Manta Style",
+      "cost": 4550,
+      "picture": "manta",
+      "parts": ["yasha", "diadem"],
+      "gives": {
+        "strength": 10,
+        "agility": 26,
+        "intellect": 10,
+        "attackSpeed": 15,
+        "moveShare": 6
+      },
+      "to": ["arc_warden", "kez", "mirana"],
+      "by": []
+    },
+    "mantle": {
+      "name": "Mantle of Intelligence",
+      "cost": 140,
+      "picture": "mantle",
+      "parts": [],
+      "gives": {
+        "intellect": 3
+      },
+      "by": []
+    },
+    "mask_of_madness": {
+      "name": "Mask of Madness",
+      "cost": 1800,
+      "picture": "mask_of_madness",
+      "parts": ["lifesteal", "quarterstaff"],
+      "gives": {
+        "damage": 15,
+        "attackSpeed": 10,
+        "lifesteal": 22
+      },
+      "by": [["muerta", 17], ["sniper", 10]]
+    },
+    "mekansm": {
+      "name": "Mekansm",
+      "cost": 1775,
+      "picture": "mekansm",
+      "parts": ["headdress", "chainmail"],
+      "gives": {
+        "armor": 5
+      },
+      "by": []
+    },
+    "meteor_hammer": {
+      "name": "Meteor Hammer",
+      "cost": 2750,
+      "picture": "meteor_hammer",
+      "parts": ["kaya", "crown"],
+      "gives": {
+        "strength": 6,
+        "agility": 6,
+        "intellect": 22,
+        "spellDamage": 6
+      },
+      "by": []
     },
     "mithril_hammer": {
       "name": "Mithril Hammer",
       "cost": 1600,
       "picture": "mithril_hammer",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "damage": 24
+      },
+      "by": []
     },
     "mjollnir": {
       "name": "Mjollnir",
       "cost": 5500,
       "picture": "mjollnir",
-      "parts": [
-        {
-          "key": "maelstrom",
-          "name": "Maelstrom",
-          "cost": 2950
-        },
-        {
-          "key": "hyperstone",
-          "name": "Hyperstone",
-          "cost": 2000
-        }
-      ]
+      "parts": ["maelstrom", "hyperstone"],
+      "gives": {
+        "damage": 25,
+        "attackSpeed": 90
+      },
+      "to": [
+        "arc_warden",
+        "gyrocopter",
+        "hoodwink",
+        "kez",
+        "lina",
+        "marci",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["muerta", 58], ["hoodwink", 50], ["arc_warden", 44], ["windrunner", 41], ["sniper", 35], ["mirana", 34]]
     },
     "monkey_king_bar": {
       "name": "Monkey King Bar",
       "cost": 5000,
       "picture": "monkey_king_bar",
-      "parts": [
-        {
-          "key": "demon_edge",
-          "name": "Demon Edge",
-          "cost": 2200
-        },
-        {
-          "key": "blitz_knuckles",
-          "name": "Blitz Knuckles",
-          "cost": 1000
-        },
-        {
-          "key": "quarterstaff",
-          "name": "Quarterstaff",
-          "cost": 900
-        }
-      ]
+      "parts": ["demon_edge", "blitz_knuckles", "quarterstaff"],
+      "gives": {
+        "damage": 55,
+        "attackSpeed": 50
+      },
+      "to": ["dawnbreaker", "gyrocopter", "sniper", "windrunner"],
+      "by": [["windrunner", 15]]
     },
     "moon_shard": {
       "name": "Moon Shard",
       "cost": 4000,
       "picture": "moon_shard",
-      "parts": [
-        {
-          "key": "hyperstone",
-          "name": "Hyperstone",
-          "cost": 2000
-        },
-        {
-          "key": "hyperstone",
-          "name": "Hyperstone",
-          "cost": 2000
-        }
-      ]
+      "parts": ["hyperstone", "hyperstone"],
+      "gives": {
+        "attackSpeed": 140
+      },
+      "to": [
+        "gyrocopter",
+        "kez",
+        "lina",
+        "marci",
+        "mirana",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["sniper", 23], ["kez", 17], ["mirana", 14], ["ursa", 11], ["gyrocopter", 10], ["lina", 8]]
+    },
+    "mystic_staff": {
+      "name": "Mystic Staff",
+      "cost": 2800,
+      "picture": "mystic_staff",
+      "parts": [],
+      "gives": {
+        "intellect": 25
+      },
+      "by": []
+    },
+    "necronomicon_3": {
+      "name": "Necronomicon",
+      "cost": 5200,
+      "picture": "necronomicon_3",
+      "parts": [],
+      "gives": {
+        "strength": 18,
+        "intellect": 25
+      },
+      "by": []
+    },
+    "necronomicon_4": {
+      "name": "Book of the Dead",
+      "cost": 6450,
+      "picture": "demonicon",
+      "event": true,
+      "parts": ["necronomicon_3"],
+      "gives": {
+        "strength": 35,
+        "intellect": 45
+      },
+      "to": [
+        "arc_warden",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": []
     },
     "null_talisman": {
       "name": "Null Talisman",
       "cost": 505,
       "picture": "null_talisman",
-      "parts": [
-        {
-          "key": "circlet",
-          "name": "Circlet",
-          "cost": 155
-        },
-        {
-          "key": "mantle",
-          "name": "Mantle of Intelligence",
-          "cost": 140
-        }
-      ]
+      "parts": ["circlet", "mantle"],
+      "gives": {
+        "strength": 2,
+        "agility": 2,
+        "intellect": 5,
+        "mana": 60,
+        "manaRegen": 1
+      },
+      "by": []
+    },
+    "oblivion_staff": {
+      "name": "Oblivion Staff",
+      "cost": 1625,
+      "picture": "oblivion_staff",
+      "parts": ["blitz_knuckles", "robe", "sobi_mask"],
+      "gives": {
+        "intellect": 10,
+        "manaRegen": 1.25,
+        "attackSpeed": 35
+      },
+      "by": []
     },
     "octarine_core": {
       "name": "Octarine Core",
       "cost": 5100,
       "picture": "octarine_core",
-      "parts": [
-        {
-          "key": "soul_booster",
-          "name": "Soul Booster",
-          "cost": 3000
-        },
-        {
-          "key": "tiara_of_selemene",
-          "name": "Tiara of Selemene",
-          "cost": 1700
-        }
+      "parts": ["soul_booster", "tiara_of_selemene"],
+      "gives": {
+        "health": 450,
+        "mana": 450,
+        "manaRegen": 6
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "lina",
+        "marci",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [
+        ["oracle", 66],
+        ["dazzle", 65],
+        ["techies", 63],
+        ["keeper_of_the_light", 55],
+        ["crystal_maiden", 54],
+        ["invoker", 52]
       ]
     },
     "ogre_axe": {
       "name": "Ogre Axe",
       "cost": 1000,
       "picture": "ogre_axe",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "strength": 10
+      },
+      "by": []
+    },
+    "orb_of_frost": {
+      "name": "Orb of Frost",
+      "cost": 300,
+      "picture": "orb_of_frost",
+      "parts": [],
+      "gives": {},
+      "by": []
+    },
+    "orb_of_venom": {
+      "name": "Orb of Venom",
+      "cost": 350,
+      "picture": "orb_of_venom",
+      "parts": [],
+      "gives": {},
+      "by": []
+    },
+    "orchid": {
+      "name": "Orchid Malevolence",
+      "cost": 3275,
+      "picture": "orchid",
+      "parts": ["oblivion_staff", "claymore"],
+      "gives": {
+        "damage": 20,
+        "intellect": 12,
+        "manaRegen": 2.5,
+        "attackSpeed": 35
+      },
+      "by": []
+    },
+    "overwhelming_blink": {
+      "name": "Overwhelming Blink",
+      "cost": 6800,
+      "picture": "overwhelming_blink",
+      "parts": ["blink", "reaver"],
+      "gives": {
+        "strength": 25
+      },
+      "to": [
+        "axe",
+        "bex",
+        "dark_seer",
+        "dawnbreaker",
+        "invoker",
+        "kunkka",
+        "legion_commander",
+        "marci",
+        "mars",
+        "shredder",
+        "spirit_breaker"
+      ],
+      "by": []
+    },
+    "pavise": {
+      "name": "Pavise",
+      "cost": 1250,
+      "picture": "pavise",
+      "parts": ["wizard_hat", "fluffy_hat", "ring_of_protection"],
+      "gives": {
+        "health": 175,
+        "mana": 175,
+        "armor": 3
+      },
+      "by": []
+    },
+    "pelt_of_the_old_wolf": {
+      "name": {
+        "en": "Pelt of the Old Wolf",
+        "uk": "Шкіра старого вовка",
+        "ru": "Pelt of the Old Wolf"
+      },
+      "cost": 1700,
+      "picture": "pelt_of_the_old_wolf",
+      "event": true,
+      "parts": ["wind_lace", "ring_of_protection", "talisman_of_evasion"],
+      "gives": {
+        "armor": 4,
+        "moveSpeed": 25,
+        "evasion": 16
+      },
+      "by": []
     },
     "pers": {
       "name": "Perseverance",
       "cost": 1400,
       "picture": "pers",
-      "parts": [
-        {
-          "key": "ring_of_health",
-          "name": "Ring of Health",
-          "cost": 700
-        },
-        {
-          "key": "void_stone",
-          "name": "Void Stone",
-          "cost": 700
-        }
-      ]
+      "parts": ["ring_of_health", "void_stone"],
+      "gives": {
+        "healthRegen": 5.5,
+        "manaRegen": 2.25
+      },
+      "by": []
     },
     "phase_boots": {
       "name": "Phase Boots",
       "cost": 1450,
       "picture": "phase_boots",
       "boots": true,
-      "parts": [
-        {
-          "key": "boots",
-          "name": "Boots of Speed",
-          "cost": 500
-        },
-        {
-          "key": "chainmail",
-          "name": "Chainmail",
-          "cost": 500
-        },
-        {
-          "key": "blades_of_attack",
-          "name": "Blades of Attack",
-          "cost": 450
-        }
-      ]
+      "parts": ["boots", "chainmail", "blades_of_attack"],
+      "gives": {
+        "damage": 15,
+        "armor": 4,
+        "moveSpeed": 55
+      },
+      "by": [["spirit_breaker", 33], ["axe", 19], ["kunkka", 19], ["mars", 19], ["snapfire", 18], ["lina", 13]]
+    },
+    "phylactery": {
+      "name": "Phylactery",
+      "cost": 2600,
+      "picture": "phylactery",
+      "parts": ["pers", "diadem"],
+      "gives": {
+        "stats": 6,
+        "healthRegen": 5.5,
+        "manaRegen": 2.25
+      },
+      "by": []
     },
     "pipe": {
       "name": "Pipe of Insight",
       "cost": 3725,
       "picture": "pipe",
-      "parts": [
-        {
-          "key": "ring_of_tarrasque",
-          "name": "Ring of Tarrasque",
-          "cost": 1700
-        },
-        {
-          "key": "cloak",
-          "name": "Cloak",
-          "cost": 900
-        },
-        {
-          "key": "shawl",
-          "name": "Shawl",
-          "cost": 450
-        }
-      ]
+      "parts": ["ring_of_tarrasque", "cloak", "shawl"],
+      "gives": {
+        "healthRegen": 14,
+        "magicResist": 20
+      },
+      "by": [["axe", 11], ["mars", 11]]
+    },
+    "platemail": {
+      "name": "Platemail",
+      "cost": 1400,
+      "picture": "platemail",
+      "parts": [],
+      "gives": {
+        "armor": 10
+      },
+      "by": []
     },
     "point_booster": {
       "name": "Point Booster",
       "cost": 1200,
       "picture": "point_booster",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "health": 175,
+        "mana": 175
+      },
+      "by": []
     },
     "power_treads": {
       "name": "Power Treads",
       "cost": 1400,
       "picture": "power_treads",
       "boots": true,
-      "parts": [
-        {
-          "key": "boots",
-          "name": "Boots of Speed",
-          "cost": 500
-        },
-        {
-          "key": "gloves",
-          "name": "Gloves of Haste",
-          "cost": 450
-        },
-        {
-          "key": "belt_of_strength",
-          "name": "Belt of Strength",
-          "cost": 450
-        }
-      ]
+      "parts": ["boots", "gloves", "belt_of_strength"],
+      "gives": {
+        "attackSpeed": 25,
+        "moveSpeed": 55
+      },
+      "by": [["arc_warden", 62], ["windrunner", 49], ["hoodwink", 34], ["muerta", 32], ["void_spirit", 30], ["kez", 29]]
+    },
+    "quarterstaff": {
+      "name": "Quarterstaff",
+      "cost": 900,
+      "picture": "quarterstaff",
+      "parts": [],
+      "gives": {
+        "damage": 10,
+        "attackSpeed": 10
+      },
+      "by": []
+    },
+    "quelling_blade": {
+      "name": "Quelling Blade",
+      "cost": 100,
+      "picture": "quelling_blade",
+      "parts": [],
+      "gives": {},
+      "by": []
     },
     "radiance": {
       "name": "Radiance",
       "cost": 4700,
       "picture": "radiance",
-      "parts": [
-        {
-          "key": "relic",
-          "name": "Sacred Relic",
-          "cost": 3400
-        },
-        {
-          "key": "talisman_of_evasion",
-          "name": "Talisman of Evasion",
-          "cost": 1300
-        }
-      ]
+      "parts": ["relic", "talisman_of_evasion"],
+      "gives": {
+        "damage": 55
+      },
+      "by": [["largo", 11], ["kunkka", 8], ["legion_commander", 6]]
+    },
+    "reaver": {
+      "name": "Reaver",
+      "cost": 2800,
+      "picture": "reaver",
+      "parts": [],
+      "gives": {
+        "strength": 25
+      },
+      "by": []
+    },
+    "refresher": {
+      "name": "Refresher Orb",
+      "cost": 5000,
+      "picture": "refresher",
+      "parts": ["ring_of_tarrasque", "tiara_of_selemene"],
+      "gives": {
+        "healthRegen": 14,
+        "manaRegen": 7
+      },
+      "to": ["invoker"],
+      "by": []
+    },
+    "relic": {
+      "name": "Sacred Relic",
+      "cost": 3400,
+      "picture": "relic",
+      "parts": [],
+      "gives": {
+        "damage": 55
+      },
+      "by": []
+    },
+    "ring_of_basilius": {
+      "name": "Ring of Basilius",
+      "cost": 425,
+      "picture": "ring_of_basilius",
+      "parts": [],
+      "gives": {
+        "manaRegen": 0.25
+      },
+      "by": []
+    },
+    "ring_of_health": {
+      "name": "Ring of Health",
+      "cost": 700,
+      "picture": "ring_of_health",
+      "parts": [],
+      "gives": {
+        "healthRegen": 4.5
+      },
+      "by": []
+    },
+    "ring_of_protection": {
+      "name": "Ring of Protection",
+      "cost": 175,
+      "picture": "ring_of_protection",
+      "parts": [],
+      "gives": {
+        "armor": 2
+      },
+      "by": []
+    },
+    "ring_of_regen": {
+      "name": "Ring of Regen",
+      "cost": 175,
+      "picture": "ring_of_regen",
+      "parts": [],
+      "gives": {
+        "healthRegen": 1.25
+      },
+      "by": []
+    },
+    "ring_of_tarrasque": {
+      "name": "Ring of Tarrasque",
+      "cost": 1700,
+      "picture": "ring_of_tarrasque",
+      "parts": [],
+      "gives": {
+        "healthRegen": 12
+      },
+      "by": []
     },
     "ristuls_devotion": {
       "name": "Ristul's Devotion",
       "cost": 3800,
       "picture": "ristuls_devotion",
-      "parts": [
-        {
-          "key": "vladmir",
-          "name": "Vladmir's Offering",
-          "cost": 2200
-        },
-        {
-          "key": "splintmail",
-          "name": "Splintmail",
-          "cost": 950
-        },
-        {
-          "key": "voodoo_mask",
-          "name": "Voodoo Mask",
-          "cost": 650
-        }
-      ]
+      "parts": ["vladmir", "splintmail", "voodoo_mask"],
+      "gives": {
+        "manaRegen": 1,
+        "armor": 8
+      },
+      "to": [
+        "axe",
+        "bex",
+        "dark_seer",
+        "dawnbreaker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "marci",
+        "mars",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa"
+      ],
+      "by": [["mars", 58], ["largo", 54], ["dark_seer", 50], ["axe", 49], ["kunkka", 43], ["legion_commander", 42]]
     },
     "robe": {
       "name": "Robe of the Magi",
       "cost": 450,
       "picture": "robe",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "intellect": 6
+      },
+      "by": []
+    },
+    "rod_of_atos": {
+      "name": "Rod of Atos",
+      "cost": 2250,
+      "picture": "rod_of_atos",
+      "parts": ["staff_of_wizardry", "vitality_booster"],
+      "gives": {
+        "intellect": 15,
+        "health": 275
+      },
+      "by": []
+    },
+    "sange": {
+      "name": "Sange",
+      "cost": 2000,
+      "picture": "sange",
+      "parts": ["ogre_axe", "belt_of_strength"],
+      "gives": {
+        "strength": 16
+      },
+      "by": []
     },
     "sange_and_yasha": {
       "name": "Sange and Yasha",
       "cost": 4000,
       "picture": "sange_and_yasha",
-      "parts": [
-        {
-          "key": "sange",
-          "name": "Sange",
-          "cost": 2000
-        },
-        {
-          "key": "yasha",
-          "name": "Yasha",
-          "cost": 2000
-        }
+      "parts": ["sange", "yasha"],
+      "gives": {
+        "strength": 16,
+        "agility": 16,
+        "attackSpeed": 20,
+        "moveShare": 10
+      },
+      "to": ["axe", "dawnbreaker", "legion_commander", "marci", "mars", "troll_warlord", "ursa"],
+      "by": [
+        ["marci", 26],
+        ["ursa", 22],
+        ["troll_warlord", 21],
+        ["legion_commander", 20],
+        ["dawnbreaker", 19],
+        ["axe", 16]
       ]
     },
     "satanic": {
       "name": "Satanic",
       "cost": 5050,
       "picture": "satanic",
-      "parts": [
-        {
-          "key": "reaver",
-          "name": "Reaver",
-          "cost": 2800
-        },
-        {
-          "key": "claymore",
-          "name": "Claymore",
-          "cost": 1350
-        },
-        {
-          "key": "lifesteal",
-          "name": "Morbid Mask",
-          "cost": 900
-        }
-      ]
+      "parts": ["reaver", "claymore", "lifesteal"],
+      "gives": {
+        "damage": 25,
+        "strength": 25,
+        "lifesteal": 25
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "dawnbreaker",
+        "gyrocopter",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["kez", 47], ["ursa", 46], ["windrunner", 42], ["snapfire", 41], ["marci", 40], ["arc_warden", 36]]
+    },
+    "shadow_amulet": {
+      "name": "Shadow Amulet",
+      "cost": 900,
+      "picture": "shadow_amulet",
+      "parts": [],
+      "gives": {},
+      "by": []
     },
     "shawl": {
       "name": "Shawl",
       "cost": 450,
       "picture": "shawl",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "magicResist": 10
+      },
+      "by": []
     },
     "shivas_guard": {
       "name": "Shiva's Guard",
       "cost": 4500,
       "picture": "shivas_guard",
-      "parts": [
-        {
-          "key": "platemail",
-          "name": "Platemail",
-          "cost": 1400
-        },
-        {
-          "key": "splintmail",
-          "name": "Splintmail",
-          "cost": 950
-        },
-        {
-          "key": "chasm_stone",
-          "name": "Chasm Stone",
-          "cost": 900
-        }
-      ]
+      "parts": ["platemail", "splintmail", "chasm_stone"],
+      "gives": {
+        "armor": 17
+      },
+      "to": [
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "gyrocopter",
+        "invoker",
+        "keeper_of_the_light",
+        "kunkka",
+        "largo",
+        "mars",
+        "oracle",
+        "shredder",
+        "spirit_breaker",
+        "techies",
+        "venomancer"
+      ],
+      "by": [["axe", 25], ["shredder", 25], ["dark_seer", 23], ["kunkka", 21], ["bex", 17], ["largo", 17]]
+    },
+    "skadi": {
+      "name": "Eye of Skadi",
+      "cost": 5900,
+      "picture": "skadi",
+      "parts": ["ultimate_orb", "ultimate_orb", "orb_of_frost"],
+      "gives": {
+        "stats": 32
+      },
+      "to": ["arc_warden", "gyrocopter", "kez", "kunkka", "sniper", "troll_warlord", "ursa", "windrunner"],
+      "by": []
+    },
+    "slippers": {
+      "name": "Slippers of Agility",
+      "cost": 140,
+      "picture": "slippers",
+      "parts": [],
+      "gives": {
+        "agility": 3
+      },
+      "by": []
     },
     "slippers_of_the_abyss": {
       "name": {
@@ -32079,29 +33637,173 @@
       "picture": "slippers_of_the_abyss",
       "event": true,
       "boots": true,
-      "parts": [
-        {
-          "key": "phase_boots",
-          "name": "Phase Boots",
-          "cost": 1450
-        },
-        {
-          "key": "mask_of_madness",
-          "name": "Mask of Madness",
-          "cost": 1800
-        },
-        {
-          "key": "talisman_of_evasion",
-          "name": "Talisman of Evasion",
-          "cost": 1300
-        }
-      ]
+      "parts": ["phase_boots", "mask_of_madness", "talisman_of_evasion"],
+      "gives": {
+        "armor": 6,
+        "moveSpeed": 65,
+        "evasion": 20,
+        "lifesteal": 25
+      },
+      "to": [
+        "gyrocopter",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": [["muerta", 23], ["ursa", 19], ["snapfire", 17], ["sniper", 16], ["spirit_breaker", 16], ["kez", 14]]
+    },
+    "sobi_mask": {
+      "name": "Sage's Mask",
+      "cost": 175,
+      "picture": "sobi_mask",
+      "parts": [],
+      "gives": {
+        "manaRegen": 0.7
+      },
+      "by": []
+    },
+    "solar_crest": {
+      "name": "Solar Crest",
+      "cost": 2575,
+      "picture": "solar_crest",
+      "parts": ["pavise", "chainmail", "wind_lace"],
+      "gives": {
+        "health": 200,
+        "mana": 200,
+        "armor": 7
+      },
+      "by": []
+    },
+    "soul_booster": {
+      "name": "Soul Booster",
+      "cost": 3000,
+      "picture": "soul_booster",
+      "parts": ["point_booster", "vitality_booster", "energy_booster"],
+      "gives": {
+        "health": 425,
+        "mana": 425
+      },
+      "by": []
+    },
+    "specialists_array": {
+      "name": "Specialist's Array",
+      "cost": 2550,
+      "picture": "specialists_array",
+      "parts": ["blade_of_alacrity", "broadsword"],
+      "gives": {
+        "damage": 20,
+        "agility": 15
+      },
+      "by": []
+    },
+    "splintmail": {
+      "name": "Splintmail",
+      "cost": 950,
+      "picture": "splintmail",
+      "parts": [],
+      "gives": {
+        "armor": 7
+      },
+      "by": []
     },
     "staff_of_wizardry": {
       "name": "Staff of Wizardry",
       "cost": 1000,
       "picture": "staff_of_wizardry",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "intellect": 10
+      },
+      "by": []
+    },
+    "starforge": {
+      "name": "Starforge",
+      "cost": 6000,
+      "picture": "starforge",
+      "parts": ["meteor_hammer", "ultimate_orb"],
+      "gives": {
+        "strength": 24,
+        "agility": 24,
+        "intellect": 40,
+        "spellDamage": 6
+      },
+      "to": [
+        "arc_warden",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["invoker", 10]]
+    },
+    "swift_blink": {
+      "name": "Swift Blink",
+      "cost": 6800,
+      "picture": "swift_blink",
+      "parts": ["blink", "eagle"],
+      "gives": {
+        "agility": 25
+      },
+      "to": [
+        "arc_warden",
+        "gyrocopter",
+        "hoodwink",
+        "kez",
+        "mirana",
+        "muerta",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "windrunner"
+      ],
+      "by": [["muerta", 10], ["ursa", 8]]
+    },
+    "talisman_of_evasion": {
+      "name": "Talisman of Evasion",
+      "cost": 1300,
+      "picture": "talisman_of_evasion",
+      "parts": [],
+      "gives": {
+        "evasion": 15
+      },
+      "by": []
+    },
+    "tiara_of_selemene": {
+      "name": "Tiara of Selemene",
+      "cost": 1700,
+      "picture": "tiara_of_selemene",
+      "parts": [],
+      "gives": {
+        "manaRegen": 5
+      },
+      "by": []
     },
     "treads_of_ermacor": {
       "name": {
@@ -32113,95 +33815,169 @@
       "picture": "treads_of_ermacor",
       "event": true,
       "boots": true,
-      "parts": [
-        {
-          "key": "power_treads",
-          "name": "Power Treads",
-          "cost": 1400
-        },
-        {
-          "key": "dc_vambrace",
-          "name": "Vambrace",
-          "cost": 2000
-        }
-      ]
+      "parts": ["power_treads", "dc_vambrace"],
+      "gives": {
+        "stats": 12,
+        "attackSpeed": 30,
+        "moveSpeed": 70
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["hoodwink", 43], ["mirana", 37], ["void_spirit", 35], ["sniper", 34], ["kez", 33], ["gyrocopter", 30]]
+    },
+    "ultimate_orb": {
+      "name": "Ultimate Orb",
+      "cost": 2800,
+      "picture": "ultimate_orb",
+      "parts": [],
+      "gives": {
+        "stats": 15
+      },
+      "by": []
     },
     "ultimate_scepter": {
       "name": "Aghanim's Scepter",
       "cost": 4200,
       "picture": "ultimate_scepter",
-      "parts": [
-        {
-          "key": "point_booster",
-          "name": "Point Booster",
-          "cost": 1200
-        },
-        {
-          "key": "staff_of_wizardry",
-          "name": "Staff of Wizardry",
-          "cost": 1000
-        },
-        {
-          "key": "ogre_axe",
-          "name": "Ogre Axe",
-          "cost": 1000
-        },
-        {
-          "key": "blade_of_alacrity",
-          "name": "Blade of Alacrity",
-          "cost": 1000
-        }
-      ]
+      "parts": ["point_booster", "staff_of_wizardry", "ogre_axe", "blade_of_alacrity"],
+      "gives": {
+        "stats": 10,
+        "health": 175,
+        "mana": 175
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [["mars", 76], ["largo", 72], ["kunkka", 66], ["spirit_breaker", 66], ["crystal_maiden", 65], ["marci", 63]]
+    },
+    "vampire_fangs": {
+      "name": "Vampire Fangs",
+      "cost": 1850,
+      "picture": "vampire_fangs",
+      "parts": ["lifesteal", "voodoo_mask"],
+      "gives": {
+        "lifesteal": 12,
+        "spellLifesteal": 8
+      },
+      "by": [["troll_warlord", 6], ["invoker", 5]]
     },
     "vanguard": {
       "name": "Vanguard",
       "cost": 1700,
       "picture": "vanguard",
-      "parts": [
-        {
-          "key": "vitality_booster",
-          "name": "Vitality Booster",
-          "cost": 1000
-        },
-        {
-          "key": "ring_of_health",
-          "name": "Ring of Health",
-          "cost": 700
-        }
-      ]
+      "parts": ["vitality_booster", "ring_of_health"],
+      "gives": {
+        "health": 250,
+        "healthRegen": 4.5
+      },
+      "by": []
+    },
+    "veil_of_discord": {
+      "name": "Veil of Discord",
+      "cost": 1700,
+      "picture": "veil_of_discord",
+      "parts": ["voodoo_mask", "robe", "fluffy_hat"],
+      "gives": {
+        "intellect": 10,
+        "health": 175,
+        "spellDamage": 8,
+        "spellLifesteal": 18
+      },
+      "by": []
+    },
+    "vitality_booster": {
+      "name": "Vitality Booster",
+      "cost": 1000,
+      "picture": "vitality_booster",
+      "parts": [],
+      "gives": {
+        "health": 250
+      },
+      "by": []
     },
     "vladmir": {
       "name": "Vladmir's Offering",
       "cost": 2200,
       "picture": "vladmir",
-      "parts": [
-        {
-          "key": "buckler",
-          "name": "Buckler",
-          "cost": 425
-        },
-        {
-          "key": "ring_of_basilius",
-          "name": "Ring of Basilius",
-          "cost": 425
-        },
-        {
-          "key": "lifesteal",
-          "name": "Morbid Mask",
-          "cost": 900
-        },
-        {
-          "key": "blades_of_attack",
-          "name": "Blades of Attack",
-          "cost": 450
-        }
-      ]
+      "parts": ["buckler", "ring_of_basilius", "lifesteal", "blades_of_attack"],
+      "gives": {
+        "manaRegen": 0.75,
+        "armor": 2
+      },
+      "by": []
     },
     "void_stone": {
       "name": "Void Stone",
       "cost": 700,
       "picture": "void_stone",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "manaRegen": 1.75
+      },
+      "by": []
+    },
+    "voodoo_mask": {
+      "name": "Voodoo Mask",
+      "cost": 650,
+      "picture": "voodoo_mask",
+      "parts": [],
+      "gives": {
+        "spellLifesteal": 15
+      },
+      "by": []
     },
     "wand_of_the_brine": {
       "name": {
@@ -32212,17 +33988,34 @@
       "cost": 5500,
       "picture": "wand_of_the_brine",
       "event": true,
-      "parts": [
-        {
-          "key": "mystic_staff",
-          "name": "Mystic Staff",
-          "cost": 2800
-        },
-        {
-          "key": "kaya",
-          "name": "Kaya",
-          "cost": 2000
-        }
+      "parts": ["mystic_staff", "kaya"],
+      "gives": {
+        "intellect": 50,
+        "spellDamage": 10
+      },
+      "to": [
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "muerta",
+        "oracle",
+        "snapfire",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ],
+      "by": [
+        ["crystal_maiden", 19],
+        ["techies", 14],
+        ["keeper_of_the_light", 13],
+        ["oracle", 12],
+        ["bex", 10],
+        ["dark_seer", 10]
       ]
     },
     "watchers_gaze": {
@@ -32234,75 +34027,152 @@
       "cost": 5975,
       "picture": "watchers_gaze",
       "event": true,
-      "parts": [
-        {
-          "key": "desolator",
-          "name": "Desolator",
-          "cost": 3500
-        },
-        {
-          "key": "helm_of_iron_will",
-          "name": "Helm of Iron Will",
-          "cost": 975
-        }
-      ]
+      "parts": ["desolator", "helm_of_iron_will"],
+      "gives": {
+        "damage": 80,
+        "healthRegen": 8,
+        "armor": 8
+      },
+      "to": [
+        "arc_warden",
+        "dawnbreaker",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "windrunner"
+      ],
+      "by": [["snapfire", 42], ["hoodwink", 37], ["kez", 36], ["windrunner", 27], ["dawnbreaker", 26], ["ursa", 25]]
     },
     "wind_lace": {
       "name": "Wind Lace",
       "cost": 225,
       "picture": "wind_lace",
-      "parts": []
+      "parts": [],
+      "gives": {
+        "moveSpeed": 15
+      },
+      "by": []
     },
     "wind_waker": {
       "name": "Wind Waker",
       "cost": 6800,
       "picture": "wind_waker",
-      "parts": [
-        {
-          "key": "cyclone",
-          "name": "Eul's Scepter of Divinity",
-          "cost": 2600
-        },
-        {
-          "key": "mystic_staff",
-          "name": "Mystic Staff",
-          "cost": 2800
-        }
+      "parts": ["cyclone", "mystic_staff"],
+      "gives": {
+        "intellect": 35,
+        "manaRegen": 3,
+        "moveSpeed": 25
+      },
+      "to": [
+        "arc_warden",
+        "axe",
+        "bex",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ],
+      "by": [
+        ["keeper_of_the_light", 47],
+        ["oracle", 45],
+        ["crystal_maiden", 42],
+        ["techies", 42],
+        ["bex", 36],
+        ["dazzle", 36]
       ]
+    },
+    "witch_blade": {
+      "name": "Witch Blade",
+      "cost": 2775,
+      "picture": "witch_blade",
+      "parts": ["oblivion_staff", "chainmail"],
+      "gives": {
+        "intellect": 12,
+        "manaRegen": 1.5,
+        "armor": 5,
+        "attackSpeed": 40
+      },
+      "by": []
+    },
+    "wizard_hat": {
+      "name": "Wizard Hat",
+      "cost": 250,
+      "picture": "wizard_hat",
+      "parts": [],
+      "gives": {
+        "mana": 125
+      },
+      "by": []
     },
     "wraith_band": {
       "name": "Wraith Band",
       "cost": 505,
       "picture": "wraith_band",
-      "parts": [
-        {
-          "key": "circlet",
-          "name": "Circlet",
-          "cost": 155
-        },
-        {
-          "key": "slippers",
-          "name": "Slippers of Agility",
-          "cost": 140
-        }
-      ]
+      "parts": ["circlet", "slippers"],
+      "gives": {
+        "strength": 2,
+        "agility": 5,
+        "intellect": 2,
+        "armor": 1.75,
+        "attackSpeed": 10
+      },
+      "by": [["kez", 4]]
+    },
+    "yasha": {
+      "name": "Yasha",
+      "cost": 2000,
+      "picture": "yasha",
+      "parts": ["blade_of_alacrity", "boots_of_elves"],
+      "gives": {
+        "agility": 16,
+        "attackSpeed": 15,
+        "moveShare": 6
+      },
+      "by": []
     },
     "yasha_and_kaya": {
       "name": "Yasha and Kaya",
       "cost": 4000,
       "picture": "yasha_and_kaya",
-      "parts": [
-        {
-          "key": "yasha",
-          "name": "Yasha",
-          "cost": 2000
-        },
-        {
-          "key": "kaya",
-          "name": "Kaya",
-          "cost": 2000
-        }
-      ]
+      "parts": ["yasha", "kaya"],
+      "gives": {
+        "agility": 16,
+        "intellect": 16,
+        "attackSpeed": 20,
+        "moveShare": 10,
+        "spellDamage": 10
+      },
+      "to": ["hoodwink", "lina", "muerta"],
+      "by": [["lina", 26], ["muerta", 11], ["hoodwink", 9], ["gyrocopter", 5]]
     }
   }
 }

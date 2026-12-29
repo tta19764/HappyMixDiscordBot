@@ -6,7 +6,7 @@ import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { buildWith, carried, firstBuys, itemsNext, itemsToAdd, places, swapsFor, type Wanted } from './advice';
 import { goldOfRun, item, reasons, say, stages, troubles, withBought } from './event';
-import { Chooser, Drop, Gold, Have, type HeroProps, ItemPicture, Options, Raised } from './parts';
+import { Chooser, Drop, Gold, Have, type HeroProps, ItemButton, ItemPicture, Options, PartsOf, Raised } from './parts';
 
 const shown = 3;
 
@@ -58,7 +58,7 @@ export function Items({ hero, run, onChange }: HeroProps) {
         <ul aria-label={`${t('De_YouHave')}: ${t('De_MyItems')}`} className="flex flex-wrap gap-2">
           {owned.map((key) => (
             <li key={key} className="flex items-center gap-2 rounded-control bg-mint-tint pl-2 text-small font-medium">
-              <ItemPicture item={key} />
+              <ItemButton item={key} />
               {say(item(key).name, t.language)}
               <Drop name={say(item(key).name, t.language)} onClick={() => buy(key)} />
             </li>
@@ -121,7 +121,7 @@ function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: 
   const until = say(stages[stage - 1]?.name ?? '', t.language);
   return (
     <li className={cn('flex gap-3 px-4 py-4 sm:gap-4 sm:px-5', first && 'bg-surface-2')}>
-      <ItemPicture item={key} />
+      <ItemButton item={key} className="self-start" />
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <strong className="font-semibold">{name}</strong>
@@ -143,9 +143,7 @@ function Row({ wanted, first, onBuy }: { wanted: Wanted; first: boolean; onBuy: 
         <p className="text-small text-text-muted">
           {by.length > 0 ? t('De_By', until) : t(usual === undefined ? 'De_Share' : 'De_ShareYours', share, until)}
         </p>
-        {parts.length > 0 && (
-          <p className="text-caption text-text-subtle">{parts.map((part) => say(part.name, t.language)).join(' + ')}</p>
-        )}
+        {parts.length > 0 && <PartsOf item={key} />}
       </div>
       <Have name={name} onClick={onBuy} />
     </li>
@@ -157,7 +155,7 @@ function Small({ item: key, title, note, onBuy }: { item: string; title?: string
   const name = say(item(key).name, t.language);
   return (
     <li className="flex gap-3">
-      <ItemPicture item={key} />
+      <ItemButton item={key} className="self-start" />
       <div className="min-w-0 flex-1">
         {title && <p className="text-small text-text-muted">{title}</p>}
         <p className="flex flex-wrap gap-x-3">

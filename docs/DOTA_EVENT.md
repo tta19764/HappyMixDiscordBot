@@ -11,6 +11,7 @@ The tab "Event guide" of Dota 2, on the site and in the app. It needs no server:
 | `souvenirWords.json` | our sentences about souvenirs; the tool puts numbers and skill names in and writes them to `facts.json` |
 | `event.ts` | the parts of the page, search, the remembered run |
 | `advice.ts` | "My hero": the build with the souvenirs one has, and what to look for next, without what is bought or already covered |
+| `assembly.ts` | the page "Items" and the window of an item: what it gives, what it is built of, what it goes into, who buys it |
 | `upgrades.ts` | the best bonuses for a number of points |
 | `picks.ts` | whom to take to the chosen teammates: the average of how often each pair won, few runs count for less |
 | `*.tsx` | the page of the site; the app's is in `src/HappyMix.Mobile/src/features/dota-event/` |
@@ -24,6 +25,8 @@ The tab "Event guide" of Dota 2, on the site and in the app. It needs no server:
   1.8 GB of runs, which stay out of the repository. The items and augments of the builds come from it, the rest is read
   anew. Run `node tools/dota-event.mjs`, then `npm run format` in `src/HappyMix.Web`, then `npm test` there: the
   test names every arena, item and upgrade that has no words yet. The tool stops at a souvenir without words.
+- **New item?** All items the event's shop sells come from the game's files. Their numbers are said with the templates
+  in `gives` of `words.json`; what an item does besides numbers is a sentence of ours in `items` there.
 
 ## How "My hero" advises
 

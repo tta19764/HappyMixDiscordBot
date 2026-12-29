@@ -1,8 +1,9 @@
 import { Image } from 'expo-image';
-import { type ReactNode, useState } from 'react';
-import { type DimensionValue, Pressable, ScrollView, View } from 'react-native';
+import { createContext, type ReactNode, use, useState } from 'react';
+import { type DimensionValue, Pressable, ScrollView, type StyleProp, View, type ViewStyle } from 'react-native';
 import type { IconName } from '@/components/icons';
 import { whyMore } from '@/features/dota-event/advice';
+import { counted } from '@/features/dota-event/assembly';
 import {
   type Changed,
   firstFilter,
@@ -265,10 +266,66 @@ export const HeroPicture = ({ hero, width = 56 }: { hero: string; width?: number
   <Picture url={heroPicture(hero)} name={heroOf(hero).name} width={width} height={Math.round((width * 9) / 16)} />
 );
 
-export function ItemPicture({ item: key }: { item: string }) {
+export function ItemPicture({ item: key, width = 44 }: { item: string; width?: number }) {
   const t = useText();
-  return <Picture url={itemPicture(key)} name={say(item(key).name, t.language)} width={44} height={32} />;
+  return (
+    <Picture
+      url={itemPicture(key)}
+      name={say(item(key).name, t.language)}
+      width={width}
+      height={Math.round(width * 0.73)}
+    />
+  );
 }
+
+/** Opens the window about an item, from wherever it is shown. */
+export const ShowItem = createContext<(key: string) => void>(() => {});
+
+/** An item to press: its picture, or what is inside. */
+export function ItemButton({
+  item: key,
+  label,
+  style,
+  children,
+}: {
+  item: string;
+  /** What is told about it beside its name. */
+  label?: string;
+  style?: StyleProp<ViewStyle>;
+  children?: ReactNode;
+}) {
+  const t = useText();
+  const show = use(ShowItem);
+  const name = say(item(key).name, t.language);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={children ? [name, label].filter(Boolean).join('. ') : t('De_AboutItem', name)}
+      hitSlop={children ? undefined : 6}
+      onPress={() => show(key)}
+      style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }, style]}
+    >
+      {children ?? <ItemPicture item={key} />}
+    </Pressable>
+  );
+}
+
+/** What an item is built of, as pictures to press. */
+export const PartsOf = ({ item: key }: { item: string }) => (
+  <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 7, rowGap: 12 }}>
+    {counted(item(key).parts).map(({ key: part, count }, index) => (
+      <View key={part} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+        {index > 0 && <Txt tone="subtle">+</Txt>}
+        <ItemButton item={part} />
+        {count > 1 && (
+          <Txt size="caption" tone="subtle">
+            ×{count}
+          </Txt>
+        )}
+      </View>
+    ))}
+  </View>
+);
 
 /** Portraits of the heroes, found by name, by an item of the build, by kind or by price. */
 export function HeroChooser({ run, onChange }: Props) {

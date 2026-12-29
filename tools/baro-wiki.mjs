@@ -169,6 +169,46 @@ const wikiItems = [...new Set(chosen.values())].map((id) => {
   };
 });
 
+// ---- plants
+/** The rules of the game's Growable and Planter: a box holds 100 of water and of fertilizer, and both checks come once a second. */
+const productEvery = 11;
+const breathes = 700;
+const share = (value, otherwise) => Math.round(number(value, otherwise) * 100);
+const plants = [...items.values()].filter((node) => kid(node, 'growable') && !hidden.test(node.at.category ?? '')).map((node) => {
+  const { at, in: inside } = kid(node, 'growable');
+  const vines = number(at.maximumvines, 32);
+  const every = Math.floor(at.growthspeed ? 1 / number(at.growthspeed) : 10) + 1;
+  const chance = number(at.productspawnchance, 0.01);
+  const drinks = number(at.waterusedpervine, 0.0015) * vines;
+  const perHour = (3600 / productEvery) * chance;
+  const fruits = inside.filter(({ tag }) => tag === 'produceditem').map((fruit) => ({
+    item: fruit.at.identifier.toLowerCase(),
+    eats: number(fruit.at.fertilizerconsumedperfruiting),
+    worst: share(fruit.at.probabilityatmincondition ?? fruit.at.probability, 1),
+    best: share(fruit.at.probabilityatmaxcondition ?? fruit.at.probability, 1),
+  }));
+  const eats = number(at.fertilizerusedpervine, 0.0008) * vines + (perHour / 3600) * (fruits[0]?.eats ?? 0);
+  const water = { from: share(at.toodrythreshold, 0.2), to: share(at.overwaterthreshold, 1) };
+  const feed = { from: share(at.underfertilizedthreshold, 0.1), to: share(at.overfertilizedthreshold, 1) };
+  const salt = number(at.salinityeffect, -0.35);
+  return {
+    id: node.id,
+    large: number(at.minimumplantersize, 1) > 1,
+    water,
+    feed,
+    light: { from: number(at.notenoughlightdamage) > 0 ? number(at.notenoughlightthreshold) : 0, to: number(at.toomuchlightdamage) > 0 ? number(at.toomuchlightthreshold, 100) : null },
+    salt: salt > 0 ? 'good' : salt < 0 ? 'bad' : 'none',
+    first: Math.round((Math.max(2, Math.ceil(vines * number(at.requiredvinepercentageforproducts, 0.3))) * every) / 60),
+    full: Math.round((vines * every) / 60),
+    perHour: Math.round(perHour * 10) / 10,
+    drinks: round(drinks),
+    waterLasts: round((water.to - water.from) / drinks / 60),
+    feedLasts: round((feed.to - feed.from) / eats / 60),
+    breathes: Math.floor((number(at.oxygenpervine, 15) * vines) / breathes),
+    fruits: fruits.map(({ item, worst, best }) => ({ item, worst, best })),
+  };
+});
+
 // ---- afflictions
 const afflictionPrefabs = prefabs('afflictions');
 const afflictions = [...afflictionPrefabs.values()].map((node) => ({
@@ -285,6 +325,7 @@ for (const { id, made, into } of wikiItems) if (used.has(id)) for (const { of } 
 for (const { loot } of beastly) for (const id of loot) used.add(id);
 for (const { recipes } of talents) for (const id of recipes) used.add(id);
 for (const { gear } of jobs) for (const id of gear) used.add(id);
+for (const { id, fruits } of plants) for (const one of [id, ...fruits.map(({ item }) => item)]) used.add(one);
 
 const wiki = {
   game: version(join(game, 'Content/ContentPackages/Vanilla.xml')).gameversion,
@@ -349,10 +390,15 @@ const wiki = {
     advice: advised(words.submarines[head.name.toLowerCase()]?.advice),
   })),
   ruins: words.ruins,
+  plants: plants.map((plant) => {
+    if (!words.plants[plant.id]) throw new Error(`No words for a plant: ${plant.id}`);
+    return { ...plant, text: words.plants[plant.id] };
+  }),
+  garden: words.garden,
 };
 for (const { id, best } of wiki.creatures) for (const item of best) if (!used.has(item)) throw new Error(`The advice on ${id} names an unknown item: ${item}`);
 for (const { id, advice } of [...wiki.creatures, ...wiki.submarines]) if (!advice.length) console.log(`No advice yet: ${id}`);
-for (const { id, items: tools } of wiki.ruins) for (const tool of tools) if (!used.has(tool)) throw new Error(`The chapter ${id} names an unknown item: ${tool}`);
+for (const { id, items: tools } of [...wiki.ruins, ...wiki.garden]) for (const tool of tools) if (!used.has(tool)) throw new Error(`The chapter ${id} names an unknown item: ${tool}`);
 const lines = (value) => (Array.isArray(value) ? `[\n${value.map((one) => `    ${JSON.stringify(one)}`).join(',\n')}\n  ]` : JSON.stringify(value));
 writeFileSync(out, `{\n${Object.entries(wiki).map(([key, value]) => `  ${JSON.stringify(key)}: ${lines(value)}`).join(',\n')}\n}\n`);
 console.log(Object.entries(wiki).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.length : value}`).join(', '));

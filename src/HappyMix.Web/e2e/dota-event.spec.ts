@@ -58,7 +58,8 @@ test('what to look for next changes with what is bought', async ({ page: tab }) 
   await expect(next.first()).toContainText('Treads of Ermacor');
   await expect(next.first()).toContainText('5,400');
   expect(await fits(tab)).toBe(true);
-  await shot(tab, 'event-mine');
+  if (process.env.SHOTS) await tab.waitForTimeout(400);
+  await shot(tab, 'event-mine', true);
   // Power Treads go into it, so it costs only the rest; the other boots are not needed any more.
   await tab.getByRole('button', { name: 'Another item' }).click();
   await sheet.getByRole('searchbox').fill('power');
@@ -162,6 +163,54 @@ test('souvenirs, skills, augments and upgrades of a hero', async ({ page: tab })
   await expect(ways.first().getByRole('img', { name: '8 of 8' })).toBeVisible();
   await points.fill('');
   await expect(ways.first().getByRole('img', { name: '0 of 8' })).toBeVisible();
+});
+
+test('an item shows what it is built of and what it goes into, with a way back', async ({ page: tab }) => {
+  await signIn(tab);
+  await tab.goto(page);
+  await tab.getByRole('button', { name: 'Items', exact: true }).click();
+  const antiques = tab.getByRole('list', { name: 'Antiques' });
+  await expect(antiques.getByRole('button', { name: /Treads of Ermacor/ })).toBeVisible();
+  expect(await fits(tab)).toBe(true);
+  await shot(tab, 'event-items');
+  await tab.getByRole('button', { name: 'Parts', exact: true }).click();
+  await expect(antiques).toHaveCount(0);
+  await tab.getByRole('button', { name: 'All', exact: true }).click();
+  await tab.getByRole('searchbox', { name: 'Find an item' }).fill('ring of prot');
+  await tab.getByRole('button', { name: /Ring of Protection/ }).click();
+
+  const sheet = tab.getByRole('dialog');
+  const into = sheet.getByRole('list', { name: 'Goes into' }).getByRole('button');
+  const pelt = into.filter({ hasText: 'Pelt of the Old Wolf' });
+  await expect(pelt).toContainText('Also needs: Wind Lace, Talisman of Evasion');
+  await expect(pelt).toContainText('Later: Elven Tunic');
+  if (process.env.SHOTS) await tab.waitForTimeout(400);
+  await shot(tab, 'event-item');
+  await pelt.click();
+  await expect(sheet.getByRole('heading', { name: 'Pelt of the Old Wolf' })).toBeVisible();
+  await expect(sheet.getByRole('list', { name: 'Built of' })).toContainText('Ring of Protection');
+  await into.filter({ hasText: 'Elven Tunic' }).click();
+  await expect(sheet.getByText('Nothing more is built of it.')).toBeVisible();
+  await expect(sheet.getByRole('list', { name: 'Built of' })).toContainText('Recipe');
+  await sheet.getByRole('button', { name: 'I have it: Elven Tunic' }).click();
+  await expect(sheet.getByText('+60 attack speed')).toBeVisible();
+  await shot(tab, 'event-antique');
+  await sheet.getByRole('button', { name: 'Back' }).click();
+  await expect(sheet.getByRole('heading', { name: 'Pelt of the Old Wolf' })).toBeVisible();
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await expect(sheet).toHaveCount(0);
+
+  // The parts in "My hero" open the same window.
+  await tab.getByRole('button', { name: 'My hero', exact: true }).click();
+  await expect(tab.getByRole('list', { name: 'What you have: Items' })).toContainText('Elven Tunic');
+  if (process.env.SHOTS) await tab.waitForTimeout(400);
+  await shot(tab, 'event-mine', true);
+  await tab
+    .getByRole('list', { name: 'What to look for next' })
+    .getByRole('button', { name: /^About/ })
+    .first()
+    .click();
+  await expect(sheet.getByRole('heading', { name: 'Built of' })).toBeVisible();
 });
 
 test('the best pick for the teammates, then the hero’s souvenirs', async ({ page: tab }) => {

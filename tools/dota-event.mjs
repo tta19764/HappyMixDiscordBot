@@ -306,9 +306,13 @@ const takenOf = (rows) =>
     return shares.map((share, step) => share ?? shares.slice(step).find((next) => next !== null) ?? null);
   });
 
-const numberOf = (value) => Number(String(typeof value === 'object' ? value.value : value).split(' ')[0]);
-const valuesOf = (item) =>
-  Object.fromEntries(Object.entries(item?.AbilityValues ?? {}).map(([key, value]) => [key, numberOf(value)]));
+/** Dagon has five levels: "60 90 120 150 180". */
+const numberOf = (value, level = 1) => {
+  const all = String(typeof value === 'object' ? value.value : value).split(' ');
+  return Number(all[Math.min(level, all.length) - 1]);
+};
+const valuesOf = (item, level) =>
+  Object.fromEntries(Object.entries(item?.AbilityValues ?? {}).map(([key, value]) => [key, numberOf(value, level)]));
 /** Only boots make a hero this much faster, and only one pair of them counts. */
 const isBoots = (key) =>
   files.some((file) =>
@@ -578,22 +582,108 @@ const people = Object.keys(ours.people).map((key) => {
   };
 });
 
-// Everything that is shown needs its parts, and an item that is built out of another needs that one too.
+/** What an item adds by itself: our name of it, and how the game calls it. */
+const gives = {
+  damage: ['bonus_attack_damage', 'bonus_damage'],
+  strength: ['bonus_strength', 'bonus_str', 'strength'],
+  agility: ['bonus_agility'],
+  intellect: ['bonus_intellect'],
+  stats: ['bonus_all_stats'],
+  health: ['bonus_health', 'bonus_hp'],
+  mana: ['bonus_mana'],
+  healthRegen: ['bonus_health_regen', 'health_regen', 'hp_regen', 'bonus_regen'],
+  manaRegen: ['bonus_mana_regen', 'mana_regen'],
+  armor: ['bonus_armor', 'armor'],
+  attackSpeed: ['bonus_attack_speed', 'bonus_speed'],
+  moveSpeed: ['bonus_movement_speed', 'bonus_movement_speed_melee', 'bonus_movement', 'bonus_move_speed'],
+  moveShare: ['movement_speed_percent_bonus'],
+  magicResist: ['bonus_magical_armor', 'magic_resistance', 'bonus_spell_resist'],
+  evasion: ['bonus_evasion'],
+  spellDamage: ['spell_amp'],
+  lifesteal: ['lifesteal_percent', 'attack_lifesteal'],
+  spellLifesteal: ['spell_lifesteal'],
+  castRange: ['cast_range_bonus'],
+  attackRange: ['base_attack_range', 'attack_range_bonus', 'bonus_attack_range'],
+};
+/** The last file only says that a number grows with the item's level, without the number itself. */
+const numbersOf = (key) =>
+  Object.fromEntries(
+    files.flatMap((file) =>
+      Object.entries(valuesOf(file[`item_${key}`], +(/_(\d)$/.exec(key)?.[1] ?? 1))).filter(
+        ([, value]) => !Number.isNaN(value),
+      ),
+    ),
+  );
+/** Where the game's names mean something else than usual. */
+const unlike = {
+  // They add to the attribute one chooses; the words say so.
+  dc_vambrace: () => ({}),
+  dc_apex: () => ({}),
+  // Only for a few seconds, after the button.
+  hurricane_pike: ({ attackSpeed: _, ...rest }) => rest,
+  swift_blink: ({ moveSpeed: _, ...rest }) => rest,
+  manta: ({ moveSpeed, ...rest }) => ({ ...rest, moveShare: moveSpeed }),
+  wind_lace: (_, { movement_speed }) => ({ moveSpeed: movement_speed }),
+  dc_penta_edged_sword: (usual, { damage }) => ({ damage, ...usual }),
+  specialists_array: (_, { damage, agility }) => ({ damage, agility }),
+};
+function givesOf(key) {
+  const numbers = numbersOf(key);
+  const usual = Object.fromEntries(
+    Object.entries(gives).flatMap(([name, keys]) => {
+      const value = keys.map((one) => numbers[one]).find((one) => one > 0);
+      return value ? [[name, value]] : [];
+    }),
+  );
+  return unlike[key]?.(usual, numbers) ?? usual;
+}
+
+const nameOf = (key) => word(`DOTA_Tooltip_ability_item_${key}`);
+/** The next level of an item is made of the one before; for people it is one item with all its parts. */
+const wholeParts = (key) =>
+  partsOf(key).flatMap((part) =>
+    part.startsWith('recipe_') ? [] : nameOf(part) === nameOf(key) ? wholeParts(part) : [part],
+  );
+
+/** Which heroes the shop offers it to, as the one who fits them. */
+const offers = {};
+for (const one of Object.values(pool).filter((one) => one?.m_sHeroName))
+  for (const name of [...one.m_Items.m_vecItemNames, ...one.m_Antiques.m_vecItemNames]) {
+    offers[strip(name)] ??= [];
+    offers[strip(name)].push(one.m_sHeroName.replace('npc_dota_hero_', ''));
+  }
+
+// Everything that is shown needs its parts, those need theirs, and an item that is built out of another needs that one too.
+for (const key of Object.keys(offers)) used.add(key);
+for (const { items: had } of Object.values(counted.high))
+  for (const key of Object.keys(had)) if (costOf(key) > 0 && !key.startsWith('dark_carnival_')) used.add(key);
+for (const key of used) for (const part of wholeParts(key)) used.add(part);
+
+/** Those the shop only has as a part have no price; it is that of the parts and the recipe. */
+const priceOf = (key) =>
+  costOf(key) || costOf(`recipe_${key}`) + wholeParts(key).reduce((sum, part) => sum + priceOf(part), 0);
+/** The heroes whose winners had it most often, in percent. */
+const ownersOf = (key) =>
+  Object.entries(counted.high)
+    .map(([hero, { items: had }]) => [hero, Math.round(had[key]?.[0] ?? 0)])
+    .filter(([, percent]) => percent >= 3)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 6);
+
 const items = Object.fromEntries(
   await Promise.all(
     [...used].sort().map(async (key) => [
       key,
       {
         name: named3(`DOTA_Tooltip_ability_item_${key}`),
-        cost: costOf(key),
+        cost: priceOf(key),
         picture: await pictureOf(key),
         ...(raw(`item_${key}`).IsAntique === '1' && { event: true }),
         ...(isBoots(key) && { boots: true }),
-        parts: partsOf(key).map((part) => ({
-          key: part,
-          name: named3(`DOTA_Tooltip_ability_item_${part}`),
-          cost: costOf(part),
-        })),
+        parts: wholeParts(key),
+        gives: givesOf(key),
+        ...(offers[key] && { to: offers[key].sort() }),
+        by: ownersOf(key),
       },
     ]),
   ),
