@@ -4,6 +4,14 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.10 All items of the Dota 2 event, and gardening in Barotrauma
+
+- The guide of the Dota 2 event has a part "Items": all 176 with their prices, a search, and a choice of antiques, built items or parts. The window of an item says what it gives, what it is built of and what it goes into, each a way to the next window and back; it also opens from "My hero" (`assembly.ts`).
+- "My hero" now also knows that a part of a part of something bought is covered.
+- The Barotrauma wiki has a part "Gardening": choose the water, the light and the box, and see what grows there and why the rest does not. Each of the 15 plants shows its limits, the time to the first fruit, fruit per hour and how long water and fertilizer last; the same is in the plant's own window. Four short guides go with it.
+- The numbers are worked out by `tools/baro-wiki.mjs` from the game's files (`plants` in `wiki.json`); nobody timed them in the game. Three grown items were added to the wiki.
+- No migrations, no new settings. The app was tried on an emulator, not on a real phone.
+
 ## v0.4.9 The build follows the souvenirs in the Dota 2 event guide
 
 - "My hero" changes items and augments with the chosen souvenirs, for each difficulty by its own numbers, and says why ("46% of winners with Training Scope, usually 16%"). Augments of the souvenirs themselves are in the list. Each chosen souvenir says what winners with it have more or less often, or that the build stays the usual one.
